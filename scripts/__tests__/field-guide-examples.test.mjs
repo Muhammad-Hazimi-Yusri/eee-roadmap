@@ -71,6 +71,25 @@ describe('independent checks', () => {
     expect(claimHash('x', [{ kind: 'clause', ref: 'a' }])).not.toBe(claimHash('x', [{ kind: 'clause', ref: 'b' }]));
   });
 
+  it('drops a worked example\'s tick when a number in it changes', () => {
+    const withSteps = v => ({ ...topic('x'), examples: [{
+      id: 'e', title: 'E', question: 'Q?', refs: [], given: [], answer: `It is ${v}.`, takeaway: 'T',
+      steps: [{ name: 'a', tex: 'a', substituted: `= ${v}` }],
+    }] });
+    const hash = v => listClaims([withSteps(v)]).find(c => c.id === 't/example/e').hash;
+    expect(hash(500)).not.toBe(hash(740));
+    expect(hash(500)).toBe(hash(500));
+  });
+
+  it('tells a page check from a reasoning check', () => {
+    const claims = listClaims([topic('x')]);
+    const hash = claims.find(c => c.id === 't/idea/idea-one').hash;
+    const status = docs => applyChecks(claims, { 't/idea/idea-one': { hash, evidence: docs.map(doc => ({ doc })) } })
+      .joined.find(c => c.id === 't/idea/idea-one').status;
+    expect(status(['grid-code', 'theory'])).toBe('checked');
+    expect(status(['theory'])).toBe('reasoned');
+  });
+
   it('ignores line wrapping, and reports checks for statements that no longer exist', () => {
     expect(claimHash('a  b\nc')).toBe(claimHash('a b c'));
     expect(applyChecks([], { 't/idea/gone': { hash: 'x' } }).problems[0]).toContain('no longer exists');

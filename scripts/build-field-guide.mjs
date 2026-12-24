@@ -23,7 +23,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 
 import { join, dirname, basename } from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import YAML from 'yaml';
-import { listClaims, applyChecks, slug } from './field-guide-claims.mjs';
+import { listClaims, applyChecks, slug, REASONING } from './field-guide-claims.mjs';
 import { evaluateExample } from './field-guide-examples.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -46,6 +46,7 @@ export const VISUALS = new Set([
   'frt-explorer', 'ffci-sketch',
   'voltage-slope',
   'droop-explorer', 'frequency-timeline',
+  'protection-timing',
   'voltage-ladder',
   'voltage-step-envelope',
   'grid-strength-matrix',
@@ -280,6 +281,9 @@ export function buildFieldGuide(inputs, { generatedAt = new Date().toISOString()
   const claims = joined.map(({ id, kind, anchor, text, status, check, refs }) => ({
     id, kind, anchor, text, status, refs, date: check?.date ?? '', spot: check?.spot ?? '',
     evidence: (check?.evidence ?? []).map(e => {
+      if (e.doc === REASONING) return { doc: e.doc, version: '', clause: e.clause ?? '', page: 0, note: e.note ?? '', href: '' };
+      const source = sources[e.doc];
+      if (source) return { doc: e.doc, version: '', clause: e.clause ?? '', page: e.page ?? 0, note: e.note ?? '', href: source.url ?? (source.doi ? `https://doi.org/${source.doi}` : '') };
       const doc = docById.get(e.doc);
       if (!doc) { errors.push(`field-guide/_checks: "${id}" cites unknown document "${e.doc}"`); return null; }
       const page = e.page > 0 ? e.page : 0;

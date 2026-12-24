@@ -11,7 +11,7 @@ import { internalHref } from '../../utils/url';
 import { shortDocLabel } from '../../lib/field-guide/links';
 import { plainText as plain } from '../../lib/field-guide/text';
 import guideJson from '../../data/field-guide/guide.json';
-import type { Claim, Guide } from '../../lib/field-guide/types';
+import type { Claim, Evidence, Guide } from '../../lib/field-guide/types';
 import '../../styles/field-guide.css';
 
 const guide = guideJson as unknown as Guide;
@@ -20,7 +20,15 @@ const KIND: Record<Claim['kind'], string> = {
   summary: 'Summary', 'big-picture': 'Big picture', idea: 'Key idea', pitfall: 'Pitfall',
   study: 'In studies', matrix: 'Side by side', example: 'Worked example',
 };
-const MARK = { checked: '✓', stale: '↻', unchecked: '–' } as const;
+const MARK = { checked: '✓', reasoned: '≈', stale: '↻', unchecked: '–' } as const;
+const SAID = { checked: 'checked against a page', reasoned: 'agreed from theory or arithmetic, no page opened', stale: 'reworded since the check', unchecked: 'not checked' } as const;
+const sourceById = new Map(guide.sources.map(s => [s.id, s]));
+/** Where the evidence is, in words: a page in a document, a paper, or the reviewer's own reasoning. */
+const where = (e: Evidence) => {
+  if (e.doc === 'theory') return 'Reviewer\'s reasoning';
+  const name = sourceById.get(e.doc)?.title ?? shortDocLabel(e.doc, e.doc);
+  return [name, e.clause].filter(Boolean).join(' ') + (e.page > 0 ? `, PDF page ${e.page}` : '');
+};
 const count = (list: Claim[], s: Claim['status']) => list.filter(c => c.status === s).length;
 const topicOf = (c: Claim) => c.id.split('/')[0];
 ---
@@ -36,11 +44,12 @@ const topicOf = (c: Claim) => c.id.split('/')[0];
         <p class="fg-eyebrow">Trust, but open the page</p>
         <h1 class="ck-title">What has been checked</h1>
         <p class="ck-lead">
-          Each statement was compared with the published rulebook by a separate AI reviewer that did not write it.
+          A separate AI reviewer that did not write a statement compared it with the published rulebook (✓), or agreed it from theory or arithmetic where there is no page to open (≈).
           No engineer has signed these off: before a number goes into a study, open the page and read the clause.
         </p>
         <p class="ck-tally">
-          <strong>{count(guide.claims, 'checked')}</strong> checked ✓ ·
+          <strong>{count(guide.claims, 'checked')}</strong> checked against a page ✓ ·
+          <strong>{count(guide.claims, 'reasoned')}</strong> agreed from theory or arithmetic only ≈ ·
           <strong>{count(guide.claims, 'stale')}</strong> reworded since the check ↻ ·
           <strong>{count(guide.claims, 'unchecked')}</strong> not checked –
         </p>
@@ -54,13 +63,13 @@ const topicOf = (c: Claim) => c.id.split('/')[0];
           <ol class="ck-short">
             {shortlist.map(c => (
               <li class="fg-card">
-                <p class="ck-text"><span class={`ck-mark ck-mark--${c.status}`} title={c.status}>{MARK[c.status]}</span> {plain(c.text)}</p>
+                <p class="ck-text"><span class={`ck-mark ck-mark--${c.status}`} title={SAID[c.status]}>{MARK[c.status]}<span class="sr-only"> {SAID[c.status]}: </span></span> {plain(c.text)}</p>
                 <p class="ck-why">{c.spot}</p>
                 <ul class="ck-ev">
                   {c.evidence.map(e => (
                     <li>
-                      <a href={e.href} target="_blank" rel="noopener noreferrer">{shortDocLabel(e.doc, e.doc)} {e.clause}{e.page > 0 && `, PDF page ${e.page}`}</a>
-                      {e.note && <span>{e.note}</span>}
+                      {e.href ? <a href={e.href} target="_blank" rel="noopener noreferrer">{where(e)}</a> : <span>{where(e)}:</span>}
+                      {e.note && <span> {e.note}</span>}
                     </li>
                   ))}
                 </ul>
@@ -79,14 +88,16 @@ const topicOf = (c: Claim) => c.id.split('/')[0];
             <ul class="ck-list">
               {list.map(c => (
                 <li>
-                  <span class={`ck-mark ck-mark--${c.status}`} title={c.status}>{MARK[c.status]}<span class="sr-only"> {c.status}</span></span>
+                  <span class={`ck-mark ck-mark--${c.status}`} title={SAID[c.status]}>{MARK[c.status]}<span class="sr-only"> {SAID[c.status]}</span></span>
                   <div>
                     <span class="ck-kind">{KIND[c.kind]}</span>
                     <p class="ck-text">{plain(c.text)}</p>
                     {c.evidence.length > 0 && (
                       <p class="ck-links">
                         {c.evidence.map(e => (
-                          <a href={e.href} target="_blank" rel="noopener noreferrer" title={e.note}>{shortDocLabel(e.doc, e.doc)} {e.clause}{e.page > 0 && ` p.${e.page}`}</a>
+                          e.href
+                            ? <a href={e.href} target="_blank" rel="noopener noreferrer" title={e.note}>{where(e)}</a>
+                            : <span title={e.note}>{where(e)}</span>
                         ))}
                       </p>
                     )}
@@ -135,6 +146,7 @@ const topicOf = (c: Claim) => c.id.split('/')[0];
   .ck-links { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; margin: 0.25rem 0 0; }
   .ck-mark { font-weight: 700; }
   .ck-mark--checked { color: var(--fg-ie); }
+  .ck-mark--reasoned { color: var(--fg-gb); }
   .ck-mark--stale { color: var(--fg-warn); }
   .ck-mark--unchecked { color: var(--color-text-muted); }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

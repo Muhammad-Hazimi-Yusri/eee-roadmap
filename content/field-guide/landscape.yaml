@@ -74,12 +74,12 @@ keyIdeas:
       - "soni-grid-code/Demarcation"
   - title: "In Ireland and NI, a new battery is a Non-RfG unit"
     body: >-
-      Both codes leave energy storage, other than pumped storage, out of the RfG
-      unit definition whatever its date, so by the markers it takes the Non-RfG
-      ride-through curve and frequency bands. SONI's code adds a complication: an
-      unmarked clause applies "all requirements" of the PPM schedule to storage.
-      In NI, ask SONI in writing which curve applies, and study the harder one
-      until they answer.
+      Both codes leave energy storage, other than pumped storage, out of the
+      RfG unit definition whatever its date, so by the markers it takes the
+      Non-RfG ride-through curve and frequency bands. SONI's code adds a
+      complication: an unmarked clause applies "all requirements" of the PPM
+      schedule to storage. In NI, ask SONI in writing which curve applies, and
+      until then study the lower of the two at each instant.
     refs:
       - "eirgrid-grid-code/Glossary.RfG"
       - "soni-grid-code/Glossary.RfG"
@@ -122,8 +122,8 @@ matrix:
       cells:
         GB:  { text: "Type A–D by Maximum Capacity and voltage", ref: "grid-code/GD.PGM-Types" }
         G99: { text: "Type A–D by Registered Capacity and voltage", ref: "erec-g99/4" }
-        IE:  { text: "RfG or Non-RfG unit; storage is Non-RfG", ref: "eirgrid-grid-code/Glossary.RfG" }
-        NI:  { text: "RfG or Non-RfG unit; storage is Non-RfG", ref: "soni-grid-code/Glossary.RfG" }
+        IE:  { text: "RfG or Non-RfG unit; storage other than pumped storage is Non-RfG", ref: "eirgrid-grid-code/Glossary.RfG" }
+        NI:  { text: "RfG or Non-RfG unit; storage other than pumped storage is Non-RfG", ref: "soni-grid-code/Glossary.RfG" }
         RfG: { text: "Type A–D", ref: "nc-rfg/Art.5" }
     - param: "Type B from"
       cells:
@@ -174,13 +174,14 @@ pitfalls:
     refs: ["grid-code", "digitalised-grid-code"]
   - title: "Measurement point is part of the requirement"
     body: >-
-      GB uses the Grid Entry Point or User System Entry Point. In Ireland, ride
-      through is at the connection point for RfG PPMs but at the grid
-      transformer's HV terminals for Non-RfG PPMs, while reactive capability is
-      at the connection point for both. Measure there in the model, not at the
-      inverter terminals.
+      GB uses the Grid Entry Point or User System Entry Point, but Supergrid
+      voltage for dips over 140 ms. In Ireland, ride through is at the
+      connection point for RfG PPMs but at the grid transformer's HV terminals
+      for Non-RfG PPMs, while reactive capability is at the connection point
+      for both. Measure there in the model, not at the inverter terminals.
     refs:
       - { clause: "grid-code/ECC.6.3.15", pin: "ECC.6.3.15.1" }
+      - "grid-code/ECC.6.3.15.9"
       - "eirgrid-grid-code/PPM1.4.1"
       - "eirgrid-grid-code/PPM1.4.2-f"
       - "eirgrid-grid-code/PPM1.6.3"

@@ -266,7 +266,7 @@ concepts:
       |-------|-----|-------|
       | Uno | ATmega328P | 16 MHz (external) |
       | Nano | ATmega328P | 16 MHz (external) |
-      | Pro Mini 3.3V | ATmega328P | 8 MHz (internal) |
+      | Pro Mini 3.3V | ATmega328P | 8 MHz (external) |
   counters:
     name: Counters
     notes: |
@@ -551,7 +551,8 @@ concepts:
       Wire.write(0x00);              // Register
       Wire.endTransmission();
       Wire.requestFrom(0x48, 2);     // Read 2 bytes
-      int value = Wire.read() << 8 | Wire.read();
+      int value = Wire.read() << 8;  // High byte first
+      value |= Wire.read();          // Separate line: C++ does not fix the order inside one expression
       ```
 
       See [SparkFun I2C Tutorial](https://learn.sparkfun.com/tutorials/i2c/all).
@@ -697,8 +698,11 @@ concepts:
       0x0020-0x005F  I/O Registers (64 locations)
       0x0060-0x00FF  Extended I/O Registers
       0x0100-0x08FF  SRAM (2KB)
-      0x0900-0x1FFF  EEPROM (1KB)
-      0x2000-0xFFFF  Flash Program Memory (32KB)
+      ```
+      That is the data space. Flash and EEPROM each have an address space of their own:
+      ```plaintext
+      Flash   0x0000-0x3FFF  Program memory (16K words = 32KB)
+      EEPROM  0x0000-0x03FF  1KB, reached through its own registers
       ```
 
       ### Special Sections
@@ -1211,7 +1215,7 @@ concepts:
 
       - Does not make access atomic
       - Does not provide memory barriers
-      - Does not prevent reordering between volatile accesses
+      - Does not stop the compiler moving ordinary (non-volatile) accesses across a volatile one
 
       For multi-byte variables shared with ISRs:
       ```c

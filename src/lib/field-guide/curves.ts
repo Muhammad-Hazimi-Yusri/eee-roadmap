@@ -202,17 +202,33 @@ export function dipVoltageAt(d: Dip, t: number): number {
   return d.retained + (d.final - d.retained) * ((t - d.duration) / d.recovery);
 }
 
+/** The limit just before and just after time t. They differ only at a vertical step. */
+function limitSides(points: Pt[], t: number): [number, number] {
+  const atT = points.filter(p => p.t === t);
+  if (atT.length < 2) return [limitAt(points, t), limitAt(points, t)];
+  return [atT[0].u, atT[atT.length - 1].u];
+}
+
+/** The dip just before and just after time t: it may recover in one jump at clearance. */
+function dipSides(d: Dip, t: number): [number, number] {
+  const u = dipVoltageAt(d, t);
+  return t === d.duration && d.recovery <= 0 ? [u, d.final] : [u, u];
+}
+
 /**
  * True when the dip never goes below the curve, i.e. the code requires the
- * plant to stay connected. Sampled at 1 ms plus every curve breakpoint, so
- * steps are not stepped over.
+ * plant to stay connected. Checked at every 1 ms, at each curve breakpoint and at
+ * clearance, on both sides of a step. A fault that clears exactly when the
+ * curve steps up is the design case, so it must be ridden through.
  */
 export function mustRideThrough(curve: Pt[], d: Dip, tEnd = 3.5): boolean {
-  const times = new Set<number>();
+  const times = new Set<number>([d.duration]);
   for (let t = 0; t <= tEnd + 1e-9; t += 0.001) times.add(Math.round(t * 1000) / 1000);
   for (const p of curve) if (p.t <= tEnd) times.add(p.t);
   for (const t of times) {
-    if (dipVoltageAt(d, t) < limitAt(curve, t) - 1e-9) return false;
+    const [limitBefore, limitAfter] = limitSides(curve, t);
+    const [dipBefore, dipAfter] = dipSides(d, t);
+    if (dipBefore < limitBefore - 1e-9 || dipAfter < limitAfter - 1e-9) return false;
   }
   return true;
 }

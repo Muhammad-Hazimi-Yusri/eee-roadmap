@@ -291,7 +291,7 @@ concepts:
 
       ![Hysteresis curve](https://upload.wikimedia.org/wikipedia/commons/7/7a/Hysteresis_sharp_curve.svg)
 
-      **Hysteresis Thresholds:**
+      **Hysteresis Thresholds** ($R_2$ from the reference to the + input, $R_1$ from the output to the + input, signal on the − input, output swinging ±$V_{sat}$):
 
       $$V_{TH} = V_{ref}\frac{R_1}{R_1+R_2} + V_{sat}\frac{R_2}{R_1+R_2}$$
 
@@ -559,8 +559,8 @@ concepts:
       |----------|---------|---------|--------|
       | Series-Shunt | Voltage | Voltage | Voltage amplifier |
       | Shunt-Series | Current | Current | Current amplifier |
-      | Series-Series | Voltage | Current | Transconductance |
-      | Shunt-Shunt | Current | Voltage | Transimpedance |
+      | Series-Series | Current | Voltage | Transconductance |
+      | Shunt-Shunt | Voltage | Current | Transimpedance |
 
       **Stability Concern:**
       Negative feedback can become positive at high frequencies due to phase
@@ -801,7 +801,7 @@ concepts:
       - $V_T = kT/q \approx 26$ mV at room temperature
       - $n$ = ideality factor (1 to 2)
 
-      For $V_D >> V_T$: Current roughly doubles every 60 mV increase.
+      For $V_D >> V_T$ (and $n = 1$): current rises tenfold for every 60 mV, or doubles every 18 mV.
   power-ratings:
     name: Power ratings
     notes: |
@@ -834,8 +834,8 @@ concepts:
 
       **Temperature Derating**
 
-      Ratings assume 25°C ambient. At higher temperatures, derate:
-      - Typical: 50% at 70°C, 0% at 125°C
+      Most film and chip resistors carry full rated power up to 70°C ambient. Above that, derate:
+      - Typical: straight line from 100% at 70°C to 0% at 155°C (125°C for some parts)
       - Always check datasheet curves
 
       **Design Rule of Thumb**

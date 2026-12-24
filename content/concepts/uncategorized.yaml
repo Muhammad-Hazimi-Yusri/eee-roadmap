@@ -17,7 +17,7 @@ concepts:
       Where $m$ is modulation index (keep $m \leq 1$ to avoid overmodulation).
 
       - **Bandwidth**: $BW = 2f_m$ (twice the message bandwidth)
-      - **Efficiency**: Only 1/3 of power carries information (carrier + two sidebands)
+      - **Efficiency**: At best 1/3 of the power is in the sidebands (a single tone at $m = 1$); the rest is carrier
       - **DSB-SC**: Suppressed carrier, more efficient but needs synchronous detection
       - **SSB**: Single sideband, half bandwidth, used in HF radio
 
@@ -50,7 +50,7 @@ concepts:
 
       - More robust to amplitude noise than ASK
       - $BW \approx 2\Delta f + 2R_b$ (wider than ASK)
-      - Used in low-rate applications (pagers, RFID, LoRa)
+      - Used in low-rate applications (pagers, RFID, Bluetooth as GFSK)
 
       **PSK (Phase Shift Keying):**
 
@@ -80,7 +80,9 @@ concepts:
 
       $$\eta_{max} = 2\log_2 M \quad \text{bits/s/Hz}$$
 
-      **Practical spectral efficiencies:**
+      That is for a baseband channel. A modulated carrier has two sidebands, which halves it to $\log_2 M$.
+
+      **Ideal spectral efficiencies on a carrier:**
       | Scheme | Efficiency |
       |--------|------------|
       | BPSK | 1 bit/s/Hz |
@@ -113,13 +115,13 @@ concepts:
       Message: 11010011101100
       Generator: 1011
 
-      After XOR division, remainder = CRC
+      After XOR division, remainder = CRC = 100
       ```
 
       **Common CRC polynomials:**
       | Name | Polynomial | Bits | Used In |
       |------|-----------|------|---------|
-      | CRC-8 | $x^8+x^2+x+1$ | 8 | I²C, 1-Wire |
+      | CRC-8 | $x^8+x^2+x+1$ | 8 | SMBus (over I²C) |
       | CRC-16 | $x^{16}+x^{15}+x^2+1$ | 16 | Modbus, USB |
       | CRC-32 | (complex) | 32 | Ethernet, ZIP |
 
@@ -171,11 +173,12 @@ concepts:
 
       ### High Voltage Considerations
 
-      For voltages >50V, spacing must increase:
+      Do not use one formula for this. The spacing in IPC-2221 is a table: it depends on
+      the voltage band, on inner or outer layers, and on whether the board is coated.
+      Bare outer layers need far more than inner ones.
 
-      $$\text{Spacing (mm)} \approx 0.1 + \frac{V_{peak}}{500}$$
-
-      Consult IPC-2221 for proper clearances.
+      Where the gap protects people (mains to low voltage), IPC-2221 is not enough:
+      use the clearance and creepage tables of the product safety standard.
 
       ### DRC Setup
 
@@ -375,12 +378,14 @@ concepts:
 
       Width determines current capacity:
 
-      | Width (1oz Cu) | ~Current (10°C rise) |
-      |----------------|---------------------|
-      | 10 mil | 300 mA |
-      | 20 mil | 800 mA |
-      | 50 mil | 1.5 A |
-      | 100 mil | 3 A |
+      | Width (1oz Cu) | Outer layer, 10°C rise | Inner layer, 10°C rise |
+      |----------------|------------------------|------------------------|
+      | 10 mil | 0.9 A | 0.4 A |
+      | 20 mil | 1.5 A | 0.7 A |
+      | 50 mil | 2.8 A | 1.4 A |
+      | 100 mil | 4.7 A | 2.3 A |
+
+      From the IPC-2221 formula $I = k\,\Delta T^{0.44}A^{0.725}$.
 
       Use online calculators for precise values based on your stackup.
 
@@ -434,11 +439,11 @@ concepts:
       **Odd parity**: Add bit so total number of 1s is odd.
 
       Example (even parity):
-      - Data: `1010110` → Parity: `1` → Transmitted: `10101101`
+      - Data: `1010110` (four 1s) → Parity: `0` → Transmitted: `10101100`
       - Receiver counts 1s: if odd, error detected
 
       **Limitations:**
-      - Detects single-bit errors only
+      - Detects any odd number of bit errors
       - Cannot detect even number of bit errors
       - Cannot correct errors (only detect)
       - Cannot identify which bit is wrong
@@ -503,12 +508,12 @@ concepts:
       - **256-QAM**: 16×16 grid, 8 bits/symbol
 
       **Trade-offs:**
-      | Modulation | Bits/Symbol | Relative SNR Required |
-      |------------|-------------|----------------------|
-      | QPSK | 2 | 0 dB (reference) |
-      | 16-QAM | 4 | +4 dB |
-      | 64-QAM | 6 | +8 dB |
-      | 256-QAM | 8 | +12 dB |
+      | Modulation | Bits/Symbol | Extra $E_b/N_0$ | Extra SNR |
+      |------------|-------------|-----------------|-----------|
+      | QPSK | 2 | 0 dB (reference) | 0 dB |
+      | 16-QAM | 4 | +4 dB | +7 dB |
+      | 64-QAM | 6 | +8.5 dB | +13 dB |
+      | 256-QAM | 8 | +13 dB | +19 dB |
 
       Higher-order QAM: More bits/symbol but points closer together → more susceptible to noise.
 
@@ -626,13 +631,13 @@ concepts:
 
       $$\frac{E_b}{N_0} > \frac{2^{R/BW} - 1}{R/BW}$$
 
-      At capacity: $E_b/N_0 = -1.59$ dB (theoretical minimum for any rate)
+      As $R/BW \to 0$ this tends to $E_b/N_0 = -1.59$ dB, the minimum at any rate
 
       **Modern codes approaching Shannon limit:**
       - Turbo codes (1993): Within 0.5 dB
       - LDPC codes: Within 0.1 dB
       - Polar codes: Provably achieve capacity
 
-      Shannon's theorem tells us WHAT is possible, not HOW. Finding practical codes that approach capacity took 50+ years.
+      Shannon's theorem tells us WHAT is possible, not HOW. Finding practical codes that approach capacity took about 45 years.
 
       ![Channel capacity against bandwidth, showing the bandwidth-limited and power-limited regions](https://commons.wikimedia.org/wiki/Special:FilePath/Channel_Capacity_with_Power-_and_Bandwidth-Limited_Regimes.png)

@@ -80,12 +80,13 @@ keyIdeas:
       - "eirgrid-grid-code/PPM1.5.3.11"
   - title: "NI Non-RfG PPMs, batteries included: a wide-range governor"
     body: >-
-      A fast proportional governor with droop settable 2–20%, adjustable deadband
-      edges, and curtailed running at 50–100% of available output to hold
-      reserve. Transmission-connected RfG PPMs follow CC8.8.7 instead: 2–12%,
-      default 4%. Distribution-connected plant is sent to G99/NI, which we have
-      not read.
-    refs: ["soni-grid-code/CC.S2.1.7.2", "soni-grid-code/CC8.8.7"]
+      A fast proportional governor with droop settable 2–20%, adjustable
+      deadband edges, and curtailed running at 50–100% of available output to
+      hold reserve, on transmission or distribution. Transmission-connected
+      RfG PPMs follow CC8.8.7 instead: 2–12%, default 4%.
+      Distribution-connected RfG plant is sent to G99/NI, which we have not
+      read.
+    refs: ["soni-grid-code/CC.S2.1.7.2", "soni-grid-code/CC.S2.2.5.2", "soni-grid-code/CC8.8.7"]
   - title: "Ride through the frequency range first"
     body: >-
       GB, and RfG units in Ireland and NI: 49–51 Hz without limit, then 90 min
@@ -99,7 +100,7 @@ keyIdeas:
       - "soni-grid-code/CC.S2.1.11.2"
 
 matrix:
-  caption: "Frequency response settings. NI entries for RfG plant are for transmission connections; distribution plant is sent to G99/NI"
+  caption: "Frequency response settings. NI entries for RfG plant are for transmission connections; distribution RfG plant is sent to G99/NI"
   rows:
     - param: "LFSM-O threshold"
       cells:
@@ -218,13 +219,17 @@ pitfalls:
       GB: an importing battery (under G99, one connected from 1 March 2026)
       must run back its import below 49.5 Hz at 0.6–1.2% droop, and trip if it
       is still importing at 48.9 Hz. Ireland gives storage its own mode
-      parameters, and NI puts it under the Non-RfG governor clause. Generator
-      settings do not carry over.
+      parameters, and NI puts it under the Non-RfG governor clause. In both,
+      storage that cannot switch to generating must disconnect itself if
+      frequency stays below 49.5 Hz for over a minute. Generator settings do
+      not carry over.
     refs:
       - { clause: "grid-code/ECC.6.3.7.2", pin: "ECC.6.3.7.2.3.1" }
       - "erec-g99/2"
       - { clause: "eirgrid-grid-code/PPM1.5.3", pin: "Table PPM 1.5.3.7.b" }
+      - "eirgrid-grid-code/OC.5.5.8"
       - "soni-grid-code/CC.S2.1.7.2"
+      - "soni-grid-code/CC.S2.1.11.4"
 
 inStudies:
   - title: "Frequency response study and tests"

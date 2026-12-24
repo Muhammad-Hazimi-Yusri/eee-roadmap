@@ -180,11 +180,12 @@ examples:
       - { name: qm, tex: 'Q_{max}', expr: "(lim / 100 * Sk - P * r) / x", unit: "MVAr", digits: 2, say: "Reactive export that puts the step at the limit", expect: 5.4616 }
     answer: "No. The step is about {dV}%, over the {lim}% limit. At unity power factor it would be {d0}%."
     takeaway: >-
-      Being rare does not help. The category sets how deep the voltage may dip in
-      the first 2 s, but every category must settle within {lim}%. Here reactive
-      power causes more of the step than active power. Holding reactive
-      export below {qm} MVAr fixes it. The shortcut gives {dw}%, so use Equation 3 when
-      you know X/R.
+      Being rare does not help. The category sets how deep the voltage may dip
+      in the first 2 s, but every category must settle within {lim}%, unless
+      the network operator uses its discretion to allow more. Here reactive
+      power causes more of the step than active power. Holding reactive export
+      below {qm} MVAr fixes it. The shortcut gives {dw}%, so use Equation 3
+      when you know X/R.
     refs:
       - { clause: "erec-p28/6.3.5", pin: "Equations 3 and 4" }
       - "erec-p28/5.4"
@@ -267,8 +268,9 @@ pitfalls:
     body: >-
       The 2015 power quality requirements still carry the 2013 policy in their
       appendix: 25% kept back, the rest shared by MW. Issue 3 of August 2021
-      replaced that with the 20% and 30% rule. Issue 3 does not print a headroom
-      formula, so ask EirGrid how yours was calculated.
+      replaced that with the 20% and 30% rule. Issue 3 does not print a
+      headroom formula and says it is itself being updated, so ask EirGrid how
+      yours was calculated.
     refs:
       - "eirgrid-pq-req/appendix"
       - "eirgrid-harmonics-policy/allocation"

@@ -22,7 +22,7 @@ concepts:
 
       $$z = r\angle\theta = r(\cos\theta + j\sin\theta)$$
 
-      where $r = |z| = \sqrt{a^2 + b^2}$ (magnitude) and $\theta = \arctan(b/a)$ (angle).
+      where $r = |z| = \sqrt{a^2 + b^2}$ (magnitude) and $\theta = \arctan(b/a)$ (angle; add 180° when $a < 0$, or use atan2).
 
       ![Complex number on Argand plane](https://commons.wikimedia.org/wiki/Special:FilePath/Complex_number_illustration.svg)
 
@@ -352,4 +352,4 @@ concepts:
 
       $$f = \frac{1}{T}, \quad \omega = 2\pi f \text{ (rad/s)}$$
 
-      Quick ref: 60 Hz → $\omega$ = 377 rad/s (mains frequency)
+      Quick ref: 50 Hz → $\omega$ = 314 rad/s; 60 Hz → 377 rad/s (mains frequencies)

@@ -18,6 +18,7 @@ import ModelSwimlane from './ModelSwimlane.astro';
 import GridStrengthMatrix from './GridStrengthMatrix.astro';
 import VoltageStepEnvelope from './VoltageStepEnvelope.astro';
 import VoltageLadder from './VoltageLadder.astro';
+import ProtectionTiming from './ProtectionTiming.astro';
 
 interface Props {
   kind: string;
@@ -43,6 +44,7 @@ const CAPTIONS: Record<string, string> = {
   'grid-strength-matrix': 'Grid following and grid forming, on a strong and a weak grid.',
   'voltage-step-envelope': 'How far the voltage may move, and for how long, for each kind of event.',
   'voltage-ladder': 'Voltage limits before a fault, straight after it and once things settle: GB, Ireland and NI.',
+  'protection-timing': 'G99\'s voltage trips and a ride-through line on the same axes: why the undervoltage relay waits 2.5 s.',
 };
 ---
 
@@ -64,5 +66,6 @@ const CAPTIONS: Record<string, string> = {
   {kind === 'grid-strength-matrix' && <GridStrengthMatrix />}
   {kind === 'voltage-step-envelope' && <VoltageStepEnvelope />}
   {kind === 'voltage-ladder' && <VoltageLadder />}
+  {kind === 'protection-timing' && <ProtectionTiming />}
   <figcaption>{CAPTIONS[kind] ?? ''}</figcaption>
 </figure>

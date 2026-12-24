@@ -123,7 +123,7 @@ matrix:
       cells:
         GB:  { text: "Maximum Capacity", ref: "grid-code/ECC.6.3.2" }
         IE:  { text: "Registered Capacity", ref: "eirgrid-grid-code/PPM1.6.3" }
-        NI:  { text: "Registered Capacity, or MEC if that is lower", refs: ["soni-grid-code/CC.S2.1.3.2", { clause: "soni-grid-code/CC.S2.1.1", pin: "item (e)" }] }
+        NI:  { text: "Registered Capacity. If that is above MEC, compliance is shown at the MEC: confirm the base with SONI", refs: ["soni-grid-code/CC.S2.1.3.2", { clause: "soni-grid-code/CC.S2.1.1", pin: "item (e)" }] }
         RfG: { text: "Maximum capacity (Pmax)", ref: "nc-rfg/Art.21" }
     - param: "Measured at"
       cells:
@@ -214,10 +214,10 @@ pitfalls:
     refs: [{ clause: "erec-g99/C.7", pin: "C.7.3" }]
   - title: "Reusing legacy GB numbers"
     body: >-
-      The old CC asked synchronous units for 0.85 pf lagging to 0.95 leading at
-      the unit terminals. RfG-era Type C/D plant gives 0.92 lagging to 0.92
-      leading at the entry point. Different place, so the two cannot be compared
-      directly.
+      The old CC asked synchronous units for 0.85 pf lagging to 0.95 leading
+      at the unit terminals. RfG-era Type C/D synchronous modules give 0.92
+      lagging to 0.92 leading at the entry point. Different place, so the two
+      cannot be compared directly.
     refs: ["grid-code/CC.6.3.2", "grid-code/ECC.6.3.2.3"]
 
 inStudies:

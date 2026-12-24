@@ -39,13 +39,23 @@ export function listClaims(topics) {
       }
     }
     for (const ex of t.examples ?? []) {
-      add(`${t.id}/example/${ex.id}`, 'example', `${ex.title}. ${ex.question}`, ex.refs, `example-${ex.id}`);
+      // The hash covers the working too, so a changed number or step drops the tick.
+      const text = `${ex.title}. ${ex.question} Answer: ${ex.answer}`;
+      const working = JSON.stringify([ex.given, ex.steps, ex.takeaway]);
+      out.push({ id: `${t.id}/example/${ex.id}`, kind: 'example', anchor: `example-${ex.id}`, text: squash(text), refs: ex.refs, hash: claimHash(`${text}\n${working}`, ex.refs) });
     }
   }
   return out;
 }
 
-/** Join claims to recorded checks. Status: checked | stale (wording changed since) | unchecked. */
+/** Evidence that is the reviewer's own reasoning or arithmetic, not a page they opened. */
+export const REASONING = 'theory';
+
+/**
+ * Join claims to recorded checks. Status: checked (against a page) | reasoned (the
+ * reviewer agreed from theory or arithmetic, no page opened) | stale (wording changed
+ * since) | unchecked.
+ */
 export function applyChecks(claims, checks = {}) {
   const problems = [];
   const ids = new Set();
@@ -54,7 +64,8 @@ export function applyChecks(claims, checks = {}) {
     ids.add(c.id);
     const k = checks[c.id];
     if (!k) return { ...c, status: 'unchecked', check: null };
-    return { ...c, status: k.hash === c.hash ? 'checked' : 'stale', check: k };
+    const reasoned = k.evidence?.length > 0 && k.evidence.every(e => e.doc === REASONING);
+    return { ...c, status: k.hash !== c.hash ? 'stale' : reasoned ? 'reasoned' : 'checked', check: k };
   });
   for (const id of Object.keys(checks)) {
     if (!ids.has(id)) problems.push(`_checks.yaml records "${id}", which no longer exists`);

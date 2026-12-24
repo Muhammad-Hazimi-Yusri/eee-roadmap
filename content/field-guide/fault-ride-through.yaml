@@ -110,11 +110,13 @@ keyIdeas:
   - title: "Protection must not undo the curve"
     body: >-
       Under the Grid Code, undervoltage protection is set as wide as the plant
-      can stand, unless NESO and the generator agree narrower settings. G99
-      fixes it: 20% below nominal for 2.5 s. Trips for faults inside the plant
-      are allowed.
+      can stand unless NESO agrees narrower settings; in Scotland, PPMs must
+      trip below 80% for more than 2.5 s. G99 normally sets 20% below nominal
+      for 2.5 s, which is too fast for the Irish and NI curves. Trips for
+      faults inside the plant are allowed.
     refs:
       - { clause: "grid-code/ECC.6.3.15.8", pin: "item (vi)" }
+      - { clause: "grid-code/ECC.6.3.15.10", pin: "item (vi), Scotland, PDF page 414" }
       - "erec-g99/10.6.7"
       - { clause: "nc-rfg/Art.14", pin: "14(3)(a)(vii)" }
 
@@ -258,4 +260,4 @@ concepts:
   - grid-following-inverter
   - stability-study-methodology
 
-related: [grid-strength, models-compliance, reactive-voltage, landscape]
+related: [protection, grid-strength, models-compliance, reactive-voltage, landscape]

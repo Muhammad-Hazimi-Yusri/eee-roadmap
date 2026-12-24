@@ -29,8 +29,8 @@ const stages: Stage[] = [
   {
     gate: 'ION', name: 'Synchronise', note: 'Permission to run for a limited time',
     GB: [
-      { kind: 'Model', when: '3 months before', what: 'RMS and EMT models' },
-      { kind: 'Study', when: '28 days before', what: 'ECP.A.3 studies' },
+      { kind: 'Model', when: '3 months before the ION date', what: 'RMS model; EMT too if converter-connected' },
+      { kind: 'Study', when: '28 days before first synchronising', what: 'ECP.A.3 studies' },
     ],
     IE: [{ kind: 'Paper', when: 'Lasts up to 24 months', what: "EirGrid's ION checklist" }],
     NI: [{ kind: 'Paper', when: 'Lasts up to 24 months', what: 'Information listed in CC10' }],
@@ -39,7 +39,7 @@ const stages: Stage[] = [
     gate: '4', name: 'Test', note: 'The plant shows what it can do',
     GB: [{ kind: 'Test', what: 'ECP.A.5 synchronous, ECP.A.6 PPM' }],
     IE: [{ kind: 'Test', when: '15 Business Days ahead', what: 'Give notice of tests agreed with EirGrid' }],
-    NI: [{ kind: 'Test', when: 'Programme 6 weeks ahead', what: 'Schedule approved by SONI' }],
+    NI: [{ kind: 'Test', when: 'Programme 6 weeks ahead', what: 'RfG units: schedule approved by SONI' }],
   },
   {
     gate: 'FON', name: 'Prove', note: 'Model and tests must agree',

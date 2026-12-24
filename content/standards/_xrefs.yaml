@@ -134,16 +134,16 @@ xrefs:
   - { from: "grid-code/ECC.6.3.19",    to: "gn-grid-forming",            relation: defined-in,   note: "Grid Forming guidance" }
   - { from: "grid-code/ECC.6.3.19",    to: "grid-code/PC.A.5",           relation: see-also,     note: "Planning data for GFM characterisation" }
   - { from: "grid-code/ECC.6.3.19",    to: "gn-stability-pathfinder",    relation: see-also,     note: "Pathfinder contract compliance approach" }
-  - { from: "grid-code/BC2",           to: "oc9",                        relation: see-also,     note: "Black start operating procedure" }
+  - { from: "grid-code/BC2",           to: "oc9",                        relation: see-also,     note: "System restoration (black start)" }
 
   # ─── G99 forms / protection cluster ─────────────────────────────────────────
-  - { from: "erec-g99/11",             to: "erec-g99-forms",             relation: evidenced-by, note: "Form A.1 for Type A install" }
+  - { from: "erec-g99/11",             to: "erec-g99-forms",             relation: evidenced-by, note: "Forms A2-1 to A2-3 (compliance) and A3-1 (installation) for Type A" }
   - { from: "erec-g99/11",             to: "erec-g99/10.4",              relation: see-also,     note: "Protection (incl. loss of mains) is section 10" }
-  - { from: "erec-g99/13.2",           to: "erec-g99-forms",             relation: evidenced-by, note: "Form A.2 for Type B/C/D" }
-  - { from: "erec-g99/9.4.3",           to: "erec-g99-forms",             relation: evidenced-by, note: "Forms A.2-1/2/3 for harmonics" }
+  - { from: "erec-g99/13.2",           to: "erec-g99-forms",             relation: evidenced-by, note: "Form C2-1, the Power Generating Module Document for Types C and D" }
+  - { from: "erec-g99/9.4.3",           to: "erec-g99-forms",             relation: evidenced-by, note: "Type A: Forms A2-1 to A2-3. Types B to D: the Power Generating Module Document" }
 
   # ─── International equivalents (mirrors) ────────────────────────────────────
   - { from: "grid-code/ECC.6.3.15",    to: "ieee-1547",                  relation: mirrors,      note: "US Cat II/III FRT envelope (allows momentary cessation)" }
   - { from: "grid-code/ECC.6.3.15",    to: "vde-ar-n-4120",              relation: mirrors,      note: "German HV equivalent (LVRT 0 pu/150 ms, OVRT 1.30 pu/100 ms)" }
   - { from: "grid-code/ECC.6.3.15",    to: "aemo-ner",                   relation: mirrors,      note: "AEMO NER S5.2.5.5 — MFRT goes beyond G99" }
-  - { from: "grid-code/ECC.6.3.7",     to: "ieee-1547",                  relation: mirrors,      note: "US Cat A/B freq response" }
+  - { from: "grid-code/ECC.6.3.7",     to: "ieee-1547",                  relation: mirrors,      note: "US frequency-droop response, by Category I/II/III" }

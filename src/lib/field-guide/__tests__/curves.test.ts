@@ -94,7 +94,7 @@ describe('mustRideThrough', () => {
   });
 });
 
-describe('GB long dips (depth against duration)', () => {
+describe('GB long dips (retained voltage against duration)', () => {
   const line = (id: string) => GB_LONG_DIP_CURVES.find(c => c.id === id)!;
 
   // The dips NESO tells applicants to simulate (ECP.A.3.5.1) must all sit on the line.
@@ -182,5 +182,28 @@ describe('voltage control', () => {
 
   it('0.95 pf ≈ 0.33 Q/P', () => {
     expect(qOverPAtPf(0.95)).toBeCloseTo(0.3287, 3);
+  });
+});
+
+describe('the exact design fault must be ridden through', () => {
+  // Retained voltage and clearance printed in each table or figure, with the
+  // voltage back to normal as soon as the fault clears.
+  const cases: [string, number, number][] = [
+    ['gb-ppm-d110', 0, 0.14],
+    ['gb-sync-d110', 0, 0.14],
+    ['gb-sync-b', 0.3, 0.14],
+    ['gb-sync-cd-lt110', 0.1, 0.14],
+    ['ie-ppm-rfg', 0, 0.15],
+    ['ie-sync-rfg', 0, 0.15],
+    ['ie-scu', 0, 0.15],
+    ['ni-scu', 0, 0.15],
+  ];
+  it.each(cases)('%s at its own retained voltage and time', (id, retained, tClear) => {
+    const curve = FRT_CURVES.find(c => c.id === id);
+    expect(curve, id).toBeDefined();
+    const dip = { retained, duration: tClear, recovery: 0, final: 0.95 };
+    expect(mustRideThrough(curve!.points, dip)).toBe(true);
+    // 10 ms longer at the same depth is outside the envelope.
+    expect(mustRideThrough(curve!.points, { ...dip, duration: tClear + 0.01 })).toBe(false);
   });
 });

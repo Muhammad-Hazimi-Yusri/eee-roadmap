@@ -83,7 +83,7 @@ clauses:
     pageStart: 389
     projectTypes: [G99-D, BESS, Synch, PPM, HVDC]
     studyTypes:   [FreqResp]
-    forms:        ["DRC Sch 1", "G99 Form A.2"]
+    forms:        ["DRC Sch 1", "UDFS"]
     summary: "LFSM-O for every Type and for HVDC; LFSM-U and FSM capability for Type C, Type D and HVDC; a separate low-frequency rule for storage while it is importing."
 
   - ref: grid-code/ECC.6.1.2
@@ -213,7 +213,7 @@ clauses:
     pageStart: 161
     projectTypes: [G99-C, G99-D, BESS]
     studyTypes:   [FreqResp]
-    forms:        ["G99 Form A.2"]
+    forms:        ["G99 Form C2-1"]
     summary: "Type C/D distribution-connected frequency requirements: LFSM-O (13.2.4), LFSM-U (13.2.5) and FSM (13.2.6). Mirrors ECC.6.3.7."
 
   # ─── FRT / FFCI cluster ─────────────────────────────────────────────────────
@@ -347,7 +347,7 @@ clauses:
     pageStart: 377
     projectTypes: [G99-B, G99-C, G99-D, BESS, Synch, PPM, HVDC]
     studyTypes:   [Reactive]
-    forms:        ["DRC Sch 5", "G99 Form A.2"]
+    forms:        ["DRC Sch 1", "UDFS"]
     summary: "Reactive capability by plant type. Type B synchronous and PPM: 0.95 pf lagging to leading at Maximum Capacity (ECC.6.3.2.1–.2.2); Type C/D synchronous in .2.3; Type C/D PPM and HVDC in .2.4."
 
   - ref: grid-code/ECC.6.3.2.3
@@ -387,7 +387,7 @@ clauses:
     pageStart: 401
     projectTypes: [G99-C, G99-D, BESS, Synch, PPM]
     studyTypes:   [AVR]
-    forms:        ["G99 Form A.2"]
+    forms:        ["DRC Sch 1", "UDFS"]
     summary: "Onshore Type C/D: AVR for synchronous plant (Appendix E6), continuously acting voltage control for PPMs and HVDC (Appendix E7). Type B: automatic excitation for synchronous plant; NESO or the network operator specifies voltage, reactive power or power factor control for PPMs."
 
   - ref: grid-code/ECC.A.6.1
@@ -820,6 +820,16 @@ clauses:
     forms:        []
     summary: "PPMs other than storage: droop on Registered Capacity, settable 2–10% (non-RfG) or 2–12% (RfG), default 4%. On the Resource Following Mode curve the deviation is counted from 50 Hz, not from the deadband edge. 60% of the response within 5 s, 100% within 15 s. Storage follows its own mode table (PPM1.5.3.7.b)."
 
+  - ref: eirgrid-grid-code/OC.5.5.8
+    docId: eirgrid-grid-code
+    clauseId: "OC.5.5.8"
+    title: "Storage: automatic low-frequency disconnection"
+    pageStart: 236
+    projectTypes: [BESS]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "Energy Storage Power Stations that cannot switch to generation in a low-frequency event must be able to disconnect automatically when steady-state frequency stays below 49.5 Hz for more than 1 minute, while acting as demand."
+
   - ref: eirgrid-grid-code/PPM1.5.3.11
     docId: eirgrid-grid-code
     clauseId: PPM1.5.3.11
@@ -1102,6 +1112,26 @@ clauses:
     forms:        []
     summary: "Non-RfG PPMs, including storage: 49.5–50.5 Hz continuous, 47.5–52 Hz for 60 min, 47–47.5 Hz for 20 s."
 
+  - ref: soni-grid-code/CC.S2.1.11.4
+    docId: soni-grid-code
+    clauseId: "CC.S2.1.11.4"
+    title: "Storage: automatic low-frequency disconnection"
+    pageStart: 215
+    projectTypes: [BESS]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "Energy Storage Power Stations that cannot switch to generation in a low-frequency event must be able to disconnect automatically when steady-state frequency stays below 49.5 Hz for more than 1 minute, while acting as demand."
+
+  - ref: soni-grid-code/CC.S2.2.5.2
+    docId: soni-grid-code
+    clauseId: "CC.S2.2.5.2"
+    title: "Governor: distribution-connected Non-RfG PPMs"
+    pageStart: 225
+    projectTypes: [BESS, PPM]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "The same governor duties as CC.S2.1.7.2 for distribution connections: droop settable 2 to 20%, adjustable deadband edges, curtailed running at 50 to 100% of available output."
+
   - ref: soni-grid-code/CC.S2.1.12.2
     docId: soni-grid-code
     clauseId: "CC.S2.1.12.2"
@@ -1307,7 +1337,7 @@ clauses:
     pageStart: 137
     projectTypes: [G99-A]
     studyTypes:   [FreqResp, FRT, AVR]
-    forms:        ["G99 Form A.1"]
+    forms:        ["G99 Form A2-1/A2-2/A2-3", "G99 Form A3-1"]
     summary: "Type A requirements: frequency response, including LFSM-O (11.2); voltage limits and control (11.4). Fault ride through (11.3) applies only if agreed with the DNO. Protection, including loss of mains, is in Section 10."
 
   - ref: erec-g99/4
@@ -1347,7 +1377,7 @@ clauses:
     pageStart: 102
     projectTypes: [G99-A, G99-B, G99-C, BESS]
     studyTypes:   [Harmonics]
-    forms:        ["G99 Form A.2-1/A.2-2/A.2-3"]
+    forms:        ["G99 Form A2-1/A2-2/A2-3", "G99 Form B2-1", "G99 Form C2-1"]
     summary: "Installations must meet EREC G5 planning criteria. Up to 17 kW per phase or 50 kW three-phase, BS EN 61000-3-12 measurements go on Form A2-1, A2-2 or A2-3, chosen by technology and size."
 
   # ─── Storage-specific ──────────────────────────────────────────────────────
@@ -3222,6 +3252,16 @@ clauses:
     forms:        []
     summary: "2015 edition. None for a fault on a single main interconnected circuit. Up to the largest single infeed for a single generation circuit or busbar section. Up to 1.3 times it for two circuits on one tower line, a coupler or section breaker, or a trip during a planned outage (PDF page 9)."
 
+  - ref: soni-tssps/2.7
+    docId: soni-tssps
+    clauseId: "2.7"
+    title: "Generation connections: background conditions"
+    pageStart: 9
+    projectTypes: [Synch, PPM]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "2015 edition. The power station is set at its registered capacity, with full leading or lagging reactive output for transmission connections, on network conditions reasonably expected over a year."
+
   - ref: soni-tssps/2.9
     docId: soni-tssps
     clauseId: "2.9"
@@ -3391,3 +3431,475 @@ clauses:
     studyTypes:   [LoadFlow]
     forms:        []
     summary: "R, X and B in per unit on 100 MVA, with summer, autumn and winter continuous ratings in MVA, for each circuit (tables start on PDF page 159). Reference ambient temperature: 11 °C in winter, 25 °C in summer."
+
+  # ─── Added with the protection topic ───
+
+  - ref: grid-code/ECC.6.2.2.2.2
+    docId: grid-code
+    clauseId: ECC.6.2.2.2.2
+    title: "Fault clearance times — generators and HVDC on transmission"
+    pageStart: 368
+    projectTypes: [G99-D, BESS, Synch, PPM, HVDC]
+    studyTypes:   [Protection, FRT]
+    forms:        []
+    summary: "The Bilateral Agreement sets the clearance time, from fault inception to breaker arc extinction. It may not ask for less than 80 ms above 300 kV, 100 ms above 132 kV up to 300 kV, or 120 ms at 132 kV and below. Generator back-up clears faults on the HV connections within 300 ms at minimum infeed for normal operation. Breaker-fail protection (above 132 kV, and at 132 kV in Scotland and offshore) interrupts the fault within a further 200 ms (PDF page 369)."
+
+  - ref: grid-code/CC.6.2.2.2.2
+    docId: grid-code
+    clauseId: CC.6.2.2.2.2
+    title: "Fault clearance times — plant under the older Connection Conditions"
+    pageStart: 263
+    projectTypes: [Synch, PPM, HVDC]
+    studyTypes:   [Protection]
+    forms:        []
+    summary: "Same shape as the ECC: the agreement may not ask for less than 80 ms at 400 kV, 100 ms at 275 kV or 120 ms at 132 kV and below. Back-up is 300 ms, but plant with a Completion Date before 20 January 2016 has 800 ms in England and Wales and 300 ms in Scotland (PDF page 264)."
+
+  - ref: grid-code/ECC.6.2.3.1.1
+    docId: grid-code
+    clauseId: ECC.6.2.3.1.1
+    title: "Fault clearance times — network operators and demand customers"
+    pageStart: 373
+    projectTypes: [Demand]
+    studyTypes:   [Protection]
+    forms:        []
+    summary: "For demand customers and network operators connected directly to transmission: the same 80, 100 and 120 ms lower limits on what the agreement may ask. The point of connection is taken as the low voltage busbars of the Grid Supply Point. Above 132 kV the user's back-up clears faults on its own apparatus within 300 ms (PDF page 374)."
+
+  - ref: grid-code/ECC.6.2.2.3
+    docId: grid-code
+    clauseId: ECC.6.2.2.3
+    title: "Protection schemes, settings and commissioning (generators)"
+    pageStart: 369
+    projectTypes: [G99-D, BESS, Synch, PPM, HVDC]
+    studyTypes:   [Protection]
+    forms:        []
+    summary: "The transmission owner specifies the schemes that protect the grid; NESO and the generator agree and co-ordinate the settings, which go in the Bilateral Agreement. Settings for internal faults must not stop the plant meeting the code. Loss-of-excitation protection is required on synchronous units; pole-slip protection where NESO asks. Nothing is energised until the protection settings are final (ECC.6.2.2.3.6, PDF page 370)."
+
+  - ref: grid-code/ECC.6.2.2.11
+    docId: grid-code
+    clauseId: ECC.6.2.2.11
+    title: "Automatic reconnection"
+    pageStart: 373
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Synch, PPM]
+    studyTypes:   [Protection]
+    forms:        []
+    summary: "Modules of any Type whose owner has a CUSC contract may not reconnect automatically without NESO's instruction. It does not apply to generators who need not meet the Balancing Codes."
+
+  - ref: grid-code/ECC.6.3.11
+    docId: grid-code
+    clauseId: ECC.6.3.11
+    title: "Neutral earthing (generators and HVDC)"
+    pageStart: 404
+    projectTypes: [G99-D, BESS, Synch, PPM, HVDC]
+    studyTypes:   [Protection, FaultLevel]
+    forms:        []
+    summary: "At 110 kV and above, the higher voltage winding of the module's or HVDC transformer is star connected with a star point that can be earthed, and the arrangement must let the grid keep its Earth Fault Factor."
+
+  - ref: grid-code/ECC.6.2.1.1-b
+    docId: grid-code
+    clauseId: "ECC.6.2.1.1(b)"
+    title: "Earth Fault Factor of the transmission system"
+    pageStart: 366
+    projectTypes: [G99-D, BESS, Synch, PPM, HVDC, Demand]
+    studyTypes:   [Protection]
+    forms:        []
+    summary: "At 132 kV and above the system is designed for an Earth Fault Factor below 1.4 in England, Wales and offshore, and below 1.5 in Scotland. Below 132 kV NESO advises the earthing requirements."
+
+  - ref: grid-code/ECC.6.3.12
+    docId: grid-code
+    clauseId: ECC.6.3.12
+    title: "Frequency deviations and RoCoF relays"
+    pageStart: 404
+    projectTypes: [G99-B, G99-C, G99-D, BESS, Synch, PPM, HVDC]
+    studyTypes:   [Protection, LoM, FreqResp]
+    forms:        []
+    summary: "Modules keep operating between 47 and 52 Hz for the times in ECC.6.1.2 unless NESO has agreed, under the Bilateral Agreement, to a rate-of-change-of-frequency relay that trips them inside that range. ECC.6.3.13.5 repeats this for Types C and D."
+
+  - ref: grid-code/ECC.5.2.1
+    docId: grid-code
+    clauseId: ECC.5.2.1
+    title: "Items to submit before energisation"
+    pageStart: 354
+    projectTypes: [G99-B, G99-C, G99-D, BESS, Synch, PPM, HVDC, Demand]
+    studyTypes:   [Protection]
+    forms:        []
+    summary: "The list behind the Energisation Operational Notification. Item (b) is the detail of the protection arrangements and settings."
+
+  - ref: grid-code/PC.A.6.3
+    docId: grid-code
+    clauseId: PC.A.6.3
+    title: "User's protection data"
+    pageStart: 185
+    projectTypes: [G99-D, BESS, Synch, PPM, HVDC, Demand]
+    studyTypes:   [Protection]
+    forms:        []
+    summary: "Data on protection that can trip, intertrip or close a Connection Point or transmission breaker: relays with estimated settings, auto-reclose types and delays, and the most probable clearance time for faults on the user's system next to the grid."
+
+  - ref: grid-code/GD.Fast-Fault-Current
+    docId: grid-code
+    clauseId: "GD (Fast Fault Current; Fault Current Interruption Time)"
+    title: "Fast Fault Current and Fault Current Interruption Time (definitions)"
+    pageStart: 36
+    projectTypes: [BESS, PPM, HVDC]
+    studyTypes:   [FFCI, Protection]
+    forms:        []
+    summary: "Fast fault current is defined partly by its use to protection: it should help network relays identify the fault at first, then support voltage. The interruption time runs from fault inception to the end of the breaker's declared break time."
+
+  - ref: erec-g99/Definitions.Interface-Protection
+    docId: erec-g99
+    clauseId: "Definitions (Interface Protection)"
+    title: "Interface Protection (definition)"
+    pageStart: 30
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS]
+    studyTypes:   [Protection, LoM]
+    forms:        []
+    summary: "The protection that disconnects a module for any event that could harm the integrity or safety of the distribution network. It may sit on each module or at the connection point."
+
+  - ref: erec-g99/amendments
+    docId: erec-g99
+    clauseId: "Amendments table (G99/1-1, July 2018)"
+    title: "When vector shift was removed"
+    pageStart: 2
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS]
+    studyTypes:   [LoM]
+    forms:        []
+    summary: "Amendment G99/1-1 of 23 July 2018 carried out the Authority's decision on DC0079: vector shift protection disallowed and new RoCoF requirements for type-tested generation."
+
+  - ref: erec-g99/10.1
+    docId: erec-g99
+    clauseId: "10.1"
+    title: "What interface protection is for"
+    pageStart: 114
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS]
+    studyTypes:   [Protection, LoM]
+    forms:        []
+    summary: "The main purpose of the settings is to stop a module feeding an islanded part of the distribution network. The generator installs, owns and maintains the protection. After commissioning, settings change only by written agreement with the DNO."
+
+  - ref: erec-g99/10.2.1
+    docId: erec-g99
+    clauseId: "10.2.1"
+    title: "Co-ordinating with the DNO: clearance times and auto-reclose"
+    pageStart: 115
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS]
+    studyTypes:   [Protection, LoM]
+    forms:        []
+    summary: "The DNO specifies target clearance times, from fault current inception to arc extinction. Interface protection must act inside any auto-reclose dead time, with at least 0.5 s allowed for the breaker: a 3 s dead time gives 2.5 s. Shorter dead times need site-specific settings agreed with the DNO, except that type-tested power park modules keep the standard times."
+
+  - ref: erec-g99/10.3
+    docId: erec-g99
+    clauseId: "10.3"
+    title: "Protection functions required, and reconnection"
+    pageStart: 116
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS]
+    studyTypes:   [Protection, LoM]
+    forms:        []
+    summary: "Functions: undervoltage, two-stage overvoltage, two-stage underfrequency, overfrequency and loss of mains. Intertripping is preferred above 50 MW; above 100 MW the settings follow the Grid Code and loss of mains needs NESO's approval (10.3.1, PDF page 117). Types B to D need authorisation for automatic reconnection (10.3.3). Voltage and frequency must be within the Table 10.1 ranges for at least 20 s before automatic reconnection (10.3.4)."
+
+  - ref: erec-g99/10.5.2
+    docId: erec-g99
+    clauseId: "10.5.2"
+    title: "Neutral voltage displacement protection"
+    pageStart: 121
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS]
+    studyTypes:   [Protection, LoM]
+    forms:        []
+    summary: "NVD detects an earth fault on the DNO's HV network when a module is feeding an island. The DNO decides. As a general rule at 20 kV and below it is not needed under 200 kVA, with voltage control off, or where output is under half the island's minimum demand (PDF page 122)."
+
+  - ref: erec-g99/10.6.2
+    docId: erec-g99
+    clauseId: "10.6.2"
+    title: "Loss of mains: where RoCoF is allowed"
+    pageStart: 123
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS]
+    studyTypes:   [LoM, Protection]
+    forms:        []
+    summary: "RoCoF protection generally suits Types A to C but must not be installed at power generating facilities of 50 MW or more. Where the DNO requires loss-of-mains protection there, it must be a method that does not nuisance trip, such as intertripping."
+
+  - ref: erec-g99/10.6.3
+    docId: erec-g99
+    clauseId: "10.6.3–10.6.6"
+    title: "Reasons behind the voltage and frequency settings"
+    pageStart: 123
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS]
+    studyTypes:   [Protection, FRT]
+    forms:        []
+    summary: "One undervoltage stage, 20% below nominal for 2.5 s, chosen to leave as much room as possible for riding through transmission faults. Overvoltage is faster because it is more dangerous. Frequency settings sit at the edges of the required operating range (PDF page 124)."
+
+  - ref: erec-g99/10.7
+    docId: erec-g99
+    clauseId: "10.7, diagram notes"
+    title: "Typical protection diagrams"
+    pageStart: 130
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS]
+    studyTypes:   [Protection]
+    forms:        []
+    summary: "Notes to the typical diagrams. Overcurrent protection may be adequate back-up to the distribution network; where more sensitivity is needed, directional IDMT overcurrent or voltage-based protection may be used."
+
+  - ref: erec-g99/15.4
+    docId: erec-g99
+    clauseId: "15.4"
+    title: "Commissioning tests for interface protection that is not type tested"
+    pageStart: 197
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS]
+    studyTypes:   [Protection, LoM]
+    forms:        ["G99 Form A2-4", "G99 Form B2-2", "G99 Form C2-2"]
+    summary: "Site tests of pick-up, timing and stability where neither type testing nor manufacturer's information is used. RoCoF pick-up within 0.025 Hz/s of the setting and operation within 1.0 s. RoCoF and vector shift stability tests are done on every interface relay (PDF page 198)."
+
+  - ref: erec-g99/LoM-test-form
+    docId: erec-g99
+    clauseId: "Form C2-2 (loss of mains tests)"
+    title: "Loss of mains test record (Types C and D)"
+    pageStart: 406
+    projectTypes: [G99-C, G99-D, BESS]
+    studyTypes:   [LoM, Protection]
+    forms:        ["G99 Form C2-2"]
+    summary: "The relay operates in 0.5 to 1.0 s at 1.1 and 3 Hz/s. It must not trip for 0.95 Hz/s lasting 2.1 s, 1.2 Hz/s lasting 0.45 s, or a 50 degree vector shift (PDF page 407). Form A2-4 has the same tests for Type A."
+
+  - ref: erec-g99/8.2
+    docId: erec-g99
+    clauseId: "8.2"
+    title: "Earthing with an HV connection point"
+    pageStart: 81
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS]
+    studyTypes:   [Protection]
+    forms:        []
+    summary: "Earthing is agreed formally with the DNO. Below 132 kV the network is generally earthed at one point, and extra HV earths are not normally accepted while in parallel, apart from voltage transformers. At 132 kV multiple earthing is usual and is agreed in writing (PDF page 82)."
+
+  - ref: erec-g99/9.6.4
+    docId: erec-g99
+    clauseId: "9.6.4"
+    title: "Planned islands on the DNO's network"
+    pageStart: 110
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS]
+    studyTypes:   [Protection, LoM]
+    forms:        []
+    summary: "Island operation needs studies and an agreement with the DNO. Intertripping is the preferred way to detect the island. Distribution networks must stay earthed at all times. Protection must clear all faults with the lower fault current and longer clearance times likely in an island (PDF page 111)."
+
+  - ref: erec-g99/D.2
+    docId: erec-g99
+    clauseId: "Annex D.2"
+    title: "Loss of mains protection analysis"
+    pageStart: 466
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS]
+    studyTypes:   [LoM]
+    forms:        []
+    summary: "Why an island drifts: imbalance divided by stored energy. Detection by rate of change presumes an imbalance in the order of 10%. Typical H for a synchronous unit is 3 to 5 s. For inverter plant, ask the manufacturer whether any such relay works. Vector shift is no longer allowed in Great Britain (PDF page 467)."
+
+  - ref: dcode/DPC4.4.4
+    docId: dcode
+    clauseId: DPC4.4.4
+    title: "Protection (all users)"
+    pageStart: 59
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Demand]
+    studyTypes:   [Protection]
+    forms:        []
+    summary: "Protection systems, operating times, discrimination and sensitivity across the ownership boundary are agreed with the DNO during the application. Back-up for a breaker that fails to open on an HV system must normally be provided; the DNO says if it is not needed."
+
+  - ref: dcode/DPC6.3
+    docId: dcode
+    clauseId: DPC6.3
+    title: "Protection requirements at the ownership boundary"
+    pageStart: 65
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Demand]
+    studyTypes:   [Protection]
+    forms:        []
+    summary: "Users' protection must fit the DNO's operating times, sensitivity and discrimination. Maximum clearance times, from fault current inception to arc extinction, are within limits the DNO sets. Some DNO protection opens only one or two phases."
+
+  - ref: dcode/DPC7.1
+    docId: dcode
+    clauseId: DPC7.1
+    title: "Which generators still follow DPC7"
+    pageStart: 70
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Synch, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "DPC7 covers modules commissioned before 27 April 2019. Modules commissioned on or after that date, or substantially modified after it, follow EREC G98 or G99 instead. Plant bought under a final contract before 17 May 2018 may also stay under DPC7 if the DNO was told in time (DPC7.1.3)."
+
+  - ref: dcode/DPC7.4.3
+    docId: dcode
+    clauseId: DPC7.4.3
+    title: "Protection for generation commissioned before 27 April 2019"
+    pageStart: 75
+    projectTypes: [Synch, PPM]
+    studyTypes:   [Protection, LoM]
+    forms:        []
+    summary: "The older rules, tied to EREC G59. A 1 s auto-reclose dead time implies loss-of-mains operation in 0.5 s. Larger stations and any 132 kV connection are considered individually, with loss of mains only if NESO approves (PDF page 76)."
+
+  - ref: eirgrid-grid-code/CC.10.1
+    docId: eirgrid-grid-code
+    clauseId: CC.10.1
+    title: "Fault clearance times (users other than synchronous condensers)"
+    pageStart: 146
+    projectTypes: [BESS, Synch, PPM, HVDC, Demand]
+    studyTypes:   [Protection]
+    forms:        []
+    summary: "Faults on plant connected to the transmission system are cleared as soon as possible, and within 120 ms at 110 kV, 100 ms at 220 kV and 80 ms at 400 kV. At 66 kV: 100 ms for two and three-phase faults, 400 ms for single-phase. These are for primary protection only. CC.10 covers the DSO, generators, interconnectors and demand customers. It is up to the user to judge whether its protection is adequate for its own plant (CC.10.2)."
+
+  - ref: eirgrid-grid-code/CC.10.4
+    docId: eirgrid-grid-code
+    clauseId: "CC.10.4, CC.10.5"
+    title: "High speed auto-reclosing"
+    pageStart: 147
+    projectTypes: [BESS, Synch, PPM, HVDC, Demand]
+    studyTypes:   [Protection]
+    forms:        []
+    summary: "The transmission system recloses after a dead time of about 600 ms: three-pole at 110 kV, a mix of single and three-pole at 220 and 400 kV. Users are advised to protect against it where it applies, along with unbalance, voltage and frequency disturbances."
+
+  - ref: eirgrid-grid-code/CC.10.6
+    docId: eirgrid-grid-code
+    clauseId: CC.10.6
+    title: "Settings the TSO must see, and may restrict"
+    pageStart: 147
+    projectTypes: [BESS, Synch, PPM, HVDC, Demand]
+    studyTypes:   [Protection, LoM]
+    forms:        []
+    summary: "User protection settings that can affect operation are notified to EirGrid, which may prohibit ranges of settings, including for underfrequency, overcurrent, distance, overfluxing and loss-of-mains protection. The Connection Agreement sets out how."
+
+  - ref: eirgrid-grid-code/CC.10.8
+    docId: eirgrid-grid-code
+    clauseId: CC.10.8
+    title: "Circuit breaker fail protection"
+    pageStart: 148
+    projectTypes: [BESS, Synch, PPM, HVDC, Demand]
+    studyTypes:   [Protection]
+    forms:        []
+    summary: "Where feasible, EirGrid provides breaker-fail protection on connection-point breakers in new transmission stations. SCU1.6.8 says the same for synchronous condensers."
+
+  - ref: eirgrid-grid-code/CC.10.9
+    docId: eirgrid-grid-code
+    clauseId: "CC.10.9.1–CC.10.9.3"
+    title: "Protection that generators provide"
+    pageStart: 148
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   [Protection, LoM]
+    forms:        []
+    summary: "Transformer differential including the connection to the breaker, back-up (overcurrent, voltage-controlled overcurrent or distance, as EirGrid requires), underfrequency and loss of excitation. EirGrid may also ask for others, including loss of mains by RoCoF or vector shift, and neutral displacement detection. EirGrid provides distance protection at the connection-point breaker."
+
+  - ref: eirgrid-grid-code/CC.10.11
+    docId: eirgrid-grid-code
+    clauseId: CC.10.11
+    title: "Protection that demand customers provide"
+    pageStart: 152
+    projectTypes: [Demand]
+    studyTypes:   [Protection, LoM]
+    forms:        []
+    summary: "Differential protection on grid-connected transformers. EirGrid may also ask for neutral displacement protection, and, where there is generation on site, directional overcurrent or distance, loss of mains, voltage and frequency protection."
+
+  - ref: eirgrid-grid-code/CC.7.2.5.3
+    docId: eirgrid-grid-code
+    clauseId: "CC.7.2.5.3–CC.7.2.5.5"
+    title: "Transformer neutral earthing"
+    pageStart: 99
+    projectTypes: [BESS, Synch, PPM, Demand]
+    studyTypes:   [Protection]
+    forms:        []
+    summary: "At 110 and 220 kV, demand customers and generators are advised to bring the neutral out and insulate the transformer so it can run unearthed. EirGrid decides the treatment case by case and controls any neutral earth switch. At 400 kV neutrals should be solidly earthed (PDF page 100)."
+
+  - ref: eirgrid-grid-code/OC.9.5.5
+    docId: eirgrid-grid-code
+    clauseId: OC.9.5.5
+    title: "Reconnecting after a disturbance"
+    pageStart: 280
+    projectTypes: [Synch, SynCon, PPM]
+    studyTypes:   [Protection]
+    forms:        []
+    summary: "RfG generators, and all synchronous condensers, may not reconnect after a trip caused by a transmission disturbance, or fit automatic reconnection, unless EirGrid specifies otherwise."
+
+  - ref: eirgrid-grid-code/PPM1.3.2
+    docId: eirgrid-grid-code
+    clauseId: PPM1.3.2
+    title: "Which other sections apply to PPMs"
+    pageStart: 381
+    projectTypes: [BESS, PPM]
+    studyTypes:   [Protection]
+    forms:        []
+    summary: "Lists the parts of the code PPMs follow besides PPM1, with exclusions. CC.10 is not excluded, so its protection rules apply; references to a generator are read as the PPM where applicable (PDF page 382)."
+
+  - ref: eirgrid-grid-code/SCU1.6.8
+    docId: eirgrid-grid-code
+    clauseId: "SCU1.6.8–SCU1.6.10"
+    title: "SCU protection to be provided"
+    pageStart: 443
+    projectTypes: [SynCon]
+    studyTypes:   [Protection, LoM]
+    forms:        []
+    summary: "Condenser operators provide transformer differential, back-up, underfrequency and loss-of-excitation protection. EirGrid may also ask for loss of mains by RoCoF or vector shift. EirGrid provides breaker-fail protection in new stations where feasible."
+
+  - ref: soni-grid-code/CC6.4
+    docId: soni-grid-code
+    clauseId: "CC6.4.1–CC6.4.3"
+    title: "Protection (all users)"
+    pageStart: 131
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [Protection]
+    forms:        []
+    summary: "Maximum clearance times, from fault inception to arc extinction, are within limits SONI sets. For users other than the DNO, operating times, discrimination and sensitivity at the connection point are agreed with SONI, and the user normally provides back-up for a breaker that fails to open (PDF page 132)."
+
+  - ref: soni-grid-code/CC6.8
+    docId: soni-grid-code
+    clauseId: CC6.8
+    title: "Neutral earthing"
+    pageStart: 138
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [Protection]
+    forms:        []
+    summary: "The higher voltage winding of each transformer of a transmission-connected user is star connected with the star point earthed. Earthing at the connection point follows the transmission owner's current practice."
+
+  - ref: soni-grid-code/CC8.8.4.2
+    docId: soni-grid-code
+    clauseId: CC8.8.4.2
+    title: "Distribution-connected plant: G98/NI and G99/NI"
+    pageStart: 144
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, Synch, PPM]
+    studyTypes:   [Protection, LoM]
+    forms:        []
+    summary: "RfG marker. From 27 April 2019 the NI Distribution Code must make distribution-connected generation follow G98/NI, G99/NI and the PPM Setting Schedule."
+
+  - ref: soni-grid-code/CC.S1.1.6
+    docId: soni-grid-code
+    clauseId: CC.S1.1.6
+    title: "Clearance times and protection — synchronous units on transmission"
+    pageStart: 189
+    projectTypes: [Synch]
+    studyTypes:   [Protection]
+    forms:        []
+    summary: "Generating units other than PPMs. Unless agreed otherwise, the clearance times in the Connection Agreement are no longer than 100 ms at 275 kV and 120 ms at 110 kV and below, from fault current inception to arc extinction. The generator provides back-up that discriminates with the grid's. The agreement may ask for breaker-fail, loss-of-excitation and pole-slip protection. Settings are agreed with SONI during the application."
+
+  - ref: soni-grid-code/CC.S2.1.8
+    docId: soni-grid-code
+    clauseId: CC.S2.1.8
+    title: "Clearance times and protection — PPMs on transmission"
+    pageStart: 212
+    projectTypes: [BESS, PPM]
+    studyTypes:   [Protection]
+    forms:        []
+    summary: "PPMs meet target clearance times that SONI specifies; unlike Schedules 1 and 4, no figure is printed. The generator provides back-up that discriminates with the grid's, and the Connection Agreement lists the protection to fit, which may include breaker fail. Settings are agreed with SONI during the application (PDF page 213)."
+
+  - ref: soni-grid-code/CC.S2.1.11.2-b
+    docId: soni-grid-code
+    clauseId: "CC.S2.1.11.2(b), (c)"
+    title: "RoCoF relay settings on transmission-connected PPMs"
+    pageStart: 214
+    projectTypes: [BESS, PPM]
+    studyTypes:   [LoM, Protection]
+    forms:        []
+    summary: "Where a PPM has a rate-of-change-of-frequency relay, the generator gives SONI the proposed setting before connection. SONI discusses it within 28 days and the agreed setting goes in the Connection Agreement. No marker, so RfG and non-RfG PPMs alike."
+
+  - ref: soni-grid-code/CC.S2.2.3.6
+    docId: soni-grid-code
+    clauseId: CC.S2.2.3.6
+    title: "Undervoltage protection — RfG PPMs on distribution"
+    pageStart: 221
+    projectTypes: [PPM]
+    studyTypes:   [Protection, FRT]
+    forms:        []
+    summary: "Distribution-connected RfG PPMs set undervoltage protection as wide as the plant can stand, unless SONI requires narrower settings, and must justify the settings. CC.S1.2.5.3 says the same for synchronous units (PDF page 196)."
+
+  - ref: soni-grid-code/OC7.8
+    docId: soni-grid-code
+    clauseId: OC7.8
+    title: "Reconnecting after a disturbance"
+    pageStart: 338
+    projectTypes: [Synch, PPM]
+    studyTypes:   [Protection]
+    forms:        []
+    summary: "RfG marker. SONI specifies when a generating unit may reconnect after an event trips it. Automatic reconnection needs prior authorisation."

@@ -11,6 +11,28 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.33.0] - 2026-12-24
+
+**Protection, every topic checked by a second reviewer, and the last of the older notes corrected**
+
+### Added
+
+- Field guide topic **Protection, fault clearance and loss of mains**: clearance times, back-up, G99 settings and loss of mains across GB, Ireland and NI, with three worked examples. Its independent check is not recorded yet.
+- `content/field-guide/_checks.yaml`: the page behind each checked statement. The checks page now separates statements compared with a page (✓) from those a reviewer agreed from theory or arithmetic (≈).
+- A worked example loses its tick when any number or step in it changes, not only its question.
+- Irish and NI rule that storage unable to switch to generating must disconnect itself after a minute below 49.5 Hz.
+
+### Fixed
+
+- Ride-through explorer: the exact design fault on stepped curves (for example 0 pu for 140 ms on GB synchronous plant at 110 kV and above) was reported as "below this curve". It must be ridden through.
+- Planning standards: the capacitor example used EirGrid's own planning limit for a user's bank. A user's 3% applies at the minimum fault level, which cuts the largest single step from about 44 to 26 MVAr.
+- Planning standards: Irish voltage step and after-trip limits are tested before tap changers act; an NI connection is studied at registered capacity, not at 70 to 90% wind.
+- Models: a GB PPM of 100 MW or more is held to 70% output until its LFSM-O tests pass; plan on an EMT model in Ireland.
+- Inertia example: eight condensers, not seven, bring RoCoF to 0.5 Hz/s.
+- Undervoltage protection: PPMs in Scotland must trip below 80% for more than 2.5 s.
+- Clause register: G99 Annex A.2 forms are for Type A. Types C and D use Form C2-1, Type B Form B2-1.
+- Older notes, the remaining files re-read: PCB via inductance was 40 times too small, the parity example was wrong, a high-voltage spacing formula was unsafe and is removed, AVR flash and EEPROM are separate address spaces, the n-type Hall coefficient is negative, NMOS drain and source current directions were swapped, and about 25 smaller points.
+
 ## [0.32.0] - 2026-12-24
 
 **Two more topics, a credits page, and fixes to older pages**

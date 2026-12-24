@@ -40,9 +40,10 @@ visuals: [rocof-calculator, syncon-anatomy, capability-chart]
 keyIdeas:
   - title: "RoCoF is set by inertia alone in the first instant"
     body: >-
-      Governors and converters need time to measure and act; the first few
-      hundred milliseconds are pure physics — the aggregate swing equation.
-      That is why codes specify a RoCoF *withstand* over a measurement window.
+      At the instant of a loss, RoCoF depends only on the MW lost and the
+      stored energy left. Governors and grid-following converters must measure
+      before they act. Local RoCoF can briefly be higher than the system
+      average, so codes state the *withstand* over a measurement window.
     refs:
       - { source: "machowski-2020", section: "17.2.1.2" }
       - { source: "machowski-2020", section: "5.1" }
@@ -145,11 +146,12 @@ examples:
   - id: rocof-with-syncon
     title: "What one synchronous condenser does to RoCoF"
     question: >-
-      A system stores {E0} MW·s when it loses {dP} MW. What is the initial RoCoF?
-      How much does a {S} MVA synchronous condenser with a flywheel, H = {H} s,
-      change it? How much stored energy would hold RoCoF to {lim} Hz/s?
+      A system has {E0} MW·s of stored energy left just after losing {dP} MW.
+      What is the initial RoCoF? How much does a {S} MVA synchronous condenser
+      with a flywheel, H = {H} s, change it? How much stored energy would hold
+      RoCoF to {lim} Hz/s?
     given:
-      - { name: E0, tex: 'E_0', value: 20000, unit: "MW·s", say: "Stored energy" }
+      - { name: E0, tex: 'E_0', value: 20000, unit: "MW·s", say: "Stored energy left after the trip" }
       - { name: dP, tex: '\Delta P', value: 500, unit: "MW", say: "Loss" }
       - { name: S, tex: 'S', value: 100, unit: "MVA" }
       - { name: H, tex: 'H', value: 7, unit: "s", say: "On the machine's own MVA" }
@@ -160,7 +162,8 @@ examples:
       - { name: r1, tex: 'r_1', expr: "dP * 50 / (2 * (E0 + Es))", unit: "Hz/s", digits: 3, say: "After", expect: 0.6039 }
       - { name: Er, tex: 'E_{req}', expr: "dP * 50 / (2 * lim)", unit: "MW·s", digits: 0, say: "Stored energy needed for the target", expect: 25000 }
       - { name: gap, tex: 'E_{gap}', expr: "Er - E0", unit: "MW·s", digits: 0, say: "Still to find", expect: 5000 }
-    answer: "RoCoF falls from {r0} to {r1} Hz/s. Holding {lim} Hz/s needs {gap} MW·s more, about seven machines like this one."
+      - { name: n, tex: 'n', expr: "ceil(gap / Es)", unit: "", digits: 0, say: "Machines like this one, rounded up: seven would leave 0.502 Hz/s", expect: 8 }
+    answer: "RoCoF falls from {r0} to {r1} Hz/s. Holding {lim} Hz/s needs {gap} MW·s more: {n} machines like this one."
     takeaway: "One condenser barely moves system RoCoF. Its local value is usually fault level and voltage support."
     refs: [{ source: "machowski-2020", section: "17.2.1.2" }]
 

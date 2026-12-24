@@ -20,7 +20,7 @@ _meta:
       pdfUrl        canonical publisher URL (kept current with publisher updates)
       sizeMb        approx file size — informational only
       pages         approx page count — informational only
-      formId        (clauses only) related submission artefact, e.g. "G99 Form A.2-2"
+      formId        (clauses only) related submission artefact, e.g. "G99 Form A2-2"
 
 documents:
 
@@ -942,3 +942,20 @@ documents:
     sizeMb: 0.3
     pages: 9
     summary: "SONI's proposal to replace P28 with P28/2 in Table 6.2 of the planning standard, to match the distribution standards. A proposal, not the adopted text."
+
+  # ─── Added with the protection topic ───
+
+  - id: iec-60255-151
+    title: "IEC 60255-151 — Over/under current protection"
+    publisher: IEC
+    version: "Edition 1.0"
+    date: "2009-08-28"
+    pdfUrl: ""
+    landingUrl: "https://webstore.iec.ch/en/publication/1166"
+    license: paywalled
+    projectTypes: [G99-B, G99-C, G99-D, BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes: [Protection]
+    jurisdiction: EU
+    sizeMb: 0
+    pages: 63
+    summary: "Requirements for overcurrent and undercurrent relays, including the inverse-time curves. The standard has not been read for this site; the standard inverse constants used here (0.14 and 0.02) are the ones relay makers publish."

@@ -379,4 +379,4 @@ concepts:
   - synchronous-machine-basics
   - inverter-based-resources-ibr
 
-related: [grid-strength, power-quality, inertia-syncons, fault-ride-through, models-compliance]
+related: [protection, grid-strength, power-quality, inertia-syncons, fault-ride-through]

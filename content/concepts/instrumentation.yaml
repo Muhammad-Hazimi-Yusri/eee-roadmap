@@ -125,7 +125,7 @@ concepts:
       **DC vs AC Current**
 
       - DC (A⎓): For batteries, DC power supplies
-      - AC (A~): For mains-powered circuits (shows RMS)
+      - AC (A~): For low-voltage AC circuits (shows RMS). On mains, use a clamp meter instead of breaking the circuit
 
       **Current Ranges**
 
@@ -453,6 +453,8 @@ concepts:
       - Long ground leads act as inductors
       - Creates ringing on fast edges
       - For high-speed signals, use probe tip adapter with ground ring
+
+      **Safety:** the ground clip is joined to mains earth through the scope. Clip it only to a point at earth potential, or use a differential probe.
 
       **Active Probes**
 

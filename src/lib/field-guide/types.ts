@@ -88,7 +88,8 @@ export interface Example {
   refs: ResolvedRef[];
 }
 
-export type CheckStatus = 'checked' | 'stale' | 'unchecked';
+/** `reasoned`: the reviewer agreed from theory or arithmetic, without a page to point to. */
+export type CheckStatus = 'checked' | 'reasoned' | 'stale' | 'unchecked';
 
 export interface Evidence {
   doc: string;

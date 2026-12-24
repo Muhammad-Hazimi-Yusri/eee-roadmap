@@ -95,25 +95,30 @@ keyIdeas:
       - "sqss/time-related-rating"
   - title: "Voltage is checked three times"
     body: >-
-      Before the trip, just after it, and once settled. GB measures the step at
-      the end of the transient phase, typically 0 to 5 s, when fast controls have
-      acted but slow tap changers have not. The settled limits apply after tap
-      changers and local reactive switching. Ireland measures its 10% step
-      between settled voltages, so do not compare it directly with GB's 6%.
+      Before the trip, just after it, and once settled. GB measures the step
+      at the end of the transient phase, typically 0 to 5 s, when fast
+      controls have acted but slow tap changers have not. The settled limits
+      apply after tap changers and local reactive switching. Ireland compares
+      load flows before and after the trip, with tap changers and capacitor
+      switching not yet acting. Its limit is 10%, so do not compare it
+      directly with GB's 6%.
     refs:
       - { clause: "sqss/6.1", pin: "6.1, 6.2" }
       - "sqss/transient-time-phase"
       - "sqss/Table-6.5"
       - "eirgrid-tssps/2.3.8"
+      - { clause: "eirgrid-tssps/2.2", pin: "Table 1, PDF page 7" }
   - title: "MVAr moves voltage, MW moves angle"
     body: >-
-      Seen through a source impedance, the voltage change is roughly
-      $\Delta V \approx (R\,\Delta P + X\,\Delta Q)/V$. At transmission voltages X
-      is much larger than R, so reactive power dominates. MW mostly changes the
-      angle. A low voltage after a trip is usually a shortage of MVAr nearby, and
-      a line that trips raises X for everything left.
+      Seen through a source impedance, the voltage change is roughly $\Delta V
+      \approx (R\,\Delta P + X\,\Delta Q)/V$. At 220 kV and above X is much
+      larger than R, so reactive power dominates and MW mostly changes the
+      angle. On 110 kV lines X/R is often only 2 to 3, so keep the MW term. A
+      low voltage after a trip is usually a shortage of MVAr nearby, and a
+      line that trips raises X for everything left.
     refs:
       - { clause: "erec-p28/6.3.5", pin: "Equation 3 (per-unit form)" }
+      - { clause: "tytfs-2022/B.1", pin: "110 kV line R and X" }
       - { source: "kundur-1994", section: "11" }
 
 matrix:
@@ -130,16 +135,16 @@ matrix:
         GB:  { text: "The station at Registered Capacity. Main system: Security and Economy cases at winter peak, plus the year round", refs: [{ clause: "sqss/2.8", pin: "2.8.1" }, "sqss/4.4", "sqss/4.7"] }
         G99: { text: "Maximum and minimum load and generation, intact and in maintenance outages; the DNO reviews these", ref: { clause: "erec-g99/9.2", pin: "9.2.8, PDF page 101" } }
         IE:  { text: "A credible range of dispatches. No limit on any station's output with all lines in service", ref: "eirgrid-tssps/3.3" }
-        NI:  { text: "2015 edition: installed wind at up to 70% in the summer valley, 80% at summer peak, 90% at winter peak, unless statistics support other values", ref: { clause: "soni-tssps/C.2", pin: "confirm with SONI" } }
+        NI:  { text: "2015 edition: the station at registered capacity. Main system: wind at up to 70% in the summer valley, 80% at summer peak, 90% at winter peak, unless statistics support other values", refs: [{ clause: "soni-tssps/2.7", pin: "2.7.1" }, { clause: "soni-tssps/C.2", pin: "confirm with SONI" }] }
     - param: "Both circuits of one tower line trip"
       cells:
         GB:  { text: "Generation connections and main system: secured in full above 200 kV, and at any voltage if part of the line is in NGET's or SHET's system. Demand connections: not listed", refs: [{ clause: "sqss/2.10", pin: "2.10.2, 2.10.3" }, { clause: "sqss/4.6", pin: "4.6.3, 4.6.4" }, "sqss/3.10"] }
-        IE:  { text: "Less probable event: stay stable, no voltage collapse, no cascading. Table 1 lists no thermal limit for it", refs: [{ clause: "eirgrid-tssps/2.2", pin: "2.2.2; Table 1, PDF page 8" }] }
+        IE:  { text: "Less probable event: stay stable, no voltage collapse, no cascading. Table 1 lists no thermal limit, but the 2022 all-island generation studies did test it for overloads", refs: [{ clause: "eirgrid-tssps/2.2", pin: "2.2.2; Table 1, PDF page 8" }, "tytfs-2022/6.3"] }
         NI:  { text: "2015 edition: secured on the 275 kV network, for generation connections and the main system", refs: [{ clause: "soni-tssps/2.9", pin: "2.9.2" }, { clause: "soni-tssps/4.6", pin: "4.6.2; confirm with SONI" }] }
     - param: "Trip during a planned outage (N-1-1)"
       cells:
         GB:  { text: "Generation and demand connections: any circuit, with another circuit or unit out. Main system: at peak, NGET's area only; through the year, the operating criteria must hold with typical outages", refs: [{ clause: "sqss/2.10", pin: "2.10.4, 2.10.6" }, { clause: "sqss/3.10", pin: "3.10.2, 3.10.3" }, { clause: "sqss/4.6", pin: "4.6.6" }, "sqss/4.7"] }
-        G99: { text: "Load flow may be needed for n-1 and credible n-2. The Connection Agreement should state the outages", ref: { clause: "erec-g99/13.1.6", pin: "Type C/D; 12.1.5 for B, 11.1.7 for A" } }
+        G99: { text: "Load flow may be needed for n-1 and credible n-2, which here means a second outage, planned or not. The Connection Agreement should state the outages", ref: { clause: "erec-g99/13.1.6", pin: "Type C/D; 12.1.5 for B, 11.1.7 for A" } }
         IE:  { text: "Outage-season cases only. Re-dispatch allowed between the two; up to 15 MW of load may be shed", refs: [{ clause: "eirgrid-tssps/2.1", pin: "PDF page 5" }, "eirgrid-tssps/2.4"] }
         NI:  { text: "2015 edition: any circuit, with another circuit or unit out. Economic re-dispatch allowed between the two", refs: [{ clause: "soni-tssps/2.9", pin: "2.9.3, 2.9.5" }, { clause: "soni-tssps/4.6", pin: "4.6.4" }, { clause: "soni-tssps/5", pin: "5.2, 5.3; confirm with SONI" }] }
     - param: "Infeed one event may disconnect"
@@ -151,7 +156,7 @@ matrix:
     - param: "Demand one trip may interrupt, from an intact system"
       cells:
         GB:  { text: "Above 300 MW: none. Above 60 to 300 MW: 20 MW, back within 3 h. Up to 1,500 MW the notes allow some losses of up to 60 s", ref: { clause: "sqss/Table-3.1", pin: "classes D to F, notes 2 and 3" } }
-        IE:  { text: "No load shedding listed for N-1. Two circuits are enough for a 220 kV supply point below 300 MVA", refs: [{ clause: "eirgrid-tssps/2.2", pin: "Table 1" }, "eirgrid-tssps/4.1.1"] }
+        IE:  { text: "No load shedding listed for N-1. Two circuits are enough for a 220 kV supply point below 300 MVA, if a third of winter peak can be restored within 2 h of losing both", refs: [{ clause: "eirgrid-tssps/2.2", pin: "Table 1" }, "eirgrid-tssps/4.1.1"] }
         NI:  { text: "2015 edition: above 300 MW, none. Above 60 to 300 MW, 20 MW, back within 3 h", ref: { clause: "soni-tssps/Table-3.1", pin: "confirm with SONI" } }
     - param: "Loading allowed after the trip"
       cells:
@@ -166,13 +171,13 @@ matrix:
     - param: "Settled voltage after the trip"
       cells:
         GB:  { text: "Above 300 kV: 0.95–1.025 pu. 132 to 300 kV: 0.90–1.05 pu", ref: { clause: "sqss/Table-6.2", pin: "relaxations in notes 3 and 4" } }
-        IE:  { text: "400 kV: 360–410 kV. 220 kV: 200–240 kV. 110 kV: 99–120 kV", ref: "eirgrid-tssps/2.3.6" }
+        IE:  { text: "400 kV: 360–410 kV. 220 kV: 200–240 kV. 110 kV: 99–120 kV. Must be met before tap changers act", refs: ["eirgrid-tssps/2.3.6", { clause: "eirgrid-tssps/2.2", pin: "Table 1, PDF page 7" }] }
         NI:  { text: "2015 edition: 275 kV: 248–289 kV. 110 kV: up to 115 kV; no minimum in kV, but a supply point's lower voltage busbar must reach 100% after tapping", ref: { clause: "soni-tssps/Table-6.3", pin: "note 3; confirm with SONI" } }
     - param: "Voltage step"
       cells:
-        GB:  { text: "Most trips: −6%/+6%. Listed ones, such as a busbar section at sites supplied above 132 kV: −12%/+6%. Switching more than 8 min apart: ±3%, or ±6% if infrequent", ref: "sqss/Table-6.5" }
+        GB:  { text: "Most trips: −6%/+6%. Listed ones, such as a busbar section: −12%/+6%. Switching more than 8 min apart: ±3%, or ±6% if infrequent", ref: "sqss/Table-6.5" }
         G99: { text: "Connecting or disconnecting user equipment: ±3% general limit", ref: "dcode/DPC4.2.3.3" }
-        IE:  { text: "Outages: 10%, settled to settled. Switching reactive plant with all lines in service: 3.0%", ref: "eirgrid-tssps/2.3.8" }
+        IE:  { text: "Outages: 10%, before tap changers act. EirGrid's reactive switching, all lines in service: 3.0%. A user's own plant: 3% at the minimum fault level EirGrid states", refs: ["eirgrid-tssps/2.3.8", { clause: "eirgrid-grid-code/CC.10.13.1", pin: "item (b)(ii)" }, "eirgrid-pq-req/3"] }
         NI:  { text: "2015 edition: −6%/+6% for one circuit, −10%/+6% for a tower line. The June 2023 edition updates the step criteria: confirm with SONI. SONI's 2026 operating standard has the same two limits, and ±3% for switching", refs: ["soni-tssps/Table-6.2", "soni-oss/5"] }
     - param: "Trips secured in real-time operation"
       cells:
@@ -194,14 +199,15 @@ examples:
   - id: firm-export-double-circuit
     title: "How much export is firm on two circuits?"
     question: >-
-      A {P} MW plant connects to a GB distribution network through two identical
-      {U} kV overhead circuits, each rated {Rs} MVA in summer and {Rw} MVA in
-      winter. It must hold {pf} power factor at full output. What can it export
-      with one circuit out? Losses are ignored and the lines are the only limit.
+      A {P} MW plant connects to a GB distribution network through two
+      identical {U} kV overhead circuits, each rated {Rs} MVA in summer and
+      {Rw} MVA in winter. It must hold {pf} power factor at every output. What
+      can it export with one circuit out? Losses are ignored and the lines are
+      the only limit.
     given:
       - { name: P,  tex: 'P', value: 200, unit: "MW", say: "Registered Capacity" }
       - { name: U,  tex: 'U', value: 132, unit: "kV", say: "Connection voltage" }
-      - { name: pf, tex: '\cos\varphi', value: 0.95, digits: 2, say: "Worst power factor required at full output" }
+      - { name: pf, tex: '\cos\varphi', value: 0.95, digits: 2, say: "Worst power factor required" }
       - { name: Rs, tex: 'S_{sum}', value: 135, unit: "MVA", say: "Summer continuous rating, each circuit" }
       - { name: Rw, tex: 'S_{win}', value: 165, unit: "MVA", say: "Winter continuous rating, each circuit" }
     steps:
@@ -213,16 +219,20 @@ examples:
       - { name: Ns, tex: '\Delta P_{sum}', expr: "P - Fs", unit: "MW", digits: 0, say: "To cut back in summer when a circuit trips", expect: 71.75 }
       - { name: Nw, tex: '\Delta P_{win}', expr: "P - Fw", unit: "MW", digits: 0, say: "To cut back in winter", expect: 43.25 }
       - { name: Es, tex: 'P_{110}', expr: "1.1 * Rs * pf", unit: "MW", digits: 0, say: "For comparison: the same line at 110% of its summer rating, which Irish planning allows for 30 minutes", expect: 141.08 }
+      - { name: Qf, tex: 'Q_{full}', expr: "sqrt(S^2 - P^2)", unit: "MVAr", digits: 1, say: "Reactive power at full output", expect: 65.74 }
+      - { name: Fq, tex: 'P_{sum,Q}', expr: "sqrt(Rs^2 - Qf^2)", unit: "MW", digits: 0, say: "What fits in summer if the plant keeps giving that MVAr as MW falls", expect: 117.9 }
     answer: "In summer {Fs} MW is firm; in winter {Fw} MW. The full {P} MW is not a firm connection: a trip in summer would load the other circuit to {L1}%."
     takeaway: >-
-      G99's firm test is all year round, so the summer rating decides: {Fs} MW.
-      The last {Ns} MW needs a fast cut-back or trip scheme, or a bigger line.
-      Even at Ireland's 110% the line carries only {Es} MW, so re-dispatch within
-      30 minutes would not save the full output. With both circuits out, export
-      is zero.
+      G99's firm test is all year round, so the summer rating decides: {Fs}
+      MW. The last {Ns} MW needs a fast cut-back or trip scheme, or a bigger
+      line. A Type C or D PPM must be able to keep its full MVAr range as MW
+      falls: if the DNO uses that, only {Fq} MW fits. Even at Ireland's 110%
+      the line carries only {Es} MW, so re-dispatch within 30 minutes would
+      not save the full output. With both circuits out, export is zero.
     refs:
       - { clause: "erec-g99/9.2", pin: "9.2.3" }
       - { clause: "erec-g99/13.1.6", pin: "cut-back after a fault, PDF page 161" }
+      - { clause: "erec-g99/13.5", pin: "13.5.6, PDF page 181" }
       - "eirgrid-tssps/2.3.5"
 
   - id: lose-one-of-two-lines
@@ -265,37 +275,41 @@ examples:
   - id: capacitor-switching-step
     title: "How big a capacitor can I switch?"
     question: >-
-      A {dQ} MVAr capacitor bank is switched at a 110 kV busbar in Ireland. The
-      fault level is {S0} MVA with every line in service and {S1} MVA in the
-      weakest credible outage. How big is the step?
+      A plant owner wants to switch a {dQ} MVAr capacitor bank in one step at a
+      110 kV connection point in Ireland. The fault level is {S0} MVA with every
+      line in service. The minimum EirGrid states is {S1} MVA. Does it pass?
     given:
       - { name: dQ, tex: '\Delta Q', value: 30, unit: "MVAr", say: "Bank size at nominal voltage" }
       - { name: S0, tex: 'S_{k,N}', value: 1500, unit: "MVA", say: "Fault level, all lines in service" }
-      - { name: S1, tex: 'S_{k,out}', value: 900, unit: "MVA", say: "Fault level, weakest outage" }
-      - { name: lim, tex: 's_{max}', value: 3, unit: "%", digits: 1, say: "Limit with all lines in service" }
+      - { name: S1, tex: 'S_{k,min}', value: 900, unit: "MVA", say: "Minimum fault level EirGrid states" }
+      - { name: lim, tex: 's_{max}', value: 3, unit: "%", digits: 1, say: "Step limit for a user's plant" }
     steps:
       - { name: v0, tex: 's_N', expr: "100 * dQ / S0", unit: "%", digits: 1, say: "Step, all lines in service", expect: 2.0 }
-      - { name: v1, tex: 's_{out}', expr: "100 * dQ / S1", unit: "%", digits: 1, say: "Step, weakest outage", expect: 3.333 }
-      - { name: qmax, tex: 'Q_{max}', expr: "lim / 100 * S0", unit: "MVAr", digits: 0, say: "Largest single step within the limit, all lines in service", expect: 45 }
-    answer: "About {v0}% with all lines in service, inside the {lim}% limit, and about {v1}% in the weakest outage."
+      - { name: v1, tex: 's_{min}', expr: "100 * dQ / S1", unit: "%", digits: 1, say: "Step at the minimum fault level: this one is tested", expect: 3.333 }
+      - { name: q1, tex: 'Q_{max}', expr: "lim / (100 + lim) * S1", unit: "MVAr", digits: 0, say: "Largest single step that passes (the bank gives more MVAr as the voltage rises)", expect: 26.21 }
+      - { name: q0, tex: 'Q_{N}', expr: "lim / (100 + lim) * S0", unit: "MVAr", digits: 0, say: "For comparison: the same limit with all lines in service", expect: 43.69 }
+    answer: "No. At the minimum fault level the step is about {v1}%, over the {lim}% limit. The most you can switch at once is about {q1} MVAr, so split the bank."
     takeaway: >-
-      Ireland's {lim}% limit is written for all lines in service, where up to
-      {qmax} MVAr would pass. The outage case is still worth reporting: other
-      limits for switching, such as GB's ±3%, make no such exception. Fault level
-      here means the minimum for the case, not the switchgear maximum.
+      A user's limit applies at the minimum fault level EirGrid states. EirGrid's own
+      planning standard also says 3.0%, but only with all lines in service, where
+      {q0} MVAr would pass: do not borrow that one. EirGrid may still accept a marginal
+      breach, or one only during an outage.
     refs:
+      - { clause: "eirgrid-grid-code/CC.10.13.1", pin: "item (b)(ii), PDF page 158" }
+      - { clause: "eirgrid-pq-req/3", pin: "3.1, 3.3" }
       - { clause: "eirgrid-tssps/2.3.8", pin: "base case, 3.0%" }
       - { clause: "erec-p28/6.3.5", pin: "Equation 4, PDF page 51" }
-      - "sqss/Table-6.5"
 
 pitfalls:
   - title: "NI: quoting an old edition"
     body: >-
       The NI TSSPS figures on this page come from the September 2015 edition.
-      SONI's consultation page lists a June 2023 edition with updated voltage step
-      criteria, and SONI consulted on further changes in late 2025. At 110 kV
-      the 2015 text also allows 120 kV before a trip but only 115 kV after it.
-      Confirm the edition and the limits with SONI before you quote them.
+      SONI's consultation page lists a June 2023 edition with updated voltage
+      step criteria, and SONI consulted on further changes in late 2025.
+      SONI's March 2026 operating standard still cites the 2015 edition. At
+      110 kV the 2015 text also allows 120 kV before a trip but only 115 kV
+      after it. Confirm the edition and the limits with SONI before you quote
+      them.
     refs:
       - "soni-tssps"
       - { clause: "soni-tssps/Table-6.1", pin: "2015 edition" }
@@ -309,15 +323,18 @@ pitfalls:
     refs: ["sqss/Table-6.2", "sqss/Table-6.4", "eirgrid-tssps/2.3.6", "eirgrid-oss/7"]
   - title: "Treating every double outage as N-2"
     body: >-
-      Losing a tower line gives no time to act. A trip during planned work does:
-      Irish planning allows re-dispatch between the two. For
-      GB generation connections above 200 kV, losing a tower line is secured in full;
-      Ireland lists no thermal limit for it. In Irish operation it joins the list only when extra risk, such as
-      weather, applies.
+      Losing a tower line gives no time to act. A trip during planned work
+      does: Irish planning allows re-dispatch between the two. For GB
+      generation connections above 200 kV, losing a tower line is secured in
+      full; Ireland's test table lists no thermal limit for it, yet the 2022
+      all-island generation studies ran such trips and stopped at overloads,
+      so study it. In Irish operation it joins the list only when extra risk,
+      such as weather, applies.
     refs:
       - { clause: "sqss/2.10", pin: "2.10.2" }
       - "eirgrid-tssps/2.2"
       - "eirgrid-tssps/2.4"
+      - "tytfs-2022/6.3"
       - { clause: "eirgrid-oss/4", pin: "4.2, Table 1" }
   - title: "Assuming everyone means the same by firm"
     body: >-
@@ -356,9 +373,10 @@ inStudies:
     body: >-
       Discharge loads the export direction, worst when local demand is low.
       Charging loads the import direction, worst when local demand is high and
-      local generation is low. The GB, Irish and NI texts read here do not define
-      a charging case for a battery connection, so agree the cases with the
-      network company and record them.
+      local generation is low. The GB, Irish and NI planning standards set no
+      charging case for a battery connection, so agree the cases with the
+      network company and record them. In GB the Grid Code does set import
+      cases for frequency simulations.
     refs:
       - { clause: "sqss/2.8", pin: "2.8.1" }
       - "eirgrid-tssps/3.3"

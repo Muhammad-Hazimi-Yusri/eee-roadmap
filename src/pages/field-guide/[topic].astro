@@ -65,7 +65,7 @@ const sections = [
         <p class="fg-summary">{topic.summary}</p>
         <p class="fg-checked">
           Last reviewed {topic.checked} against {guide.rulebooks.map(r => `${shortDocLabel(r.id, r.id)} ${r.version}`).join(' · ')}
-          <br /><a href={`${internalHref('field-guide/checks')}#${topic.id}`}>{checkedCount} of {claims.length} statements independently checked →</a>
+          <br /><a href={`${internalHref('field-guide/checks')}#${topic.id}`}>{checkedCount} of {claims.length} statements checked against a page by a second reviewer →</a>
         </p>
       </header>
 

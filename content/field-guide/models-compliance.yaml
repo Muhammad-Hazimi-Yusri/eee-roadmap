@@ -50,9 +50,10 @@ keyIdeas:
     body: >-
       GB: owners of converter-connected plant that is directly connected, or
       embedded as a Large Power Station; synchronous plant may be asked. NI:
-      every User in PC.D2.1, alongside RMS. Ireland: PC.A8.3 asks for both, but
-      PC.A8.2 says EMT "where specified", so confirm the scope. EirGrid has a
-      separate EMT specification for synchronous condensers.
+      every User in PC.D2.1, alongside RMS. Ireland: plan on one. PC.A8.3 asks
+      for both. PC.A8.2 says "where specified", but EirGrid's July 2025
+      condenser specification says all Users connected or applying must supply
+      one.
     refs:
       - { clause: "grid-code/PC.A.9.2", pin: "PC.A.9.2.2" }
       - { clause: "gn-modelling/3", pin: "Table 1, note 1" }
@@ -125,12 +126,12 @@ matrix:
         GB:  { text: "All Users; NESO does not routinely ask small embedded plant with a BEGA", refs: [{ clause: "grid-code/PC.A.9.2", pin: "PC.A.9.2.1" }, "gn-modelling/3"] }
         G99: { text: "Type C and D: simulation models · Type B: modelling information", ref: { clause: "erec-g99/6.3.8", pin: "6.3.8.3-.4" } }
         IE:  { text: "All Users connected or applying to connect to transmission", ref: { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.1-.2" } }
-        NI:  { text: "Transmission-connected generators and condensers; CDGUs and Controllable PPMs on distribution too", ref: { clause: "soni-grid-code/PC.D2", pin: "PC.D2.1" } }
+        NI:  { text: "Transmission: generators, condensers, HVDC, interconnectors, large demand. Distribution: CDGUs and Controllable PPMs", ref: { clause: "soni-grid-code/PC.D2", pin: "PC.D2.1" } }
         RfG: { text: "Type C and D, when the system operator or TSO asks", ref: { clause: "nc-rfg/Art.15", pin: "15(6)(c)" } }
     - param: "EMT model"
       cells:
         GB:  { text: "Converter-connected plant, directly connected or Large embedded. Synchronous: within 6 months of a request, unless the agreement needs it for ION (guidance)", refs: [{ clause: "grid-code/PC.A.9.2", pin: "PC.A.9.2.2" }, { clause: "gn-modelling/3", pin: "note 1" }] }
-        IE:  { text: "Obliged in PC.A8.3, \"where specified\" in PC.A8.2: confirm with EirGrid", ref: { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.2-.3" } }
+        IE:  { text: "All Users connected or applying, as EirGrid reads PC.A8 (July 2025); PC.A8.2 itself says \"where specified\"", refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.2-.3" }, "eirgrid-scu-emt-spec/1.1"] }
         NI:  { text: "All Users in PC.D2.1", ref: "soni-grid-code/PC.D3" }
         RfG: { text: "The request can be for steady-state and 50 Hz dynamic, or EMT", ref: { clause: "nc-rfg/Art.15", pin: "15(6)(c)(i)" } }
     - param: "Software"
@@ -162,11 +163,11 @@ matrix:
       cells:
         GB:  { text: "ECP.A.5 synchronous, ECP.A.6 PPM; FRT tests for PPM stations of 100 MW or more unless accepted maker's results exist", refs: ["grid-code/ECP.A.5", "grid-code/ECP.A.6", { clause: "grid-code/ECP.7", pin: "ECP.7.2.2(d)" }] }
         IE:  { text: "Grid Code Tests before the Operational Date; 15 Business Days' notice of commissioning tests", refs: [{ clause: "eirgrid-grid-code/CC.15.2", pin: "CC.15.2, CC.15.3" }] }
-        NI:  { text: "Transmission: commissioning programme 6 weeks ahead, test schedule approved by SONI", ref: { clause: "soni-grid-code/CC10.1", pin: "CC10.1.4, CC10.1.8" } }
+        NI:  { text: "Transmission: commissioning programme 6 weeks ahead; for RfG units SONI also approves the test schedule", ref: { clause: "soni-grid-code/CC10.1", pin: "CC10.1.4, CC10.1.8" } }
     - param: "ION limits"
       cells:
-        GB:  { text: "Type D and HVDC: renewable to 24 months. A Type D PPM stays within both 50 MW and 20% of capacity (or one unit, if larger) until its voltage control tests pass", ref: { clause: "grid-code/ECP.6.3", pin: "ECP.6.3.6.1, ECP.6.3.6.3(b)" } }
-        G99: { text: "Type D: renewable to 24 months", ref: { clause: "erec-g99/19.3", pin: "19.3.8.1" } }
+        GB:  { text: "Type D and HVDC: renewable to 24 months. A Type D PPM stays within both 50 MW and 20% of capacity (or one unit, if larger) until its voltage control tests pass. From 100 MW, it is then held to 70% until its LFSM-O tests pass", ref: { clause: "grid-code/ECP.6.3", pin: "ECP.6.3.6.1, ECP.6.3.6.3(b)-(c)" } }
+        G99: { text: "Type D: renewable to 24 months, with the same 50 MW and 20% cap on a PPM as GB", ref: { clause: "erec-g99/19.3", pin: "19.3.8.1, 19.3.10(a)" } }
         IE:  { text: "RfG units and condensers: up to 24 months unless derogated", refs: [{ clause: "eirgrid-grid-code/CC.15.10", pin: "CC.15.10.2" }, { clause: "eirgrid-grid-code/CC.15.25", pin: "CC.15.28" }] }
         NI:  { text: "Generators and condensers: up to 24 months", refs: [{ clause: "soni-grid-code/CC16.2", pin: "CC16.2.2" }, "soni-grid-code/CC19"] }
     - param: "Fixing a model that is wrong"
@@ -284,10 +285,11 @@ pitfalls:
       - { clause: "gn-modelling/4", pin: "section 5" }
   - title: "Studying a stiff network"
     body: >-
-      GB voltage control and FRT studies use the minimum fault level, and the
-      balanced and unbalanced 140 ms faults are run at full active power and maximum
-      leading reactive power. Under G99, Type C and D use the minimum the DNO gives;
-      50 MVA is the generic figure.
+      GB voltage control and 140 ms fault studies use the minimum fault level,
+      the faults at full active power and maximum leading reactive power. For
+      embedded plant, the longer dips use the minimum Supergrid level but the
+      lowest DNO impedance. Under G99, Type C and D use the minimum the DNO
+      gives; 50 MVA is the generic figure.
     refs:
       - { clause: "grid-code/ECP.A.3.4", pin: "ECP.A.3.4.2" }
       - { clause: "grid-code/ECP.A.3.5", pin: "ECP.A.3.5.1(ii)" }
