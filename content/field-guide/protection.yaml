@@ -147,17 +147,17 @@ matrix:
         NI:  { text: "Users other than the DNO normally provide back-up; SONI says if not", ref: { clause: "soni-grid-code/CC6.4", pin: "CC6.4.3(b), PDF page 132" } }
     - param: "Voltage trip settings"
       cells:
-        GB:  { text: "Types B to D: undervoltage set as wide as possible unless narrower is agreed", ref: { clause: "grid-code/ECC.6.3.15.8", pin: "item (vi), PDF page 410" } }
+        GB:  { text: "Types B to D: undervoltage set as wide as possible unless narrower is agreed. In Scotland, PPMs must trip: below 80% for more than 2.5 s, above 120% (115% at 275 kV) for more than 1 s", refs: [ { clause: "grid-code/ECC.6.3.15.8", pin: "item (vi), PDF page 410" }, { clause: "grid-code/ECC.6.3.15.10", pin: "item (vi), PDF page 414" } ] }
         G99: { text: "Long-term parallel running. Under: 20% low for 2.5 s, all Types. Over, HV: 10% high for 1.0 s and, Types A to C at sites up to 50 MW, 13% high for 0.5 s. Over, LV: 14% for 1.0 s, 19% for 0.5 s", ref: { clause: "erec-g99/10.6.7", pin: "Table 10.1" } }
-        IE:  { text: "No setting given. Interconnectors must have over and undervoltage protection; other plant, if EirGrid asks", refs: [ "eirgrid-grid-code/CC.10.12", { clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.2(a)" } ] }
-        NI:  { text: "RfG units, transmission and distribution: undervoltage as wide as the plant can stand, unless SONI wants narrower", refs: [ "soni-grid-code/CC.S2.1.4.2", "soni-grid-code/CC.S2.2.3.6", "soni-grid-code/CC.S1.1.9.3" ] }
+        IE:  { text: "No figures given. Interconnectors must have over and undervoltage protection, new ones with undervoltage as wide as the station can stand; other plant, if EirGrid asks", refs: [ "eirgrid-grid-code/CC.10.12", { clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.2(a)" } ] }
+        NI:  { text: "RfG units on transmission, and on distribution if dispatched or a PPM of 5 MW or more: undervoltage as wide as the plant can stand, unless SONI wants narrower", refs: [ "soni-grid-code/CC.S2.1.4.2", "soni-grid-code/CC.S2.2.3.6", "soni-grid-code/CC.S1.1.9.3" ] }
         RfG: { text: "Type B up: undervoltage as wide as the plant can stand, unless the operator requires narrower", ref: { clause: "nc-rfg/Art.14", pin: "14(3)(a)(vii)" } }
     - param: "Frequency trip settings"
       cells:
-        GB:  { text: "Outside 47 to 52 Hz the owner decides whether to disconnect", ref: { clause: "grid-code/ECC.6.3.13", pin: "ECC.6.3.13.1" } }
+        GB:  { text: "Outside 47 to 52 Hz the owner decides whether to disconnect. In Scotland, PPMs must trip once above 52 Hz or below 47 Hz for more than 2 s", refs: [ { clause: "grid-code/ECC.6.3.13", pin: "ECC.6.3.13.1" }, { clause: "grid-code/ECC.6.3.15.10", pin: "item (vi), PDF page 414" } ] }
         G99: { text: "Long-term parallel running, all Types: 47.5 Hz for 20 s, 47.0 Hz for 0.5 s, 52.0 Hz for 0.5 s", ref: { clause: "erec-g99/10.6.7", pin: "Table 10.1" } }
-        IE:  { text: "Underfrequency protection is mandatory for generators; EirGrid may require overfrequency too. No setting given", ref: { clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.1(c), CC.10.9.2(b)" } }
-        NI:  { text: "Non-RfG PPMs, batteries included: a high-frequency trip settable from 51 to 52 Hz", ref: { clause: "soni-grid-code/CC.S2.1.7.2", pin: "item (a)" } }
+        IE:  { text: "Generators: underfrequency protection is mandatory, and EirGrid may require overfrequency too. No setting given", ref: { clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.1(c), CC.10.9.2(b)" } }
+        NI:  { text: "Non-RfG PPMs of 5 MW or more, batteries included: a high-frequency trip settable from 51 to 52 Hz", ref: { clause: "soni-grid-code/CC.S2.1.7.2", pin: "item (a)" } }
     - param: "Loss of mains"
       cells:
         GB:  { text: "No setting in the ECC. A RoCoF relay that trips between 47 and 52 Hz needs NESO's agreement", ref: "grid-code/ECC.6.3.12" }
@@ -189,7 +189,7 @@ matrix:
       cells:
         GB:  { text: "Agreed with NESO, written in the Bilateral Agreement, and final before anything is energised", ref: { clause: "grid-code/ECC.6.2.2.3", pin: "and ECC.6.2.2.3.6, PDF pages 369 and 370" } }
         G99: { text: "Table 10.1 unless the DNO agrees otherwise. Later changes need written agreement", refs: [ { clause: "erec-g99/10.6.7", pin: "10.6.9, 10.6.10, PDF page 126" }, { clause: "erec-g99/10.1", pin: "10.1.5" } ] }
-        IE:  { text: "RfG generators, condensers and interconnectors: agreed with EirGrid. Everyone: settings with an operational effect are notified, and EirGrid may prohibit some", refs: [ "eirgrid-grid-code/CC.10.12", { clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.5, PDF page 149" }, { clause: "eirgrid-grid-code/SCU1.6.8", pin: "SCU1.6.13, PDF page 444" }, "eirgrid-grid-code/CC.10.6" ] }
+        IE:  { text: "New generators (RfG), demand (DCC) and interconnectors (HVDC), and all condensers: agreed with EirGrid. Everyone: settings with an operational effect are notified, and EirGrid may prohibit some", refs: [ { clause: "eirgrid-grid-code/CC.10.12", pin: "CC.10.12.4, PDF page 155" }, { clause: "eirgrid-grid-code/CC.10.11", pin: "CC.10.11.4, PDF page 152" }, { clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.5, PDF page 149" }, { clause: "eirgrid-grid-code/SCU1.6.8", pin: "SCU1.6.13, PDF page 444" }, "eirgrid-grid-code/CC.10.6" ] }
         NI:  { text: "Transmission generators and PPMs: agreed with SONI during the application; both must agree changes", refs: [ { clause: "soni-grid-code/CC.S1.1.6", pin: "CC.S1.1.6.5" }, { clause: "soni-grid-code/CC.S2.1.8", pin: "CC.S2.1.8.5" } ] }
 
 examples:

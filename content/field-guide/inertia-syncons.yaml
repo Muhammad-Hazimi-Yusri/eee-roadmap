@@ -201,7 +201,7 @@ pitfalls:
       are the longest your own protection may take for faults on your own
       plant. Ride through is a separate duty: 0 pu for 150 ms at the
       connection point.
-    refs: ["eirgrid-grid-code/SCU1.6.1", "soni-grid-code/CC.S4.1.5.2", "eirgrid-grid-code/SCU1.4.1"]
+    refs: ["eirgrid-grid-code/SCU1.6.1", "soni-grid-code/CC.S4.1.5.2", "eirgrid-grid-code/SCU1.4.1", "soni-grid-code/CC.S4.1.8.1"]
 
 inStudies:
   - title: "The RMS model EirGrid expects"

@@ -60,11 +60,11 @@ keyIdeas:
   - title: "RfG's 0.66 is ±0.33 is 0.95 pf"
     body: >-
       For GB and for Ireland and NI, RfG caps the PPM envelope at a Q/Pmax
-      range of 0.66. The Irish and NI codes split it evenly: ±0.33, or 0.95 pf
-      at full output. GB does the same for Type C and D PPMs. Type C and D
-      synchronous plant may be asked for more, up to 0.95 in GB and 1.08 in
-      Ireland and NI. GB asks it for 0.92 pf lag to lead, a range of about
-      0.85; Type B synchronous, 0.95 pf.
+      range of 0.66. The Irish and NI codes split it evenly for onshore plant:
+      ±0.33, or 0.95 pf at full output. GB does the same for onshore Type C
+      and D PPMs. Type C and D synchronous plant may be asked for more, up to
+      0.95 in GB and 1.08 in Ireland and NI. GB asks it for 0.92 pf lag to
+      lead, a range of about 0.85; Type B synchronous, 0.95 pf.
     refs:
       - { clause: "nc-rfg/Art.21", pin: "21(3)(b), Table 9" }
       - { clause: "nc-rfg/Art.18", pin: "18(2)(b), Table 8" }

@@ -66,7 +66,7 @@ function PqChart({ rule }: { rule: 'GB' | 'IE' }) {
     ? `${size} MW plant at ${(p * size).toFixed(1)} MW: ${mvar(r.lead)} MVAr absorbing to ${mvar(r.lag)} MVAr producing.`
     : gb
       ? `Below 20% output no range is required: stay inside ±${mvar(0.05)} MVAr, or keep controlling voltage with what is available.`
-      : `Below 12% output, wind and solar: a narrower range with no printed value, so agree it. Batteries keep ±${mvar(0.33)} MVAr.`;
+      : `Below 12% output, down to the start of export, wind and solar: a narrower range with no printed value, so agree it. Batteries keep ±${mvar(0.33)} MVAr.`;
 
   return (
     <>
@@ -118,7 +118,7 @@ function PqChart({ rule }: { rule: 'GB' | 'IE' }) {
       <p style={note}>
         {gb
           ? 'Onshore plant. Grid Code Figure ECC.6.3.2.4(c); G99 Figure 13.15 has the same shape. For voltage near nominal, measured at the entry or connection point. NESO or the DNO may ask for the dark corner. The figures stop at zero output, so for a battery that is importing, ask. Type B: 0.95 power factor each way at full output only.'
-          : 'EirGrid PPM1.6.3 and SONI CC.S2.1.3.2, for onshore plant connected to transmission, measured at the connection point. Batteries hold the same MVAr from full export to full import. Below 12% the codes draw a narrower box without a value; in NI the generator proposes it. In NI the full box is for voltage control and reactive dispatch; in power factor mode only the triangle from full output to zero applies.'}
+          : 'EirGrid PPM1.6.3 and SONI CC.S2.1.3.2, for onshore plant connected to transmission, measured at the connection point. Batteries hold the same MVAr from full export to full import. Below 12% the codes draw a narrower box without a value; in NI the generator proposes it. In NI the full box is for voltage control and reactive dispatch; in power factor mode only the triangle from full output to zero applies, and batteries have a second one for import.'}
       </p>
     </>
   );

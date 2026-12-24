@@ -76,9 +76,11 @@ keyIdeas:
     body: >-
       GB and G99: Type B does not need FSM, nor does Type A; it starts at Type
       C (10 MW), or at any size from 110 kV up (Type D). The Irish and NI grid
-      codes do not use RfG's Types. Ireland: every RfG PPM on transmission.
-      NI: every PPM of 5 MW or more, batteries included. Smaller NI plant and
-      Irish distribution plant follow distribution rules we have not read.
+      codes do not use RfG's Types. Ireland, on transmission: every RfG PPM,
+      and Non-RfG wind and solar when in Active Power Control Mode; batteries
+      use EirGrid's Modes 1–5. NI: every PPM of 5 MW or more, batteries
+      included. Smaller NI plant and Irish distribution plant follow
+      distribution rules we have not read.
     refs:
       - { clause: "grid-code/ECC.6.3.7.3", pin: "ECC.6.3.7.3.1" }
       - { clause: "erec-g99/13.2", pin: "13.2.6.1" }
@@ -86,6 +88,7 @@ keyIdeas:
       - "soni-grid-code/SDC3.4.1.1"
       - "soni-grid-code/Glossary.Controllable-PPM"
       - "eirgrid-grid-code/PPM1.5.3.13"
+      - { clause: "eirgrid-grid-code/PPM1.5.3", pin: "PPM1.5.3.2, PDF page 393" }
       - "eirgrid-grid-code/PPM1.3.1"
       - "soni-grid-code/CC8.8.4.2"
   - title: "Ireland: which mode is my plant in?"

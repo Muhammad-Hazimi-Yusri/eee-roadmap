@@ -11,6 +11,13 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.35.3] - 2026-12-24
+
+### Fixed
+
+- GB trip settings now include Scotland, where power park modules must trip outside 47 to 52 Hz and outside 80 to 120% voltage (115% at 275 kV) after the stated times.
+- Nine statements narrowed to the plant their clause covers, among them who agrees protection settings with EirGrid and which NI plant the trip rules reach.
+
 ## [0.35.2] - 2026-12-24
 
 ### Added

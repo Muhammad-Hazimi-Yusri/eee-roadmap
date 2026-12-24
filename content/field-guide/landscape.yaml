@@ -79,12 +79,12 @@ keyIdeas:
     body: >-
       Replacing a failed turbine or inverter does not change the rules for the
       whole plant; a rebuild usually does. The trigger differs. GB
-      transmission looks for a substantial amendment to the Bilateral
-      Agreement. G99 counts: 20% more capacity, a 20% change in MVAr
+      transmission (Type C and D) looks for a substantial amendment to the
+      Bilateral Agreement. G99 counts: 20% more capacity, a 20% change in MVAr
       capability, or 80% replaced. Ireland may apply some or all RfG rules. NI
       treats the unit as new if the agreement changes substantially and the
-      plant was bought after 27 April 2019. Ask the network company before the
-      turbines are ordered.
+      plant was bought after 27 April 2019. Neither island rule reaches
+      batteries. Ask the network company before the turbines are ordered.
     refs:
       - { clause: "grid-code/GD.EU-Code-User", pin: "item (b); Substantial Modification on PDF page 88" }
       - { clause: "erec-g99/20.3", pin: "20.3.6, PDF page 226" }
