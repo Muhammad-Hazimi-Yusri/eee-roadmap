@@ -21,7 +21,7 @@ const refs = (...ids: string[]): ClauseRef[] => ids.map(id => {
 });
 
 const contrasts = [
-  { what: 'What a new battery counts as', detail: 'Ireland and NI: a Non-RfG unit by definition, so the 0.15 pu, 625 ms ride-through curve (in NI, confirm with SONI). GB: sorted by Type like any other plant.',
+  { what: 'What a new battery counts as', detail: 'Ireland and NI: a Non-RfG unit by definition, so the 0.15 pu, 625 ms ride-through curve. In NI one clause points the other way: ask SONI in writing before you study it. GB: sorted by Type like any other plant.',
     refs: refs('eirgrid-grid-code/Glossary.RfG', 'soni-grid-code/Glossary.RfG', 'grid-code/GD.PGM-Types'), topic: 'landscape' },
   { what: 'Fast fault current priority', detail: 'GB PPMs and NI RfG PPMs put reactive current first. Irish PPMs put active power first.',
     refs: refs('grid-code/ECC.6.3.16', 'soni-grid-code/CC.S2.1.4.5', 'eirgrid-grid-code/PPM1.4.2'), topic: 'fault-ride-through' },
@@ -197,7 +197,7 @@ const STATUS_MARK = { checked: '✓', inferred: '~', memory: '?' } as const;
 </Layout>
 
 <script>
-  import { search, type SearchDoc } from '../../lib/field-guide/search';
+  import { search, unknownWords, type SearchDoc } from '../../lib/field-guide/search';
 
   const input = document.querySelector<HTMLInputElement>('#fg-search');
   const list = document.getElementById('fg-hits');
@@ -245,13 +245,15 @@ const STATUS_MARK = { checked: '✓', inferred: '~', memory: '?' } as const;
       a.append(
         el('span', 'fg-hits__meta', `${doc.topicTitle} · ${KIND[doc.kind] ?? doc.kind}${doc.checked ? ' · checked ✓' : ''}`),
         el('strong', '', doc.column ? `${doc.title}, ${doc.column}` : doc.title),
-        el('span', 'fg-hits__text', doc.text.length > 330 ? `${doc.text.slice(0, 320).replace(/\s\S*$/, '')}…` : doc.text),
+        el('span', 'fg-hits__text', doc.text.length > 720 ? `${doc.text.slice(0, 700).replace(/\s\S*$/, '')}…` : doc.text),
         el('span', 'fg-hits__cites', doc.cites.slice(0, 4).join(' · ')),
       );
       li.append(a);
       return li;
     }));
-    status.textContent = hits.length === 0 ? 'Nothing matches. Try fewer words, or the topics below.'
+    const unknown = unknownWords(data, q).map(w => `“${w}”`).join(', ');
+    status.textContent = hits.length === 0 ? 'Nothing matches: this guide may not cover it. Try fewer words, or the topics below.'
+      : unknown ? `Nothing in this guide mentions ${unknown}. Closest:`
       : hits[0].missing > 0 ? 'No statement matches every word. Closest:' : `${hits.length} best match${hits.length === 1 ? '' : 'es'}`;
   };
   input?.addEventListener('focus', () => { load().catch(() => undefined); }, { once: true });

@@ -50,10 +50,11 @@ keyIdeas:
   - title: "GB: the code limits what the agreement may ask"
     body: >-
       For transmission connections the Bilateral Agreement sets the clearance
-      time. It may not ask for less than 80 ms above 300 kV, 100 ms above 132 kV
-      up to 300 kV, or 120 ms at 132 kV and below. Longer times can be agreed.
-      The time covers faults on your equipment and on the grid next to it. Read
-      the agreement, not only the code.
+      time. It may not ask for less than 80 ms above 300 kV, 100 ms above 132
+      kV up to 300 kV, or 120 ms at 132 kV and below. Longer times can be
+      agreed. The chance of a fault exceeding the agreed time must be under
+      2%. The time covers faults on your equipment and on the grid next to it.
+      Read the agreement, not only the code.
     refs:
       - { clause: "grid-code/ECC.6.2.2.2.2", pin: "(a)" }
       - { clause: "grid-code/ECC.6.2.3.1.1", pin: "(a), demand and network operators" }
@@ -93,14 +94,17 @@ keyIdeas:
       - { clause: "erec-g99/13.3", pin: "Table 13.5, PDF page 174" }
   - title: "Loss of mains: the balanced island is the danger"
     body: >-
-      An island can run unearthed, outside voltage and frequency limits, and out
-      of step when the grid recloses. Large imbalances show up quickly; a matched
-      one may not. G99 requires loss-of-mains protection for Types A to C: RoCoF
-      above 1 Hz/s for a continuous 0.5 s, or intertripping. For Type D the DNO
-      decides. RoCoF relays are not allowed at stations of 50 MW or more.
+      An island can run unearthed, outside voltage and frequency limits, and
+      out of step when the grid recloses. Large imbalances show up quickly; a
+      matched one may not. For long-term parallel running, G99 requires
+      loss-of-mains protection on Types A to C: RoCoF above 1 Hz/s for a
+      continuous 0.5 s, or intertripping. For Type D the DNO decides. No RoCoF
+      relay is allowed at stations of 50 MW or more, and above 100 MW NESO
+      must sanction any loss-of-mains protection.
     refs:
       - { clause: "erec-g99/10.4", pin: "10.4.1 to 10.4.6" }
       - "erec-g99/10.6.2"
+      - { clause: "erec-g99/10.3", pin: "10.3.1, PDF page 117" }
       - { clause: "erec-g99/10.6.7", pin: "Table 10.1 and note 1, PDF pages 125 and 126" }
   - title: "Converters: little extra current to detect"
     body: >-
@@ -144,19 +148,22 @@ matrix:
     - param: "Voltage trips"
       cells:
         GB:  { text: "Types B to D: undervoltage set as wide as possible unless narrower is agreed", ref: { clause: "grid-code/ECC.6.3.15.8", pin: "item (vi), PDF page 410" } }
-        G99: { text: "Long-term parallel running. Under: 20% low for 2.5 s, all Types. Over, HV: 10% high for 1.0 s and, Types A to C, 13% high for 0.5 s. Over, LV: 14% for 1.0 s, 19% for 0.5 s", ref: { clause: "erec-g99/10.6.7", pin: "Table 10.1" } }
-        NI:  { text: "Distribution-connected RfG PPMs: undervoltage as wide as the plant can stand, unless SONI wants narrower", ref: "soni-grid-code/CC.S2.2.3.6" }
+        G99: { text: "Long-term parallel running. Under: 20% low for 2.5 s, all Types. Over, HV: 10% high for 1.0 s and, Types A to C at sites up to 50 MW, 13% high for 0.5 s. Over, LV: 14% for 1.0 s, 19% for 0.5 s", ref: { clause: "erec-g99/10.6.7", pin: "Table 10.1" } }
+        IE:  { text: "No setting given. EirGrid may require over and undervoltage protection", ref: { clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.2(a)" } }
+        NI:  { text: "RfG units, transmission and distribution: undervoltage as wide as the plant can stand, unless SONI wants narrower", refs: [ "soni-grid-code/CC.S2.1.4.2", "soni-grid-code/CC.S2.2.3.6", "soni-grid-code/CC.S1.1.9.3" ] }
         RfG: { text: "Type B up: undervoltage as wide as the plant can stand, unless the operator requires narrower", ref: { clause: "nc-rfg/Art.14", pin: "14(3)(a)(vii)" } }
     - param: "Frequency trips"
       cells:
         GB:  { text: "Outside 47 to 52 Hz the owner decides whether to disconnect", ref: { clause: "grid-code/ECC.6.3.13", pin: "ECC.6.3.13.1" } }
-        G99: { text: "47.5 Hz for 20 s, 47.0 Hz for 0.5 s, 52.0 Hz for 0.5 s, all Types", ref: { clause: "erec-g99/10.6.7", pin: "Table 10.1" } }
+        G99: { text: "Long-term parallel running, all Types: 47.5 Hz for 20 s, 47.0 Hz for 0.5 s, 52.0 Hz for 0.5 s", ref: { clause: "erec-g99/10.6.7", pin: "Table 10.1" } }
+        IE:  { text: "Underfrequency protection is mandatory for generators; EirGrid may require overfrequency too. No setting given", ref: { clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.1(c), CC.10.9.2(b)" } }
+        NI:  { text: "Non-RfG PPMs, batteries included: a high-frequency trip settable from 51 to 52 Hz", ref: { clause: "soni-grid-code/CC.S2.1.7.2", pin: "item (a)" } }
     - param: "Loss of mains"
       cells:
         GB:  { text: "No setting in the ECC. A RoCoF relay that trips between 47 and 52 Hz needs NESO's agreement", ref: "grid-code/ECC.6.3.12" }
-        G99: { text: "Types A to C: RoCoF 1 Hz/s for 0.5 s, or intertripping. Type D: the DNO decides, and intertripping is expected. No RoCoF relay at 50 MW or more. Vector shift not accepted", refs: [ "erec-g99/10.4", "erec-g99/10.6.2", "erec-g99/10.6.7" ] }
+        G99: { text: "Long-term parallel running, Types A to C: RoCoF 1 Hz/s for 0.5 s, or intertripping. Type D: the DNO decides, and intertripping is expected. No RoCoF relay at 50 MW or more; above 100 MW NESO must sanction any. Vector shift not accepted", refs: [ "erec-g99/10.4", "erec-g99/10.6.2", "erec-g99/10.6.7", { clause: "erec-g99/10.3", pin: "10.3.1" } ] }
         IE:  { text: "No setting given. EirGrid may require it, by RoCoF or vector shift, and may prohibit ranges of settings. The same goes for demand sites with generation", refs: [ { clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.2(d)" }, { clause: "eirgrid-grid-code/CC.10.11", pin: "CC.10.11.2(c)" }, "eirgrid-grid-code/CC.10.6", { clause: "eirgrid-grid-code/SCU1.6.8", pin: "SCU1.6.10(d)" } ] }
-        NI:  { text: "No setting given. Transmission PPMs: RoCoF relay settings are agreed with SONI. Distribution, RfG units: G99/NI, which we have not read", refs: [ "soni-grid-code/CC.S2.1.11.2-b", "soni-grid-code/CC8.8.4.2", "soni-grid-code/CC5.3.3" ] }
+        NI:  { text: "No setting given. Non-RfG PPMs, batteries included, must detect isolation at once and shut down. Transmission PPMs: RoCoF relay settings are agreed with SONI. Distribution, RfG units: G99/NI, which we have not read", refs: [ { clause: "soni-grid-code/CC.S2.1.7.2", pin: "item (a), PDF page 211" }, { clause: "soni-grid-code/CC.S2.2.5.2", pin: "item (a), PDF page 225" }, "soni-grid-code/CC.S2.1.11.2-b", "soni-grid-code/CC8.8.4.2", "soni-grid-code/CC5.3.3" ] }
         RfG: { text: "The system operator, with the TSO, specifies RoCoF-type protection", ref: { clause: "nc-rfg/Art.13", pin: "13(1)(b)" } }
     - param: "Fault current asked of converters"
       cells:
@@ -182,7 +189,7 @@ matrix:
       cells:
         GB:  { text: "Agreed with NESO, written in the Bilateral Agreement, and final before anything is energised", ref: { clause: "grid-code/ECC.6.2.2.3", pin: "and ECC.6.2.2.3.6, PDF pages 369 and 370" } }
         G99: { text: "Table 10.1 unless the DNO agrees otherwise. Later changes need written agreement", refs: [ { clause: "erec-g99/10.6.7", pin: "10.6.9, 10.6.10, PDF page 126" }, { clause: "erec-g99/10.1", pin: "10.1.5" } ] }
-        IE:  { text: "Settings with an operational effect are notified to EirGrid. The Connection Agreement says how", ref: "eirgrid-grid-code/CC.10.6" }
+        IE:  { text: "RfG generators and condensers: agreed with EirGrid. Everyone: settings with an operational effect are notified, as the Connection Agreement says", refs: [ { clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.5, PDF page 149" }, { clause: "eirgrid-grid-code/SCU1.6.8", pin: "SCU1.6.13, PDF page 444" }, "eirgrid-grid-code/CC.10.6" ] }
         NI:  { text: "Transmission generators and PPMs: agreed with SONI during the application; both must agree changes", refs: [ { clause: "soni-grid-code/CC.S1.1.6", pin: "CC.S1.1.6.5" }, { clause: "soni-grid-code/CC.S2.1.8", pin: "CC.S2.1.8.5" } ] }
 
 examples:
@@ -281,11 +288,12 @@ examples:
       - { name: Mg, tex: 'M_g', expr: "Ig / Is", digits: 1, say: "Machine: multiple of the setting", expect: 2.778 }
     answer: "No. The battery's {Ic} A is {Mc} times the {Is} A setting, so the relay never starts. The machine gives about {Ig} A at first, {Mg} times the setting."
     takeaway: >-
-      Current alone cannot separate this plant's fault infeed from full export.
-      Engineers turn to differential, directional or voltage-based protection, or
-      to intertripping. EirGrid's list of back-up options includes
-      voltage-controlled overcurrent, and G99 suggests directional or
-      voltage-based protection where more sensitivity is needed.
+      Current alone cannot separate this plant's fault infeed from full
+      export, and both flow the same way, so direction alone does not help
+      either. Engineers turn to differential or voltage-based protection, or
+      to intertripping. A machine's current also decays within a second or so,
+      and a delayed relay may reset. That is why EirGrid's back-up list
+      includes voltage-controlled overcurrent.
     refs:
       - { source: "cigre-gb16" }
       - { clause: "erec-g99/10.7", pin: "note c" }
@@ -311,7 +319,10 @@ pitfalls:
       The Irish and NI codes ask plant to stay on up to 1 Hz/s over a rolling
       500 ms. They add that this neither calls for a RoCoF relay nor sets one.
       G99 has the same withstand, and its 1 Hz/s relay setting is a separate
-      rule. EirGrid still names vector shift as an option; a July 2018 amendment
+      rule. A relay set lower, such as 0.5 Hz/s, would trip new plant inside
+      its own withstand. Older plant follows EREC G59, whose settings we have
+      not read: ask the DNO, which can act on settings that harm the system.
+      EirGrid still names vector shift as an option; a July 2018 amendment
       took it out of G99. Do not carry settings across.
     refs:
       - { clause: "eirgrid-grid-code/PPM1.5", pin: "PPM1.5.1(d)" }
@@ -319,6 +330,7 @@ pitfalls:
       - "soni-grid-code/CC5.3.3"
       - { clause: "erec-g99/12.2", pin: "12.2.2" }
       - { clause: "erec-g99/10.4", pin: "10.4.11, PDF page 120" }
+      - { clause: "dcode/DGC12.3", pin: "item (iii)" }
       - "erec-g99/amendments"
   - title: "Using the wrong voltage reference"
     body: >-
@@ -353,15 +365,26 @@ pitfalls:
       - { clause: "erec-g99/8.2", pin: "8.2.3, PDF page 82" }
       - { clause: "erec-g99/10.5.2", pin: "10.5.2.3 to 10.5.2.6, PDF pages 121 and 122" }
 
+  - title: "Long-term settings on standby plant"
+    body: >-
+      Table 10.1 is for plant that runs in parallel long term. Plant that does so
+      only briefly and rarely, such as a standby set on test, uses the tighter
+      Table 10.2: for example 49.5 and 50.5 Hz at 0.5 s. It needs no
+      loss-of-mains relay.
+    refs:
+      - { clause: "erec-g99/9.6.3.4", pin: "item (a)" }
+      - { clause: "erec-g99/10.6.7", pin: "Table 10.2, PDF page 126" }
+
 inStudies:
   - title: "Grade against the network owner"
     body: >-
       Ask for the upstream relay's type, curve, settings, breaker time and
       required margin, and for the auto-reclose dead time (about 600 ms on the
-      Irish transmission system). Grade at the highest through-fault current, then
-      check speed at the lowest. On GB distribution
-      the DNO agrees operating times and discrimination with you during the
-      application. SONI and NESO agree theirs too.
+      Irish transmission system). Grade at the highest through-fault current,
+      then check margin and speed down to the lowest: curves of different
+      shapes can cross. On GB distribution the DNO agrees operating times and
+      discrimination with you during the application. SONI and NESO agree
+      theirs too.
     refs:
       - { clause: "dcode/DPC4.4.4", pin: "(b)" }
       - "dcode/DPC6.3"
@@ -388,16 +411,16 @@ inStudies:
       50 degree vector shift.
     refs:
       - { clause: "grid-code/ECC.6.3.15.8", pin: "item (vi), PDF page 410" }
-      - { clause: "grid-code/PC.A.9", pin: "PC.A.9.2, PDF page 191" }
+      - { clause: "grid-code/PC.A.9", pin: "PC.A.9.1.3, PDF page 191" }
       - { clause: "erec-g99/LoM-test-form", pin: "PDF page 407" }
   - title: "Protection evidence before energising and synchronising"
     body: >-
       GB transmission: relay data goes in with the Planning Code data, and the
       arrangements and settings go in before energisation, when they must be
-      final. Any islanding or pole-slip
-      scheme goes in before the ION. G99: type-test evidence, manufacturer's
-      information, or site tests on Form A2-4, B2-2 or C2-2. In Ireland, notify
-      EirGrid of settings that can affect operation.
+      final. Any islanding or pole-slip scheme goes in before the ION. G99:
+      type-test evidence, manufacturer's information, or site tests on Form
+      A2-4, B2-2 or C2-2. In Ireland, agree settings with EirGrid (RfG units,
+      condensers) and notify any that can affect operation.
     refs:
       - "grid-code/PC.A.6.3"
       - { clause: "grid-code/ECC.5.2.1", pin: "item (b)" }
@@ -405,6 +428,7 @@ inStudies:
       - { clause: "grid-code/ECP.6.2", pin: "ECP.6.2.3.1(iii), Types B and C" }
       - { clause: "grid-code/ECP.6.3", pin: "ECP.6.3.3.1(b), Type D and HVDC" }
       - { clause: "erec-g99/15.4", pin: "15.4.1" }
+      - { clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.5, PDF page 149" }
       - "eirgrid-grid-code/CC.10.6"
 
 reading:

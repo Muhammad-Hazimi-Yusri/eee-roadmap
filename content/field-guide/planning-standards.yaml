@@ -163,12 +163,12 @@ matrix:
         GB:  { text: "The equipment's time-related rating, for the season and pre-fault load. No percentage given", ref: "sqss/time-related-rating" }
         IE:  { text: "Overhead line: 110% of normal rating for 30 min. Cable, transformer: within half-hour and two-hour limits", ref: "eirgrid-tssps/2.3.5" }
         NI:  { text: "2015 edition: as GB, no percentage given", ref: { clause: "soni-tssps/transient-time-phase", pin: "Unacceptable Overloading; confirm with SONI" } }
-    - param: "Voltage before the trip"
+    - param: "Network voltage before the trip"
       cells:
         GB:  { text: "Above 300 kV: 0.975–1.025 pu. 132 to 300 kV: 0.95–1.05 pu", ref: "sqss/Table-6.1" }
         IE:  { text: "400 kV: 370–410 kV. 220 kV: 210–240 kV. 110 kV: 105–120 kV. Meshed network", ref: "eirgrid-tssps/2.3.6" }
         NI:  { text: "2015 edition: 275 kV: 261–289 kV. 110 kV: 105–120 kV", ref: { clause: "soni-tssps/Table-6.1", pin: "confirm with SONI" } }
-    - param: "Settled voltage after the trip"
+    - param: "Network voltage after the trip, planning limit"
       cells:
         GB:  { text: "Above 300 kV: 0.95–1.025 pu. 132 to 300 kV: 0.90–1.05 pu", ref: { clause: "sqss/Table-6.2", pin: "relaxations in notes 3 and 4" } }
         IE:  { text: "400 kV: 360–410 kV. 220 kV: 200–240 kV. 110 kV: 99–120 kV. Must be met before tap changers act", refs: ["eirgrid-tssps/2.3.6", { clause: "eirgrid-tssps/2.2", pin: "Table 1, PDF page 7" }] }
@@ -184,7 +184,7 @@ matrix:
         GB:  { text: "All single trips. Tower line: no instability and limited loss of supply everywhere; also no unacceptable overload or voltage in NGET's system, and elsewhere in adverse conditions or where it costs little", ref: { clause: "sqss/5.1", pin: "5.1, 5.3 to 5.5" } }
         IE:  { text: "All single trips. Tower line: only when extra risk applies, such as location or weather", ref: { clause: "eirgrid-oss/4", pin: "4.2, Table 1" } }
         NI:  { text: "All single trips. SONI's list may also include tower lines; two unrelated trips are not covered", ref: { clause: "soni-oss/2", pin: "2.2 to 2.5, Table 2.1" } }
-    - param: "Settled voltage after a trip, in operation"
+    - param: "Network voltage after a trip, in operation"
       cells:
         GB:  { text: "Above 300 kV: 0.90–1.05 pu. 132 to 300 kV: 0.90–1.10 pu", ref: "sqss/Table-6.4" }
         IE:  { text: "400 kV: 360–420 kV. 220 kV: 200–245 kV. 110 kV: 99–123 kV", ref: "eirgrid-oss/7" }
@@ -201,7 +201,7 @@ examples:
     question: >-
       A {P} MW plant connects to a GB distribution network through two
       identical {U} kV overhead circuits, each rated {Rs} MVA in summer and
-      {Rw} MVA in winter. It must hold {pf} power factor at every output. What
+      {Rw} MVA in winter. It must hold {pf} power factor at full output. What
       can it export with one circuit out? Losses are ignored and the lines are
       the only limit.
     given:
@@ -215,18 +215,18 @@ examples:
       - { name: L0, tex: 'L_{N}', expr: "100 * S / (2 * Rs)", unit: "%", digits: 0, say: "Intact, summer: the circuits share equally", expect: 77.97 }
       - { name: L1, tex: 'L_{N-1}', expr: "100 * S / Rs", unit: "%", digits: 0, say: "One circuit out, summer: the other takes it all", expect: 155.95 }
       - { name: Fs, tex: 'P_{firm,sum}', expr: "Rs * pf", unit: "MW", digits: 0, say: "Export one circuit can carry in summer", expect: 128.25 }
-      - { name: Fw, tex: 'P_{firm,win}', expr: "Rw * pf", unit: "MW", digits: 0, say: "Export one circuit can carry in winter", expect: 156.75 }
+      - { name: Fw, tex: 'P_{firm,win}', expr: "Rw * pf", unit: "MW", digits: 1, say: "Export one circuit can carry in winter", expect: 156.75 }
       - { name: Ns, tex: '\Delta P_{sum}', expr: "P - Fs", unit: "MW", digits: 0, say: "To cut back in summer when a circuit trips", expect: 71.75 }
       - { name: Nw, tex: '\Delta P_{win}', expr: "P - Fw", unit: "MW", digits: 0, say: "To cut back in winter", expect: 43.25 }
       - { name: Es, tex: 'P_{110}', expr: "1.1 * Rs * pf", unit: "MW", digits: 0, say: "For comparison: the same line at 110% of its summer rating, which Irish planning allows for 30 minutes", expect: 141.08 }
       - { name: Qf, tex: 'Q_{full}', expr: "sqrt(S^2 - P^2)", unit: "MVAr", digits: 1, say: "Reactive power at full output", expect: 65.74 }
       - { name: Fq, tex: 'P_{sum,Q}', expr: "sqrt(Rs^2 - Qf^2)", unit: "MW", digits: 0, say: "What fits in summer if the plant keeps giving that MVAr as MW falls", expect: 117.9 }
-    answer: "In summer {Fs} MW is firm; in winter {Fw} MW. The full {P} MW is not a firm connection: a trip in summer would load the other circuit to {L1}%."
+    answer: "In summer {Fs} MW if MVAr falls with MW, but only {Fq} MW if the plant must keep its full-output MVAr. In winter {Fw} MW if MVAr falls with MW. The full {P} MW is not firm: a trip in summer would load the other circuit to {L1}%."
     takeaway: >-
-      G99's firm test is all year round, so the summer rating decides: {Fs}
-      MW. The last {Ns} MW needs a fast cut-back or trip scheme, or a bigger
-      line. A Type C or D PPM must be able to keep its full MVAr range as MW
-      falls: if the DNO uses that, only {Fq} MW fits. Even at Ireland's 110%
+      G99's firm test is all year round, so the summer rating decides. Quote
+      {Fq} MW for a Type C or D PPM, which must be able to keep its full MVAr
+      range as MW falls, unless the DNO agrees otherwise. The rest needs a
+      fast cut-back or trip scheme, or a bigger line. Even at Ireland's 110%
       the line carries only {Es} MW, so re-dispatch within 30 minutes would
       not save the full output. With both circuits out, export is zero.
     refs:
@@ -287,7 +287,7 @@ examples:
       - { name: v0, tex: 's_N', expr: "100 * dQ / S0", unit: "%", digits: 1, say: "Step, all lines in service", expect: 2.0 }
       - { name: v1, tex: 's_{min}', expr: "100 * dQ / S1", unit: "%", digits: 1, say: "Step at the minimum fault level: this one is tested", expect: 3.333 }
       - { name: q1, tex: 'Q_{max}', expr: "lim / (100 + lim) * S1", unit: "MVAr", digits: 0, say: "Largest single step that passes (the bank gives more MVAr as the voltage rises)", expect: 26.21 }
-      - { name: q0, tex: 'Q_{N}', expr: "lim / (100 + lim) * S0", unit: "MVAr", digits: 0, say: "For comparison: the same limit with all lines in service", expect: 43.69 }
+      - { name: q0, tex: 'Q_{N}', expr: "lim / (100 + lim) * S0", unit: "MVAr", digits: 1, say: "For comparison: the same limit with all lines in service", expect: 43.69 }
     answer: "No. At the minimum fault level the step is about {v1}%, over the {lim}% limit. The most you can switch at once is about {q1} MVAr, so split the bank."
     takeaway: >-
       A user's limit applies at the minimum fault level EirGrid states. EirGrid's own
@@ -301,6 +301,16 @@ examples:
       - { clause: "erec-p28/6.3.5", pin: "Equation 4, PDF page 51" }
 
 pitfalls:
+  - title: "Reading a network limit as your plant's duty"
+    body: >-
+      The voltages on this page are what the network company plans and operates
+      to. They are not the range your plant must stay connected for. That range is
+      wider and sits in the grid codes: see the reactive power and voltage control
+      topic.
+    refs:
+      - "grid-code/ECC.6.1.4.1"
+      - "eirgrid-grid-code/PPM1.6.1"
+      - "soni-grid-code/CC.S2.1.3.5"
   - title: "NI: quoting an old edition"
     body: >-
       The NI TSSPS figures on this page come from the September 2015 edition.
@@ -325,13 +335,14 @@ pitfalls:
     body: >-
       Losing a tower line gives no time to act. A trip during planned work
       does: Irish planning allows re-dispatch between the two. For GB
-      generation connections above 200 kV, losing a tower line is secured in
-      full; Ireland's test table lists no thermal limit for it, yet the 2022
+      generation connections, losing a tower line is secured in full above 200
+      kV, and at any voltage if part of the line is in NGET's or SHET's
+      system. Ireland's test table lists no thermal limit for it, yet the 2022
       all-island generation studies ran such trips and stopped at overloads,
       so study it. In Irish operation it joins the list only when extra risk,
       such as weather, applies.
     refs:
-      - { clause: "sqss/2.10", pin: "2.10.2" }
+      - { clause: "sqss/2.10", pin: "2.10.2, 2.10.3" }
       - "eirgrid-tssps/2.2"
       - "eirgrid-tssps/2.4"
       - "tytfs-2022/6.3"

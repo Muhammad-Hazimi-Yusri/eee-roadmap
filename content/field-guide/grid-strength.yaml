@@ -36,11 +36,12 @@ keyIdeas:
   - title: "Weak means the voltage moves when you do"
     body: >-
       Worst case, the voltage shifts by about the change in MVA divided by the
-      fault level. A grid-following converter tracks that voltage's angle with a
-      phase-locked loop (PLL). At a weak point the PLL and current control can
-      turn oscillatory. A 2021 IEEE paper says this may start somewhere below
-      SCR 1.5 to 2, depending on vendor and network. Treat that as a flag, not a
-      limit.
+      fault level. A grid-following converter tracks that voltage's angle with
+      a phase-locked loop (PLL). At a weak point the PLL and current control
+      can turn oscillatory. A 2021 IEEE paper says this may start somewhere
+      below SCR 1.5 to 2, depending on vendor and network. Treat that as a
+      flag, not a limit: the GB, Irish and NI codes read for this guide set no
+      minimum SCR for a converter plant.
     refs:
       - { clause: "erec-p28/6.3.5", pin: "Equation 4, PDF page 51" }
       - { source: "ieee-stability-2021" }
@@ -228,7 +229,9 @@ examples:
       used the transient reactance because the higher sub-transient infeed
       fades within about a tenth of a second. Adding MVA directly assumes
       similar X/R ratios. Do not use {Sf} MVA for switchgear: in the first
-      instant the condenser adds {Sm} MVA, and make duty sees that.
+      instant the condenser adds {Sm} MVA, and make duty sees that. With the
+      condenser out of service the ratio is back to where it started, so study
+      that case too.
     refs:
       - { source: "ieee-stability-2021" }
       - { source: "cigre-tb885" }

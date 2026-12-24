@@ -220,9 +220,10 @@ pitfalls:
       must run back its import below 49.5 Hz at 0.6–1.2% droop, and trip if it
       is still importing at 48.9 Hz. Ireland gives storage its own mode
       parameters, and NI puts it under the Non-RfG governor clause. In both,
-      storage that cannot switch to generating must disconnect itself if
-      frequency stays below 49.5 Hz for over a minute. Generator settings do
-      not carry over.
+      storage that cannot switch to generating must be able to disconnect
+      automatically while charging, if frequency stays below 49.5 Hz for over
+      a minute. The TSO directs when this applies. Generator settings do not
+      carry over.
     refs:
       - { clause: "grid-code/ECC.6.3.7.2", pin: "ECC.6.3.7.2.3.1" }
       - "erec-g99/2"

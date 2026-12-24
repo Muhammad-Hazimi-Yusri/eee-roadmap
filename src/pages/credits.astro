@@ -9,12 +9,20 @@ import type { Guide } from '../lib/field-guide/types';
 import { internalHref } from '../utils/url';
 
 const guide = guideJson as unknown as Guide;
+/** Catalogue publisher codes, spelled out for a reader. */
+const FULL_NAME: Record<string, string> = {
+  DCode: 'Distribution Code Review Panel (GB)',
+  ENA: 'Energy Networks Association (ENA)',
+  EU: 'European Union',
+  NESO: 'National Energy System Operator (NESO)',
+};
 const publishers = new Map<string, Map<string, string>>();
 for (const c of guide.claims) for (const r of c.refs) {
   if (r.kind === 'source') continue;
-  const docs = publishers.get(r.doc.publisher) ?? new Map<string, string>();
+  const by = FULL_NAME[r.doc.publisher] ?? r.doc.publisher;
+  const docs = publishers.get(by) ?? new Map<string, string>();
   docs.set(r.doc.title, r.doc.landingUrl);
-  publishers.set(r.doc.publisher, docs);
+  publishers.set(by, docs);
 }
 const byPublisher = [...publishers].sort(([a], [b]) => a.localeCompare(b))
   .map(([name, docs]) => ({ name, docs: [...docs].sort(([a], [b]) => a.localeCompare(b)) }));

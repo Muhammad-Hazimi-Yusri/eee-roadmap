@@ -216,9 +216,10 @@ examples:
     answer: "Fault level rises by {dS} MVA to {S1} MVA, or from {Ia} kA to {Ib} kA. The condenser's share then fades to about {dT} MVA."
     takeaway: >-
       Forgetting the transformer would claim {dN} MVA. The rise helps the
-      minimum case and eats into switchgear headroom in the maximum case, so run
-      both. A converter of the same rating held to 1.0 pu current would supply
-      about {Sc} MVA.
+      minimum case and eats into switchgear headroom in the maximum case, so
+      run both. For the maximum case raise the 1.0 pu voltage used here to
+      your study's highest. A converter of the same rating held to 1.0 pu
+      current would supply about {Sc} MVA.
     refs:
       - { clause: "eirgrid-grid-code/PC.A10.4" }
       - { clause: "tytfs-2022/E.1.1", pin: "PDF page 241" }

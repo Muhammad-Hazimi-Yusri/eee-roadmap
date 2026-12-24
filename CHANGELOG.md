@@ -11,6 +11,31 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.34.0] - 2026-12-24
+
+**Tested on 24 client questions: the gaps it found, and a search that understands values**
+
+A reader who had only the site answered 24 typical client questions: 12 fully, 9 partly, 3 not at all. This release works on the 12 that fell short.
+
+### Added
+
+- Voltage range a plant must stay connected for, by country and voltage level. The network's own planning limits are now labelled as such, because a search used to offer them as the answer.
+- Which plant stays under the old rules: dates for GB, G99, Ireland and NI, and what repowering changes in each.
+- MVAr figures for GB and G99 Type C and D plant at full and low output, and what the GB figure does not say about a battery that is importing.
+- G99 batteries commissioned before 1 September 2022 are exempt from ride through and most frequency duties.
+- How many MW makes a power station "Large" in each part of GB; how much fast fault current each code asks for, and on which base.
+- Pitfalls: a network limit is not your plant's duty; being under the harmonic planning level is not a pass.
+
+### Changed
+
+- Search finds the range a value falls in ("47.3 Hz"), weighs rare words above common ones, knows more of the words people use, shows whole statements, and names any word the guide never mentions.
+- The firm export example gives both answers up front: MVAr falling with MW, and MVAr held.
+
+### Fixed
+
+- Protection: twelve reviewer findings, including voltage and frequency trips for Ireland and NI.
+- G99 cells that showed a dash although another page had the answer (fault current timing, measurement point).
+
 ## [0.33.0] - 2026-12-24
 
 **Protection, every topic checked by a second reviewer, and the last of the older notes corrected**

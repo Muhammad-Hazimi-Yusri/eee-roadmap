@@ -56,7 +56,7 @@ const slot = join(dir, 'VisualSlot.astro');
 let v = read(slot);
 if (!v.includes(`kind === '${key}'`)) {
   v = v.replace('\n\ninterface Props {', `\nimport ${component} from './${component}.astro';\n\ninterface Props {`)
-    .replace('};\n---', `  '${key}': ${JSON.stringify(caption).replace(/^"|"$/g, "'")},\n};\n---`)
+    .replace('};\n---', `  '${key}': '${caption.replace(/[\\']/g, '\\$&')}',\n};\n---`)
     .replace('  <figcaption>', `  {kind === '${key}' && <${component} />}\n  <figcaption>`);
   writeFileSync(slot, v);
 }

@@ -142,7 +142,7 @@ matrix:
         NI:  { text: "September 2015 planning standard: as ER P28, or ±3% for switching rarer than P28 covers. Updated in 2023: ask SONI for the text in force", refs: ["soni-tssps/Table-6.2", "soni-tssps-review-2023/p4"] }
     - param: "Short dip, such as transformer inrush"
       cells:
-        GB:  { text: "Up to 4 events a month: 10% for 100 ms, 6% to 2 s. One event in 3 months: 12% for 100 ms, 10% to 2 s", ref: { clause: "grid-code/ECC.6.1.7", pin: "Table ECC.6.1.7(a), PDF page 362" } }
+        GB:  { text: "Up to 4 events a month: 10% for 100 ms, 6% to 2 s. One event in 3 months: 12% for 100 ms, 10% to 2 s. Then settled within 3%", ref: { clause: "grid-code/ECC.6.1.7", pin: "Table ECC.6.1.7(a), PDF page 362" } }
         G99: { text: "Same, from P28/2", refs: ["erec-g99/9.3", "erec-p28/5.3.2"] }
         IE:  { text: "5%, recovering within 3 s", ref: { clause: "eirgrid-grid-code/CC.10.13.1", pin: "item (b)(ii)" } }
         NI:  { text: "P28/2 says limits lower than its once-in-3-months envelope apply in NI while G59/1/NI is applied. Ask SONI", ref: { clause: "erec-p28/5.4", pin: "footnote 15, PDF page 29" } }
@@ -252,6 +252,15 @@ examples:
       - { clause: "erec-g55/6.3.3", pin: "Table 16" }
 
 pitfalls:
+  - title: "Under the planning level is not a pass"
+    body: >-
+      The planning level covers everything on the network together. Your plant is
+      judged on its own share of what is left after the background. So 1.8% of 5th
+      harmonic against a 2% planning level fails if it is all yours, and may pass
+      if most of it was there before you. Ask which it is.
+    refs:
+      - { clause: "erec-g55/10.1" }
+      - "eirgrid-harmonics-policy/allocation"
   - title: "Citing the wrong edition"
     body: >-
       The GB Grid Code means G5/5, though NESO's 2024 guidance notes for storage

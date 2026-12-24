@@ -55,12 +55,15 @@ keyIdeas:
   - title: "Transmission vs distribution in GB"
     body: >-
       Transmission-connected plant answers to the ECC. So does embedded Large
-      plant, and embedded Medium stations must meet the main ECC clauses
-      through the DNO. Other distribution-connected plant answers to G99, whose
-      Sections 12 (Type B) and 13 (Types C and D) closely follow the ECC.
+      plant: 100 MW and up in England and Wales, 30 MW in the south of
+      Scotland, 10 MW in the north. Embedded Medium stations must meet the
+      main ECC clauses through the DNO. Other distribution-connected plant
+      answers to G99, whose Sections 12 (Type B) and 13 (Types C and D)
+      closely follow the ECC.
     refs:
       - { clause: "erec-g99/13.3", pin: "same curves as ECC.6.3.15, to 140 ms" }
       - { clause: "erec-g99/12.3", pin: "Type B" }
+      - "grid-code/GD.Large"
       - "grid-code/ECP.5-7"
   - title: "Legacy vs RfG plant"
     body: >-
@@ -72,6 +75,21 @@ keyIdeas:
       - { clause: "grid-code/CC.6.3.2", pin: "legacy CC example" }
       - "eirgrid-grid-code/Demarcation"
       - "soni-grid-code/Demarcation"
+  - title: "Repowering can pull old plant into the new rules"
+    body: >-
+      Replacing a failed turbine or inverter does not change the rules for the
+      whole plant; a rebuild usually does. The trigger differs. GB transmission
+      looks for a substantial amendment to the Bilateral Agreement. G99 counts:
+      20% more capacity, a 20% change in MVAr capability, or 80% replaced. Ireland
+      may apply some or all RfG rules. NI treats the unit as new. Ask the network
+      company before the turbines are ordered.
+    refs:
+      - { clause: "grid-code/GD.EU-Code-User", pin: "item (b); Substantial Modification on PDF page 88" }
+      - { clause: "erec-g99/20.3", pin: "20.3.6, PDF page 226" }
+      - { clause: "erec-g99/A.6", pin: "scenarios 1 to 3" }
+      - "eirgrid-grid-code/Glossary.RfG"
+      - "soni-grid-code/Glossary.RfG"
+      - "nc-rfg/Art.4"
   - title: "In Ireland and NI, a new battery is a Non-RfG unit"
     body: >-
       Both codes leave energy storage, other than pumped storage, out of the
@@ -157,8 +175,29 @@ matrix:
         G99: { text: "Type C/D: simulation models (6.3.8), verified and validated under Annex C.7.8. Type B: modelling information", refs: ["erec-g99/6.3.8", "erec-g99/C.7"] }
         IE:  { text: "PC.A8: RMS and EMT models; harmonic model where specified", ref: "eirgrid-grid-code/PC.A8" }
         NI:  { text: "PC Appendix D (PC.D2)", ref: "soni-grid-code/PC.D2" }
+    - param: "Plant that stays under the old rules"
+      cells:
+        GB:  { text: "Connected before 27 April 2019, or main plant bought before 17 May 2018: CC, not ECC. Storage: connected before 20 May 2020, or bought before 20 May 2019", ref: { clause: "grid-code/GD.EU-Code-User", pin: "items (a), (j), PDF pages 33 and 34" } }
+        G99: { text: "Connected before 27 April 2019, or main plant bought before 17 May 2018 and the DNO told by 17 November 2018: EREC G59", ref: { clause: "erec-g99/2-scope", pin: "items (a), (b)" } }
+        IE:  { text: "Connected or bought by 30 November 2018, with evidence given to EirGrid by 31 May 2019: Non-RfG", ref: { clause: "eirgrid-grid-code/Glossary.RfG", pin: "items (a), (b)" } }
+        NI:  { text: "Connected before 27 April 2019, or bought by 17 May 2018 with evidence by 11 November 2018: Non-RfG", ref: { clause: "soni-grid-code/Glossary.RfG", pin: "PDF pages 48 and 49" } }
+    - param: "Old plant that is repowered"
+      cells:
+        GB:  { text: "Type C and D join the ECC when a change to their technical capability brings a substantial amendment of the Bilateral Agreement, effective from 27 April 2019", ref: { clause: "grid-code/GD.EU-Code-User", pin: "item (b); PDF page 88" } }
+        G99: { text: "Whole module to the latest G99 if capacity rises 20%, MVAr capability changes 20%, or 80% of the capacity is replaced, counted cumulatively", refs: [{ clause: "erec-g99/20.3", pin: "20.3.5, 20.3.6, PDF page 226" }, "erec-g99/A.6"] }
+        IE:  { text: "Agreement modified and plant bought after 30 November 2018: some or all RfG requirements may be applied. Batteries stay outside", ref: "eirgrid-grid-code/Glossary.RfG" }
+        NI:  { text: "Agreement substantially modified and plant bought after 27 April 2019: treated as a new unit", ref: "soni-grid-code/Glossary.RfG" }
+        RfG: { text: "Type C and D, if the connection agreement must be substantially revised; the regulator decides which rules apply", ref: { clause: "nc-rfg/Art.4", pin: "4(1)(a)" } }
 
 pitfalls:
+  - title: "Holding an older G99 battery to today's rules"
+    body: >-
+      Under G99, a battery commissioned before 1 September 2022 is exempt from
+      fault ride through, fast fault current and most frequency duties. If it
+      shares an inverter with solar or wind, the inverter is not exempt. Ask for
+      the commissioning date before you study an existing battery.
+    refs:
+      - { clause: "erec-g99/A.4.2", pin: "A.4.2.1, A.4.2.2" }
   - title: "Same Type letter, different plant"
     body: >-
       Type letters only compare within one synchronous area. On the bands

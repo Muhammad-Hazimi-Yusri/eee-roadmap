@@ -48,12 +48,12 @@ keyIdeas:
       - "soni-grid-code/PC.D3"
   - title: "Who owes an EMT model"
     body: >-
-      GB: owners of converter-connected plant that is directly connected, or
-      embedded as a Large Power Station; synchronous plant may be asked. NI:
-      every User in PC.D2.1, alongside RMS. Ireland: plan on one. PC.A8.3 asks
-      for both. PC.A8.2 says "where specified", but EirGrid's July 2025
-      condenser specification says all Users connected or applying must supply
-      one.
+      GB: owners of converter-connected plant that is directly connected,
+      embedded as a Large Power Station, or embedded HVDC; synchronous plant
+      may be asked. NI: every User in PC.D2.1, alongside RMS. Ireland: plan on
+      one. PC.A8.3 asks for both. PC.A8.2 says "where specified", but
+      EirGrid's July 2025 condenser specification says all Users connected or
+      applying must supply one.
     refs:
       - { clause: "grid-code/PC.A.9.2", pin: "PC.A.9.2.2" }
       - { clause: "gn-modelling/3", pin: "Table 1, note 1" }
