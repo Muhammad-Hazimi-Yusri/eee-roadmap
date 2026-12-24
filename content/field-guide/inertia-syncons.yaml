@@ -197,9 +197,10 @@ pitfalls:
     refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.6, PC.A8.8" }]
   - title: "Using Irish clearance times in an NI study (or vice versa)"
     body: >-
-      120 ms at 110 kV in Ireland becomes 80 ms in NI. Both are the longest your
-      own protection may take for faults on your own plant. Ride through is a
-      separate duty: 0 pu for 150 ms at the connection point.
+      For a condenser at 110 kV, Ireland's 120 ms becomes 80 ms in NI. Both
+      are the longest your own protection may take for faults on your own
+      plant. Ride through is a separate duty: 0 pu for 150 ms at the
+      connection point.
     refs: ["eirgrid-grid-code/SCU1.6.1", "soni-grid-code/CC.S4.1.5.2", "eirgrid-grid-code/SCU1.4.1"]
 
 inStudies:
@@ -215,8 +216,9 @@ inStudies:
       - "eirgrid-scu-impl-note/Table-A5"
   - title: "The EMT model"
     body: >-
-      PC.A8.3 obliges users to provide a three-phase EMT model as well as the RMS
-      one. For condensers, EirGrid's SCU specification says what it must contain.
+      EirGrid reads PC.A8 as asking every user for a three-phase EMT model as
+      well as the RMS one, though the clause itself says where specified. For
+      condensers, EirGrid's SCU specification says what it must contain.
     refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.3" }, "eirgrid-scu-emt-spec"]
   - title: "Typical SCU study set"
     body: >-

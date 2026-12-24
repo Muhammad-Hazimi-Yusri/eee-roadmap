@@ -109,3 +109,20 @@ describe('how people ask', () => {
     expect(unknownWords(set, 'battery ride through')).toEqual([]);
   });
 });
+
+describe('trade words and gaps', () => {
+  const row = (id: string, title: string, text: string, column: string, extra: Partial<SearchDoc> = {}): SearchDoc => ({
+    id, topic: 't', topicTitle: 'T', kind: 'matrix', column, title, text, anchor: id, checked: true, cites: [], ...extra,
+  });
+  const set = [
+    row('trip', 'Voltage trip settings', '20% low for 2.5 s, 10% high for 1.0 s.', 'G99', { also: 'gb dno distribution' }),
+    row('soft', 'Software', 'PowerFactory for RMS.', 'GB'),
+    row('ver', 'New software version', '90 Business Days from the request.', 'IE'),
+    row('unb', 'Voltage unbalance', '2% at 150 kV and below.', 'GB'),
+    row('unb-gap', 'Voltage unbalance', 'This guide has not pinned a clause for Ireland.', 'IE', { kind: 'gap', checked: false }),
+  ];
+  it.each([
+    ['overvoltage settings G99', 'trip'], ['undervoltage trips England', 'trip'], ['PSS/E', 'soft'],
+    ['firmware', 'ver'], ['unbalance Ireland', 'unb-gap'], ['unbalance', 'unb'],
+  ])('%s', (q, id) => expect(search(set, q)[0].doc.id).toBe(id));
+});

@@ -45,8 +45,8 @@ keyIdeas:
       - "grid-code/ECC.6.3.8"
   - title: "Know the base and the point"
     body: >-
-      GB PPMs of Type B and up, batteries included: 0.95 pf each way at
-      Maximum Capacity, so 60 MW needs about 20 MVAr each way.
+      Onshore GB PPMs of Type B and up, batteries included: 0.95 pf each way
+      at Maximum Capacity, so 60 MW needs about 20 MVAr each way.
       Transmission-connected onshore PPMs in Ireland and NI: ±0.33 Q/Pmax at
       Registered Capacity and the same MVAr down to 12% of it, at the
       connection point. Batteries there hold that MVAr from full export to
@@ -61,10 +61,10 @@ keyIdeas:
     body: >-
       For GB and for Ireland and NI, RfG caps the PPM envelope at a Q/Pmax
       range of 0.66. The Irish and NI codes split it evenly: ±0.33, or 0.95 pf
-      at full output. GB does the same for Type C and D PPMs. Synchronous
-      plant may be asked for more, up to 0.95 in GB and 1.08 in Ireland and
-      NI: for synchronous modules GB asks for 0.92 pf lag to lead, a range of
-      about 0.85.
+      at full output. GB does the same for Type C and D PPMs. Type C and D
+      synchronous plant may be asked for more, up to 0.95 in GB and 1.08 in
+      Ireland and NI. GB asks it for 0.92 pf lag to lead, a range of about
+      0.85; Type B synchronous, 0.95 pf.
     refs:
       - { clause: "nc-rfg/Art.21", pin: "21(3)(b), Table 9" }
       - { clause: "nc-rfg/Art.18", pin: "18(2)(b), Table 8" }
@@ -114,23 +114,23 @@ matrix:
   rows:
     - param: "Q at full output (PPM)"
       cells:
-        GB:  { text: "0.95 pf lag to lead, about ±0.33 × Maximum Capacity, near nominal voltage. Type C/D: the range narrows away from nominal, by one figure above 33 kV and another at or below", refs: ["grid-code/ECC.6.3.2", { clause: "grid-code/ECC.6.3.2.4", pin: "Figures (a), (b), PDF page 380" }] }
-        G99: { text: "Types B to D: 0.95 pf lag to lead at Registered Capacity and nominal voltage. Type C/D: the range narrows away from nominal", refs: ["erec-g99/12.5", { clause: "erec-g99/13.5", pin: "Figures 13.13, 13.14" }] }
+        GB:  { text: "0.95 pf lag to lead, about ±0.33 × Maximum Capacity, near nominal voltage. Type C/D: both ways in full only near nominal voltage; the range narrows as voltage moves away, by one figure above 33 kV and another at or below", refs: ["grid-code/ECC.6.3.2", { clause: "grid-code/ECC.6.3.2.4", pin: "Figures (a), (b), PDF page 380" }] }
+        G99: { text: "Types B to D: 0.95 pf lag to lead at Registered Capacity and nominal voltage. Type C/D: both ways in full from 0.97 to 1.03 pu above 33 kV, and only at 1.00 pu at 33 kV or below", refs: ["erec-g99/12.5", { clause: "erec-g99/13.5", pin: "Figures 13.13 and 13.14, PDF pages 180 and 181" }] }
         IE:  { text: "±0.33 Q/Pmax at 100% of Registered Capacity", ref: "eirgrid-grid-code/PPM1.6.3" }
         NI:  { text: "Transmission-connected: ±0.33 Q/Registered Capacity (points A, B)", ref: "soni-grid-code/CC.S2.1.3.2" }
         RfG: { text: "Envelope up to 0.66 wide in Q/Pmax (GB, and IE and NI)", ref: { clause: "nc-rfg/Art.21", pin: "Table 9" } }
     - param: "Q at low output (PPM)"
       cells:
-        GB:  { text: "Type C/D: lagging 0.33 × Maximum Capacity down to 20% output. Leading 0.33 down to 50%, then falling to 0.12 at 20%, unless NESO asks for the full 0.33. Below 20%: inside ±0.05. The figure stops at zero output: for a battery that is importing, ask NESO", ref: { clause: "grid-code/ECC.6.3.2.4", pin: "Figure (c), PDF page 381" } }
+        GB:  { text: "Type C/D: lagging 0.33 × Maximum Capacity down to 20% output. Leading 0.33 down to 50%, then falling to 0.12 at 20%, unless NESO asks for the full 0.33. Below 20% no range is required: stay inside ±0.05, or keep controlling voltage with what is available. The figure stops at zero output: for a battery that is importing, ask NESO", ref: { clause: "grid-code/ECC.6.3.2.4", pin: "Figure (c), PDF page 381; ECC.6.3.8.4.1, page 402" } }
         G99: { text: "Type C/D: as GB, on Registered Capacity; the DNO may ask for full leading MVAr down to 20%", ref: { clause: "erec-g99/13.5", pin: "13.5.6, Figure 13.15, PDF page 182" } }
         IE:  { text: "Same MVAr down to 12% of RC, then a smaller range with no stated value. Batteries: same MVAr from full export to full import", ref: "eirgrid-grid-code/PPM1.6.3" }
         NI:  { text: "Transmission-connected, in voltage or Q control: ±0.33 down to 12% of RC; E and F proposed by the Generator. Storage: ±0.33 from full export to full import", ref: "soni-grid-code/CC.S2.1.3.2" }
     - param: "Voltage range the plant must stay connected for"
       cells:
-        GB:  { text: "Above 300 kV: 0.90–1.05 pu without limit, to 1.10 pu for 15 min. 110–300 kV: 0.90–1.10 pu. Below 110 kV: 0.94–1.06 pu", ref: "grid-code/ECC.6.1.4.1" }
+        GB:  { text: "Above 300 kV: 0.90–1.05 pu without limit, to 1.10 pu for 15 min. 110–300 kV: 0.90–1.10 pu. Below 110 kV: 0.94–1.06 pu. The duty to stay on is written for Types C and D", refs: ["grid-code/ECC.6.1.4.1", { clause: "grid-code/ECC.6.3.13", pin: "ECC.6.3.13.5, PDF page 405" }] }
         G99: { text: "Agreed with the DNO. Riding out ±10% of declared voltage is mandatory for Type D and recommended for the rest", ref: { clause: "erec-g99/13.4", pin: "13.4.1; 11.4.1 for Type A" } }
         IE:  { text: "110 kV: 99–123 kV. 220 kV: RfG 198–245 kV, Non-RfG and batteries 200–245 kV. 400 kV: RfG 360–420 kV, Non-RfG and batteries 350–420 kV. RfG: without time limit", ref: { clause: "eirgrid-grid-code/PPM1.6.1", pin: "PDF pages 405 and 406" } }
-        NI:  { text: "RfG PPMs on transmission: 110 kV 0.9–1.1 pu, 275 kV 0.9–1.09 pu (1.1 for 15 min), 400 kV 0.9–1.05 pu. Batteries: no table, so ask SONI; the system normally stays within ±10%", refs: ["soni-grid-code/CC.S2.1.3.5", { clause: "soni-grid-code/CC5.5", pin: "CC5.4.1" }] }
+        NI:  { text: "Transmission. RfG PPMs: 110 kV 0.9–1.1 pu, 275 kV 0.9–1.09 pu (1.1 for 15 min), 400 kV 0.9–1.05 pu. Non-RfG PPMs, incl. batteries: 0.9–1.1 pu, then to 1.15 pu for 10 s and 1.2 pu for 2 s", refs: ["soni-grid-code/CC.S2.1.3.5", { clause: "soni-grid-code/CC.S2.1.3.9", pin: "item (f), PDF page 206" }] }
         RfG: { text: "Type D. GB: 0.90–1.10 pu to 300 kV; above, 0.90–1.05 pu and to 1.10 pu for 15 min. Ireland and NI: 0.90–1.118 pu to 300 kV; above, 0.90–1.05 pu", ref: { clause: "nc-rfg/Art.16", pin: "16(2)(a), Tables 6.1 and 6.2, PDF pages 36 and 37" } }
     - param: "Base for Q/P"
       cells:
@@ -184,9 +184,10 @@ examples:
       - { name: P12, tex: 'P_{12\%}', expr: "0.12 * P", unit: "MW", digits: 0, say: "Output at 12% of Registered Capacity" }
       - { name: pf, tex: '\cos\varphi', expr: "P12 / sqrt(P12^2 + Q^2)", digits: 2, say: "The MVAr duty has not changed, so the power factor falls", expect: 0.342 }
     answer: "{Qlv} MVAr on the LV side, about a third more than the {Q} MVAr at the connection point, and {Ql} MVAr at 0.9 pu voltage. At 12% output the plant runs at {pf} power factor."
-    takeaway: "The Irish duty holds down to the lowest disturbed voltage, so size the inverters for the 0.9 pu case. A fixed power-factor template fails at low output: the requirement is in MVAr, not power factor. Cables work the other way and add MVAr, so check the leading case at light load too."
+    takeaway: "The Irish duty holds down to the lowest disturbed voltage, so size the inverters for that case: 0.9 pu at 110 kV, 0.875 pu at 400 kV. A fixed power-factor template fails at low output: the requirement is in MVAr, not power factor. Cables work the other way and add MVAr, so check the leading case at light load too."
     refs:
       - { clause: "eirgrid-grid-code/PPM1.6.3", pin: "PPM1.6.3.1(a)" }
+      - { clause: "eirgrid-grid-code/PPM1.6.1", pin: "disturbed voltages, also in CC.8.3.2, PDF page 144" }
   - id: slope-two-codes
     title: "The same 4% slope in two codes"
     question: >-

@@ -5,6 +5,7 @@ import type { Claim, Guide } from '../../lib/field-guide/types';
 import type { SearchDoc } from '../../lib/field-guide/search';
 import { shortDocLabel } from '../../lib/field-guide/links';
 import { plainText } from '../../lib/field-guide/text';
+import { slug } from '../../../scripts/field-guide-claims.mjs';
 
 const guide = guideJson as unknown as Guide;
 const title = new Map(guide.topics.map(t => [t.id, t.title]));
@@ -21,10 +22,22 @@ const toDoc = (c: Claim): SearchDoc => {
     text: plainText(matrix ? matrix[3] : headed ? c.text.slice(split + 2) : c.text),
     anchor: c.anchor,
     checked: c.status === 'checked',
+    // G99 is a GB rulebook: a question about "England" or "the DNO" should reach it.
+    ...(matrix?.[2] === 'G99' && { also: 'gb dno distribution' }),
     cites: c.refs.map(r => (r.kind === 'source' ? r.label : `${shortDocLabel(r.doc.id, r.doc.publisher)} ${r.label}`)),
   };
 };
 
-export const GET: APIRoute = () => new Response(JSON.stringify(guide.claims.map(toDoc)), {
+// A blank cell must not vanish from the results: say that the guide has no answer there.
+const COLUMN = new Map(guide.jurisdictions.map(c => [c.id as string, c.label]));
+const gaps: SearchDoc[] = guide.topics.flatMap(t => (t.matrix?.rows ?? []).flatMap(row => ['GB', 'G99', 'IE', 'NI']
+  .filter(c => !row.cells[c as keyof typeof row.cells])
+  .map(c => ({
+    id: `${t.id}/gap/${row.param}/${c}`, topic: t.id, topicTitle: t.title, kind: 'gap', column: c, title: row.param,
+    text: `This guide has not pinned a clause for ${COLUMN.get(c)}. That does not mean there is no requirement.`,
+    anchor: `row-${slug(row.param)}`, checked: false, cites: [],
+  }))));
+
+export const GET: APIRoute = () => new Response(JSON.stringify([...guide.claims.map(toDoc), ...gaps]), {
   headers: { 'Content-Type': 'application/json' },
 });

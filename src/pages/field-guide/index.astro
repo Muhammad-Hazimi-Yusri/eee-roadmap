@@ -27,13 +27,13 @@ const contrasts = [
     refs: refs('grid-code/ECC.6.3.16', 'soni-grid-code/CC.S2.1.4.5', 'eirgrid-grid-code/PPM1.4.2'), topic: 'fault-ride-through' },
   { what: 'What 4% slope means', detail: 'GB: 4% voltage takes Q from zero to full. Ireland: 4% takes it from full lag to full lead, so twice as stiff.',
     refs: refs('grid-code/GD.Slope', 'eirgrid-grid-code/Glossary.Slope'), topic: 'reactive-voltage' },
-  { what: 'LFSM-O start and slope', detail: 'GB, every Type: 50.4 Hz, droop 10% or steeper. Ireland and NI, RfG units: 50.2 Hz, 4% by default.',
-    refs: refs('grid-code/ECC.6.3.7.1', 'eirgrid-grid-code/PPM1.5.3.11', 'soni-grid-code/CC8.8.7'), topic: 'frequency-response' },
+  { what: 'LFSM-O start and slope', detail: 'GB, every Type: 50.4 Hz (50.5 Hz in FSM), droop 10% or steeper. Ireland and NI, RfG units: 50.2 Hz, 4% by default. NI adds a duty at 50.2 Hz on every PPM of 5 MW or more.',
+    refs: refs('grid-code/ECC.6.3.7.1', 'eirgrid-grid-code/PPM1.5.3.11', 'soni-grid-code/CC8.8.7', 'soni-grid-code/SDC3.6.1'), topic: 'frequency-response' },
   { what: 'NI ride through depends on where you connect', detail: 'RfG PPMs: 0 pu for 150 ms on transmission, 0.15 pu for 250 ms on distribution (5 MW and above).',
     refs: refs('soni-grid-code/CC.S2.1.4', 'soni-grid-code/CC.S2.2.3.4'), topic: 'fault-ride-through' },
   { what: 'Where Non-RfG ride through is measured', detail: 'Ireland: HV terminals of the grid transformer. NI: the connection point. Same curve, different place.',
     refs: refs('eirgrid-grid-code/PPM1.4.1', 'soni-grid-code/CC.S2.1.3.9'), topic: 'fault-ride-through' },
-  { what: 'GB has a second ride-through test', detail: 'Type C/D plant must also survive balanced dips longer than 140 ms, judged by retained voltage against duration.',
+  { what: 'GB has a second ride-through test', detail: 'Grid Code only: Type C/D plant must also survive balanced dips longer than 140 ms, judged by retained voltage against duration. G99 has no such test.',
     refs: refs('grid-code/ECC.6.3.15.9'), topic: 'fault-ride-through' },
   { what: 'SynCon fault clearance at 110 kV', detail: 'The longest the owner’s protection may take for faults on its own plant. Ireland: 120 ms. NI: 80 ms.',
     refs: refs('eirgrid-grid-code/SCU1.6.1', 'soni-grid-code/CC.S4.1.5.2'), topic: 'inertia-syncons' },
@@ -204,6 +204,7 @@ const STATUS_MARK = { checked: '✓', inferred: '~', memory: '?' } as const;
   const status = document.getElementById('fg-search-status');
   const questions = document.getElementById('fg-ask-list');
   const KIND: Record<string, string> = {
+    gap: 'no answer here yet',
     idea: 'Key idea', pitfall: 'Pitfall', study: 'In studies', matrix: 'Side by side',
     example: 'Worked example', summary: 'Summary', 'big-picture': 'Big picture',
   };

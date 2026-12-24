@@ -65,8 +65,8 @@ function PqChart({ rule }: { rule: 'GB' | 'IE' }) {
   const answer = r
     ? `${size} MW plant at ${(p * size).toFixed(1)} MW: ${mvar(r.lead)} MVAr absorbing to ${mvar(r.lag)} MVAr producing.`
     : gb
-      ? `Below 20% output the plant stays inside ±${mvar(0.05)} MVAr. It has no range to provide.`
-      : 'Below 12% output the code states no value: agree it with the operator.';
+      ? `Below 20% output no range is required: stay inside ±${mvar(0.05)} MVAr, or keep controlling voltage with what is available.`
+      : `Below 12% output, wind and solar: a narrower range with no printed value, so agree it. Batteries keep ±${mvar(0.33)} MVAr.`;
 
   return (
     <>
@@ -92,11 +92,11 @@ function PqChart({ rule }: { rule: 'GB' | 'IE' }) {
             </>
           ) : (
             <>
-              <path d={at([[-0.33, 0.12], [-0.33, 1], [0.33, 1], [0.33, 0.12]])}
+              <path d={`${at([[-0.33, 0.12], [-0.33, 1], [0.33, 1], [0.33, 0.12]])} Z`}
                 fill={tone} fillOpacity={0.1} stroke={tone} strokeWidth={2.2} />
-              <path d={at([[-0.33, 0.12], [0, 0.02], [0.33, 0.12]])}
-                fill="none" stroke={tone} strokeWidth={1.5} strokeDasharray="5 4" />
-              <text x={x(0)} y={y(0.06)} textAnchor="middle" fontSize={10} fill="var(--color-text-muted)">no stated value here</text>
+              <path d={`${at([[-0.2, 0.12], [-0.2, 0.04], [0.2, 0.04], [0.2, 0.12]])} Z`}
+                fill={tone} fillOpacity={0.05} stroke={tone} strokeWidth={1} strokeDasharray="4 4" />
+              <text x={x(0)} y={y(0.055)} textAnchor="middle" fontSize={10} fill="var(--color-text-muted)">{isNarrow(PQ) ? 'no figure' : 'narrower: no figure printed'}</text>
             </>
           )}
           {r && (
@@ -117,8 +117,8 @@ function PqChart({ rule }: { rule: 'GB' | 'IE' }) {
       </div>
       <p style={note}>
         {gb
-          ? 'Grid Code Figure ECC.6.3.2.4(c); G99 Figure 13.15 has the same shape. For voltage near nominal, measured at the entry or connection point. NESO or the DNO may ask for the dark corner. The figures stop at zero output, so for a battery that is importing, ask. Type B: 0.95 power factor each way at full output only.'
-          : 'EirGrid PPM1.6.3 and SONI CC.S2.1.3.2, for onshore plant connected to transmission, measured at the connection point. Batteries hold the same MVAr from full export to full import.'}
+          ? 'Onshore plant. Grid Code Figure ECC.6.3.2.4(c); G99 Figure 13.15 has the same shape. For voltage near nominal, measured at the entry or connection point. NESO or the DNO may ask for the dark corner. The figures stop at zero output, so for a battery that is importing, ask. Type B: 0.95 power factor each way at full output only.'
+          : 'EirGrid PPM1.6.3 and SONI CC.S2.1.3.2, for onshore plant connected to transmission, measured at the connection point. Batteries hold the same MVAr from full export to full import. Below 12% the codes draw a narrower box without a value; in NI the generator proposes it. In NI the full box is for voltage control and reactive dispatch; in power factor mode only the triangle from full output to zero applies.'}
       </p>
     </>
   );
@@ -144,8 +144,8 @@ function GbVoltageChart() {
       <p style={note}>
         Grid Code Figure ECC.6.3.2.4(b): full output, entry point at 33 kV or below. The corners are 0.95 power factor. At 1.05 pu
         the plant needs no producing range, and at 0.95 pu no absorbing range, because more of either would push the voltage the
-        wrong way. Above 33 kV, Figure ECC.6.3.2.4(a) has the same idea with wider voltage limits; some of its corners carry no
-        printed number, so read it in the code.
+        wrong way. Above 33 kV, Figure ECC.6.3.2.4(a) has the same idea with wider voltage limits. G99 prints the corners of its
+        matching Figure 13.13: the full range both ways holds from 0.97 to 1.03 pu.
       </p>
     </>
   );

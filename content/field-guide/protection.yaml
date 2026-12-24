@@ -50,8 +50,8 @@ keyIdeas:
   - title: "GB: the code limits what the agreement may ask"
     body: >-
       For transmission connections the Bilateral Agreement sets the clearance
-      time. It may not ask for less than 80 ms above 300 kV, 100 ms above 132
-      kV up to 300 kV, or 120 ms at 132 kV and below. Longer times can be
+      time. The shortest it can demand is 80 ms above 300 kV, 100 ms above 132
+      kV up to 300 kV, and 120 ms at 132 kV and below. Longer times can be
       agreed. The chance of a fault exceeding the agreed time must be under
       2%. The time covers faults on your equipment and on the grid next to it.
       Read the agreement, not only the code.
@@ -124,7 +124,7 @@ matrix:
   rows:
     - param: "Main clearance time"
       cells:
-        GB:  { text: "Transmission: set in the Bilateral Agreement, which may not ask for less than 80 ms (above 300 kV), 100 ms (above 132 kV to 300 kV) or 120 ms (132 kV and below). Same for demand", refs: [ "grid-code/ECC.6.2.2.2.2", "grid-code/ECC.6.2.3.1.1" ] }
+        GB:  { text: "Transmission: set in the Bilateral Agreement. The shortest it can demand: 80 ms (above 300 kV), 100 ms (above 132 kV to 300 kV), 120 ms (132 kV and below). Same for demand", refs: [ "grid-code/ECC.6.2.2.2.2", "grid-code/ECC.6.2.3.1.1" ] }
         G99: { text: "The DNO specifies it. G99 gives no figure", ref: { clause: "erec-g99/10.2.1", pin: "10.2.1(a)" } }
         IE:  { text: "At most 120 ms (110 kV), 100 ms (220 kV), 80 ms (400 kV). 66 kV: 100 ms for two and three-phase faults, 400 ms for single-phase. Condensers: same from 110 kV up", refs: [ "eirgrid-grid-code/CC.10.1", "eirgrid-grid-code/SCU1.6.1" ] }
         NI:  { text: "At most, unless agreed otherwise. Synchronous units: 100 ms (275 kV), 120 ms (110 kV and below). Condensers: 80 ms at both. PPMs and demand: no figure, set by SONI", refs: [ "soni-grid-code/CC.S1.1.6", "soni-grid-code/CC.S4.1.5.2", "soni-grid-code/CC.S2.1.8", "soni-grid-code/CC6.4" ] }
@@ -145,14 +145,14 @@ matrix:
         G99: { text: "Distribution Code: back-up from other breakers is normally needed on HV; the DNO says if not", ref: { clause: "dcode/DPC4.4.4", pin: "(c)" } }
         IE:  { text: "EirGrid provides it, where feasible, on connection-point breakers in new stations", ref: "eirgrid-grid-code/CC.10.8" }
         NI:  { text: "Users other than the DNO normally provide back-up; SONI says if not", ref: { clause: "soni-grid-code/CC6.4", pin: "CC6.4.3(b), PDF page 132" } }
-    - param: "Voltage trips"
+    - param: "Voltage trip settings"
       cells:
         GB:  { text: "Types B to D: undervoltage set as wide as possible unless narrower is agreed", ref: { clause: "grid-code/ECC.6.3.15.8", pin: "item (vi), PDF page 410" } }
         G99: { text: "Long-term parallel running. Under: 20% low for 2.5 s, all Types. Over, HV: 10% high for 1.0 s and, Types A to C at sites up to 50 MW, 13% high for 0.5 s. Over, LV: 14% for 1.0 s, 19% for 0.5 s", ref: { clause: "erec-g99/10.6.7", pin: "Table 10.1" } }
-        IE:  { text: "No setting given. EirGrid may require over and undervoltage protection", ref: { clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.2(a)" } }
+        IE:  { text: "No setting given. Interconnectors must have over and undervoltage protection; other plant, if EirGrid asks", refs: [ "eirgrid-grid-code/CC.10.12", { clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.2(a)" } ] }
         NI:  { text: "RfG units, transmission and distribution: undervoltage as wide as the plant can stand, unless SONI wants narrower", refs: [ "soni-grid-code/CC.S2.1.4.2", "soni-grid-code/CC.S2.2.3.6", "soni-grid-code/CC.S1.1.9.3" ] }
         RfG: { text: "Type B up: undervoltage as wide as the plant can stand, unless the operator requires narrower", ref: { clause: "nc-rfg/Art.14", pin: "14(3)(a)(vii)" } }
-    - param: "Frequency trips"
+    - param: "Frequency trip settings"
       cells:
         GB:  { text: "Outside 47 to 52 Hz the owner decides whether to disconnect", ref: { clause: "grid-code/ECC.6.3.13", pin: "ECC.6.3.13.1" } }
         G99: { text: "Long-term parallel running, all Types: 47.5 Hz for 20 s, 47.0 Hz for 0.5 s, 52.0 Hz for 0.5 s", ref: { clause: "erec-g99/10.6.7", pin: "Table 10.1" } }
@@ -189,7 +189,7 @@ matrix:
       cells:
         GB:  { text: "Agreed with NESO, written in the Bilateral Agreement, and final before anything is energised", ref: { clause: "grid-code/ECC.6.2.2.3", pin: "and ECC.6.2.2.3.6, PDF pages 369 and 370" } }
         G99: { text: "Table 10.1 unless the DNO agrees otherwise. Later changes need written agreement", refs: [ { clause: "erec-g99/10.6.7", pin: "10.6.9, 10.6.10, PDF page 126" }, { clause: "erec-g99/10.1", pin: "10.1.5" } ] }
-        IE:  { text: "RfG generators and condensers: agreed with EirGrid. Everyone: settings with an operational effect are notified, as the Connection Agreement says", refs: [ { clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.5, PDF page 149" }, { clause: "eirgrid-grid-code/SCU1.6.8", pin: "SCU1.6.13, PDF page 444" }, "eirgrid-grid-code/CC.10.6" ] }
+        IE:  { text: "RfG generators, condensers and interconnectors: agreed with EirGrid. Everyone: settings with an operational effect are notified, and EirGrid may prohibit some", refs: [ "eirgrid-grid-code/CC.10.12", { clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.5, PDF page 149" }, { clause: "eirgrid-grid-code/SCU1.6.8", pin: "SCU1.6.13, PDF page 444" }, "eirgrid-grid-code/CC.10.6" ] }
         NI:  { text: "Transmission generators and PPMs: agreed with SONI during the application; both must agree changes", refs: [ { clause: "soni-grid-code/CC.S1.1.6", pin: "CC.S1.1.6.5" }, { clause: "soni-grid-code/CC.S2.1.8", pin: "CC.S2.1.8.5" } ] }
 
 examples:

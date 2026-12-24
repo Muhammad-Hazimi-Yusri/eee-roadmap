@@ -13,6 +13,8 @@ export interface SearchDoc {
   text: string;
   anchor: string;      // element id on the topic page
   checked: boolean;
+  /** Extra words that should find this statement, never shown. */
+  also?: string;
   cites: string[];     // short labels, e.g. "EirGrid GC PPM1.4.1"
 }
 
@@ -39,7 +41,11 @@ const SYNONYMS: string[][] = [
   ['repower', 'repowering', 'repowered', 'modification', 'modified', 'modernisation', 'refurbishment', 'replacement', 'upgrade'],
   ['charging', 'charge', 'importing', 'import'],
   ['evidence', 'proof', 'paperwork', 'documents', 'checklist'],
-  ['software', 'pscad', 'powerfactory', 'emtp'],
+  ['software', 'pscad', 'powerfactory', 'emtp', 'pss/e', 'psse', 'digsilent'],
+  ['encrypted', 'black-box', 'black box', 'source code'],
+  ['firmware', 'software version', 'software change', 'control change', 'controller change'],
+  ['undervoltage', 'overvoltage', 'under-voltage', 'over-voltage', 'voltage trip'],
+  ['double circuit', 'double-circuit', 'two circuits', 'both circuits', 'tower line'],
   ['weak', 'weak grid', 'grid strength'],
   ['n-1', 'sqss', 'tssps', 'security standard'],
 ];
@@ -90,7 +96,8 @@ export function parseQuery(query: string): string[][] {
       for (const t of g) rest = rest.split(` ${t} `).join('  ');
     }
   }
-  for (const w of rest.split(/\s+/)) if (w && !STOP.has(w)) groups.push([w]);
+  // Longer words match by their start, so dropping a plural "s" finds both forms.
+  for (const w of rest.split(/\s+/)) if (w && !STOP.has(w)) groups.push([w.length > 4 && /[^s]s$/.test(w) ? w.slice(0, -1) : w]);
   return groups;
 }
 
@@ -100,7 +107,7 @@ export function search(docs: SearchDoc[], query: string, limit = 12): Hit[] {
   const { values, rest } = splitValues(query);
   const texts = docs.map(doc => ({
     doc,
-    title: norm(`${doc.title} ${doc.column} `),
+    title: norm(`${doc.title} ${doc.column} ${doc.also ?? ''} `),
     body: norm(`${doc.text} ${doc.cites.join(' ')} ${doc.topicTitle}`),
     printed: `${doc.title} ${doc.text}`.toLowerCase(),
   }));
@@ -130,6 +137,8 @@ export function search(docs: SearchDoc[], query: string, limit = 12): Hit[] {
     score += byValue.reduce((a, b) => a + b, 0);
     // Statements that answer directly rank above headline text.
     if (doc.kind === 'matrix' || doc.kind === 'idea') score += 0.5;
+    // "No answer here" is worth saying, after the statements that have one.
+    if (doc.kind === 'gap') score -= 0.5;
     hits.push({ doc, score, missing });
   }
   hits.sort((a, b) => a.missing - b.missing || b.score - a.score || a.doc.text.length - b.doc.text.length);

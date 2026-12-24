@@ -4104,6 +4104,16 @@ clauses:
     forms:        []
     summary: "Differential protection on grid-connected transformers. EirGrid may also ask for neutral displacement protection, and, where there is generation on site, directional overcurrent or distance, loss of mains, voltage and frequency protection."
 
+  - ref: eirgrid-grid-code/CC.10.12
+    docId: eirgrid-grid-code
+    clauseId: "CC.10.12"
+    title: "Interconnector protection"
+    pageStart: 154
+    projectTypes: [HVDC]
+    studyTypes:   [Protection]
+    forms:        []
+    summary: "Interconnectors must have over and undervoltage protection among others (CC.10.12.1). Settings are agreed with EirGrid, and undervoltage is set to the widest range the station can stand (CC.10.12.4, PDF page 155)."
+
   - ref: eirgrid-grid-code/CC.7.2.5.3
     docId: eirgrid-grid-code
     clauseId: "CC.7.2.5.3–CC.7.2.5.5"
@@ -4393,6 +4403,16 @@ clauses:
     studyTypes:   []
     forms:        []
     summary: "A PPM of 5 MW Registered Capacity or more, first connected to the NI system on or after 1 April 2005. A Dispatchable PPM is a Controllable PPM with a control facility for electronic dispatch (PDF page 30)."
+
+  - ref: soni-grid-code/Glossary.Governor-Droop
+    docId: soni-grid-code
+    clauseId: "Glossary (Governor Droop; Full Load)"
+    title: "Governor Droop and Full Load (definitions)"
+    pageStart: 37
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "Governor Droop is the frequency fall that takes output from zero to Full Load. For a PPM, Full Load is its maximum output (PDF page 35)."
 
   - ref: soni-grid-code/CC5.3.2
     docId: soni-grid-code

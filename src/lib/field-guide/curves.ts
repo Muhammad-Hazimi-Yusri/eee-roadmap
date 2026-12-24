@@ -392,8 +392,9 @@ export function qOverPAtPf(pf: number): number {
 
 /**
  * Reactive range a power park module must be able to give at a share `p` of its capacity,
- * as Q/Pmax each way. Null where the code gives no range to provide: below 12% in Ireland
- * and NI (no stated value) and below 20% in GB (stay inside ±0.05 instead).
+ * as Q/Pmax each way. Null where the code requires no stated range: below 12% in Ireland and
+ * NI (a narrower box with no printed value; batteries keep the full range) and below 20% in GB
+ * (stay inside ±0.05, or keep controlling voltage with what is available).
  * GB is Type C and D: Figure ECC.6.3.2.4(c), and G99 Figure 13.15. `fullLead` is the option
  * the GB operators have to ask for the whole leading range down to 20%.
  */

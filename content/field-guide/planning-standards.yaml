@@ -224,15 +224,16 @@ examples:
     answer: "In summer {Fs} MW if MVAr falls with MW, but only {Fq} MW if the plant must keep its full-output MVAr. In winter {Fw} MW if MVAr falls with MW. The full {P} MW is not firm: a trip in summer would load the other circuit to {L1}%."
     takeaway: >-
       G99's firm test is all year round, so the summer rating decides. Quote
-      {Fq} MW for a Type C or D PPM, which must be able to keep its full MVAr
-      range as MW falls, unless the DNO agrees otherwise. The rest needs a
-      fast cut-back or trip scheme, or a bigger line. Even at Ireland's 110%
-      the line carries only {Es} MW, so re-dispatch within 30 minutes would
-      not save the full output. With both circuits out, export is zero.
+      {Fq} MW for a PPM: at 200 MW it is a Large Power Station, so the Grid
+      Code applies, and it must be able to keep its full MVAr range down to
+      half output. The rest needs a fast cut-back or trip scheme, or a bigger
+      line. Even at Ireland's 110% the line carries only {Es} MW, so
+      re-dispatch within 30 minutes would not save the full output. With both
+      circuits out, export is zero.
     refs:
       - { clause: "erec-g99/9.2", pin: "9.2.3" }
-      - { clause: "erec-g99/13.1.6", pin: "cut-back after a fault, PDF page 161" }
-      - { clause: "erec-g99/13.5", pin: "13.5.6, PDF page 181" }
+      - "grid-code/GD.Large"
+      - { clause: "grid-code/ECC.6.3.2.4", pin: "ECC.6.3.2.4.4 and Figure (c), PDF page 381" }
       - "eirgrid-tssps/2.3.5"
 
   - id: lose-one-of-two-lines
@@ -303,10 +304,10 @@ examples:
 pitfalls:
   - title: "Reading a network limit as your plant's duty"
     body: >-
-      The voltages on this page are what the network company plans and operates
-      to. They are not the range your plant must stay connected for. That range is
-      wider and sits in the grid codes: see the reactive power and voltage control
-      topic.
+      The voltages on this page are what the network company plans and
+      operates to. Your plant's stay-connected range is in the grid codes:
+      wider than the planning limits, and about equal to the operating limits
+      after a trip. See the reactive power and voltage control topic.
     refs:
       - "grid-code/ECC.6.1.4.1"
       - "eirgrid-grid-code/PPM1.6.1"

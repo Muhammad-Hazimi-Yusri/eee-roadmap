@@ -243,8 +243,8 @@ examples:
       fades within about a tenth of a second. Adding MVA directly assumes
       similar X/R ratios. Do not use {Sf} MVA for switchgear: in the first
       instant the condenser adds {Sm} MVA, and make duty sees that. With the
-      condenser out of service the ratio is back to where it started, so study
-      that case too.
+      condenser out of service the ratio is back to {r2}, so study that case
+      too.
     refs:
       - { source: "ieee-stability-2021" }
       - { source: "cigre-tb885" }

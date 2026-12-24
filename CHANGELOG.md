@@ -11,6 +11,21 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.35.1] - 2026-12-24
+
+**Corrections from two fact-checkers and a second test reader**
+
+### Fixed
+
+- NI batteries do have a voltage table: 0.9 to 1.1 pu, then 1.15 pu for 10 s and 1.2 pu for 2 s. The guide said there was none.
+- The NI duty to cut output at 50.2 Hz now reads the same in the table, the chart note and the front page.
+- Ireland and NI reactive chart below 12% output: a narrower box with no printed value, not a taper to zero.
+- Seventeen statements that were true for one kind of plant but read as if they covered another.
+
+### Changed
+
+- Search knows more trade words (overvoltage, firmware, PSS/E, double circuit), finds G99 rows from "England" or "DNO", and says when the guide has no answer for a country.
+
 ## [0.35.0] - 2026-12-24
 
 **What to hand over at each gate, which frequency mode you are in, and charts you can read on a phone**

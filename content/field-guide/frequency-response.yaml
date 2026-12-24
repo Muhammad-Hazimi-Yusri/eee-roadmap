@@ -34,13 +34,14 @@ bigPicture: |
 visuals: [droop-explorer, frequency-timeline]
 
 keyIdeas:
-  - title: "LFSM-O: every Type in GB, RfG units in Ireland and NI"
+  - title: "High frequency: who must cut output, and from where"
     body: >-
-      GB: above 50.4 Hz, at a droop of 10% or steeper (down to 2%), whatever the
-      Type. Ireland and NI, RfG units: from 50.2 Hz, 4% default, settable 2–12%.
-      Irish Non-RfG PPMs and batteries follow the response settings EirGrid
-      gives them. NI also makes every PPM of 5 MW or more cut 2–5% of output per
-      0.1 Hz once frequency reaches 50.2 Hz.
+      GB: every Type, above 50.4 Hz (50.5 Hz in FSM), at 10% droop or steeper.
+      Ireland and NI, RfG units: LFSM-O from 50.2 Hz, 4% by default. Irish
+      Non-RfG PPMs and batteries follow the settings EirGrid gives them. NI goes
+      further: at 50.2 Hz and above, every PPM of 5 MW or more connected since
+      April 2005 must have cut 2–5% of output for each 0.1 Hz away from target
+      frequency, normally 50 Hz.
     refs:
       - { clause: "nc-rfg/Art.13", pin: "13(2)" }
       - "grid-code/ECC.6.3.7.1"
@@ -73,11 +74,11 @@ keyIdeas:
       - { clause: "grid-code/ECC.6.3.7.3", pin: "Tables 6.3.7.3.3(a), (b)" }
   - title: "Small plant: who needs FSM?"
     body: >-
-      GB and G99: Type B does not need FSM, nor does Type A; it starts at Type C
-      (10 MW). The Irish and NI grid codes use no Type letters. Ireland: every
-      RfG PPM on transmission. NI: every PPM of 5 MW or more, batteries
-      included. Smaller NI plant and Irish distribution plant follow
-      distribution rules we have not read.
+      GB and G99: Type B does not need FSM, nor does Type A; it starts at Type
+      C (10 MW), or at any size from 110 kV up (Type D). The Irish and NI grid
+      codes do not use RfG's Types. Ireland: every RfG PPM on transmission.
+      NI: every PPM of 5 MW or more, batteries included. Smaller NI plant and
+      Irish distribution plant follow distribution rules we have not read.
     refs:
       - { clause: "grid-code/ECC.6.3.7.3", pin: "ECC.6.3.7.3.1" }
       - { clause: "erec-g99/13.2", pin: "13.2.6.1" }
@@ -145,13 +146,13 @@ matrix:
         GB:  { text: "50.4 Hz (50.5 Hz if in FSM), every Type", ref: "grid-code/ECC.6.3.7.1" }
         G99: { text: "50.4 Hz, every Type (11.2.4, 12.2.4, 13.2.4)", refs: ["erec-g99/11", "erec-g99/12.2", "erec-g99/13.2"] }
         IE:  { text: "RfG units: 50.2 Hz", ref: "eirgrid-grid-code/PPM1.5.3.11" }
-        NI:  { text: "RfG units: 50.2 Hz", ref: "soni-grid-code/CC8.8.7" }
+        NI:  { text: "RfG units: 50.2 Hz. Non-RfG PPMs of 5 MW or more, batteries included, must also have cut output by 50.2 Hz", refs: ["soni-grid-code/CC8.8.7", "soni-grid-code/SDC3.6.1", "soni-grid-code/Glossary.Controllable-PPM"] }
         RfG: { text: "50.2–50.5 Hz, TSO picks. Type A may be allowed to trip and reconnect instead", ref: { clause: "nc-rfg/Art.13", pin: "13(2)" } }
     - param: "LFSM-O droop"
       cells:
         GB:  { text: "10% or steeper, down to 2% (at least 2% of Maximum Capacity in service per 0.1 Hz)", ref: "grid-code/ECC.6.3.7.1" }
         IE:  { text: "2–12%, default 4%", ref: "eirgrid-grid-code/PPM1.5.3.11" }
-        NI:  { text: "2–12%, default 4% (5% per 0.1 Hz)", ref: "soni-grid-code/CC8.8.7" }
+        NI:  { text: "RfG units: 2–12%, default 4% (5% per 0.1 Hz). Every PPM of 5 MW or more: 2–5% of output per 0.1 Hz, counted from target frequency", refs: ["soni-grid-code/CC8.8.7", "soni-grid-code/SDC3.6.1"] }
     - param: "LFSM-U"
       cells:
         GB:  { text: "Type C/D: below 49.5 Hz, 10% or steeper. Importing storage, any Type: 0.6–1.2%", ref: "grid-code/ECC.6.3.7.2" }
@@ -169,13 +170,13 @@ matrix:
         GB:  { text: "Maximum Capacity, less units out of service", ref: "grid-code/ECC.6.3.7.1" }
         G99: { text: "Registered Capacity, less units out of service", refs: [{ clause: "erec-g99/12.2", pin: "Figure 12.4" }, { clause: "erec-g99/13.2", pin: "Figure 13.3" }] }
         IE:  { text: "Registered Capacity, not MEC. Storage: the active mode's own settings", refs: [{ clause: "eirgrid-grid-code/PPM1.5.3", pin: "PPM1.5.3.1" }, "eirgrid-grid-code/Glossary.Governor-Droop"] }
-        NI:  { text: "RfG plant: Registered Capacity. A PPM with Registered Capacity above MEC shows compliance at the MEC. Storage: base not stated", refs: ["soni-grid-code/CC8.8.7", { clause: "soni-grid-code/CC.S2.1.1", pin: "item (e)" }, "soni-grid-code/CC.S2.1.7.2"] }
+        NI:  { text: "RfG plant: Registered Capacity. A PPM with Registered Capacity above MEC shows compliance at the MEC. Storage: its clause gives no base; the Glossary counts droop on Full Load, so confirm with SONI", refs: ["soni-grid-code/CC8.8.7", { clause: "soni-grid-code/CC.S2.1.1", pin: "item (e)" }, "soni-grid-code/CC.S2.1.7.2", "soni-grid-code/Glossary.Governor-Droop"] }
     - param: "Deadband and insensitivity"
       cells:
         GB:  { text: "FSM: deadband 0; insensitivity ±15 mHz", ref: "grid-code/ECC.6.3.7.3" }
         G99: { text: "FSM: deadband 0; insensitivity ±15 mHz", ref: { clause: "erec-g99/13.2", pin: "Table 13.1" } }
         IE:  { text: "±15 mHz in FSM (RfG, insensitivity included) and in Active Power Control Mode (Non-RfG, or as agreed). Resource Following Mode and storage: no default, EirGrid sets the edges within 49.5–50.5 Hz", refs: ["eirgrid-grid-code/PPM1.5.3.13", { clause: "eirgrid-grid-code/PPM1.5.3", pin: "PPM1.5.3.2, Table PPM 1.5.3.7.a" }, "eirgrid-grid-code/PPM1.5.3-storage"] }
-        NI:  { text: "RfG plant: ±15 mHz each. Non-RfG PPMs, incl. storage: edges settable 49–50 and 50–51 Hz, no default", refs: ["soni-grid-code/CC8.8.7", "soni-grid-code/CC.S2.1.7.2", "soni-grid-code/CC.S2.2.5.2"] }
+        NI:  { text: "RfG plant: ±15 mHz each. Non-RfG PPMs of 5 MW or more, incl. storage: edges settable 49–50 and 50–51 Hz, no default", refs: ["soni-grid-code/CC8.8.7", "soni-grid-code/CC.S2.1.7.2", "soni-grid-code/CC.S2.2.5.2"] }
         RfG: { text: "Deadband 0–500 mHz; insensitivity 10–30 mHz", ref: { clause: "nc-rfg/Art.15", pin: "Table 4" } }
     - param: "FSM speed"
       cells:
@@ -201,14 +202,14 @@ matrix:
         GB:  { text: "20 s each time", ref: { clause: "grid-code/ECC.6.1.2", pin: "ECC.6.1.2.1.2" } }
         G99: { text: "20 s each time, every Type", refs: [{ clause: "erec-g99/11", pin: "11.2.1" }, { clause: "erec-g99/12.2", pin: "12.2.1" }, { clause: "erec-g99/13.2", pin: "13.2.1" }] }
         IE:  { text: "20 s, RfG and Non-RfG alike, batteries included", refs: ["eirgrid-grid-code/PPM1.5", "eirgrid-grid-code/CC.7.3.1.1-freq"] }
-        NI:  { text: "20 s, RfG plant and Non-RfG PPMs, batteries included", refs: ["soni-grid-code/CC8.8.6", "soni-grid-code/CC.S2.1.11.2", "soni-grid-code/CC.S2.2.6.2"] }
+        NI:  { text: "20 s, RfG plant and Non-RfG PPMs, batteries included (on distribution, only from 5 MW: smaller plant, see the last row)", refs: ["soni-grid-code/CC8.8.6", "soni-grid-code/CC.S2.1.11.2", "soni-grid-code/CC.S2.2.6.2"] }
         RfG: { text: "GB: 20 s. Ireland and NI: no figure, set nationally", ref: { clause: "nc-rfg/Art.13", pin: "Table 2" } }
     - param: "Stay on at 47.5–49 Hz"
       cells:
         GB:  { text: "90 min", ref: { clause: "grid-code/ECC.6.1.2", pin: "ECC.6.1.2.1.2" } }
         G99: { text: "90 min, every Type", refs: [{ clause: "erec-g99/11", pin: "11.2.1" }, { clause: "erec-g99/12.2", pin: "12.2.1" }, { clause: "erec-g99/13.2", pin: "13.2.1" }] }
         IE:  { text: "RfG: 90 min. Non-RfG, incl. batteries: 60 min", refs: ["eirgrid-grid-code/PPM1.5", "eirgrid-grid-code/CC.7.3.1.1-freq"] }
-        NI:  { text: "RfG: 90 min. Non-RfG PPMs, incl. batteries: 60 min", refs: ["soni-grid-code/CC8.8.6", "soni-grid-code/CC.S2.1.11.2", "soni-grid-code/CC.S2.2.6.2"] }
+        NI:  { text: "RfG: 90 min. Non-RfG PPMs, incl. batteries: 60 min (on distribution, only from 5 MW: smaller plant, see the last row)", refs: ["soni-grid-code/CC8.8.6", "soni-grid-code/CC.S2.1.11.2", "soni-grid-code/CC.S2.2.6.2"] }
         RfG: { text: "GB, Ireland and NI: 90 min to 48.5 Hz; above that the TSO sets 90 min or more", ref: { clause: "nc-rfg/Art.13", pin: "Table 2" } }
     - param: "Stay on at 49–51 Hz"
       cells:
@@ -222,14 +223,14 @@ matrix:
         GB:  { text: "90 min", ref: { clause: "grid-code/ECC.6.1.2", pin: "ECC.6.1.2.1.2" } }
         G99: { text: "90 min, every Type", refs: [{ clause: "erec-g99/11", pin: "11.2.1" }, { clause: "erec-g99/12.2", pin: "12.2.1" }, { clause: "erec-g99/13.2", pin: "13.2.1" }] }
         IE:  { text: "RfG: 90 min. Non-RfG, incl. batteries: 60 min", refs: ["eirgrid-grid-code/PPM1.5", "eirgrid-grid-code/CC.7.3.1.1-freq"] }
-        NI:  { text: "RfG: 90 min. Non-RfG PPMs, incl. batteries: 60 min", refs: ["soni-grid-code/CC8.8.6", "soni-grid-code/CC.S2.1.11.2", "soni-grid-code/CC.S2.2.6.2"] }
+        NI:  { text: "RfG: 90 min. Non-RfG PPMs, incl. batteries: 60 min (on distribution, only from 5 MW: smaller plant, see the last row)", refs: ["soni-grid-code/CC8.8.6", "soni-grid-code/CC.S2.1.11.2", "soni-grid-code/CC.S2.2.6.2"] }
         RfG: { text: "GB, Ireland and NI: 90 min", ref: { clause: "nc-rfg/Art.13", pin: "Table 2" } }
     - param: "Stay on at 51.5–52 Hz"
       cells:
         GB:  { text: "15 min", ref: { clause: "grid-code/ECC.6.1.2", pin: "ECC.6.1.2.1.2" } }
         G99: { text: "15 min, every Type", refs: [{ clause: "erec-g99/11", pin: "11.2.1" }, { clause: "erec-g99/12.2", pin: "12.2.1" }, { clause: "erec-g99/13.2", pin: "13.2.1" }] }
         IE:  { text: "60 min, RfG and Non-RfG alike, batteries included", refs: ["eirgrid-grid-code/PPM1.5", "eirgrid-grid-code/CC.7.3.1.1-freq"] }
-        NI:  { text: "60 min, RfG plant and Non-RfG PPMs, batteries included", refs: ["soni-grid-code/CC8.8.6", "soni-grid-code/CC.S2.1.11.2", "soni-grid-code/CC.S2.2.6.2"] }
+        NI:  { text: "60 min, RfG plant and Non-RfG PPMs, batteries included (on distribution, only from 5 MW: smaller plant, see the last row)", refs: ["soni-grid-code/CC8.8.6", "soni-grid-code/CC.S2.1.11.2", "soni-grid-code/CC.S2.2.6.2"] }
         RfG: { text: "GB: 15 min. Ireland and NI: no figure, set nationally", ref: { clause: "nc-rfg/Art.13", pin: "Table 2" } }
     - param: "Stay on: small Non-RfG plant on NI distribution"
       cells:

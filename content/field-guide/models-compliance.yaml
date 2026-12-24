@@ -136,13 +136,13 @@ keyIdeas:
       - { clause: "soni-grid-code/CC16.2", pin: "CC16.2.1" }
   - title: "Grid forming: the evidence NESO wants, by name"
     body: >-
-      Only for plant that offers it. Before the ION: DRC Schedule 20 data, block
-      diagrams, a Network Frequency Perturbation plot with Nichols chart,
-      validated RMS and EMT models, and, for inverters, the ECP.A.3.9
-      simulations: frequency ramps, phase jumps, a 140 ms fault, islanding,
-      damping. Before the FON: the ECP.A.9 tests. Where the network cannot be
-      moved, NESO accepts monitoring plus simulation, and factory tests can
-      count.
+      Only for plant that offers it. Before the ION: DRC Schedule 20 data,
+      block diagrams, a validated model. Inverters add a Network Frequency
+      Perturbation plot with Nichols chart, RMS and EMT models, the ECP.A.3.9
+      simulations (frequency ramps, phase jumps, a 140 ms fault, islanding,
+      damping) and, before the FON, the ECP.A.9 tests. Where the network
+      cannot be moved, NESO accepts monitoring plus simulation, and factory
+      tests can count.
     refs:
       - { clause: "grid-code/PC.A.5.8", pin: "PC.A.5.8.1" }
       - "grid-code/DRC.Sch20"
@@ -209,7 +209,7 @@ matrix:
         GB:  { text: "28 days ahead: Notification of User's Intention to Synchronise, updated planning data, special protection, ECP.A.3 studies, test schedule, Compliance Statement. Types B and C use a module document (PGMD), C with models; D and HVDC the User Data File Structure. Models: 3 months before ION", refs: [{ clause: "grid-code/ECP.6.2", pin: "ECP.6.2.2, ECP.6.2.3" }, { clause: "grid-code/ECP.6.3", pin: "ECP.6.3.2, ECP.6.3.3" }, { clause: "grid-code/PC.A.9.6", pin: "PC.A.9.6.1.4, .2.5" }] }
         G99: { text: "28 days ahead, with data, special protection, studies and test schedule: Form B2-1 (Type B) or C2-1 with models (C, D). D adds an interim Compliance Declaration and must hold an ION. Type A: Form A2-1, A2-2 or A2-3 before commissioning, unless fully type tested", refs: [{ clause: "erec-g99/17.2", pin: "17.2.2-17.2.4" }, { clause: "erec-g99/18.2", pin: "18.2.2-18.2.4" }, { clause: "erec-g99/19.3", pin: "19.3.3-19.3.5, 19.3.8" }, { clause: "erec-g99/6.3.8", pin: "6.3.8.4" }, { clause: "erec-g99/16.2", pin: "16.2.4" }] }
         IE:  { text: "RfG units, interconnectors, condensers: EirGrid's ION checklist, contents not in the code. Batteries: no EON, ION or FON text; Grid Code Tests lead to the Operational Date. All Users: models by the PC.A8.5 date, and 15 Business Days' notice of commissioning tests", refs: [{ clause: "eirgrid-grid-code/CC.15.10", pin: "CC.15.10.2" }, "eirgrid-grid-code/CC.15.17", { clause: "eirgrid-grid-code/CC.15.25", pin: "CC.15.28" }, "eirgrid-grid-code/Glossary.RfG", { clause: "eirgrid-grid-code/CC.15.2", pin: "CC.15.2, CC.15.3" }, { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.5" }] }
-        NI:  { text: "Transmission, all of CC10: readiness to connect, updated planning data, connection date, safety and operational contacts, common drawings, single line diagram, commissioning programme 6 weeks ahead; a certified compliance report if SONI asks. Distribution, CC11: updated planning data and connection date", refs: [{ clause: "soni-grid-code/CC16.2", pin: "CC16.2.2" }, { clause: "soni-grid-code/CC10.1", pin: "CC10.1.1-CC10.1.4" }, { clause: "soni-grid-code/CC16-distribution", pin: "CC16.2.2" }, "soni-grid-code/CC11", { clause: "soni-grid-code/CC17", pin: "CC17.2.2" }, { clause: "soni-grid-code/CC19", pin: "CC19.2.2" }] }
+        NI:  { text: "Transmission, all of CC10, best sent before you energise: readiness to connect, updated planning data, connection date, safety and operational contacts, common drawings, single line diagram, commissioning programme 6 weeks ahead; a certified compliance report if SONI asks. Distribution, CC11: updated planning data and connection date", refs: [{ clause: "soni-grid-code/CC16.2", pin: "CC16.2.2" }, { clause: "soni-grid-code/CC10.1", pin: "CC10.1.1-CC10.1.4" }, { clause: "soni-grid-code/CC16-distribution", pin: "CC16.2.2" }, "soni-grid-code/CC11", { clause: "soni-grid-code/CC17", pin: "CC17.2.2" }, { clause: "soni-grid-code/CC19", pin: "CC19.2.2" }] }
     - param: "Before the final certificate (FON)"
       cells:
         GB:  { text: "Types B to D and HVDC. ECP.7.2 tests passed; 28 days' notice of witnessed ones. Then validated planning data, earlier items updated, proof the controller models fit, test certificates relied on, test results, final Compliance Statement and self-certification, any derogation", refs: [{ clause: "grid-code/ECP.7", pin: "ECP.7.2.2, ECP.7.3.1" }, { clause: "grid-code/ECP.6.2", pin: "ECP.6.2.8" }, { clause: "grid-code/ECP.6.3", pin: "ECP.6.3.8" }] }

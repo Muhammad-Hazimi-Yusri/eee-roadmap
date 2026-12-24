@@ -78,11 +78,13 @@ keyIdeas:
   - title: "Repowering can pull old plant into the new rules"
     body: >-
       Replacing a failed turbine or inverter does not change the rules for the
-      whole plant; a rebuild usually does. The trigger differs. GB transmission
-      looks for a substantial amendment to the Bilateral Agreement. G99 counts:
-      20% more capacity, a 20% change in MVAr capability, or 80% replaced. Ireland
-      may apply some or all RfG rules. NI treats the unit as new. Ask the network
-      company before the turbines are ordered.
+      whole plant; a rebuild usually does. The trigger differs. GB
+      transmission looks for a substantial amendment to the Bilateral
+      Agreement. G99 counts: 20% more capacity, a 20% change in MVAr
+      capability, or 80% replaced. Ireland may apply some or all RfG rules. NI
+      treats the unit as new if the agreement changes substantially and the
+      plant was bought after 27 April 2019. Ask the network company before the
+      turbines are ordered.
     refs:
       - { clause: "grid-code/GD.EU-Code-User", pin: "item (b); Substantial Modification on PDF page 88" }
       - { clause: "erec-g99/20.3", pin: "20.3.6, PDF page 226" }
@@ -187,7 +189,7 @@ matrix:
         GB:  { text: "Type C and D join the ECC when a change to their technical capability brings a substantial amendment of the Bilateral Agreement, effective from 27 April 2019", ref: { clause: "grid-code/GD.EU-Code-User", pin: "item (b); PDF page 88" } }
         G99: { text: "Whole module to the latest G99 if capacity rises 20%, MVAr capability changes 20%, or 80% of the capacity is replaced, counted cumulatively", refs: [{ clause: "erec-g99/20.3", pin: "20.3.5, 20.3.6, PDF page 226" }, "erec-g99/A.6"] }
         IE:  { text: "Agreement modified and plant bought after 30 November 2018: some or all RfG requirements may be applied. Batteries stay outside", ref: "eirgrid-grid-code/Glossary.RfG" }
-        NI:  { text: "Agreement substantially modified and plant bought after 27 April 2019: treated as a new unit", ref: "soni-grid-code/Glossary.RfG" }
+        NI:  { text: "Agreement substantially modified and plant bought after 27 April 2019: a new unit. Not batteries", ref: "soni-grid-code/Glossary.RfG" }
         RfG: { text: "Type C and D, if the connection agreement must be substantially revised; the regulator decides which rules apply", ref: { clause: "nc-rfg/Art.4", pin: "4(1)(a)" } }
 
 pitfalls:
@@ -195,10 +197,12 @@ pitfalls:
     body: >-
       Under G99, a battery commissioned before 1 September 2022 is exempt from
       fault ride through, fast fault current and most frequency duties. If it
-      shares an inverter with solar or wind, the inverter is not exempt. Ask for
-      the commissioning date before you study an existing battery.
+      shares an inverter with solar or wind, the inverter is not exempt. The
+      Grid Code uses other dates: connected from 20 May 2020 and bought from
+      20 May 2019. Ask for both dates before you study an existing battery.
     refs:
       - { clause: "erec-g99/A.4.2", pin: "A.4.2.1, A.4.2.2" }
+      - { clause: "grid-code/GD.EU-Code-User", pin: "item (j), PDF pages 33 and 34" }
   - title: "Same Type letter, different plant"
     body: >-
       Type letters only compare within one synchronous area. On the bands

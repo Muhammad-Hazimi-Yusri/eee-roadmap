@@ -172,7 +172,7 @@ matrix:
         NI:  { text: "Rise within 100 ms, settle within 300 ms (RfG PPMs only)", ref: "soni-grid-code/CC.S2.1.4.5" }
     - param: "Fast fault current: how much"
       cells:
-        GB:  { text: "PPMs, up to 1.0 pu. The base is each unit's current at full MW and 0.95 pf, so 1.05 × MW in MVA. A maker's 1.1 pu may be on another base", refs: [{ clause: "grid-code/ECC.6.3.16", pin: "ECC.6.3.16.1.7, PDF page 417" }] }
+        GB:  { text: "PPMs, up to 1.0 pu. The base is the module's current at full MW and 0.95 pf, so 1.05 × MW in MVA; a unit's base is lower if other plant supplies some MVAr. A maker's 1.1 pu may be on another base", refs: [{ clause: "grid-code/ECC.6.3.16", pin: "ECC.6.3.16.1.7, PDF page 417" }] }
         G99: { text: "Types B–D: same base and same 1.0 pu ceiling", ref: { clause: "erec-g99/13.6", pin: "13.6.2(d), PDF page 185" } }
         IE:  { text: "At least in proportion to the voltage dip, within the plant's rating", ref: { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(c)" } }
         NI:  { text: "RfG PPMs: within the plant's capability", ref: "soni-grid-code/CC.S2.1.4.5" }

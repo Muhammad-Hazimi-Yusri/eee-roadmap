@@ -34,7 +34,7 @@ export const RULEBOOKS = ['grid-code', 'erec-g99', 'eirgrid-grid-code', 'soni-gr
 
 export const JURISDICTIONS = [
   { id: 'GB',  label: 'GB transmission', short: 'GB',  rulebook: 'NESO Grid Code (ECC)' },
-  { id: 'G99', label: 'GB distribution', short: 'G99', rulebook: 'ENA EREC G99' },
+  { id: 'G99', label: 'GB distribution', short: 'G99', rulebook: 'ENA EREC G99, GB only (not G99/NI)' },
   { id: 'IE',  label: 'Ireland',         short: 'IE',  rulebook: 'EirGrid Grid Code' },
   { id: 'NI',  label: 'Northern Ireland', short: 'NI', rulebook: 'SONI Grid Code' },
   { id: 'RfG', label: 'EU baseline',     short: 'RfG', rulebook: 'NC RfG 2016/631' },
