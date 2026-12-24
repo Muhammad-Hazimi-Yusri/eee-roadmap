@@ -11,6 +11,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.35.2] - 2026-12-24
+
+### Added
+
+- Statements that no second reviewer has passed in their present wording say "not yet checked" where they stand, not only in the count at the top of the page.
+
 ## [0.35.1] - 2026-12-24
 
 **Corrections from two fact-checkers and a second test reader**

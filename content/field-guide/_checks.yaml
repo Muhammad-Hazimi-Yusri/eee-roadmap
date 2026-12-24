@@ -2251,6 +2251,11 @@ checks:
         clause: ECC.6.3.7.1.1, ECC.6.3.7.1.2
         page: 389
         note: Threshold 50.4 Hz; 10% is the weakest droop accepted, 2% of base per 0.1 Hz.
+  frequency-response/idea/high-frequency-who-must-cut-output-and-from-wher:
+    hash: ""
+    date: ""
+    spot: "Corrected on 24 December: the NI duty above 50.2 Hz also reaches batteries and older wind farms."
+    evidence: []
   frequency-response/idea/lfsm-u-type-c-and-up-with-a-storage-exception:
     hash: 3ddf4fb67a
     date: 2026-12-24
@@ -7504,8 +7509,3 @@ checks:
         clause: CC.10.9.1(b)
         page: 148
         note: Back-up options include voltage controlled overcurrent; the code gives no reason, the link is engineering inference.
-  frequency-response/idea/high-frequency-who-must-cut-output-and-from-wher:
-    hash: ""
-    date: ""
-    spot: "Corrected on 24 December: the NI duty above 50.2 Hz also reaches batteries and older wind farms."
-    evidence: []

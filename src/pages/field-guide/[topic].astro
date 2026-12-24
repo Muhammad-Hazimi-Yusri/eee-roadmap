@@ -7,6 +7,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import OpenMark from '../../components/field-guide/OpenMark.astro';
 import VisualSlot from '../../components/field-guide/VisualSlot.astro';
 import RefList from '../../components/field-guide/RefList.astro';
 import RefChip from '../../components/field-guide/RefChip.astro';
@@ -35,6 +36,7 @@ const relatedTopics = topic.related
   .map(id => guide.topics.find(t => t.id === id))
   .filter((t): t is Topic => Boolean(t));
 const claims = guide.claims.filter(c => c.id.startsWith(`${topic.id}/`));
+const claimAt = (anchor: string) => claims.find(c => c.anchor === anchor);
 const checkedCount = claims.filter(c => c.status === 'checked').length;
 const sections = [
   ['picture', 'Big picture'],
@@ -95,6 +97,7 @@ const sections = [
             <h3>{k.title}</h3>
             <div class="fg-prose" set:html={md(k.body)} />
             <RefList refs={k.refs} />
+            <OpenMark claim={claimAt(k.anchor)} />
           </article>
         ))}
       </div>
@@ -102,7 +105,7 @@ const sections = [
       {topic.matrix && (
         <>
           <h2 class="fg-h2" id="matrix">Side by side</h2>
-          <RequirementsMatrix caption={topic.matrix.caption} rows={topic.matrix.rows} columns={guide.jurisdictions} />
+          <RequirementsMatrix caption={topic.matrix.caption} rows={topic.matrix.rows} columns={guide.jurisdictions} claims={claims} />
           <p class="fg-note">Hover a chip for the clause summary; click it for the publisher's document (jumps to the page where pinned), or ⧉ to open it in the Grid Code Viewer. A dash means this guide has not pinned a clause for that cell — not that no requirement exists.</p>
         </>
       )}
@@ -111,7 +114,7 @@ const sections = [
         <>
           <h2 class="fg-h2" id="examples">Worked examples</h2>
           <div class="fg-list">
-            {topic.examples.map(ex => <WorkedExample ex={ex} />)}
+            {topic.examples.map(ex => <WorkedExample ex={ex} claim={claimAt(`example-${ex.id}`)} />)}
           </div>
         </>
       )}
@@ -123,6 +126,7 @@ const sections = [
             <h3>⚠ {p.title}</h3>
             <div class="fg-prose" set:html={md(p.body)} />
             <RefList refs={p.refs} />
+            <OpenMark claim={claimAt(p.anchor)} />
           </article>
         ))}
       </div>
@@ -134,6 +138,7 @@ const sections = [
             <h3>{s.title}</h3>
             <div class="fg-prose" set:html={md(s.body)} />
             <RefList refs={s.refs} />
+            <OpenMark claim={claimAt(s.anchor)} />
           </article>
         ))}
       </div>

@@ -2,15 +2,17 @@
 // One worked example. Every number was computed at build time by
 // scripts/field-guide-examples.mjs, so the text and the arithmetic cannot drift apart.
 import katex from 'katex';
+import OpenMark from './OpenMark.astro';
 import RefList from './RefList.astro';
 import { parseNotes } from '../../utils/parseNotes';
-import type { Example } from '../../lib/field-guide/types';
+import type { Claim, Example } from '../../lib/field-guide/types';
 
 interface Props {
   ex: Example;
+  claim?: Claim;
 }
 
-const { ex } = Astro.props;
+const { ex, claim } = Astro.props;
 const tex = (s: string, display = false) => katex.renderToString(display ? `\\displaystyle ${s}` : s, { throwOnError: true });
 ---
 
@@ -33,6 +35,7 @@ const tex = (s: string, display = false) => katex.renderToString(display ? `\\di
   <div class="fg-ex__answer"><strong>Answer</strong><div class="fg-prose" set:html={parseNotes(ex.answer)} /></div>
   {ex.takeaway && <div class="fg-prose fg-ex__takeaway" set:html={parseNotes(ex.takeaway)} />}
   <RefList refs={ex.refs} />
+  <OpenMark claim={claim} />
 </article>
 
 <style>

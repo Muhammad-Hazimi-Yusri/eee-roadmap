@@ -2,7 +2,8 @@
 // Side-by-side requirement table: one row per parameter, one column per
 // rulebook. Columns no row uses are dropped; empty cells say so explicitly
 // rather than implying "no requirement".
-import type { Column, MatrixRow } from '../../lib/field-guide/types';
+import type { Claim, Column, MatrixRow } from '../../lib/field-guide/types';
+import OpenMark from './OpenMark.astro';
 import RefList from './RefList.astro';
 import { slug } from '../../../scripts/field-guide-claims.mjs';
 
@@ -10,9 +11,12 @@ interface Props {
   caption: string;
   rows: MatrixRow[];
   columns: Column[];
+  /** The topic's statements, to flag the cells still waiting for a second reviewer. */
+  claims?: Claim[];
 }
 
-const { caption, rows, columns } = Astro.props;
+const { caption, rows, columns, claims = [] } = Astro.props;
+const cellClaim = (param: string, col: string) => claims.find(c => c.id.endsWith(`/matrix/${slug(param)}/${col}`));
 const used = columns.filter(c => rows.some(r => r.cells[c.id]));
 ---
 
@@ -40,6 +44,7 @@ const used = columns.filter(c => rows.some(r => r.cells[c.id]));
               <td>
                 <span class="fg-matrix__text">{cell.text}</span>
                 <RefList refs={cell.refs} />
+                <OpenMark claim={cellClaim(row.param, c.id)} />
               </td>
             ) : (
               <td class="fg-matrix__empty" title="Not pinned to a clause in this guide yet">—</td>
