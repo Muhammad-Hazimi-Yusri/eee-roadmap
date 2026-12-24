@@ -234,7 +234,7 @@ clauses:
     projectTypes: [G99-B, BESS]
     studyTypes:   [FreqResp]
     forms:        []
-    summary: "Type B distribution-connected frequency requirements, including LFSM-O."
+    summary: "Type B: frequency ranges (12.2.1), RoCoF withstand of 1 Hz/s over 500 ms (12.2.2), importing storage (12.2.3.3) and LFSM-O (12.2.4). There is no LFSM-U or FSM section for Type B."
 
   - ref: erec-g99/13.2
     docId: erec-g99
@@ -244,7 +244,7 @@ clauses:
     projectTypes: [G99-C, G99-D, BESS]
     studyTypes:   [FreqResp]
     forms:        ["G99 Form C2-1"]
-    summary: "Type C/D distribution-connected frequency requirements: LFSM-O (13.2.4), LFSM-U (13.2.5) and FSM (13.2.6). Mirrors ECC.6.3.7."
+    summary: "Type C/D: frequency ranges (13.2.1), RoCoF withstand of 1 Hz/s over 500 ms (13.2.2), LFSM-O (13.2.4), LFSM-U (13.2.5) and FSM (13.2.6). Modules run in LFSM by default and in FSM only under a contract with the system operator (13.2.6.1). Mirrors ECC.6.3.7."
 
   # ─── FRT / FFCI cluster ─────────────────────────────────────────────────────
 
@@ -1160,7 +1160,7 @@ clauses:
     projectTypes: [BESS, PPM]
     studyTypes:   [FreqResp]
     forms:        []
-    summary: "Non-RfG PPMs only, which includes storage: fast proportional governor, droop settable 2–20%, deadband edges 49–50 Hz and 50–51 Hz in 0.05 Hz steps, high-frequency trip settable 51–52 Hz, curtailed running at 50–100% of available output. RfG PPMs follow CC8.8.7."
+    summary: "Non-RfG Controllable and Dispatchable PPMs (5 MW or more), which includes storage: fast proportional governor, droop settable 2–20%, deadband edges 49–50 Hz and 50–51 Hz in 0.05 Hz steps, high-frequency trip settable 51–52 Hz, curtailed running at 50–100% of available output. No default droop, deadband or response time is given. RfG PPMs follow CC8.8.7."
 
   - ref: soni-grid-code/CC.S2.1.4.2
     docId: soni-grid-code
@@ -2326,6 +2326,16 @@ clauses:
     forms:        []
     summary: "Studies by type for synchronous modules (Arts 51-53) and PPMs (Arts 54-56). Type B: LFSM-O, fault ride-through and post-fault recovery, plus fast fault current for PPMs. Type C adds LFSM-U, FSM, island operation and reactive capability; Type D adds its own FRT study. An authorised certifier's equipment certificate can replace them."
 
+  - ref: nc-rfg/Art.2-modes
+    docId: nc-rfg
+    clauseId: "Article 2(36)–(38)"
+    title: "RfG Article 2 — FSM, LFSM-O and LFSM-U (definitions)"
+    pageStart: 9
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, Synch, PPM]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "FSM: output changes with frequency to help it back to target. LFSM-O: output falls once frequency is above a certain value. LFSM-U: output rises once it is below a certain value."
+
   # ─── Added with the grid-strength topic ───
 
   - ref: grid-code/GD.Grid-Forming
@@ -2447,6 +2457,16 @@ clauses:
     studyTypes:   [EMT]
     forms:        []
     summary: "Recommends running the grid forming simulations with the EMT model and explaining the current limiter in the model document. RMS and EMT models are both expected to be validated against frequency ramps and phase jumps (PDF page 18)."
+
+  - ref: gn-grid-forming/FAT
+    docId: gn-grid-forming
+    clauseId: "Appendix B"
+    title: "Factory acceptance testing for grid forming plant"
+    pageStart: 30
+    projectTypes: [BESS, PPM, HVDC]
+    studyTypes:   [EMT, FRT, FFCI]
+    forms:        []
+    summary: "What NESO expects before it witnesses or approves a factory test: Schedule 20 data, perturbation plot, procedures, and settings such as short-circuit range, inertia, damping and droop. A test normally has a single-unit part and a plant-level controller-in-the-loop part (PDF page 32). NESO approves the results before the simulations are run and submitted (page 34)."
 
   - ref: gn-phase-jump/Equation-1
     docId: gn-phase-jump
@@ -3684,6 +3704,66 @@ clauses:
     forms:        []
     summary: "Fast fault current is defined partly by its use to protection: it should help network relays identify the fault at first, then support voltage. The interruption time runs from fault inception to the end of the breaker's declared break time."
 
+  - ref: grid-code/ECP.5
+    docId: grid-code
+    clauseId: ECP.5
+    title: "Energisation Operational Notification: what to send"
+    pageStart: 540
+    projectTypes: [G99-B, G99-C, G99-D, BESS, Synch, PPM, HVDC, Demand]
+    studyTypes:   []
+    forms:        ["EON", "Certificate of Readiness to Energise High Voltage Equipment"]
+    summary: "For Types B, C and D, HVDC, network operators and large demand. The items are those of ECC.5.2, sent in the Power Generating Module Document or User Data File Structure. At least 28 days before first energising, a certificate lists the high-voltage plant that is ready. NESO then issues the EON."
+
+  - ref: grid-code/CP.5-7
+    docId: grid-code
+    clauseId: "CP.5–CP.7"
+    title: "Operational notifications for older plant"
+    pageStart: 508
+    projectTypes: [Synch, PPM, HVDC]
+    studyTypes:   []
+    forms:        ["EON", "ION", "FON"]
+    summary: "The same three stages for plant under the older Connection Conditions. The energisation items are in CC.5.2, with the readiness certificate 28 days ahead; the interim items are in CP.6.3 and go in the User Data File Structure."
+
+  - ref: grid-code/DRC.Sch19
+    docId: grid-code
+    clauseId: "DRC Schedule 19"
+    title: "User Data File Structure"
+    pageStart: 1078
+    projectTypes: [G99-D, BESS, Synch, PPM, HVDC]
+    studyTypes:   []
+    forms:        ["UDFS"]
+    summary: "The numbered folder list for submissions to NESO: commercial and legal statements, safety and site documents, connection data with the protection report, generator data, compliance studies and compliance tests. Folder 3.9 is grid forming data. Usable as a checklist (PDF pages 1078 and 1079)."
+
+  - ref: grid-code/DRC.Sch20
+    docId: grid-code
+    clauseId: "DRC Schedule 20"
+    title: "Grid forming plant capability data"
+    pageStart: 1080
+    projectTypes: [BESS, PPM, HVDC]
+    studyTypes:   [EMT, SSO]
+    forms:        ["DRC Sch 20"]
+    summary: "The form for the PC.A.5.8 data, only for plant that offers grid forming: perturbation plot and Nichols chart, architecture diagram, Laplace block diagram, model with documentation, and the declared values. Phase jump withstand 60° specified, limit 5° recommended (PDF page 1082)."
+
+  - ref: grid-code/ECC.6.6.1.9
+    docId: grid-code
+    clauseId: ECC.6.6.1.9
+    title: "Recorder for grid forming plant"
+    pageStart: 435
+    projectTypes: [BESS, PPM, HVDC, Synch]
+    studyTypes:   [EMT]
+    forms:        []
+    summary: "Grid forming plant carries a recorder for system frequency, RoCoF over a rolling 500 ms, and grid phase jump angle, at 10 ms. Its records support the compliance case where a test on the network is not possible."
+
+  - ref: grid-code/CC.6.1.3
+    docId: grid-code
+    clauseId: CC.6.1.3
+    title: "Grid frequency variations (GB Code Users)"
+    pageStart: 255
+    projectTypes: [Synch, PPM]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "The older-plant version of ECC.6.1.2.1.2, with the same bands and times: 49–51 Hz continuous; 47.5–49 and 51–51.5 Hz for at least 90 min; 51.5–52 Hz for at least 15 min; 47–47.5 Hz for at least 20 s."
+
   - ref: erec-g99/Definitions.Interface-Protection
     docId: erec-g99
     clauseId: "Definitions (Interface Protection)"
@@ -3823,6 +3903,96 @@ clauses:
     studyTypes:   [LoM]
     forms:        []
     summary: "Why an island drifts: imbalance divided by stored energy. Detection by rate of change presumes an imbalance in the order of 10%. Typical H for a synchronous unit is 3 to 5 s. For inverter plant, ask the manufacturer whether any such relay works. Vector shift is no longer allowed in Great Britain (PDF page 467)."
+
+  - ref: erec-g99/16.2
+    docId: erec-g99
+    clauseId: "16.2"
+    title: "Type A: connection process"
+    pageStart: 202
+    projectTypes: [G99-A]
+    studyTypes:   []
+    forms:        ["G99 Form A2-1", "G99 Form A2-2", "G99 Form A2-3"]
+    summary: "Plant that is not fully type tested needs a Compliance Verification Report before commissioning begins (16.2.4, PDF page 203): Form A2-1 for plant without an inverter up to 50 kW, A2-2 above that, A2-3 for inverters."
+
+  - ref: erec-g99/16.4
+    docId: erec-g99
+    clauseId: "16.4"
+    title: "Type A: Installation Document"
+    pageStart: 204
+    projectTypes: [G99-A]
+    studyTypes:   []
+    forms:        ["G99 Form A3-1", "G99 Form A3-2"]
+    summary: "Type A has no EON, ION or FON. The Installation Document (Form A3-1, or A3-2 for small generation installations) goes to the DNO at commissioning if the tests are witnessed, otherwise within 28 days (PDF page 205)."
+
+  - ref: erec-g99/17.2
+    docId: erec-g99
+    clauseId: "17.2"
+    title: "Type B: module document before synchronising"
+    pageStart: 206
+    projectTypes: [G99-B, BESS]
+    studyTypes:   [FRT, FFCI, FreqResp, Reactive]
+    forms:        ["G99 Form B2-1"]
+    summary: "At least 28 days before first synchronising, Type B submits the module document (Form B2-1): updated data, special protection, Annex B.4 study results, test schedule and any Manufacturers' Information (17.2.3, PDF page 207). The DNO may agree an interim regime, including an interim notification, while tests are finished (17.3.6, page 208)."
+
+  - ref: erec-g99/17.4
+    docId: erec-g99
+    clauseId: "17.4"
+    title: "Type B: Final Operational Notification"
+    pageStart: 209
+    projectTypes: [G99-B, BESS]
+    studyTypes:   []
+    forms:        ["FON", "G99 Form B2-1", "G99 Form B3"]
+    summary: "Validated data, evidence that the controller models represent the plant, Manufacturers' Information, test results and a signed Compliance Declaration. Synchronous plant normally submits within 28 days of first synchronising; for PPMs testing is expected to take no more than 6 months, or longer if agreed."
+
+  - ref: erec-g99/18.4
+    docId: erec-g99
+    clauseId: "18.4"
+    title: "Type C: Final Operational Notification"
+    pageStart: 213
+    projectTypes: [G99-C, BESS]
+    studyTypes:   []
+    forms:        ["FON", "G99 Form C2-1", "G99 Form C3"]
+    summary: "The same list as Type B, on Forms C2-1 and C3. Synchronous plant normally submits within 28 days of first synchronising; for PPMs testing is expected to take no more than 6 months, or longer if agreed."
+
+  - ref: erec-g99/19.2
+    docId: erec-g99
+    clauseId: "19.1-19.2"
+    title: "Type D: Energisation Operational Notification"
+    pageStart: 214
+    projectTypes: [G99-D, BESS]
+    studyTypes:   [Protection]
+    forms:        ["EON", "DDRC Schedule 5"]
+    summary: "Type D goes through EON, ION and FON. The EON also covers embedded Medium stations. Items: DDRC Schedule 5 data, protection arrangements and settings at the connection point, completed site responsibility schedule and anything the offer or agreement adds; a written list of plant ready to energise at least 28 days ahead (19.2.3, 19.2.5, PDF page 215). Large stations follow the Grid Code."
+
+  - ref: erec-g99/19.5
+    docId: erec-g99
+    clauseId: "19.5"
+    title: "Type D: Final Operational Notification"
+    pageStart: 218
+    projectTypes: [G99-D, BESS]
+    studyTypes:   [Reactive, AVR, FreqResp]
+    forms:        ["FON", "G99 Form C2-1", "G99 Form C3"]
+    summary: "Tests agreed with the DNO (reactive capability, voltage control, frequency control, PDF page 219), then validated data, updated EON and ION items, evidence that the models represent the plant, test results, final Compliance Declaration and any derogation (19.5.4.1, page 220). Where NESO issues a FON, the DNO's own covers sections 6 to 10 only."
+
+  - ref: erec-g99/Form-B2-1
+    docId: erec-g99
+    clauseId: "Form B2-1"
+    title: "Power Generating Module Document, Type B"
+    pageStart: 351
+    projectTypes: [G99-B, BESS]
+    studyTypes:   []
+    forms:        ["G99 Form B2-1"]
+    summary: "Line-by-line compliance form. Each line shows when evidence is due: application, energisation, initial submission or final submission (key on PDF page 352). Part 1 is for synchronous plant (page 354), Part 2 for Power Park Modules (page 357). The Site Responsibility Schedule is due before energising."
+
+  - ref: erec-g99/Form-C2-1
+    docId: erec-g99
+    clauseId: "Form C2-1"
+    title: "Power Generating Module Document, Types C and D"
+    pageStart: 389
+    projectTypes: [G99-C, G99-D, BESS]
+    studyTypes:   []
+    forms:        ["G99 Form C2-1"]
+    summary: "Line-by-line compliance form for Types C and D. Each line shows its submission stage: application, energisation, initial submission (C) or ION (D), and final submission (key on PDF page 390). Part 1 is for synchronous plant (page 392), Part 2 for Power Park Modules (page 398)."
 
   - ref: dcode/DPC4.4.4
     docId: dcode
@@ -3974,6 +4144,126 @@ clauses:
     forms:        []
     summary: "Condenser operators provide transformer differential, back-up, underfrequency and loss-of-excitation protection. EirGrid may also ask for loss of mains by RoCoF or vector shift. EirGrid provides breaker-fail protection in new stations where feasible."
 
+  - ref: eirgrid-grid-code/CC.7.2.1.4
+    docId: eirgrid-grid-code
+    clauseId: CC.7.2.1.4
+    title: "Earthing certificate before energisation"
+    pageStart: 96
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   []
+    forms:        []
+    summary: "All Users: a competent body certifies that remote earths are isolated from the site and that dangerous earth potential rise is not carried outside the earthing zone. The transmission station is not energised until EirGrid has the certificate. No RfG marker."
+
+  - ref: eirgrid-grid-code/CC.15.17
+    docId: eirgrid-grid-code
+    clauseId: "CC.15.16-CC.15.17"
+    title: "Operational notification for interconnectors"
+    pageStart: 174
+    projectTypes: [HVDC]
+    studyTypes:   []
+    forms:        ["EON", "ION", "FON"]
+    summary: "Interconnectors go through EON, ION and FON, each on an EirGrid checklist; the EON one includes agreed protection and control settings. Some embedded links with a converter station owned by EirGrid or its group are outside the clause. The ION lasts up to 24 months (PDF page 175). DC-connected PPMs have a matching set in CC.15.21-CC.15.22 (page 179)."
+
+  - ref: eirgrid-grid-code/PC.A9
+    docId: eirgrid-grid-code
+    clauseId: PC.A9
+    title: "Data for energy storage power stations"
+    pageStart: 79
+    projectTypes: [BESS]
+    studyTypes:   [FaultLevel, Harmonics, Flicker]
+    forms:        []
+    summary: "What a storage application supplies: stored energy and charging capacity, unit and grid transformers, reactive compensation, control and protection including ride-through modes, collector network, flicker and harmonics, and short-circuit contribution (PDF pages 79 to 82). It points to PPM1 for the technical criteria."
+
+  - ref: eirgrid-grid-code/Glossary.Modes
+    docId: eirgrid-grid-code
+    clauseId: "Glossary (Resource Following Mode, Active Power Control Mode, Frequency Sensitive Mode)"
+    title: "Irish operating modes (definitions)"
+    pageStart: 488
+    projectTypes: [BESS, PPM]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "Resource Following Mode: normal frequency, no active power control by EirGrid, output up to what the resource allows; storage is excluded. Active Power Control Mode: EirGrid has told the PPM to hold a MW set-point (PDF page 452). Frequency Sensitive Mode: output varies automatically with frequency (PDF page 469)."
+
+  - ref: eirgrid-grid-code/Glossary.Governor-Droop
+    docId: eirgrid-grid-code
+    clauseId: "Glossary (Governor Droop)"
+    title: "Governor Droop (definition)"
+    pageStart: 471
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "For a Controllable PPM, the percentage fall in frequency that would take output from zero to full Registered Capacity. MEC is a separate term, a value in the Connection Agreement (PDF page 477), and is not part of the droop definition."
+
+  - ref: eirgrid-grid-code/PPM1.3.1
+    docId: eirgrid-grid-code
+    clauseId: PPM1.3.1
+    title: "Who PPM1 applies to"
+    pageStart: 381
+    projectTypes: [BESS, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "Grid Connected Controllable PPMs and their extensions. Grid Connected means connected to the transmission system (PDF page 471). No MW threshold: a Controllable PPM is a site with at least one PPM that can change output on a remote signal from the TSO (PDF page 460)."
+
+  - ref: eirgrid-grid-code/PPM1.5.2
+    docId: eirgrid-grid-code
+    clauseId: PPM1.5.2
+    title: "Active Power Control Mode"
+    pageStart: 390
+    projectTypes: [BESS, PPM]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "The PPM starts to follow a MW set-point from EirGrid within 10 s of the signal. Wind and solar use it when EirGrid restricts output (PPM1.5.2.1). Storage uses it to hold a set level, and ramps to 0 MW when the mode is turned off unless dispatched otherwise (PPM1.5.2.2, PDF page 391)."
+
+  - ref: eirgrid-grid-code/PPM1.5.3-storage
+    docId: eirgrid-grid-code
+    clauseId: "PPM1.5.3.1, .3(b), Tables PPM 1.5.3.1 and 1.5.3.7.b"
+    title: "Frequency response of storage: five modes"
+    pageStart: 391
+    projectTypes: [BESS]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "Unmarked, so it covers batteries. Each mode has a trigger (49.5–50 Hz low, 50–50.5 Hz high), a trajectory of 1–5 Hz and a maximum response from 0 MW to the Operating Range (tables on PDF pages 392 and 397). Equivalent droop 2–10%, from any starting level including zero. 60% of the response within 5 s and 100% within 15 s of leaving the deadband (PDF page 394). No defaults are given."
+
+  - ref: eirgrid-grid-code/PPM1.5.3.13
+    docId: eirgrid-grid-code
+    clauseId: PPM1.5.3.13
+    title: "FSM (RfG PPMs)"
+    pageStart: 401
+    projectTypes: [PPM]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "RfG marker. Deadband no more than ±15 mHz, agreed with EirGrid before commissioning; insensitivity 15 mHz; the two together no more than ±15 mHz. Droop settable 2–12%, default 4%. No size threshold."
+
+  - ref: eirgrid-grid-code/PPM1.5.3.14
+    docId: eirgrid-grid-code
+    clauseId: "PPM1.5.3.14, PPM1.5.3.15"
+    title: "Changing frequency response modes, curves and settings"
+    pageStart: 402
+    projectTypes: [BESS, PPM]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "Within one minute of EirGrid's signal: RfG PPMs change between FSM, LFSM-O and LFSM-U (both LFSM modes may be on together); all PPMs except storage change between Curves 1 and 2; storage changes between Modes 1 to 5 (PDF page 403). EirGrid specifies the curves and modes at least 120 business days before the scheduled Operational Date and gives two weeks' notice of changes."
+
+  - ref: eirgrid-grid-code/PPM1.7.2
+    docId: eirgrid-grid-code
+    clauseId: "PPM1.7.2.2, PPM1.7.2.3"
+    title: "Control signals from the TSO to the PPM"
+    pageStart: 426
+    projectTypes: [BESS, PPM]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "EirGrid sends the MW set-point and the curve or mode selection, and can turn active power control and frequency response on or off remotely. It can also set the droop of PPMs other than storage, 2–10% (PDF page 427)."
+
+  - ref: eirgrid-grid-code/CC.7.3.1.1-freq
+    docId: eirgrid-grid-code
+    clauseId: "CC.7.3.1.1(a)–(d), (w)"
+    title: "Frequency ranges and RoCoF, synchronous Generation Units"
+    pageStart: 101
+    projectTypes: [Synch]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "Non-RfG units: 49.5–50.5 Hz continuous, 47.5–52 Hz for 60 min, 47–47.5 Hz for 20 s. RfG units: 49–51 Hz unlimited, 47.5–49 and 51–51.5 Hz for 90 min, 51.5–52 Hz for 60 min, 47–47.5 Hz for 20 s (table on PDF page 106). Both: 1 Hz/s over a rolling 500 ms."
+
   - ref: soni-grid-code/CC6.4
     docId: soni-grid-code
     clauseId: "CC6.4.1–CC6.4.3"
@@ -4053,3 +4343,123 @@ clauses:
     studyTypes:   [Protection]
     forms:        []
     summary: "RfG marker. SONI specifies when a generating unit may reconnect after an event trips it. Automatic reconnection needs prior authorisation."
+
+  - ref: soni-grid-code/CC11
+    docId: soni-grid-code
+    clauseId: CC11
+    title: "Users connected to the distribution system"
+    pageStart: 158
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "Dispatchable units and Controllable PPMs on the distribution system meet CC7 and CC8. While under construction they send SONI updated Planning Code data and a proposed connection date as soon as reasonably practicable (PDF page 159)."
+
+  - ref: soni-grid-code/CC16-distribution
+    docId: soni-grid-code
+    clauseId: "CC16 (distribution)"
+    title: "Operational notification for distribution-connected generating units"
+    pageStart: 168
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   []
+    forms:        ["EON", "ION", "FON"]
+    summary: "The joint Commissioning/Acceptance Test Panel issues the notices. EON for units of 10 MW or more, on the Pre-Synchronisation Checklist; ION once the CC11 information is in, for up to 24 months; FON after the tests and updated Planning Code data (PDF page 169). The same text is printed again as CC17 on page 176."
+
+  - ref: soni-grid-code/CC17
+    docId: soni-grid-code
+    clauseId: "CC17 (HVDC)"
+    title: "Operational notification for HVDC systems"
+    pageStart: 170
+    projectTypes: [HVDC]
+    studyTypes:   []
+    forms:        ["EON", "ION", "FON"]
+    summary: "HVDC systems go through the same stages with SONI: EON on the Pre-Synchronisation Checklist, ION once the CC10 information is in (up to 24 months), FON after the tests and updated Planning Code data. DC-connected Controllable PPMs have a matching CC18 (PDF page 172)."
+
+  - ref: soni-grid-code/Glossary.Test-Panel
+    docId: soni-grid-code
+    clauseId: "Glossary (Commissioning/Acceptance Test Panel)"
+    title: "Commissioning/Acceptance Test Panel (definition)"
+    pageStart: 22
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "A panel from SONI and the distribution company. It agrees the test programme, gives direction on technical requirements, assesses the results and decides whether the plant meets the Grid Code and Distribution Code."
+
+  - ref: soni-grid-code/Glossary.Controllable-PPM
+    docId: soni-grid-code
+    clauseId: "Glossary (Controllable PPM)"
+    title: "Controllable PPM (definition)"
+    pageStart: 24
+    projectTypes: [BESS, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "A PPM of 5 MW Registered Capacity or more, first connected to the NI system on or after 1 April 2005. A Dispatchable PPM is a Controllable PPM with a control facility for electronic dispatch (PDF page 30)."
+
+  - ref: soni-grid-code/CC5.3.2
+    docId: soni-grid-code
+    clauseId: "CC5.3.2"
+    title: "Exceptional frequency range"
+    pageStart: 128
+    projectTypes: [BESS, Synch, SynCon, PPM, Demand]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "Frequency could reach 52 Hz or fall to 47 Hz in exceptional circumstances, and users should design for it. No times are given here. No marker."
+
+  - ref: soni-grid-code/CC8.8.4.1
+    docId: soni-grid-code
+    clauseId: CC8.8.4.1
+    title: "Frequency ranges, small Non-RfG plant on distribution"
+    pageStart: 143
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "Non-RfG marker. The NI Distribution Code must require Independent Generating Plant of 100 kW or more to stay connected: 49.5–52 Hz continuously, 48–49.5 Hz for up to one hour, 47–48 Hz for up to 5 minutes. That term covers stations that are neither centrally dispatched nor Controllable PPMs (PDF page 39). Does not apply if islanding protection has operated correctly (CC8.8.5)."
+
+  - ref: soni-grid-code/CC.S2.2.1
+    docId: soni-grid-code
+    clauseId: "CC.S2.2.1"
+    title: "Who Schedule 2 Part II covers, and where"
+    pageStart: 217
+    projectTypes: [BESS, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "Power park modules connected to the distribution system, measured at that connection. If Registered Capacity is above MEC, compliance is shown at the MEC (item e)."
+
+  - ref: soni-grid-code/CC.S2.2.5.4
+    docId: soni-grid-code
+    clauseId: "CC.S2.2.5.4"
+    title: "Storage on distribution: automatic low-frequency disconnection"
+    pageStart: 225
+    projectTypes: [BESS]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "The same rule as CC.S2.1.11.4 for distribution connections. Storage that cannot switch to generating must be able to disconnect while acting as demand, once steady-state frequency has been below 49.5 Hz for more than 1 minute, within 150 ms of the trigger (PDF page 226). Applied at SONI's direction."
+
+  - ref: soni-grid-code/CC.S2.2.6.2
+    docId: soni-grid-code
+    clauseId: "CC.S2.2.6.2(a)"
+    title: "Frequency ranges, Non-RfG PPMs on distribution"
+    pageStart: 226
+    projectTypes: [BESS, PPM]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "Non-RfG Controllable and Dispatchable PPMs, storage included: 49.5–50.5 Hz continuous, 47.5–49.5 and 50.5–52 Hz for 60 min, 47–47.5 Hz for 20 s, unless SONI has agreed to a frequency or RoCoF relay that trips sooner."
+
+  - ref: soni-grid-code/SDC3.4.1.1
+    docId: soni-grid-code
+    clauseId: "SDC3.4.1.1"
+    title: "FSM at all times"
+    pageStart: 454
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "No marker. Every CDGU and Controllable PPM must be able to run in FSM, and when synchronised must run in it at all times unless SONI relieves it or safety requires otherwise. Covers transmission, and CDGUs and Controllable PPMs on distribution (SDC3.3)."
+
+  - ref: soni-grid-code/SDC3.6.1
+    docId: soni-grid-code
+    clauseId: "SDC3.6.1"
+    title: "Action at high frequency"
+    pageStart: 456
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "No marker. At 50.2 Hz and above, every CDGU and Controllable PPM must have cut output, automatically or manually, by 2–5% of output per 0.1 Hz of deviation from target frequency, without waiting for SONI."

@@ -3,9 +3,9 @@
 
 import { useState } from 'react';
 import { slopeQ, type SlopeBasis } from '../../lib/field-guide/curves';
-import { Axes, ChartBox, Slider, Toggle, polyline, scales, panelStyle, type Frame } from './chart-kit';
+import { Axes, ChartBox, Slider, Toggle, polyline, scales, useFrame, isNarrow, panelStyle, type Frame } from './chart-kit';
 
-const F: Frame = { W: 640, H: 280, L: 48, R: 12, T: 14, B: 32, x0: 0.94, x1: 1.06, y0: -1.1, y1: 1.1 };
+const BASE: Frame = { W: 640, H: 280, L: 48, R: 12, T: 14, B: 32, x0: 0.94, x1: 1.06, y0: -1.1, y1: 1.1 };
 
 const LIMITS = {
   ppm: { label: 'PPM (symmetric ±Qmax)', absorb: 1 },
@@ -24,6 +24,7 @@ export default function VoltageSlope() {
   const [slopeB, setSlopeB] = useState(6);
   const [v, setV] = useState(0.985);
   const [limits, setLimits] = useState<keyof typeof LIMITS>('ppm');
+  const [F, box] = useFrame(BASE);
   const { x, y } = scales(F);
   const absorb = LIMITS[limits].absorb;
 
@@ -44,12 +45,12 @@ export default function VoltageSlope() {
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
         <div style={{ flex: '1 1 420px', minWidth: 0 }}>
-          <ChartBox label="Reactive output against voltage for two slope settings">
+          <ChartBox ref={box} label="Reactive output against voltage for two slope settings">
             <svg viewBox={`0 0 ${F.W} ${F.H}`} className="fg-svg">
               <Axes f={F} xTicks={[0.94, 0.97, 1, 1.03, 1.06]} yTicks={[-1, -0.5, 0, 0.5, 1]}
                 xLabel="voltage at the control point (pu)" yLabel="Q / Qmax (+ = export)" xFmt={t => t.toFixed(2)} yFmt={t => t.toFixed(1)} />
               <line x1={x(vset)} x2={x(vset)} y1={F.T} y2={F.H - F.B} stroke="var(--color-text-muted)" strokeDasharray="2 3" />
-              <text x={x(vset) + 4} y={F.T + 10} fontSize={10} fill="var(--color-text-muted)">setpoint · 0% slope would be this vertical line</text>
+              <text x={x(vset) + 4} y={F.T + 10} fontSize={10} fill="var(--color-text-muted)">{isNarrow(F) ? 'setpoint' : 'setpoint · 0% slope would be this vertical line'}</text>
               <path d={curve(slopeA)} fill="none" stroke="var(--fg-gb)" strokeWidth={2.2} />
               <path d={curve(slopeB)} fill="none" stroke="var(--fg-ie)" strokeWidth={2.2} />
               <line x1={x(v)} x2={x(v)} y1={F.T} y2={F.H - F.B} stroke="var(--color-text)" opacity={0.6} />

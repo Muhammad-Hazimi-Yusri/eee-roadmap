@@ -2,7 +2,7 @@
 // Hand-rolled SVG like the other simulators on the site; colours come from
 // the CSS variables in src/styles/field-guide.css so light/dark both work.
 
-import type { ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import type { Jurisdiction } from '../../lib/field-guide/curves';
 
 export const TONE: Record<Jurisdiction, string> = {
@@ -26,6 +26,27 @@ export function scales(f: Frame) {
   return { x, y, pw, ph };
 }
 
+/**
+ * The frame at the width it is really drawn, plus the ref to put on its ChartBox. An SVG that
+ * only scales down takes its labels with it: 11px text on a 640px chart is 5px on a phone.
+ */
+export function useFrame(base: Frame): [Frame, Ref<HTMLDivElement>] {
+  const box = useRef<HTMLDivElement>(null);
+  const [w, setW] = useState(base.W);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const fit = () => setW(Math.round(Math.min(base.W, Math.max(260, el.clientWidth - 8))));
+    fit();
+    const watch = new ResizeObserver(fit);
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, [base.W]);
+  return [w === base.W ? base : { ...base, W: w }, box];
+}
+/** Below this width a chart shortens its labels. */
+export const isNarrow = (f: Frame) => f.W < 460;
+
 export function polyline(pts: { x: number; y: number }[]): string {
   return pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
 }
@@ -46,7 +67,7 @@ export function Axes({ f, xTicks, yTicks, xLabel, yLabel, xFmt = String, yFmt = 
       {xTicks.map(v => (
         <g key={`x${v}`}>
           <line x1={x(v)} x2={x(v)} y1={f.T} y2={f.H - f.B} stroke="var(--color-border)" strokeOpacity={0.2} />
-          <text x={x(v)} y={f.H - f.B + 13} textAnchor="middle" fill="var(--color-text-muted)">{xFmt(v)}</text>
+          <text x={Math.min(x(v), f.W - 2 - xFmt(v).length * 3.4)} y={f.H - f.B + 13} textAnchor="middle" fill="var(--color-text-muted)">{xFmt(v)}</text>
         </g>
       ))}
       <line x1={f.L} x2={f.W - f.R} y1={f.H - f.B} y2={f.H - f.B} stroke="var(--color-text-muted)" />
@@ -58,9 +79,9 @@ export function Axes({ f, xTicks, yTicks, xLabel, yLabel, xFmt = String, yFmt = 
   );
 }
 
-export function ChartBox({ children, label }: { children: ReactNode; label: string }) {
+export function ChartBox({ children, label, ref }: { children: ReactNode; label: string; ref?: Ref<HTMLDivElement> }) {
   return (
-    <div role="img" aria-label={label} style={{
+    <div ref={ref} role="img" aria-label={label} style={{
       border: '1px solid var(--color-border)', borderRadius: 6, background: 'var(--color-bg)', padding: 4,
     }}>
       {children}

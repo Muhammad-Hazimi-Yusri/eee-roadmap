@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   rfgProfile, limitAt, FRT_CURVES, mustRideThrough, dipVoltageAt,
   mustRideLongDip, GB_LONG_DIP_CURVES, droopResponse, lfsmResponse, LFSM_SETTINGS, fsmResponse,
-  initialRocof, inertiaForRocof, storedEnergy, slopeQ, qOverPAtPf,
+  initialRocof, inertiaForRocof, storedEnergy, slopeQ, qOverPAtPf, reactiveRange,
 } from '../curves';
 
 const curve = (id: string) => {
@@ -205,5 +205,26 @@ describe('the exact design fault must be ridden through', () => {
     expect(mustRideThrough(curve!.points, dip)).toBe(true);
     // 10 ms longer at the same depth is outside the envelope.
     expect(mustRideThrough(curve!.points, { ...dip, duration: tClear + 0.01 })).toBe(false);
+  });
+});
+
+describe('MVAr a park module must be able to give at part load', () => {
+  // GB: Figure ECC.6.3.2.4(c), Grid Code PDF page 381; G99 Figure 13.15 is the same shape.
+  it('GB Type C and D: full range down to half output, then the leading side tapers', () => {
+    expect(reactiveRange('GB', 1)).toEqual({ lead: 0.33, lag: 0.33 });
+    expect(reactiveRange('GB', 0.5)).toEqual({ lead: 0.33, lag: 0.33 });
+    expect(reactiveRange('GB', 0.2)!.lead).toBeCloseTo(0.12);
+    expect(reactiveRange('GB', 0.2)!.lag).toBe(0.33);
+    expect(reactiveRange('GB', 0.35)!.lead).toBeCloseTo(0.225);
+  });
+  it('GB: the operator can ask for the full leading range down to 20%', () => {
+    expect(reactiveRange('GB', 0.2, true)).toEqual({ lead: 0.33, lag: 0.33 });
+  });
+  it('GB: below 20% there is a band to stay inside, not a range to provide', () => {
+    expect(reactiveRange('GB', 0.1)).toBeNull();
+  });
+  it('Ireland and NI: the same MVAr down to 12%, and no stated value below', () => {
+    expect(reactiveRange('IE', 0.12)).toEqual({ lead: 0.33, lag: 0.33 });
+    expect(reactiveRange('IE', 0.11)).toBeNull();
   });
 });

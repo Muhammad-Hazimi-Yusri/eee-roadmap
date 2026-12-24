@@ -117,6 +117,39 @@ keyIdeas:
       - { clause: "grid-code/PC.A.9.7", pin: "PC.A.9.7.5" }
       - { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.6" }
       - "soni-grid-code/PC.D7"
+  - title: "Three gates, three packs of paper"
+    body: >-
+      EON is mostly site paperwork: protection settings, safety rules, drawings,
+      contacts. ION is engineering evidence: data, models, studies, a test
+      schedule. FON is proof: test results, and a model that matches them. NESO
+      prints a folder list in DRC Schedule 19. G99 prints the due stage beside
+      each line of Forms B2-1 and C2-1. The EirGrid and SONI codes name
+      checklists they do not print, so ask for them early.
+    refs:
+      - { clause: "grid-code/ECC.5.2.1", pin: "(a)-(o)" }
+      - { clause: "grid-code/ECP.6.3", pin: "ECP.6.3.3.1" }
+      - { clause: "grid-code/ECP.7", pin: "ECP.7.3.1" }
+      - "grid-code/DRC.Sch19"
+      - "erec-g99/Form-B2-1"
+      - "erec-g99/Form-C2-1"
+      - { clause: "eirgrid-grid-code/CC.15.10", pin: "CC.15.10.1-.3" }
+      - { clause: "soni-grid-code/CC16.2", pin: "CC16.2.1" }
+  - title: "Grid forming: the evidence NESO wants, by name"
+    body: >-
+      Only for plant that offers it. Before the ION: DRC Schedule 20 data, block
+      diagrams, a Network Frequency Perturbation plot with Nichols chart,
+      validated RMS and EMT models, and, for inverters, the ECP.A.3.9
+      simulations: frequency ramps, phase jumps, a 140 ms fault, islanding,
+      damping. Before the FON: the ECP.A.9 tests. Where the network cannot be
+      moved, NESO accepts monitoring plus simulation, and factory tests can
+      count.
+    refs:
+      - { clause: "grid-code/PC.A.5.8", pin: "PC.A.5.8.1" }
+      - "grid-code/DRC.Sch20"
+      - { clause: "grid-code/ECP.A.3.9", pin: "ECP.A.3.9.1, .2, .4-.6" }
+      - { clause: "grid-code/ECP.A.9.1", pin: "ECP.A.9.1.6, .9.1, .9.6, .9.7" }
+      - { clause: "gn-grid-forming/general", pin: "Simulation Studies, PDF page 8" }
+      - { clause: "gn-grid-forming/models", pin: "Model Validation, PDF page 18; Compliance Tests, page 19" }
 
 matrix:
   caption: "Models, studies and tests at a glance"
@@ -137,8 +170,9 @@ matrix:
     - param: "Software"
       cells:
         GB:  { text: "PowerFactory for RMS, PSCAD for EMT, in NESO's version at the time", ref: "gn-modelling/4" }
-        IE:  { text: "As EirGrid publishes; condensers: PSCAD 5 or EMTP 4.5 unless EirGrid names another version", refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.8" }, "eirgrid-scu-emt-spec/6"] }
-        NI:  { text: "As SONI specifies and publishes", ref: "soni-grid-code/PC.D8" }
+        G99: { text: "No package named: a compiled form that suits the software the DNO or NESO uses", ref: { clause: "erec-g99/6.3.8", pin: "6.3.8.4" } }
+        IE:  { text: "Not named in the code, for RMS or EMT: packages are as EirGrid defines, version and compiler given on request and published. Its web page lists EMT specifications by plant. The condenser one accepts PSCAD 5 or EMTP 4.5, unless EirGrid names another version", refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.8, PDF page 79" }, { doc: "eirgrid-modelling-page" }, { clause: "eirgrid-scu-emt-spec/6", pin: "SYNC_USA_1 to _3" }] }
+        NI:  { text: "Not named in the code, for RMS or EMT, for any User in PC.D2.1: packages are as SONI specifies, version and compiler given on request and published. Its web page lists EMT specifications by plant", refs: ["soni-grid-code/PC.D8", { clause: "soni-grid-code/PC.D2", pin: "PC.D2.1" }, { doc: "soni-modelling-page" }] }
         RfG: { text: "The request states the format", ref: { clause: "nc-rfg/Art.15", pin: "15(6)(c)(iii)" } }
     - param: "Encrypted or black-box"
       cells:
@@ -164,6 +198,24 @@ matrix:
         GB:  { text: "ECP.A.5 synchronous, ECP.A.6 PPM; FRT tests for PPM stations of 100 MW or more unless accepted maker's results exist", refs: ["grid-code/ECP.A.5", "grid-code/ECP.A.6", { clause: "grid-code/ECP.7", pin: "ECP.7.2.2(d)" }] }
         IE:  { text: "Grid Code Tests before the Operational Date; 15 Business Days' notice of commissioning tests", refs: [{ clause: "eirgrid-grid-code/CC.15.2", pin: "CC.15.2, CC.15.3" }] }
         NI:  { text: "Transmission: commissioning programme 6 weeks ahead; for RfG units SONI also approves the test schedule", ref: { clause: "soni-grid-code/CC10.1", pin: "CC10.1.4, CC10.1.8" } }
+    - param: "Before energising (EON)"
+      cells:
+        GB:  { text: "Types B to D and HVDC. Certificate of Readiness to Energise High Voltage Equipment, 28 days ahead. The ECC.5.2.1 pack: updated planning data, protection settings, safety rules, operation diagram, site responsibility and contact lists. Embedded plant can leave some out", refs: [{ clause: "grid-code/ECP.5", pin: "ECP.5.1-ECP.5.4" }, { clause: "grid-code/ECC.5.2.1", pin: "(a)-(o); exemptions in ECC.5.3, PDF page 355" }] }
+        G99: { text: "Type D and embedded Medium stations: DDRC Schedule 5 data, protection settings, Site Responsibility Schedule, contract extras; written list of plant ready, 28 days ahead. Types B and C: no EON, but the Site Responsibility Schedule is due. Large stations follow the Grid Code", refs: [{ clause: "erec-g99/19.2", pin: "19.2.2, 19.2.3, 19.2.5" }, { clause: "erec-g99/Form-B2-1", pin: "14.3, stage E" }, { clause: "erec-g99/Form-C2-1", pin: "14.3, stage E" }] }
+        IE:  { text: "RfG units, interconnectors, condensers: EirGrid's EON checklist; the code opens one item, agreed protection and control settings. All Users, batteries too: earthing certificate. EirGrid's web page adds, for transmission generation, PQ and FRT reports 12 months ahead and WECC data 3 months ahead", refs: [{ clause: "eirgrid-grid-code/CC.15.10", pin: "CC.15.10.1" }, "eirgrid-grid-code/CC.15.17", { clause: "eirgrid-grid-code/CC.15.25", pin: "CC.15.27" }, "eirgrid-grid-code/CC.7.2.1.4", { doc: "eirgrid-modelling-page" }] }
+        NI:  { text: "Transmission generators, HVDC, condensers: SONI's Pre-Synchronisation Checklist, with agreed protection and control settings. Distribution units of 10 MW or more: the same checklist, to the joint test panel. Models 6 months ahead, with type-test evidence where appropriate. No RfG marker, so batteries too", refs: [{ clause: "soni-grid-code/CC16.2", pin: "CC16.2.1" }, { clause: "soni-grid-code/CC16-distribution", pin: "CC16.2.1" }, { clause: "soni-grid-code/CC17", pin: "CC17.2.1" }, { clause: "soni-grid-code/CC19", pin: "CC19.2.1" }, "soni-grid-code/PC.D6", "soni-grid-code/PC.D7", "soni-grid-code/Demarcation"] }
+    - param: "Before synchronising (ION)"
+      cells:
+        GB:  { text: "28 days ahead: Notification of User's Intention to Synchronise, updated planning data, special protection, ECP.A.3 studies, test schedule, Compliance Statement. Types B and C use a module document (PGMD), C with models; D and HVDC the User Data File Structure. Models: 3 months before ION", refs: [{ clause: "grid-code/ECP.6.2", pin: "ECP.6.2.2, ECP.6.2.3" }, { clause: "grid-code/ECP.6.3", pin: "ECP.6.3.2, ECP.6.3.3" }, { clause: "grid-code/PC.A.9.6", pin: "PC.A.9.6.1.4, .2.5" }] }
+        G99: { text: "28 days ahead, with data, special protection, studies and test schedule: Form B2-1 (Type B) or C2-1 with models (C, D). D adds an interim Compliance Declaration and must hold an ION. Type A: Form A2-1, A2-2 or A2-3 before commissioning, unless fully type tested", refs: [{ clause: "erec-g99/17.2", pin: "17.2.2-17.2.4" }, { clause: "erec-g99/18.2", pin: "18.2.2-18.2.4" }, { clause: "erec-g99/19.3", pin: "19.3.3-19.3.5, 19.3.8" }, { clause: "erec-g99/6.3.8", pin: "6.3.8.4" }, { clause: "erec-g99/16.2", pin: "16.2.4" }] }
+        IE:  { text: "RfG units, interconnectors, condensers: EirGrid's ION checklist, contents not in the code. Batteries: no EON, ION or FON text; Grid Code Tests lead to the Operational Date. All Users: models by the PC.A8.5 date, and 15 Business Days' notice of commissioning tests", refs: [{ clause: "eirgrid-grid-code/CC.15.10", pin: "CC.15.10.2" }, "eirgrid-grid-code/CC.15.17", { clause: "eirgrid-grid-code/CC.15.25", pin: "CC.15.28" }, "eirgrid-grid-code/Glossary.RfG", { clause: "eirgrid-grid-code/CC.15.2", pin: "CC.15.2, CC.15.3" }, { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.5" }] }
+        NI:  { text: "Transmission, all of CC10: readiness to connect, updated planning data, connection date, safety and operational contacts, common drawings, single line diagram, commissioning programme 6 weeks ahead; a certified compliance report if SONI asks. Distribution, CC11: updated planning data and connection date", refs: [{ clause: "soni-grid-code/CC16.2", pin: "CC16.2.2" }, { clause: "soni-grid-code/CC10.1", pin: "CC10.1.1-CC10.1.4" }, { clause: "soni-grid-code/CC16-distribution", pin: "CC16.2.2" }, "soni-grid-code/CC11", { clause: "soni-grid-code/CC17", pin: "CC17.2.2" }, { clause: "soni-grid-code/CC19", pin: "CC19.2.2" }] }
+    - param: "Before the final certificate (FON)"
+      cells:
+        GB:  { text: "Types B to D and HVDC. ECP.7.2 tests passed; 28 days' notice of witnessed ones. Then validated planning data, earlier items updated, proof the controller models fit, test certificates relied on, test results, final Compliance Statement and self-certification, any derogation", refs: [{ clause: "grid-code/ECP.7", pin: "ECP.7.2.2, ECP.7.3.1" }, { clause: "grid-code/ECP.6.2", pin: "ECP.6.2.8" }, { clause: "grid-code/ECP.6.3", pin: "ECP.6.3.8" }] }
+        G99: { text: "Type B: Form B3 and finished B2-1. Types C and D: Form C3 and finished C2-1. With them: validated data, proof the models fit, Manufacturers' Information, test results, signed Compliance Declaration. Type A has no FON: Form A3-1 at witnessed commissioning, otherwise within 28 days", refs: [{ clause: "erec-g99/17.4", pin: "17.4.1, 17.4.2; Form B3 in 17.3.5" }, { clause: "erec-g99/18.4", pin: "18.4.1, 18.4.2" }, { clause: "erec-g99/19.5", pin: "19.5.4.1, 19.5.5; Form C3 in 19.4.5" }, { clause: "erec-g99/16.4", pin: "16.4.2" }] }
+        IE:  { text: "RfG units, interconnectors, condensers: EirGrid's FON checklist, contents not in the code. All Users, batteries too: Grid Code Tests passed and planning data verified by the Operational Date. After commissioning, a report comparing the RMS model with the tests", refs: [{ clause: "eirgrid-grid-code/CC.15.10", pin: "CC.15.10.3" }, "eirgrid-grid-code/CC.15.17", { clause: "eirgrid-grid-code/CC.15.25", pin: "CC.15.29" }, { clause: "eirgrid-grid-code/CC.15.2", pin: "CC.15.2, CC.15.7" }, { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.6, PDF page 77" }] }
+        NI:  { text: "Commissioning/Acceptance Tests complete and updated Planning Code data. SONI issues the FON for transmission plant; a panel from SONI and the distribution company does so for distribution plant. Models rerun and compared with the tests. No RfG marker, so batteries too", refs: [{ clause: "soni-grid-code/CC16.2", pin: "CC16.2.3" }, { clause: "soni-grid-code/CC16-distribution", pin: "CC16.2.3, PDF page 169" }, { clause: "soni-grid-code/CC17", pin: "CC17.2.3" }, { clause: "soni-grid-code/CC19", pin: "CC19.2.3" }, "soni-grid-code/Glossary.Test-Panel", "soni-grid-code/PC.D7"] }
     - param: "ION limits"
       cells:
         GB:  { text: "Type D and HVDC: renewable to 24 months. A Type D PPM stays within both 50 MW and 20% of capacity (or one unit, if larger) until its voltage control tests pass. From 100 MW, it is then held to 70% until its LFSM-O tests pass", ref: { clause: "grid-code/ECP.6.3", pin: "ECP.6.3.6.1, ECP.6.3.6.3(b)-(c)" } }
@@ -364,6 +416,50 @@ inStudies:
     refs:
       - { clause: "grid-code/ECP.A.3.7", pin: "ECP.A.3.7.5, .6" }
       - "gn-modelling/14"
+  - title: "Check these before you fix the dates"
+    body: >-
+      NI ties CC10 to the ION, but CC10 is the application to connect, so send
+      that pack before you energise. GB synchronous machines also need
+      saturation and open-circuit step tests accepted before they synchronise.
+      Older GB plant has the same three gates in CP.5 to CP.7. A small embedded
+      station with a BEGA and a Completion Date from 5 September 2024 shows NESO
+      its DNO notification and module document instead.
+    refs:
+      - { clause: "soni-grid-code/CC10.1", pin: "CC10.1.1-CC10.1.4" }
+      - { clause: "soni-grid-code/CC16.2", pin: "CC16.2.2" }
+      - { clause: "grid-code/ECP.6.2", pin: "ECP.6.2.4(b), ECP.6.2.10" }
+      - { clause: "grid-code/ECP.6.3", pin: "ECP.6.3.4(c), ECP.6.3.10" }
+      - "grid-code/CP.5-7"
+  - title: "Irish battery: agree the three lists yourself"
+    body: >-
+      The code gives a battery no EON, ION or FON text. It does give storage
+      data (PC.A9), models (PC.A8), an earthing certificate, notified protection
+      settings, Grid Code Tests, and then an Operational Date. EirGrid's testing
+      page lists a separate schedule of tests for batteries. Ask EirGrid in
+      writing whether it will still issue the three notices, and for its
+      checklists.
+    refs:
+      - { clause: "eirgrid-grid-code/CC.15.10", pin: "RfG marker, PDF pages 167-168" }
+      - { clause: "eirgrid-grid-code/Glossary.RfG", pin: "item (iii), PDF page 481" }
+      - "eirgrid-grid-code/PC.A9"
+      - "eirgrid-grid-code/CC.7.2.1.4"
+      - "eirgrid-grid-code/CC.10.6"
+      - { clause: "eirgrid-grid-code/CC.15.2", pin: "CC.15.2, CC.15.7" }
+      - { doc: "eirgrid-ppm-testing-page" }
+  - title: "Ireland and NI: get the model software in writing"
+    body: >-
+      Neither code names a package, for RMS or EMT, for any plant. The operator
+      defines it, gives version, platform and compiler on request, and must
+      publish them. Both web pages list EMT specifications by plant; the pages
+      themselves name no package. EirGrid's condenser specification accepts
+      PSCAD 5 or EMTP 4.5, for EMT only. Ask before you order the model, and
+      quote the reply in the report.
+    refs:
+      - { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.8, PDF page 79" }
+      - "soni-grid-code/PC.D8"
+      - { clause: "eirgrid-scu-emt-spec/6", pin: "SYNC_USA_1 to _3" }
+      - { doc: "eirgrid-modelling-page" }
+      - { doc: "soni-modelling-page" }
 
 reading:
   - { source: "ieee-stability-2021", why: "Which stability problems need EMT: converter-driven stability as its own class" }

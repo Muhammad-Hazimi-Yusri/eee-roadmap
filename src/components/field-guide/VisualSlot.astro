@@ -22,9 +22,10 @@ import ProtectionTiming from './ProtectionTiming.astro';
 
 interface Props {
   kind: string;
+  topic: string;
 }
 
-const { kind } = Astro.props;
+const { kind, topic } = Astro.props;
 
 const CAPTIONS: Record<string, string> = {
   'landscape-map': 'Who sets the rules in each system.',
@@ -53,7 +54,7 @@ const CAPTIONS: Record<string, string> = {
   {kind === 'droop-explorer' && <DroopExplorer client:visible />}
   {kind === 'rocof-calculator' && <RocofCalculator client:visible />}
   {kind === 'voltage-slope' && <VoltageSlope client:visible />}
-  {kind === 'capability-chart' && <CapabilityChart client:visible />}
+  {kind === 'capability-chart' && <CapabilityChart client:visible start={topic === 'inertia-syncons' ? 'uq' : 'gb'} />}
   {kind === 'landscape-map' && <LandscapeMap />}
   {kind === 'document-stack' && <DocumentStack />}
   {kind === 'banding-chart' && <BandingChart />}

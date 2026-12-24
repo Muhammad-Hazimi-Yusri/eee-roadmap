@@ -11,6 +11,29 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.35.0] - 2026-12-24
+
+**What to hand over at each gate, which frequency mode you are in, and charts you can read on a phone**
+
+### Added
+
+- What must be in place before energising (EON), before synchronising (ION) and before the final certificate (FON), for GB, G99, Ireland and NI. Where a code names a checklist without printing it, the guide says so.
+- The evidence NESO wants for grid forming, by name, and why 5 degrees and 60 degrees are different promises.
+- Irish frequency modes explained; who needs FSM; what droop is a percentage of; what a charging battery does at 48.8 Hz, with a worked example.
+- How long to stay connected in each frequency band, as five table rows for GB, G99, Ireland and NI.
+- Reactive capability chart for GB Type C and D plant, with sliders for plant size and output that give the answer in MVAr.
+- 41 clause entries and three operator web pages.
+
+### Changed
+
+- Interactive charts are drawn at the width of the screen, so their labels stay readable on a phone.
+
+### Fixed
+
+- NI: every power park module of 5 MW or more, batteries and older wind farms included, must cut output from 50.2 Hz. The guide implied that only RfG plant had to.
+- The Irish droop example called 50.2 Hz the deadband edge without saying it was assumed. The code gives no default.
+- G99 forms: the A2 forms are for Type A only.
+
 ## [0.34.0] - 2026-12-24
 
 **Tested on 24 client questions: the gaps it found, and a search that understands values**

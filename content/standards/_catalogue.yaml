@@ -392,7 +392,7 @@ documents:
     jurisdiction: GB
     sizeMb: 2
     pages: 0
-    summary: "Hub for all G99 submission forms — A1 (Type A install), A2 (Type B/C/D), A3 (commissioning), B2, C2."
+    summary: "Every G99 submission form. Type A: A2-1, A2-2 or A2-3 (A2-4 for site protection tests), then A3-1 or A3-2. Type B: B2-1, B2-2, B3. Types C and D: C2-1, C2-2, C3."
 
   - id: erec-g55
     title: EREC G5/5 — Harmonics
@@ -959,3 +959,48 @@ documents:
     sizeMb: 0
     pages: 63
     summary: "Requirements for overcurrent and undercurrent relays, including the inverse-time curves. The standard has not been read for this site; the standard inverse constants used here (0.14 and 0.02) are the ones relay makers publish."
+
+  - id: eirgrid-modelling-page
+    title: "Simulation Studies and Modelling Requirements (web page)"
+    publisher: EirGrid
+    version: "Read 24 December 2026"
+    date: "2026-12-24"
+    pdfUrl: ""
+    landingUrl: "https://www.eirgrid.ie/grid/grid-codes-and-compliance-overview/simulation-studies-and-modelling-requirements"
+    license: link-only
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes: [EMT, FRT, Harmonics]
+    jurisdiction: IE
+    sizeMb: 0
+    pages: 0
+    summary: "Lists EirGrid's EMT model specifications by plant (battery, solar, HVDC, wind, synchronous generator, condenser, converter-based reactive support, data centre). For transmission generation it asks for power quality and fault ride-through reports with models at least 12 months before energisation, and WECC model parameters at least 3 months before. The page names no simulation package."
+
+  - id: soni-modelling-page
+    title: "Simulation Studies and Modelling Requirements (web page)"
+    publisher: SONI
+    version: "Read 24 December 2026"
+    date: "2026-12-24"
+    pdfUrl: ""
+    landingUrl: "https://www.soni.ltd.uk/industry/grid-codes-and-compliance/Simulation-Studies-and-Modelling-Requirements"
+    license: link-only
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes: [EMT]
+    jurisdiction: NI
+    sizeMb: 0
+    pages: 0
+    summary: "Lists SONI's EMT model specifications by plant, the same range as EirGrid's. Wind, solar and battery stations also send WECC model parameters at least 6 months before energisation: all transmission customers, and distribution customers of 5 MW or more. The page names no simulation package."
+
+  - id: eirgrid-ppm-testing-page
+    title: "Power Park Modules: Grid Code compliance testing (web page)"
+    publisher: EirGrid
+    version: "Read 24 December 2026"
+    date: "2026-12-24"
+    pdfUrl: ""
+    landingUrl: "https://www.eirgrid.ie/grid/grid-codes-and-compliance-overview/grid-code-compliance-testing/power-park-modules-ppm"
+    license: link-only
+    projectTypes: [BESS, PPM]
+    studyTypes: []
+    jurisdiction: IE
+    sizeMb: 0
+    pages: 0
+    summary: "States that battery storage stations are non-RfG units and lists separate signal lists and schedules of tests for non-RfG wind and solar, RfG wind and solar, and batteries."

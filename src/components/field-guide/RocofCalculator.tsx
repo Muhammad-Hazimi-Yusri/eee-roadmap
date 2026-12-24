@@ -4,14 +4,14 @@
 
 import { useState } from 'react';
 import { initialRocof, inertiaForRocof, storedEnergy } from '../../lib/field-guide/curves';
-import { Axes, ChartBox, Slider, Toggle, polyline, scales, panelStyle, type Frame } from './chart-kit';
+import { Axes, ChartBox, Slider, Toggle, polyline, scales, useFrame, panelStyle, type Frame } from './chart-kit';
 
 const PRESETS = {
   large: { label: 'Large system (illustrative)', ek: 150, loss: 1800 },
   small: { label: 'Small island system (illustrative)', ek: 25, loss: 500 },
 } as const;
 
-const F: Frame = { W: 640, H: 240, L: 48, R: 12, T: 14, B: 32, x0: 0, x1: 1, y0: 48.5, y1: 50.1 };
+const BASE: Frame = { W: 640, H: 240, L: 48, R: 12, T: 14, B: 32, x0: 0, x1: 1, y0: 48.5, y1: 50.1 };
 
 export default function RocofCalculator() {
   const [preset, setPreset] = useState<string>('small');
@@ -20,6 +20,7 @@ export default function RocofCalculator() {
   const [units, setUnits] = useState(0);
   const [mva, setMva] = useState(250);
   const [h, setH] = useState(1.5);
+  const [F, box] = useFrame(BASE);
   const { x, y } = scales(F);
 
   const addedMWs = units * storedEnergy(h, mva);
@@ -46,7 +47,7 @@ export default function RocofCalculator() {
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
         <div style={{ flex: '1 1 420px', minWidth: 0 }}>
-          <ChartBox label="Frequency in the first second after a loss">
+          <ChartBox ref={box} label="Frequency in the first second after a loss">
             <svg viewBox={`0 0 ${F.W} ${F.H}`} className="fg-svg">
               <Axes f={F} xTicks={[0, 0.25, 0.5, 0.75, 1]} yTicks={[48.5, 49, 49.5, 50]}
                 xLabel="time after the loss (s)" yLabel="frequency (Hz)" yFmt={v => v.toFixed(1)} />

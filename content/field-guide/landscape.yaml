@@ -167,6 +167,7 @@ matrix:
     - param: "Staged permission to operate"
       cells:
         GB:  { text: "Types B–D: EON, ION, FON from NESO for transmission-connected and embedded Large plant. Type A: Installation Document", refs: ["grid-code/ECP.5-7", "grid-code/GD.EON-ION-FON"] }
+        G99: { text: "Type D: EON, ION and FON from the DNO (Large stations: NESO's process). Types B and C: module document (PGMD) 28 days before synchronising, then a FON; an interim notice only if the DNO agrees. Type A: Installation Document", refs: [{ clause: "erec-g99/19.2", pin: "19.1.1, 19.1.2, 19.2.2" }, { clause: "erec-g99/19.3", pin: "19.3.1, 19.3.2" }, { clause: "erec-g99/17.2", pin: "17.2.2, 17.3.6" }, { clause: "erec-g99/18.2", pin: "18.2.2, 18.3.6" }, { clause: "erec-g99/16.4", pin: "16.4.1" }] }
         IE:  { text: "EON, ION, FON (RfG units); condensers CC.15.25–15.29", refs: ["eirgrid-grid-code/CC.15.10", "eirgrid-grid-code/CC.15.25"] }
         NI:  { text: "EON, ION, FON; condensers CC19", refs: ["soni-grid-code/CC16.2", "soni-grid-code/CC19"] }
     - param: "Dynamic model requirements"

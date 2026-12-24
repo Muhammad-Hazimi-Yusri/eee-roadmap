@@ -389,3 +389,18 @@ export function slopeQ(
 export function qOverPAtPf(pf: number): number {
   return Math.tan(Math.acos(pf));
 }
+
+/**
+ * Reactive range a power park module must be able to give at a share `p` of its capacity,
+ * as Q/Pmax each way. Null where the code gives no range to provide: below 12% in Ireland
+ * and NI (no stated value) and below 20% in GB (stay inside ±0.05 instead).
+ * GB is Type C and D: Figure ECC.6.3.2.4(c), and G99 Figure 13.15. `fullLead` is the option
+ * the GB operators have to ask for the whole leading range down to 20%.
+ */
+export function reactiveRange(rule: 'GB' | 'IE', p: number, fullLead = false): { lead: number; lag: number } | null {
+  const Q = 0.33;
+  if (rule === 'IE') return p >= 0.12 ? { lead: Q, lag: Q } : null;
+  if (p < 0.2) return null;
+  const lead = p >= 0.5 || fullLead ? Q : 0.12 + ((p - 0.2) / 0.3) * (Q - 0.12);
+  return { lead, lag: Q };
+}

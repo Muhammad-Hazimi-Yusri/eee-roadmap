@@ -4,10 +4,10 @@
 
 import { useState } from 'react';
 import { LFSM_SETTINGS, lfsmResponse, fsmResponse, droopResponse, type Jurisdiction } from '../../lib/field-guide/curves';
-import { Axes, ChartBox, Slider, Toggle, TONE, polyline, scales, panelStyle, type Frame } from './chart-kit';
+import { Axes, ChartBox, Slider, Toggle, TONE, polyline, scales, useFrame, panelStyle, type Frame } from './chart-kit';
 
-const F: Frame = { W: 640, H: 300, L: 48, R: 12, T: 14, B: 32, x0: 49, x1: 51, y0: -0.4, y1: 0.4 };
-const clampY = (v: number) => Math.max(F.y0, Math.min(F.y1, v));
+const BASE: Frame = { W: 640, H: 300, L: 48, R: 12, T: 14, B: 32, x0: 49, x1: 51, y0: -0.4, y1: 0.4 };
+const clampY = (v: number) => Math.max(BASE.y0, Math.min(BASE.y1, v));
 const pct = (v: number) => `${v > 0 ? '+' : ''}${(v * 100).toFixed(0)}%`;
 
 export default function DroopExplorer() {
@@ -18,6 +18,7 @@ export default function DroopExplorer() {
   const [db, setDb] = useState(0.015);
   const [f, setF] = useState(50.35);
   const [mw, setMw] = useState(100);
+  const [F, box] = useFrame(BASE);
   const { x, y } = scales(F);
 
   const freqs: number[] = [];
@@ -48,16 +49,16 @@ export default function DroopExplorer() {
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
         <div style={{ flex: '1 1 420px', minWidth: 0 }}>
-          <ChartBox label="Active power change against frequency">
+          <ChartBox ref={box} label="Active power change against frequency">
             <svg viewBox={`0 0 ${F.W} ${F.H}`} className="fg-svg">
               <Axes f={F} xTicks={[49, 49.5, 50, 50.5, 51]} yTicks={[-0.4, -0.2, 0, 0.2, 0.4]}
                 xLabel="frequency (Hz)" yLabel="ΔP (% of droop base)" xFmt={v => v.toFixed(1)} yFmt={pct} />
               <line x1={x(50)} x2={x(50)} y1={F.T} y2={F.H - F.B} stroke="var(--color-text-muted)" strokeDasharray="2 3" />
-              {tab === 'lfsm' && lfsmSeries.map(s => (
+              {tab === 'lfsm' && lfsmSeries.map((s, i) => (
                 <g key={s.j}>
                   <path d={path(s.at)} fill="none" stroke={TONE[s.j]} strokeWidth={2.2} />
                   <line x1={x(s.o.thresholdHz)} x2={x(s.o.thresholdHz)} y1={y(0) - 4} y2={y(0) + 4} stroke={TONE[s.j]} />
-                  <text x={x(s.o.thresholdHz)} y={y(0) - 8} fontSize={10} textAnchor="middle" fill={TONE[s.j]}>
+                  <text x={x(s.o.thresholdHz)} y={y(0) - 8 - 12 * i} fontSize={10} textAnchor="middle" fill={TONE[s.j]}>
                     {s.j} {s.o.thresholdHz}
                   </text>
                 </g>

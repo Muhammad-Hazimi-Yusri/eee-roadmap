@@ -115,6 +115,19 @@ keyIdeas:
       - "eirgrid-grid-code/PPM1.6.3.5"
       - { clause: "eirgrid-grid-code/CC.7.5.4", pin: "(e) to (k)" }
       - "soni-grid-code/PC.A3.4.5"
+  - title: "5 degrees and 60 degrees are two different promises"
+    body: >-
+      The phase jump limit is as far as the inverter answers in proportion,
+      before its current limiter acts: 5° is recommended, and you can agree more
+      or less. It sizes the phase jump power and peak current you declare. The
+      phase jump withstand is as far as it must stay stable with the limiter
+      working: 60° is specified. Study both, with positive and negative jumps.
+    refs:
+      - { clause: "grid-code/GD.Grid-Forming", pin: "Phase Jump Angle Limit, PDF page 70; Withstand, page 71" }
+      - { clause: "grid-code/PC.A.5.8", pin: "Table PC.A.5.8.2, PDF page 182" }
+      - { clause: "gn-grid-forming/phase-jump", pin: "PDF pages 13, 14 and 26" }
+      - { clause: "grid-code/ECP.A.3.9", pin: "ECP.A.3.9.4(v), (vi)" }
+      - { clause: "grid-code/ECP.A.9.1", pin: "ECP.A.9.1.9.5, .9.6" }
 
 matrix:
   caption: "Grid strength and oscillation rules side by side. Each cell says which plant it covers."

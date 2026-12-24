@@ -6,7 +6,7 @@ import { useMemo, useState } from 'react';
 import {
   FRT_CURVES, GB_LONG_DIP_CURVES, mustRideThrough, mustRideLongDip, dipVoltageAt, type Dip, type FrtCurve,
 } from '../../lib/field-guide/curves';
-import { Axes, ChartBox, Slider, Toggle, TONE, polyline, scales, panelStyle, type Frame } from './chart-kit';
+import { Axes, ChartBox, Slider, Toggle, TONE, polyline, scales, useFrame, panelStyle, type Frame } from './chart-kit';
 
 const PRESETS: { id: string; label: string; ids: string[] }[] = [
   { id: 'ppm', label: 'PPM: GB vs IE vs NI', ids: ['gb-ppm-lt110', 'gb-ppm-d110', 'ie-ppm-rfg', 'ni-ppm-nonrfg'] },
@@ -17,7 +17,7 @@ const PRESETS: { id: string; label: string; ids: string[] }[] = [
   { id: 'scu', label: 'SynCon vs PPM', ids: ['ie-scu', 'ie-ppm-rfg', 'gb-ppm-d110'] },
 ];
 
-const F: Frame = { W: 640, H: 300, L: 44, R: 12, T: 14, B: 32, x0: 0, x1: 3.5, y0: 0, y1: 1.1 };
+const BASE: Frame = { W: 640, H: 300, L: 44, R: 12, T: 14, B: 32, x0: 0, x1: 3.5, y0: 0, y1: 1.1 };
 
 function dash(c: FrtCurve): string | undefined {
   if (c.id.includes('nonrfg')) return '6 4';
@@ -29,11 +29,12 @@ export default function FrtExplorer() {
   const [preset, setPreset] = useState('ppm');
   const [selected, setSelected] = useState<string[]>(PRESETS[0].ids);
   const [dip, setDip] = useState<Dip>({ retained: 0.05, duration: 0.14, recovery: 0.4, final: 0.95 });
+  const [F, box] = useFrame(BASE);
   const { x, y } = scales(F);
 
   const shown = useMemo(() => FRT_CURVES.filter(c => selected.includes(c.id)), [selected]);
   const verdicts = useMemo(
-    () => shown.map(c => ({ c, ok: mustRideThrough(c.points, dip, F.x1) })),
+    () => shown.map(c => ({ c, ok: mustRideThrough(c.points, dip, BASE.x1) })),
     [shown, dip],
   );
 
@@ -42,7 +43,7 @@ export default function FrtExplorer() {
 
   const dipPath = useMemo(() => {
     const pts = [{ x: x(0), y: y(1) }];
-    for (let t = 0; t <= F.x1 + 1e-9; t += 0.005) pts.push({ x: x(t), y: y(dipVoltageAt(dip, t)) });
+    for (let t = 0; t <= BASE.x1 + 1e-9; t += 0.005) pts.push({ x: x(t), y: y(dipVoltageAt(dip, t)) });
     return polyline(pts);
   }, [dip, x, y]);
 
@@ -65,7 +66,7 @@ export default function FrtExplorer() {
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14 }}>
         <div style={{ flex: '1 1 420px', minWidth: 0 }}>
-          <ChartBox label="Fault ride-through voltage-against-time curves with a test dip">
+          <ChartBox ref={box} label="Fault ride-through voltage-against-time curves with a test dip">
             <svg viewBox={`0 0 ${F.W} ${F.H}`} className="fg-svg">
               <Axes f={F} xTicks={[0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5]} yTicks={[0, 0.2, 0.4, 0.6, 0.8, 1]}
                 xLabel="time from fault inception (s)" yLabel="voltage (pu)" yFmt={v => v.toFixed(1)} />

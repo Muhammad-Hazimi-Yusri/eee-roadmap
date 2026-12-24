@@ -86,7 +86,7 @@ const sections = [
       <div class="fg-prose" set:html={md(topic.bigPicture)} />
 
       <h2 class="fg-h2" id="visuals">Visuals</h2>
-      {topic.visuals.map(v => <VisualSlot kind={v} />)}
+      {topic.visuals.map(v => <VisualSlot kind={v} topic={topic.id} />)}
 
       <h2 class="fg-h2" id="ideas">Key ideas</h2>
       <div class="fg-ideas">

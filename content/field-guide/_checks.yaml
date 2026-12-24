@@ -1612,26 +1612,6 @@ checks:
         clause: ECC.6.3.2, ECC.6.3.8
         page: 377
         note: Capability here and voltage control (p.401) are separate requirements.
-  reactive-voltage/idea/know-the-base-and-the-point:
-    hash: ca89a98843
-    date: 2026-12-24
-    evidence:
-      - doc: grid-code
-        clause: ECC.6.3.2.2.1
-        page: 378
-        note: "Type B PPM: 0.95 lagging to 0.95 leading at Maximum Capacity, at the entry point."
-      - doc: eirgrid-grid-code
-        clause: PPM1.6.3.1(a), figure on 412
-        page: 411
-        note: Plus or minus 0.33 at Registered Capacity, same MVAr at 12%, at the Connection Point.
-      - doc: eirgrid-grid-code
-        clause: PPM1.6.3.1(c), Figure PPM1.6.3.1.b
-        page: 413
-        note: "Storage: same MVAr from Registered Capacity to Maximum Import Capacity."
-      - doc: soni-grid-code
-        clause: CC.S2.1.3.2
-        page: 200
-        note: Same envelope for PPMs to 12%; storage to full import on page 201.
   reactive-voltage/idea/slope-sets-how-stiff-the-plant-is:
     hash: 12bd08fe83
     date: 2026-12-24
@@ -1834,6 +1814,11 @@ checks:
         clause: CC.S2.1.3.2, storage diagram
         page: 201
         note: Same Q from Registered Capacity to Maximum Import Capacity.
+  reactive-voltage/matrix/voltage-range-the-plant-must-stay-connected-for/GB:
+    hash: ""
+    date: ""
+    spot: New. A search used to offer the network's own limits instead.
+    evidence: []
   reactive-voltage/matrix/base-for-q-p/GB:
     hash: aa48dfb68c
     date: 2026-12-24
@@ -2031,37 +2016,10 @@ checks:
         page: 389
         note: Threshold 50.4 Hz; 10% is the weakest droop accepted, 2% of base per 0.1 Hz.
   frequency-response/idea/lfsm-o-every-type-in-gb-rfg-units-in-ireland-and:
-    hash: 782749a001
-    date: 2026-12-24
-    evidence:
-      - doc: nc-rfg
-        clause: Article 13(2)
-        page: 19
-        note: LFSM-O threshold 50.2 to 50.5 Hz, droop 2% to 12%; Type A may trip and reconnect instead.
-      - doc: eirgrid-grid-code
-        clause: PPM1.5.3.11
-        page: 398
-        note: "RfG-marked: LFSM-O from 50.2 Hz, droop 2% to 12%, default 4%."
-      - doc: soni-grid-code
-        clause: CC8.8.7.1
-        page: 145
-        note: "RfG-marked: from 50.2 Hz, 4% default, 2% to 12%; CC3.2 (p.127) leaves distribution plant out."
-      - doc: soni-grid-code
-        clause: CC.S2.1.7.2
-        page: 211
-        note: "Non-RfG-marked: droop 2% to 20%, deadband edges 49 to 50 and 50 to 51 Hz; storage named."
-      - doc: eirgrid-grid-code
-        clause: Table PPM 1.5.3.7.b
-        page: 397
-        note: Storage has its own settable trigger, trajectory and maximum response ranges.
-      - doc: grid-code
-        clause: ECC.6.3.7.1.1, ECC.6.3.7.1.2
-        page: 389
-        note: Every module, above 50.4 Hz, droop between 2% and 10%.
-      - doc: erec-g99
-        clause: 11.2.4.1, 12.2.4.1, 13.2.4.1
-        page: 141
-        note: Same threshold and droop for Type A; B on p.149, C/D on p.162.
+    hash: ""
+    date: ""
+    spot: "Corrected on 24 December: the NI duty above 50.2 Hz also reaches batteries and older wind farms."
+    evidence: []
   frequency-response/idea/lfsm-u-type-c-and-up-with-a-storage-exception:
     hash: 3ddf4fb67a
     date: 2026-12-24
@@ -2114,30 +2072,6 @@ checks:
         clause: Tables 13.1, 13.2
         page: 168
         note: Same values for G99 Types C and D.
-  frequency-response/idea/ireland-droop-on-registered-capacity:
-    hash: "6763515149"
-    date: 2026-12-24
-    evidence:
-      - doc: eirgrid-grid-code
-        clause: Figure PPM 1.5.3.1.b notes (i), (ii)
-        page: 394
-        note: Droop is on Registered Capacity; deviation is counted from nominal frequency, not the deadband edge.
-      - doc: eirgrid-grid-code
-        clause: PPM1.5.3.1
-        page: 393
-        note: "Excluding storage: Non-RfG droop 2% to 10%, RfG 2% to 12%, both defaulting to 4%."
-      - doc: eirgrid-grid-code
-        clause: Figure PPM1.5.3.11
-        page: 399
-        note: The LFSM-O ramp starts from zero change at 50.2 Hz.
-      - doc: eirgrid-grid-code
-        clause: PPM1.5.3.12
-        page: 399
-        note: "RfG-marked: LFSM-U from 49.5 Hz, droop 2% to 12%, default 4%, within Available Active Power."
-      - doc: eirgrid-grid-code
-        clause: PPM1.5.3.3
-        page: 394
-        note: "PPMs, storage included: 60% of response within 5 s, 100% within 15 s."
   frequency-response/idea/ni-non-rfg-ppms-batteries-included-a-wide-range-:
     hash: 90b41b66c4
     date: 2026-12-24
@@ -2158,55 +2092,6 @@ checks:
         clause: CC8.8.4.2
         page: 144
         note: Distribution-connected plant follows G98/NI, G99/NI and the PPM Setting Schedule.
-  frequency-response/idea/ride-through-the-frequency-range-first:
-    hash: "00681e2127"
-    date: 2026-12-24
-    spot: Three codes and two plant classes in one statement.
-    evidence:
-      - doc: eirgrid-grid-code
-        clause: PPM1.5.1(g), Table PPM 1.5.1(e)
-        page: 389
-        note: "RfG: 49 to 51 Hz unlimited, 90 min to 47.5 and 51.5 Hz, 60 min to 52 Hz."
-      - doc: eirgrid-grid-code
-        clause: PPM1.5.1(a) to (c)
-        page: 387
-        note: "Non-RfG: 49.5 to 50.5 Hz continuous, 47.5 to 52 Hz for 60 min, 20 s below."
-      - doc: soni-grid-code
-        clause: CC8.8.6.1
-        page: 144
-        note: "RfG-marked: 49 to 51 Hz unlimited, 90 min either side; CC3.2 leaves distribution plant out."
-      - doc: soni-grid-code
-        clause: CC.S2.1.11.2(a)
-        page: 214
-        note: "Non-RfG-marked: 49.5 to 50.5 Hz continuous, 60 min to 47.5 and 52 Hz, 20 s below."
-      - doc: grid-code
-        clause: ECC.6.1.2.1.2
-        page: 356
-        note: 49 to 51 continuous; 90 min to 47.5 and 51.5; 15 min to 52; 20 s to 47 Hz.
-      - doc: erec-g99
-        clause: 11.2.1, 12.2.1, 13.2.1
-        page: 138
-        note: Same bands for every Type.
-  frequency-response/pitfall/droop-on-the-wrong-base:
-    hash: e63db4979e
-    date: 2026-12-24
-    evidence:
-      - doc: eirgrid-grid-code
-        clause: Figure PPM 1.5.3.1.b notes (i), (ii)
-        page: 394
-        note: Droop is on Registered Capacity; deviation is counted from nominal frequency, not the deadband edge.
-      - doc: eirgrid-grid-code
-        clause: PPM1.5.3.1
-        page: 391
-        note: Droop on Registered Capacity; storage calculated on its active response mode parameters.
-      - doc: grid-code
-        clause: Figure ECC.6.3.7.1
-        page: 390
-        note: Pref is Maximum Capacity, allowing for units not in service.
-      - doc: erec-g99
-        clause: Figure 13.2; 13.2.5.1(a)
-        page: 164
-        note: "Pref is Registered Capacity less units out: 40 MW with 80% in service gives 32 MW."
   frequency-response/pitfall/deadband-edge-vs-nominal:
     hash: f91d72beca
     date: 2026-12-24
@@ -2424,38 +2309,6 @@ checks:
         clause: Article 15, Table 4
         page: 28
         note: Response range 1.5% to 10%, insensitivity 10 to 30 mHz, deadband 0 to 500 mHz, droop 2% to 12%.
-  frequency-response/matrix/deadband-and-insensitivity/GB:
-    hash: 1ac55e89de
-    date: 2026-12-24
-    evidence:
-      - doc: grid-code
-        clause: Table 6.3.7.3.3(a)
-        page: 396
-        note: Deadband 0 mHz; insensitivity plus or minus 15 mHz.
-  frequency-response/matrix/deadband-and-insensitivity/IE:
-    hash: 15a1d4a256
-    date: 2026-12-24
-    evidence:
-      - doc: eirgrid-grid-code
-        clause: PPM1.5.3.13
-        page: 401
-        note: "RfG: deadband and insensitivity together must not exceed 15 mHz either way."
-      - doc: eirgrid-grid-code
-        clause: PPM1.5.3.2
-        page: 393
-        note: "Non-RfG, not storage, Active Power Control Mode: 15 mHz deadband or as agreed."
-  frequency-response/matrix/deadband-and-insensitivity/NI:
-    hash: cff47987f5
-    date: 2026-12-24
-    evidence:
-      - doc: soni-grid-code
-        clause: CC8.8.7.3.2
-        page: 149
-        note: "RfG-marked: insensitivity 15 mHz and deadband 15 mHz; CC3.2 leaves distribution plant out."
-      - doc: soni-grid-code
-        clause: CC.S2.1.7.2
-        page: 211
-        note: "Non-RfG-marked: droop 2% to 20%, deadband edges 49 to 50 and 50 to 51 Hz; storage named."
   frequency-response/matrix/deadband-and-insensitivity/RfG:
     hash: f0c47b429f
     date: 2026-12-24
@@ -2504,14 +2357,6 @@ checks:
         clause: ECC.6.3.13.2
         page: 404
         note: 1 Hz/s over a rolling 500 ms; 2 Hz/s for grid forming PPMs.
-  frequency-response/matrix/rocof-withstand/IE:
-    hash: 350a50d7b0
-    date: 2026-12-24
-    evidence:
-      - doc: eirgrid-grid-code
-        clause: PPM1.5.1(d)
-        page: 387
-        note: 1 Hz/s over a rolling 500 ms for Non-RfG PPMs; same for RfG on the next page.
   frequency-response/matrix/rocof-withstand/NI:
     hash: c4334ce682
     date: 2026-12-24
@@ -2528,54 +2373,6 @@ checks:
         clause: Article 13(1)(b)
         page: 18
         note: Withstand rate is a value specified by the relevant TSO.
-  frequency-response/matrix/continuous-frequency-range/GB:
-    hash: 3ad04f8b6a
-    date: 2026-12-24
-    evidence:
-      - doc: grid-code
-        clause: ECC.6.1.2.1.2
-        page: 356
-        note: 49 to 51 Hz continuous, timed bands to 47 and 52 Hz.
-  frequency-response/matrix/continuous-frequency-range/IE:
-    hash: 662d045799
-    date: 2026-12-24
-    evidence:
-      - doc: eirgrid-grid-code
-        clause: PPM1.5.1(g), Table PPM 1.5.1(e)
-        page: 389
-        note: "RfG: 49 to 51 Hz unlimited, 90 min to 47.5 and 51.5 Hz, 60 min to 52 Hz."
-      - doc: eirgrid-grid-code
-        clause: PPM1.5.1(a) to (c)
-        page: 387
-        note: "Non-RfG: 49.5 to 50.5 Hz continuous, 47.5 to 52 Hz for 60 min, 20 s below."
-  frequency-response/matrix/continuous-frequency-range/NI:
-    hash: 8659fdb793
-    date: 2026-12-24
-    evidence:
-      - doc: soni-grid-code
-        clause: CC8.8.6.1
-        page: 144
-        note: "RfG-marked: 49 to 51 Hz unlimited, 90 min either side; CC3.2 leaves distribution plant out."
-      - doc: soni-grid-code
-        clause: CC.S2.1.11.2(a)
-        page: 214
-        note: "Non-RfG-marked: 49.5 to 50.5 Hz continuous, 60 min to 47.5 and 52 Hz, 20 s below."
-  frequency-response/example/two-modes-one-frequency:
-    hash: 874f99abbb
-    date: 2026-12-24
-    evidence:
-      - doc: eirgrid-grid-code
-        clause: Figure PPM1.5.3.1.b, notes (i) and (ii)
-        page: 394
-        note: Droop on Registered Capacity; deviation counted from nominal, not the deadband edge.
-      - doc: eirgrid-grid-code
-        clause: PPM1.5.3.11 and figure
-        page: 399
-        note: LFSM-O slope starts at 50.2 Hz, droop 2 to 12%, default 4%.
-      - doc: theory
-        clause: recomputed
-        page: 0
-        note: 12.0 MW and 6.0 MW.
   frequency-response/example/gb-lfsm-o-minimum:
     hash: 57fd64ab20
     date: 2026-12-24
@@ -3974,26 +3771,6 @@ checks:
         clause: "4"
         page: 11
         note: PowerFactory and PSCAD in versions used when submission is due.
-  models-compliance/matrix/software/IE:
-    hash: 8b00b7cc5e
-    date: 2026-12-24
-    evidence:
-      - doc: eirgrid-grid-code
-        clause: PC.A8.8
-        page: 79
-        note: Packages defined and published by the TSO.
-      - doc: eirgrid-scu-emt-spec
-        clause: 6.2, 6.3
-        page: 13
-        note: PSCAD 5 or EMTP 4.5, or version specified by TSO.
-  models-compliance/matrix/software/NI:
-    hash: 34283a712f
-    date: 2026-12-24
-    evidence:
-      - doc: soni-grid-code
-        clause: PC.D8
-        page: 124
-        note: Packages and versions specified by SONI and published.
   models-compliance/matrix/software/RfG:
     hash: 5affc72380
     date: 2026-12-24
