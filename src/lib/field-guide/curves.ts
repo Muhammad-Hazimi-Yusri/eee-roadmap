@@ -1,7 +1,7 @@
 // src/lib/field-guide/curves.ts
 // Requirement curves and small formulas behind the field-guide charts.
-// Every number here was read from the clause named next to it (checked
-// 2026-10-24). Shapes are built from the code's own parameters rather than
+// Every number here was read from the clause named next to it and compared
+// with the code's own figure by a second reader (2026-12-24). Shapes are built from the code's own parameters rather than
 // hand-traced, so a table change is a one-line edit.
 
 export type Jurisdiction = 'GB' | 'IE' | 'NI' | 'RfG';
@@ -10,7 +10,7 @@ export interface Pt { t: number; u: number }
 
 // ─── Fault ride-through ─────────────────────────────────────────────────────
 
-/** The seven parameters of RfG Figure 3 (Tables 3.1/3.2, 7.1/7.2), in pu and seconds. */
+/** The eight parameters of RfG Figure 3 (Tables 3.1/3.2, 7.1/7.2), in pu and seconds. */
 export interface RfgFrtParams {
   Uret: number; tclear: number;
   Uclear: number;
@@ -72,7 +72,7 @@ export interface FrtCurve {
 }
 
 const GB_TABLES: Record<string, RfgFrtParams> = {
-  // ECC.6.3.15.2 – .6 (digital Grid Code, Issue 6 Rev 46)
+  // ECC.6.3.15.2 – .6 (Issue 6 Rev 47), for faults up to 140 ms
   syncB:      { Uret: 0.3,  tclear: 0.14, Uclear: 0.7,  trec1: 0.14, Urec1: 0.7,  trec2: 0.45, Urec2: 0.9,  trec3: 1.5 },
   syncCDlt110:{ Uret: 0.1,  tclear: 0.14, Uclear: 0.7,  trec1: 0.14, Urec1: 0.7,  trec2: 0.45, Urec2: 0.9,  trec3: 1.5 },
   syncD110:   { Uret: 0,    tclear: 0.14, Uclear: 0.25, trec1: 0.25, Urec1: 0.5,  trec2: 0.45, Urec2: 0.9,  trec3: 1.5 },
@@ -87,7 +87,7 @@ function holdThenRamp(u0: number, tHold: number, u1: number, tEnd: number, tMax 
   ];
 }
 
-/** EirGrid SCU1.4.1(g) and SONI CC.S4.1.8.1 share this stepped profile. */
+/** EirGrid SCU1.4.1(g) and CC.7.3.1.1(y), and SONI CC.S4.1.8.1, share this stepped profile. */
 const SCU_STEPS: Pt[] = [
   { t: 0, u: 0 }, { t: 0.15, u: 0 }, { t: 0.15, u: 0.5 },
   { t: 0.45, u: 0.5 }, { t: 0.45, u: 0.9 }, { t: 3.5, u: 0.9 },
@@ -98,64 +98,78 @@ export const FRT_CURVES: FrtCurve[] = [
     id: 'gb-ppm-lt110', jurisdiction: 'GB', plant: 'PPM',
     label: 'GB PPM, Type B/C/D below 110 kV',
     measuredAt: 'Grid Entry Point / User System Entry Point',
-    clause: 'grid-code/ECC.6.3.15', pin: 'Table ECC.6.3.15.5',
+    clause: 'grid-code/ECC.6.3.15', pin: 'Table ECC.6.3.15.5 (faults up to 140 ms)',
     points: rfgProfile(GB_TABLES.ppmLt110),
   },
   {
     id: 'gb-ppm-d110', jurisdiction: 'GB', plant: 'PPM',
     label: 'GB PPM, Type D at 110 kV+',
     measuredAt: 'Grid Entry Point / User System Entry Point',
-    clause: 'grid-code/ECC.6.3.15', pin: 'Table ECC.6.3.15.6',
+    clause: 'grid-code/ECC.6.3.15', pin: 'Table ECC.6.3.15.6 (faults up to 140 ms)',
     points: rfgProfile(GB_TABLES.ppmD110),
   },
   {
     id: 'gb-sync-b', jurisdiction: 'GB', plant: 'Synchronous',
     label: 'GB synchronous, Type B',
     measuredAt: 'Grid Entry Point / User System Entry Point',
-    clause: 'grid-code/ECC.6.3.15', pin: 'Table ECC.6.3.15.2',
+    clause: 'grid-code/ECC.6.3.15', pin: 'Table ECC.6.3.15.2 (faults up to 140 ms)',
     points: rfgProfile(GB_TABLES.syncB),
   },
   {
     id: 'gb-sync-cd-lt110', jurisdiction: 'GB', plant: 'Synchronous',
     label: 'GB synchronous, Type C/D below 110 kV',
     measuredAt: 'Grid Entry Point / User System Entry Point',
-    clause: 'grid-code/ECC.6.3.15', pin: 'Table ECC.6.3.15.3',
+    clause: 'grid-code/ECC.6.3.15', pin: 'Table ECC.6.3.15.3 (faults up to 140 ms)',
     points: rfgProfile(GB_TABLES.syncCDlt110),
   },
   {
     id: 'gb-sync-d110', jurisdiction: 'GB', plant: 'Synchronous',
     label: 'GB synchronous, Type D at 110 kV+',
     measuredAt: 'Grid Entry Point / User System Entry Point',
-    clause: 'grid-code/ECC.6.3.15', pin: 'Table ECC.6.3.15.4',
+    clause: 'grid-code/ECC.6.3.15', pin: 'Table ECC.6.3.15.4 (faults up to 140 ms)',
     points: rfgProfile(GB_TABLES.syncD110),
   },
   {
     id: 'ie-ppm-rfg', jurisdiction: 'IE', plant: 'PPM',
-    label: 'IE PPM (RfG)',
+    label: 'IE PPM, RfG',
     measuredAt: 'Connection Point',
     clause: 'eirgrid-grid-code/PPM1.4.2', pin: 'PPM1.4.2(f), Figure PPM1.4.2',
     points: holdThenRamp(0, 0.15, 0.85, 2.9),
   },
   {
     id: 'ie-ppm-nonrfg', jurisdiction: 'IE', plant: 'PPM',
-    label: 'IE PPM (non-RfG)',
+    label: 'IE PPM, Non-RfG (incl. batteries)',
     measuredAt: 'HV terminals of the grid-connected transformer',
     clause: 'eirgrid-grid-code/PPM1.4.1', pin: 'Figure PPM1.4.1',
     points: holdThenRamp(0.15, 0.625, 0.9, 3.0),
   },
   {
     id: 'ni-ppm-rfg', jurisdiction: 'NI', plant: 'PPM',
-    label: 'NI PPM (RfG)',
+    label: 'NI PPM, RfG, transmission-connected',
     measuredAt: 'Connection Point',
     clause: 'soni-grid-code/CC.S2.1.4', pin: 'CC.S2.1.4 profile',
     points: holdThenRamp(0, 0.15, 0.85, 2.9),
   },
   {
+    id: 'ni-ppm-rfg-dist', jurisdiction: 'NI', plant: 'PPM',
+    label: 'NI PPM, RfG, distribution-connected (5 MW+)',
+    measuredAt: 'Connection Point',
+    clause: 'soni-grid-code/CC.S2.2.3.4', pin: 'CC.S2.2.3.4 profile',
+    points: holdThenRamp(0.15, 0.25, 0.85, 2.9),
+  },
+  {
     id: 'ni-ppm-nonrfg', jurisdiction: 'NI', plant: 'PPM',
-    label: 'NI PPM (non-RfG)',
+    label: 'NI PPM, Non-RfG (incl. batteries)',
     measuredAt: 'PPM Connection Point',
     clause: 'soni-grid-code/CC.S2.1.3.9', pin: 'CC.S2.1.3.9(a)',
     points: holdThenRamp(0.15, 0.625, 0.9, 3.0),
+  },
+  {
+    id: 'ie-sync-rfg', jurisdiction: 'IE', plant: 'Synchronous',
+    label: 'IE synchronous, RfG',
+    measuredAt: 'Connection Point',
+    clause: 'eirgrid-grid-code/CC.7.3.1.1', pin: 'CC.7.3.1.1(y) figure',
+    points: SCU_STEPS,
   },
   {
     id: 'ie-scu', jurisdiction: 'IE', plant: 'Synchronous condenser',
@@ -203,6 +217,57 @@ export function mustRideThrough(curve: Pt[], d: Dip, tEnd = 3.5): boolean {
   return true;
 }
 
+/**
+ * GB's second test, for balanced Supergrid dips longer than 140 ms. These lines
+ * plot depth against DURATION, not voltage against time: each point (t, u) is a
+ * whole dip that sits at u for t seconds. The plant must ride through any dip
+ * whose point is on or above the line.
+ */
+export interface DurationCurve {
+  id: string;
+  jurisdiction: Jurisdiction;
+  label: string;
+  measuredAt: string;
+  clause: string;
+  pin: string;
+  points: Pt[];
+}
+
+export const GB_LONG_DIP_CURVES: DurationCurve[] = [
+  {
+    id: 'gb-long-ppm', jurisdiction: 'GB', label: 'GB PPM, Type C/D, long dips',
+    measuredAt: 'Supergrid voltage on the transmission system',
+    clause: 'grid-code/ECC.6.3.15.9', pin: 'Figure ECC.6.3.15.9(b)',
+    points: [{ t: 0.14, u: 0.15 }, { t: 1.2, u: 0.8 }, { t: 2.5, u: 0.8 }, { t: 2.5, u: 0.85 }, { t: 180, u: 0.85 }, { t: 180, u: 0.9 }],
+  },
+  {
+    id: 'gb-long-sync', jurisdiction: 'GB', label: 'GB synchronous, Type C/D, long dips',
+    measuredAt: 'Supergrid voltage on the transmission system',
+    clause: 'grid-code/ECC.6.3.15.9', pin: 'Figure ECC.6.3.15.9(a)',
+    points: [{ t: 0.14, u: 0.33 }, { t: 1.088, u: 0.85 }, { t: 180, u: 0.85 }, { t: 180, u: 0.9 }],
+  },
+];
+
+/**
+ * Judge a dip by its depth and duration only. Returns null for dips of 140 ms
+ * or less, which the voltage-against-time curves cover instead. At a step the
+ * lower value applies: the figure gives 80% for 2.5 s as a dip to ride through.
+ */
+export function mustRideLongDip(curve: DurationCurve, retained: number, duration: number): boolean | null {
+  const p = curve.points;
+  if (duration <= p[0].t) return null;
+  let limit = p[p.length - 1].u;
+  for (let i = 0; i < p.length - 1; i++) {
+    if (duration >= p[i].t && duration <= p[i + 1].t && p[i + 1].t > p[i].t) {
+      limit = p[i].u + (p[i + 1].u - p[i].u) * ((duration - p[i].t) / (p[i + 1].t - p[i].t));
+      break;
+    }
+  }
+  // The figures give levels in whole percent, and NESO's own study cases
+  // (ECP.A.3.5.1) sit up to 0.2% under a line drawn through those points.
+  return retained >= limit - 0.005;
+}
+
 // ─── Frequency response ─────────────────────────────────────────────────────
 
 /**
@@ -226,18 +291,18 @@ export interface LfsmSetting {
 }
 
 export const LFSM_SETTINGS: LfsmSetting[] = [
-  { id: 'gb-lfsm-o', jurisdiction: 'GB', mode: 'LFSM-O', thresholdHz: 50.4, droopPct: 10,
+  { id: 'gb-lfsm-o', jurisdiction: 'GB', mode: 'LFSM-O', thresholdHz: 50.4, droopPct: 10, droopRange: [2, 10],
     clause: 'grid-code/ECC.6.3.7.1', pin: 'ECC.6.3.7.1 (50.5 Hz if already in FSM)' },
-  { id: 'gb-lfsm-u', jurisdiction: 'GB', mode: 'LFSM-U', thresholdHz: 49.5, droopPct: 10,
-    clause: 'grid-code/ECC.6.3.7.2', pin: 'ECC.6.3.7.2 (Type C/D)' },
+  { id: 'gb-lfsm-u', jurisdiction: 'GB', mode: 'LFSM-U', thresholdHz: 49.5, droopPct: 10, droopRange: [2, 10],
+    clause: 'grid-code/ECC.6.3.7.2', pin: 'ECC.6.3.7.2 (Type C/D; importing storage differs)' },
   { id: 'ie-lfsm-o', jurisdiction: 'IE', mode: 'LFSM-O', thresholdHz: 50.2, droopPct: 4, droopRange: [2, 12],
     clause: 'eirgrid-grid-code/PPM1.5.3.11', pin: 'PPM1.5.3.11 (RfG PPMs)' },
   { id: 'ie-lfsm-u', jurisdiction: 'IE', mode: 'LFSM-U', thresholdHz: 49.5, droopPct: 4, droopRange: [2, 12],
     clause: 'eirgrid-grid-code/PPM1.5.3.12', pin: 'PPM1.5.3.12 (RfG PPMs)' },
   { id: 'ni-lfsm-o', jurisdiction: 'NI', mode: 'LFSM-O', thresholdHz: 50.2, droopPct: 4, droopRange: [2, 12],
-    clause: 'soni-grid-code/CC8.8.7', pin: 'CC8.8.7.1' },
+    clause: 'soni-grid-code/CC8.8.7', pin: 'CC8.8.7.1 (RfG plant)' },
   { id: 'ni-lfsm-u', jurisdiction: 'NI', mode: 'LFSM-U', thresholdHz: 49.5, droopPct: 4, droopRange: [2, 12],
-    clause: 'soni-grid-code/CC8.8.7', pin: 'CC8.8.7.2' },
+    clause: 'soni-grid-code/CC8.8.7', pin: 'CC8.8.7.2 (RfG plant)' },
 ];
 
 /** LFSM active-power change (fraction of the droop base); negative = reduce output. */
@@ -250,8 +315,9 @@ export function lfsmResponse(f: number, s: LfsmSetting, droopPct = s.droopPct, f
  * FSM active-power change with a symmetric deadband.
  * measureFrom 'edge':    Δf counted from the deadband edge (output is continuous).
  * measureFrom 'nominal': Δf counted from 50 Hz once outside the deadband, as the
- *                        EirGrid PPM1.5.3.1 figure note requires — the output
- *                        jumps by db/(f0·s) at the edge.
+ *                        note on EirGrid's Resource Following Mode curve
+ *                        requires. The output jumps by db/(f0·s) at the edge.
+ * LFSM is different: its figures start the ramp from zero at the threshold.
  */
 export function fsmResponse(
   f: number, droopPct: number, deadbandHz: number,
@@ -286,14 +352,20 @@ export function inertiaForRocof(lossMW: number, limitHzPerS: number, f0 = 50): n
 
 // ─── Voltage control ────────────────────────────────────────────────────────
 
+/** What the slope percentage spans: GB counts zero to Qmax, EirGrid the full swing between limits. */
+export type SlopeBasis = 'zero-to-max' | 'full-swing';
+
 /**
  * Steady-state reactive output (fraction of Qmax, + = export/lagging) of a
- * slope-controlled voltage controller. Slope s% means the voltage moves s% of
- * nominal while Q swings across its full range, here taken as 0 → Qmax.
- * Clipped to the plant's capability [-qMinFrac, +1].
+ * slope-controlled voltage controller, clipped to [-qMinFrac, +1].
+ *   'zero-to-max' (GB):       voltage moves s% while Q goes from 0 to Qmax.
+ *   'full-swing' (EirGrid):   voltage moves s% while Q goes from +Qmax to −Qmax,
+ *                             so the same s% is twice as stiff.
  */
-export function slopeQ(vPu: number, vSetPu: number, slopePct: number, qMinFrac = 1): number {
-  const q = (vSetPu - vPu) / (slopePct / 100);
+export function slopeQ(
+  vPu: number, vSetPu: number, slopePct: number, qMinFrac = 1, basis: SlopeBasis = 'zero-to-max',
+): number {
+  const q = ((vSetPu - vPu) / (slopePct / 100)) * (basis === 'full-swing' ? 2 : 1);
   return Math.max(-qMinFrac, Math.min(1, q));
 }
 

@@ -118,15 +118,14 @@ xrefs:
 
   # ─── Harmonics cluster ──────────────────────────────────────────────────────
   - { from: "grid-code/ECC.6.1.5",     to: "erec-g55/9",                 relation: defined-in,   note: "Stage 3 methodology" }
-  - { from: "erec-g55/8",              to: "erec-g99/15.3",              relation: evidenced-by, note: "Stage 2 emission form" }
+  - { from: "erec-g55/8",              to: "erec-g99/9.4.3",              relation: evidenced-by, note: "Stage 2 emission form" }
   - { from: "erec-g55/9",              to: "cusc-bca",                   relation: see-also,     note: "BCA App F site-specific harmonic limits" }
   - { from: "grid-code/ECC.6.1.7",     to: "erec-p28",                   relation: defined-in,   note: "P28 flicker planning levels" }
   - { from: "grid-code/ECC.6.1.6",     to: "erec-p29",                   relation: defined-in,   note: "P29 unbalance planning levels" }
-  - { from: "erec-g99/15.3",           to: "erec-g55/8",                 relation: see-also,     note: "Distribution G5/5 Stage 2 reference" }
+  - { from: "erec-g99/9.4.3",           to: "erec-g55/8",                 relation: see-also,     note: "Distribution G5/5 Stage 2 reference" }
 
   # ─── Compliance process cluster ─────────────────────────────────────────────
-  - { from: "grid-code/CP.11",         to: "grid-code/PC.A.5",           relation: defined-in,   note: "Steady-state planning data forms" }
-  - { from: "grid-code/ECP.A.6",       to: "grid-code/CP.11",            relation: see-also,     note: "Compliance process the tests sit within" }
+  - { from: "grid-code/ECP.A.6",       to: "grid-code/ECP.5-7",          relation: see-also,     note: "Notification process the tests sit within" }
   - { from: "grid-code/PC.A.9",        to: "gn-modelling",               relation: defined-in,   note: "GC0141 modelling guidance" }
   - { from: "grid-code/PC.A.5",        to: "drc",                        relation: defined-in,   note: "DRC Schedules referenced" }
   - { from: "grid-code/PC.A.9",        to: "grid-code/ECP.A.3.5",        relation: see-also,     note: "EMT/RMS models support FRT study" }
@@ -141,7 +140,7 @@ xrefs:
   - { from: "erec-g99/11",             to: "erec-g99-forms",             relation: evidenced-by, note: "Form A.1 for Type A install" }
   - { from: "erec-g99/11",             to: "erec-g99/10.4",              relation: see-also,     note: "Protection (incl. loss of mains) is section 10" }
   - { from: "erec-g99/13.2",           to: "erec-g99-forms",             relation: evidenced-by, note: "Form A.2 for Type B/C/D" }
-  - { from: "erec-g99/15.3",           to: "erec-g99-forms",             relation: evidenced-by, note: "Forms A.2-1/2/3 for harmonics" }
+  - { from: "erec-g99/9.4.3",           to: "erec-g99-forms",             relation: evidenced-by, note: "Forms A.2-1/2/3 for harmonics" }
 
   # ─── International equivalents (mirrors) ────────────────────────────────────
   - { from: "grid-code/ECC.6.3.15",    to: "ieee-1547",                  relation: mirrors,      note: "US Cat II/III FRT envelope (allows momentary cessation)" }

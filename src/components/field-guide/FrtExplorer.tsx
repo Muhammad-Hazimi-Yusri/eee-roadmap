@@ -3,12 +3,16 @@
 // stay connected. Curves come from src/lib/field-guide/curves.ts.
 
 import { useMemo, useState } from 'react';
-import { FRT_CURVES, mustRideThrough, dipVoltageAt, type Dip, type FrtCurve } from '../../lib/field-guide/curves';
+import {
+  FRT_CURVES, GB_LONG_DIP_CURVES, mustRideThrough, mustRideLongDip, dipVoltageAt, type Dip, type FrtCurve,
+} from '../../lib/field-guide/curves';
 import { Axes, ChartBox, Slider, Toggle, TONE, polyline, scales, panelStyle, type Frame } from './chart-kit';
 
 const PRESETS: { id: string; label: string; ids: string[] }[] = [
   { id: 'ppm', label: 'PPM: GB vs IE vs NI', ids: ['gb-ppm-lt110', 'gb-ppm-d110', 'ie-ppm-rfg', 'ni-ppm-nonrfg'] },
-  { id: 'ie', label: 'IE: RfG vs non-RfG', ids: ['ie-ppm-rfg', 'ie-ppm-nonrfg', 'ie-scu'] },
+  { id: 'rfg', label: 'RfG vs Non-RfG (battery)', ids: ['ie-ppm-rfg', 'ie-ppm-nonrfg'] },
+  { id: 'ni', label: 'NI: transmission vs distribution', ids: ['ni-ppm-rfg', 'ni-ppm-rfg-dist', 'ni-ppm-nonrfg'] },
+  { id: 'long', label: 'GB long dips', ids: ['gb-ppm-lt110', 'gb-long-ppm', 'gb-sync-cd-lt110', 'gb-long-sync'] },
   { id: 'sync', label: 'GB synchronous', ids: ['gb-sync-b', 'gb-sync-cd-lt110', 'gb-sync-d110'] },
   { id: 'scu', label: 'SynCon vs PPM', ids: ['ie-scu', 'ie-ppm-rfg', 'gb-ppm-d110'] },
 ];
@@ -32,6 +36,9 @@ export default function FrtExplorer() {
     () => shown.map(c => ({ c, ok: mustRideThrough(c.points, dip, F.x1) })),
     [shown, dip],
   );
+
+  // GB's longer-dip lines judge the dip as one point: how deep, for how long.
+  const longShown = GB_LONG_DIP_CURVES.filter(c => selected.includes(c.id));
 
   const dipPath = useMemo(() => {
     const pts = [{ x: x(0), y: y(1) }];
@@ -66,7 +73,14 @@ export default function FrtExplorer() {
                 <path key={c.id} d={polyline(c.points.map(p => ({ x: x(p.t), y: y(p.u) })))}
                   fill="none" stroke={TONE[c.jurisdiction]} strokeWidth={2.2} strokeDasharray={dash(c)} />
               ))}
+              {longShown.map(c => (
+                <path key={c.id} d={polyline(c.points.map(p => ({ x: x(Math.min(p.t, F.x1)), y: y(p.u) })).slice(0, -1))}
+                  fill="none" stroke={TONE[c.jurisdiction]} strokeWidth={1.4} strokeDasharray="1 3" />
+              ))}
               <path d={dipPath} fill="none" stroke="var(--color-text)" strokeWidth={1.6} opacity={0.85} />
+              {longShown.length > 0 && (
+                <circle cx={x(dip.duration)} cy={y(dip.retained)} r={5} fill="var(--color-text)" stroke="var(--color-bg)" strokeWidth={1.5} />
+              )}
               <rect x={x(0)} y={F.T} width={Math.max(0, x(dip.duration) - x(0))} height={F.H - F.T - F.B}
                 fill="var(--fg-bad)" opacity={0.08} />
               <text x={x(dip.duration / 2)} y={F.T + 10} textAnchor="middle" fontSize={11} fill="var(--fg-bad)">fault</text>
@@ -90,11 +104,26 @@ export default function FrtExplorer() {
                   </td>
                   <td style={{ padding: '4px' }}>{c.measuredAt}</td>
                   <td style={{ padding: '4px', color: ok ? 'var(--fg-ok)' : 'var(--fg-bad)', fontWeight: 600 }}>
-                    {ok ? 'must ride through' : 'below curve — may trip'}
+                    {ok ? 'must ride through' : 'below this curve'}
                   </td>
                 </tr>
               ))}
-              {verdicts.length === 0 && (
+              {longShown.map(c => {
+                const ok = mustRideLongDip(c, dip.retained, dip.duration);
+                return (
+                  <tr key={c.id} style={{ borderTop: '1px solid var(--color-border)' }}>
+                    <td style={{ padding: '4px', color: TONE[c.jurisdiction], fontWeight: 600 }}>
+                      {c.label}
+                      <span style={{ display: 'block', color: 'var(--color-text-muted)', fontWeight: 400 }}>{c.pin} · depth against duration</span>
+                    </td>
+                    <td style={{ padding: '4px' }}>{c.measuredAt}</td>
+                    <td style={{ padding: '4px', color: ok ? 'var(--fg-ok)' : ok === null ? 'var(--color-text-muted)' : 'var(--fg-bad)', fontWeight: 600 }}>
+                      {ok === null ? 'only for dips over 140 ms' : ok ? 'must ride through' : 'below this line'}
+                    </td>
+                  </tr>
+                );
+              })}
+              {verdicts.length + longShown.length === 0 && (
                 <tr><td colSpan={3} style={{ padding: 4, color: 'var(--color-text-muted)' }}>Pick a curve below.</td></tr>
               )}
             </tbody>
@@ -121,11 +150,20 @@ export default function FrtExplorer() {
                 {c.label}
               </label>
             ))}
+            {GB_LONG_DIP_CURVES.map(c => (
+              <label key={c.id} style={{ display: 'flex', gap: 6, alignItems: 'center', fontSize: '0.7rem' }}>
+                <input type="checkbox" checked={selected.includes(c.id)} onChange={() => toggle(c.id)} />
+                <span style={{ width: 18, borderTop: `2px dotted ${TONE[c.jurisdiction]}` }} />
+                {c.label}
+              </label>
+            ))}
           </div>
           <p style={{ fontSize: '0.64rem', color: 'var(--color-text-muted)', lineHeight: 1.5, margin: 0 }}>
-            Solid: RfG-era converter plant. Dashed: non-RfG. Dotted: synchronous. Each curve is a lower
-            limit — above it the plant must stay on, below it the code allows a trip. Real
-            assessments use the TSO&apos;s pre- and post-fault conditions, not a free-hand dip.
+            Solid: RfG-era converter plant. Dashed: Non-RfG. Dotted: synchronous. Each curve is a lower
+            limit: above it the plant must stay on. GB Type C/D plant has a second test for balanced
+            dips over 140 ms. Those fine-dotted lines plot depth against duration, so compare them with
+            the round marker, not the black trace. If either test says &quot;must ride through&quot;, it must.
+            Real assessments use the TSO&apos;s pre- and post-fault conditions, not a free-hand dip.
           </p>
         </div>
       </div>

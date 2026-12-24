@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   rfgProfile, limitAt, FRT_CURVES, mustRideThrough, dipVoltageAt,
-  droopResponse, lfsmResponse, LFSM_SETTINGS, fsmResponse,
+  mustRideLongDip, GB_LONG_DIP_CURVES, droopResponse, lfsmResponse, LFSM_SETTINGS, fsmResponse,
   initialRocof, inertiaForRocof, storedEnergy, slopeQ, qOverPAtPf,
 } from '../curves';
 
@@ -94,6 +94,31 @@ describe('mustRideThrough', () => {
   });
 });
 
+describe('GB long dips (depth against duration)', () => {
+  const line = (id: string) => GB_LONG_DIP_CURVES.find(c => c.id === id)!;
+
+  // The dips NESO tells applicants to simulate (ECP.A.3.5.1) must all sit on the line.
+  it.each([[0.30, 0.384], [0.50, 0.71], [0.80, 2.5], [0.85, 180]])('PPM: %f pu for %f s must be ridden through', (u, s) => {
+    expect(mustRideLongDip(line('gb-long-ppm'), u, s)).toBe(true);
+    expect(mustRideLongDip(line('gb-long-ppm'), u - 0.02, s)).toBe(false);
+  });
+  it.each([[0.50, 0.45], [0.70, 0.81], [0.80, 1.0], [0.85, 180]])('synchronous: %f pu for %f s must be ridden through', (u, s) => {
+    expect(mustRideLongDip(line('gb-long-sync'), u, s)).toBe(true);
+    expect(mustRideLongDip(line('gb-long-sync'), u - 0.02, s)).toBe(false);
+  });
+  it('says nothing about dips of 140 ms or less', () => {
+    expect(mustRideLongDip(line('gb-long-ppm'), 0, 0.14)).toBeNull();
+  });
+});
+
+describe('who a curve applies to', () => {
+  it('NI distribution-connected RfG PPMs start from 0.15 pu for 250 ms, not 0 pu', () => {
+    expect(limitAt(curve('ni-ppm-rfg-dist'), 0.2)).toBeCloseTo(0.15);
+    expect(limitAt(curve('ni-ppm-rfg-dist'), 2.9)).toBeCloseTo(0.85);
+    expect(limitAt(curve('ni-ppm-rfg'), 0.1)).toBe(0);
+  });
+});
+
 describe('frequency response', () => {
   it('10% droop = 2% per 0.1 Hz and 4% droop = 5% per 0.1 Hz', () => {
     expect(droopResponse(0.1, 10)).toBeCloseTo(0.02);
@@ -145,6 +170,14 @@ describe('voltage control', () => {
     expect(slopeQ(0.98, 1.0, 4)).toBeCloseTo(0.5);
     expect(slopeQ(0.9, 1.0, 4)).toBe(1);
     expect(slopeQ(1.1, 1.0, 4, 0.5)).toBe(-0.5);
+  });
+
+  it('the EirGrid slope definition is twice as stiff as the GB one at the same percentage', () => {
+    expect(slopeQ(0.99, 1.0, 4)).toBeCloseTo(0.25);
+    expect(slopeQ(0.99, 1.0, 4, 1, 'full-swing')).toBeCloseTo(0.5);
+    // the whole swing, +Qmax to -Qmax, takes exactly the slope in voltage
+    expect(slopeQ(0.98, 1.0, 4, 1, 'full-swing')).toBe(1);
+    expect(slopeQ(1.02, 1.0, 4, 1, 'full-swing')).toBe(-1);
   });
 
   it('0.95 pf ≈ 0.33 Q/P', () => {

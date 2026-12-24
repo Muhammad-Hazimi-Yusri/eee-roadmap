@@ -11,6 +11,8 @@ import VisualSlot from '../../components/field-guide/VisualSlot.astro';
 import RefList from '../../components/field-guide/RefList.astro';
 import RefChip from '../../components/field-guide/RefChip.astro';
 import RequirementsMatrix from '../../components/field-guide/RequirementsMatrix.astro';
+import WorkedExample from '../../components/field-guide/WorkedExample.astro';
+import { shortDocLabel } from '../../lib/field-guide/links';
 import { parseNotes } from '../../utils/parseNotes';
 import { internalHref } from '../../utils/url';
 import guideJson from '../../data/field-guide/guide.json';
@@ -32,11 +34,14 @@ const md = (s: string) => parseNotes(s);
 const relatedTopics = topic.related
   .map(id => guide.topics.find(t => t.id === id))
   .filter((t): t is Topic => Boolean(t));
+const claims = guide.claims.filter(c => c.id.startsWith(`${topic.id}/`));
+const checkedCount = claims.filter(c => c.status === 'checked').length;
 const sections = [
   ['picture', 'Big picture'],
   ['visuals', 'Visuals'],
   ['ideas', 'Key ideas'],
   ...(topic.matrix ? [['matrix', 'Side by side']] : []),
+  ...(topic.examples.length ? [['examples', 'Worked examples']] : []),
   ['pitfalls', 'Pitfalls'],
   ['studies', 'In studies'],
   ['reading', 'Reading'],
@@ -58,7 +63,10 @@ const sections = [
         <p class="fg-eyebrow">{topic.kicker}</p>
         <h1 class="fg-title">{topic.title}</h1>
         <p class="fg-summary">{topic.summary}</p>
-        <p class="fg-checked">Clauses and chapters checked {topic.checked} · GB Grid Code Issue 6 Rev 46 · EirGrid GC v17 · SONI GC July 2026 · G99 Issue 2</p>
+        <p class="fg-checked">
+          Last reviewed {topic.checked} against {guide.rulebooks.map(r => `${shortDocLabel(r.id, r.id)} ${r.version}`).join(' · ')}
+          <br /><a href={`${internalHref('field-guide/checks')}#${topic.id}`}>{checkedCount} of {claims.length} statements independently checked →</a>
+        </p>
       </header>
 
       <nav class="fg-toc" aria-label="On this page">
@@ -96,6 +104,15 @@ const sections = [
           <h2 class="fg-h2" id="matrix">Side by side</h2>
           <RequirementsMatrix caption={topic.matrix.caption} rows={topic.matrix.rows} columns={guide.jurisdictions} />
           <p class="fg-note">Hover a chip for the clause summary; click it for the publisher's document (jumps to the page where pinned), or ⧉ to open it in the Grid Code Viewer. A dash means this guide has not pinned a clause for that cell — not that no requirement exists.</p>
+        </>
+      )}
+
+      {topic.examples.length > 0 && (
+        <>
+          <h2 class="fg-h2" id="examples">Worked examples</h2>
+          <div class="fg-list">
+            {topic.examples.map(ex => <WorkedExample ex={ex} />)}
+          </div>
         </>
       )}
 

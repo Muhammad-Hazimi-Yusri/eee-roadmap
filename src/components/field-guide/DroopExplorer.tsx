@@ -86,7 +86,7 @@ export default function DroopExplorer() {
               </ul>
             ) : (
               <ul style={{ margin: '4px 0 0', paddingLeft: 18 }}>
-                <li style={{ color: TONE.IE }}>Measured from 50 Hz (EirGrid rule): {(fsmNominal(f) * mw).toFixed(2)} MW</li>
+                <li style={{ color: TONE.IE }}>Measured from 50 Hz (EirGrid Resource Following Mode): {(fsmNominal(f) * mw).toFixed(2)} MW</li>
                 <li style={{ color: 'var(--color-text-muted)' }}>Measured from deadband edge: {(fsmEdge(f) * mw).toFixed(2)} MW</li>
                 <li>Gap once outside the deadband: {(droopResponse(db, fsmDroop) * mw).toFixed(2)} MW</li>
               </ul>
@@ -109,10 +109,11 @@ export default function DroopExplorer() {
                 ))}
               </div>
               <Slider label="IE / NI droop" value={ieDroop} min={2} max={12} step={0.5} onChange={setIeDroop}
-                fmt={v => `${v}%`} hint="Settable 2–12%, default 4%. GB is fixed at 10%." />
+                fmt={v => `${v}%`} hint="Settable 2–12%, default 4%. GB is drawn at 10%, the weakest it allows (2–10%)." />
               <p style={{ fontSize: '0.64rem', color: 'var(--color-text-muted)', lineHeight: 1.5, margin: 0 }}>
-                GB: LFSM-O above 50.4 Hz, LFSM-U below 49.5 Hz (Type C/D). IE &amp; NI: 50.2 Hz and 49.5 Hz —
-                their lines coincide at the same droop. LFSM-U needs headroom — a plant at full output cannot add more.
+                GB: LFSM-O above 50.4 Hz (all Types), LFSM-U below 49.5 Hz (Type C/D). IE and NI, RfG units
+                only: 50.2 Hz and 49.5 Hz; their lines coincide at the same droop. Batteries are Non-RfG there
+                and follow TSO-set modes. LFSM-U needs headroom: a plant at full output cannot add more.
               </p>
             </>
           ) : (
@@ -120,9 +121,10 @@ export default function DroopExplorer() {
               <Slider label="FSM droop" value={fsmDroop} min={2} max={12} step={0.5} onChange={setFsmDroop}
                 fmt={v => `${v}%`} hint="GB 3–5% · IE default 4% · RfG range 2–12%" />
               <Slider label="Deadband (each side)" value={db} min={0} max={0.2} step={0.005} onChange={setDb}
-                fmt={v => `±${Math.round(v * 1000)} mHz`} hint="GB 0 mHz · IE non-RfG ±15 mHz · RfG 0–500 mHz" />
+                fmt={v => `±${Math.round(v * 1000)} mHz`} hint="GB 0 mHz · IE and NI ±15 mHz · RfG 0–500 mHz" />
               <p style={{ fontSize: '0.64rem', color: 'var(--color-text-muted)', lineHeight: 1.5, margin: 0 }}>
-                Solid: deviation counted from 50 Hz once outside the deadband (EirGrid PPM1.5.3.1 note).
+                Solid: deviation counted from 50 Hz once outside the deadband (note on EirGrid&apos;s
+                Resource Following Mode curve).
                 Dashed: counted from the deadband edge, a common generic-model default. The step at the
                 edge is the MW you lose if the model uses the wrong rule.
               </p>

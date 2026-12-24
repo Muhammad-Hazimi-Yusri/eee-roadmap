@@ -1,0 +1,141 @@
+---
+// src/pages/field-guide/checks.astro — what has been independently checked,
+// against which page of which document. The shortlist at the top is meant to be
+// worked through in ten minutes; everything else is listed underneath by topic.
+// Records live in content/field-guide/_checks.yaml (see scripts/field-guide-claims.mjs).
+
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { internalHref } from '../../utils/url';
+import { shortDocLabel } from '../../lib/field-guide/links';
+import guideJson from '../../data/field-guide/guide.json';
+import type { Claim, Guide } from '../../lib/field-guide/types';
+import '../../styles/field-guide.css';
+
+const guide = guideJson as unknown as Guide;
+const shortlist = guide.claims.filter(c => c.spot);
+const KIND: Record<Claim['kind'], string> = {
+  summary: 'Summary', 'big-picture': 'Big picture', idea: 'Key idea', pitfall: 'Pitfall',
+  study: 'In studies', matrix: 'Side by side', example: 'Worked example',
+};
+const MARK = { checked: '✓', stale: '↻', unchecked: '–' } as const;
+const plain = (s: string) => s.replace(/\*\*(.+?)\*\*/g, '$1').replace(/`(.+?)`/g, '$1').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+const count = (list: Claim[], s: Claim['status']) => list.filter(c => c.status === s).length;
+const topicOf = (c: Claim) => c.id.split('/')[0];
+---
+
+<Layout title="Checks — Field guide" description="Every statement in the field guide, whether it was independently checked, and the page that supports it.">
+  <Header />
+  <main id="main-content" class="fg-page">
+    <div class="container py-16">
+      <nav class="ck-crumb" aria-label="Breadcrumb">
+        <a href={internalHref('field-guide')}>Field guide</a><span aria-hidden="true"> / </span><span>Checks</span>
+      </nav>
+      <header class="fg-head">
+        <p class="fg-eyebrow">Trust, but open the page</p>
+        <h1 class="ck-title">What has been checked</h1>
+        <p class="ck-lead">
+          Each statement was compared with the published rulebook by a separate AI reviewer that did not write it.
+          No engineer has signed these off: before a number goes into a study, open the page and read the clause.
+        </p>
+        <p class="ck-tally">
+          <strong>{count(guide.claims, 'checked')}</strong> checked ✓ ·
+          <strong>{count(guide.claims, 'stale')}</strong> reworded since the check ↻ ·
+          <strong>{count(guide.claims, 'unchecked')}</strong> not checked –
+        </p>
+        <p class="ck-tally">Issues used: {guide.rulebooks.map(r => `${shortDocLabel(r.id, r.id)} ${r.version}`).join(' · ')}</p>
+      </header>
+
+      {shortlist.length > 0 && (
+        <>
+          <h2 class="fg-h2" id="shortlist">Ten-minute shortlist</h2>
+          <p class="ck-lead">The {shortlist.length} statements that would do most damage in a study if they were wrong. Each link opens the page itself.</p>
+          <ol class="ck-short">
+            {shortlist.map(c => (
+              <li class="fg-card">
+                <p class="ck-text"><span class={`ck-mark ck-mark--${c.status}`} title={c.status}>{MARK[c.status]}</span> {plain(c.text)}</p>
+                <p class="ck-why">{c.spot}</p>
+                <ul class="ck-ev">
+                  {c.evidence.map(e => (
+                    <li>
+                      <a href={e.href} target="_blank" rel="noopener noreferrer">{shortDocLabel(e.doc, e.doc)} {e.clause}{e.page > 0 && `, PDF page ${e.page}`}</a>
+                      {e.note && <span>{e.note}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+
+      <h2 class="fg-h2" id="all">Every statement</h2>
+      {guide.topics.map(t => {
+        const list = guide.claims.filter(c => topicOf(c) === t.id);
+        return (
+          <details class="ck-topic" id={t.id}>
+            <summary><strong>{t.title}</strong> <span class="fg-muted">{count(list, 'checked')} of {list.length} checked</span></summary>
+            <ul class="ck-list">
+              {list.map(c => (
+                <li>
+                  <span class={`ck-mark ck-mark--${c.status}`} title={c.status}>{MARK[c.status]}<span class="sr-only"> {c.status}</span></span>
+                  <div>
+                    <span class="ck-kind">{KIND[c.kind]}</span>
+                    <p class="ck-text">{plain(c.text)}</p>
+                    {c.evidence.length > 0 && (
+                      <p class="ck-links">
+                        {c.evidence.map(e => (
+                          <a href={e.href} target="_blank" rel="noopener noreferrer" title={e.note}>{shortDocLabel(e.doc, e.doc)} {e.clause}{e.page > 0 && ` p.${e.page}`}</a>
+                        ))}
+                      </p>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p><a href={internalHref(`field-guide/${t.id}`)}>Open the topic →</a></p>
+          </details>
+        );
+      })}
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  // A link such as /field-guide/checks#landscape should arrive at an open section.
+  const openTarget = () => {
+    const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (el instanceof HTMLDetailsElement) { el.open = true; el.scrollIntoView(); }
+  };
+  openTarget();
+  window.addEventListener('hashchange', openTarget);
+</script>
+
+<style>
+  .ck-crumb, .ck-tally, .ck-kind, .ck-links, .ck-why {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--color-text-muted);
+  }
+  .ck-crumb { margin-bottom: 1.5rem; }
+  .ck-title { font-family: var(--font-mono); font-size: 1.8rem; font-weight: 700; margin: 0 0 0.6rem; }
+  .ck-lead { max-width: 68ch; line-height: 1.6; margin: 0 0 0.6rem; }
+  .ck-tally { margin: 0.3rem 0 0; }
+  .ck-short { display: grid; gap: 0.8rem; padding-left: 1.4rem; margin: 1rem 0 0; }
+  .ck-text { margin: 0; line-height: 1.55; font-size: 0.92rem; }
+  .ck-why { margin: 0.35rem 0; }
+  .ck-ev { margin: 0; padding-left: 1.1rem; font-size: 0.85rem; line-height: 1.5; }
+  .ck-ev a { margin-right: 0.5rem; }
+  .ck-topic { border: 1px solid var(--color-border); border-radius: 6px; padding: 0.7rem 1rem; margin-bottom: 0.7rem; scroll-margin-top: 5rem; }
+  .ck-topic summary { cursor: pointer; }
+  .ck-list { list-style: none; margin: 0.8rem 0; padding: 0; display: grid; gap: 0.8rem; }
+  .ck-list > li { display: grid; grid-template-columns: 1.4rem 1fr; gap: 0.4rem; }
+  .ck-links { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; margin: 0.25rem 0 0; }
+  .ck-mark { font-weight: 700; }
+  .ck-mark--checked { color: var(--fg-ie); }
+  .ck-mark--stale { color: var(--fg-warn); }
+  .ck-mark--unchecked { color: var(--color-text-muted); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>

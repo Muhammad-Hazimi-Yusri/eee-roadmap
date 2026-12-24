@@ -7,6 +7,8 @@
  *   - clause refs  → content/standards/_clauses.yaml (+ their documents)
  *   - doc refs     → content/standards/_catalogue.yaml
  *   - source refs  → content/field-guide/_sources.yaml (books, CIGRE, IEEE)
+ *   - examples     → computed by scripts/field-guide-examples.mjs
+ *   - checks       → content/field-guide/_checks.yaml, joined by wording hash
  *   - concepts     → content/concepts/*.yaml, plus every roadmap topic that
  *                    teaches the concept (from content/tracks/*.yaml)
  *
@@ -21,9 +23,14 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 
 import { join, dirname, basename } from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import YAML from 'yaml';
+import { listClaims, applyChecks } from './field-guide-claims.mjs';
+import { evaluateExample } from './field-guide-examples.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_ROOT = join(__dirname, '..');
+
+/** The documents whose issue is shown on every topic page. */
+export const RULEBOOKS = ['grid-code', 'erec-g99', 'eirgrid-grid-code', 'soni-grid-code', 'nc-rfg'];
 
 export const JURISDICTIONS = [
   { id: 'GB',  label: 'GB transmission', short: 'GB',  rulebook: 'NESO Grid Code (ECC)' },
@@ -72,7 +79,10 @@ export function loadInputs(root = DEFAULT_ROOT) {
         .map(f => ({ slug: basename(f, '.yaml'), data: loadYaml(join(tracksDir, f)) }))
     : [];
 
-  return { topics, sources, catalogue, clauses, concepts, tracks };
+  const checksPath = join(guideDir, '_checks.yaml');
+  const checks = existsSync(checksPath) ? loadYaml(checksPath)?.checks ?? {} : {};
+
+  return { topics, sources, catalogue, clauses, concepts, tracks, checks };
 }
 
 function docHref(doc, page) {
@@ -96,7 +106,7 @@ function sourceLabel(src, section) {
  * Errors are human-readable strings; an empty list means the guide is sound.
  */
 export function buildFieldGuide(inputs, { generatedAt = new Date().toISOString() } = {}) {
-  const { topics, sources, catalogue, clauses, concepts, tracks } = inputs;
+  const { topics, sources, catalogue, clauses, concepts, tracks, checks = {} } = inputs;
   const errors = [];
   const docById = new Map(catalogue.map(d => [d.id, d]));
   const clauseByRef = new Map(clauses.map(c => [c.ref, c]));
@@ -233,6 +243,10 @@ export function buildFieldGuide(inputs, { generatedAt = new Date().toISOString()
       concepts: (t.concepts ?? []).filter(c => concepts[c]).map(id => ({
         id, name: concepts[id].name, locations: conceptLocations[id] ?? [],
       })),
+      examples: (t.examples ?? []).map(ex => {
+        const done = evaluateExample(ex, where, errors);
+        return done && { ...done, refs: resolveList(ex.refs, `${where} example ${ex.id}`) };
+      }).filter(Boolean),
       related: t.related ?? [],
     });
   }
@@ -250,12 +264,30 @@ export function buildFieldGuide(inputs, { generatedAt = new Date().toISOString()
     }
   };
   for (const t of out) {
-    for (const b of [...t.keyIdeas, ...t.pitfalls, ...t.inStudies]) collect(b.refs, t.id);
+    for (const b of [...t.keyIdeas, ...t.pitfalls, ...t.inStudies, ...t.examples]) collect(b.refs, t.id);
     for (const row of t.matrix?.rows ?? []) for (const cell of Object.values(row.cells)) collect(cell.refs, t.id);
   }
 
+  // Independent checks: attach status to each statement and a tally per topic.
+  const { joined, problems } = applyChecks(listClaims(out), checks);
+  errors.push(...problems.map(p => `field-guide/_checks: ${p}`));
+  const claims = joined.map(({ id, kind, text, status, check, refs }) => ({
+    id, kind, text, status, refs, date: check?.date ?? '', spot: check?.spot ?? '',
+    evidence: (check?.evidence ?? []).map(e => {
+      const doc = docById.get(e.doc);
+      if (!doc) { errors.push(`field-guide/_checks: "${id}" cites unknown document "${e.doc}"`); return null; }
+      const page = e.page > 0 ? e.page : 0;
+      return { doc: e.doc, version: doc.version, clause: e.clause ?? '', page, note: e.note ?? '',
+        href: page && doc.pdfUrl ? `${doc.pdfUrl}#page=${page}` : doc.pdfUrl || doc.landingUrl };
+    }).filter(Boolean),
+  }));
+  const rulebooks = RULEBOOKS.filter(id => docById.has(id))
+    .map(id => ({ id, version: docById.get(id).version, date: docById.get(id).date }));
+
   const guide = {
     _meta: { generatedAt, topicCount: out.length, citedCount: cited.size },
+    rulebooks,
+    claims,
     jurisdictions: JURISDICTIONS,
     topics: out,
     cited: [...cited.values()].sort((a, b) => a.ref.localeCompare(b.ref)),

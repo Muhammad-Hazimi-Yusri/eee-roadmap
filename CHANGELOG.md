@@ -11,6 +11,34 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.30.0] - 2026-12-24
+
+**Field guide checked against the current codes, line by line**
+
+Three separate reviewers compared every statement, clause entry and curve with the source documents: 367 checks, 16 plainly wrong and 136 needing a condition or a better citation. Most errors had one cause: a rule for one class of plant written as if it applied to all.
+
+### Fixed
+
+- **Batteries in Ireland and NI are Non-RfG units** whatever their date, so they take the 0.15 pu / 625 ms ride-through curve and the Non-RfG frequency bands. The guide had implied the RfG ones.
+- **Frequency ranges**: the Irish figures given for all PPMs were the Non-RfG ones; GB's timed bands (ECC.6.1.2) were missing.
+- **Fault ride through**: NI distribution-connected PPMs have their own curve (CC.S2.2.3.4); GB Type C/D plant has a second test for dips longer than 140 ms (ECC.6.3.15.9); GB's active power recovery times were missing.
+- **Slope**: EirGrid counts the full lag-to-lead swing and GB counts zero to full Q, so the same percentage is twice as stiff in Ireland. The slope chart now has both.
+- **Clause library**: wrong titles and summaries for BC2, BC2.11, CP.11, ECC.6.1.6 and G99 harmonics (now 9.4.3), and scope added to many more.
+- **EU code PDFs download again**, from legislation.gov.uk. EUR-Lex answers scripts with a bot challenge.
+
+### Added
+
+- **Worked examples**, computed at build time by `scripts/field-guide-examples.mjs`. The build fails if a result disagrees with the value the author worked out separately.
+- **Checks page** at `/field-guide/checks/`: every statement, whether it has been independently checked, and a link to the PDF page that supports it. A check is tied to a hash of the wording, so editing a statement clears its tick (`scripts/field-guide-claims.mjs`).
+- New curves: Ireland synchronous generators, NI distribution-connected PPMs, GB long dips.
+
+### Changed
+
+- Documents moved to their current issues: GB Grid Code Issue 6 Revision 47 (full-text PDF, so GB clauses now have page links), EirGrid Grid Code Version 18, SONI Grid Code 1 November 2026, Distribution Code Issue 62.
+- The hub's topic map is now three plain bands: the network, the plant, the proof.
+
+---
+
 ## [0.29.0] - 2026-10-24
 
 **Consultant field guide — GB, Ireland & NI grid connection requirements, every claim tied to a clause**

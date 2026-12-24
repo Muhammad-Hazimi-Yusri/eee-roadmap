@@ -29,17 +29,17 @@ documents:
   - id: grid-code
     title: The Grid Code
     publisher: NESO
-    version: "Issue 6 Rev 39"
-    date: "2026-05-07"
-    pdfUrl: "https://www.neso.energy/document/381586/download"
+    version: "Issue 6 Rev 47 (full text)"
+    date: "2026-10-29"
+    pdfUrl: "https://www.neso.energy/document/389341/download"
     landingUrl: "https://www.neso.energy/industry-information/codes/grid-code-gc/grid-code-documents"
     license: link-only
     projectTypes: [G99-B, G99-C, G99-D, BESS, Synch, PPM, HVDC, OFTO, Demand]
     studyTypes:   [LoadFlow, FaultLevel, Reactive, FRT, FreqResp, AVR, PSS, POD, Harmonics, Flicker, Unbalance, Protection, BlackStart, SSO, FFCI]
     jurisdiction: GB
-    sizeMb: 12
-    pages: 700
-    summary: "The umbrella code for the GB transmission system. Contains CC (Connection), ECC (European Connection), BC (Balancing), OC (Operating), PC (Planning), CP (Compliance Process) sections."
+    sizeMb: 23
+    pages: 1173
+    summary: "The umbrella code for the GB transmission system. Contains CC (Connection), ECC (European Connection), BC (Balancing), OC (Operating), PC (Planning), CP (Compliance Process) sections. NESO issues most revisions as packs holding only the changed sections; this link is the last full-text PDF. Rev 48 (3 Nov 2026) changed the General Conditions only."
 
   - id: digitalised-grid-code
     title: Digitalised Grid Code (online HTML)
@@ -477,9 +477,9 @@ documents:
   - id: dcode
     title: GB Distribution Code
     publisher: DCode
-    version: "Issue 59"
-    date: "2026-04-24"
-    pdfUrl: "https://dcode.org.uk/assets/2026/dcode-v59.pdf"
+    version: "Issue 62"
+    date: "2026-08-27"
+    pdfUrl: "https://dcode.org.uk/assets/2026/dcode-v62.pdf"
     landingUrl: "https://dcode.org.uk/"
     license: link-only
     iframeable: true
@@ -497,31 +497,31 @@ documents:
   - id: eirgrid-grid-code
     title: EirGrid Grid Code (Ireland)
     publisher: EirGrid
-    version: "Version 17"
-    date: "2026-08-05"
-    pdfUrl: "https://cms.eirgrid.ie/sites/default/files/publications/GridCodeVersion17.pdf"
+    version: "Version 18"
+    date: "2026-10-27"
+    pdfUrl: "https://cms.eirgrid.ie/sites/default/files/publications/GridCodeVersion18.pdf"
     landingUrl: "https://www.eirgrid.ie/grid/grid-codes-and-compliance/grid-code"
     license: link-only
     projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
     studyTypes:   [LoadFlow, FaultLevel, Reactive, FRT, FreqResp, AVR, PSS, Protection, EMT, FFCI]
     jurisdiction: IE
-    sizeMb: 4.9
-    pages: 497
+    sizeMb: 5
+    pages: 498
     summary: "Ireland's transmission grid code. Generator rules sit in CC.7 (synchronous), PPM1 (power park modules) and SCU1 (synchronous condensers); PC.A8 sets the dynamic-model requirements. A circle marker against a clause flags RfG units, a struck circle non-RfG units."
 
   - id: soni-grid-code
     title: SONI Grid Code (Northern Ireland)
     publisher: SONI
-    version: "20 July 2026 (incl. SCU update)"
-    date: "2026-07-20"
-    pdfUrl: "https://cms.soni.ltd.uk//sites/default/files/2026-07/SONI_GridCode_June_2026_SCU_.pdf"
+    version: "1 November 2026"
+    date: "2026-11-01"
+    pdfUrl: "https://cms.soni.ltd.uk//sites/default/files/2026-11/SONI_Grid_Code%2016%20Nov_0.pdf"
     landingUrl: "https://www.soni.ltd.uk/industry/grid-codes-and-compliance/grid-code"
     license: link-only
     projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
     studyTypes:   [LoadFlow, FaultLevel, Reactive, FRT, FreqResp, AVR, PSS, Protection, EMT, FFCI]
     jurisdiction: NI
     sizeMb: 5.6
-    pages: 633
+    pages: 631
     summary: "Northern Ireland's transmission grid code. Plant-specific rules are in CC schedules: Schedule 1 synchronous units, Schedule 2 Part I power park modules, Schedule 4 Part I synchronous condenser units. PC Appendix D sets model requirements."
 
   - id: eirgrid-scu-impl-note
@@ -570,13 +570,17 @@ documents:
     summary: "EirGrid's final proposal (submitted for CRU approval) for the RfG Type A/B/C/D thresholds in Ireland: B from 100 kW, C from 5 MW, D from 10 MW or 110 kV. Records that SONI proposed the identical position for Northern Ireland."
 
   # ──────────────────── EU Network Codes (HOSTABLE) ─────────────────────────────
+  # pdfUrl is the text as originally adopted, from legislation.gov.uk (OGL v3).
+  # EUR-Lex answers scripted requests with a bot challenge, so it cannot be fetched
+  # at build time; landingUrl still points at EUR-Lex, the authoritative source.
+  # Clause pageStart values are pages of these legislation.gov.uk PDFs.
 
   - id: nc-rfg
     title: Network Code on Requirements for Generators (NC RfG)
     publisher: EU
     version: "Reg (EU) 2016/631"
     date: "2016-04-14"
-    pdfUrl: "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32016R0631"
+    pdfUrl: "https://www.legislation.gov.uk/eur/2016/631/adopted/data.pdf"
     landingUrl: "https://eur-lex.europa.eu/eli/reg/2016/631"
     license: hostable-eu
     projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Synch, PPM]
@@ -591,7 +595,7 @@ documents:
     publisher: EU
     version: "Reg (EU) 2016/1388"
     date: "2016-08-17"
-    pdfUrl: "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32016R1388"
+    pdfUrl: "https://www.legislation.gov.uk/eur/2016/1388/adopted/data.pdf"
     landingUrl: "https://eur-lex.europa.eu/eli/reg/2016/1388"
     license: hostable-eu
     projectTypes: [Demand]
@@ -606,7 +610,7 @@ documents:
     publisher: EU
     version: "Reg (EU) 2016/1447"
     date: "2016-08-26"
-    pdfUrl: "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32016R1447"
+    pdfUrl: "https://www.legislation.gov.uk/eur/2016/1447/adopted/data.pdf"
     landingUrl: "https://eur-lex.europa.eu/eli/reg/2016/1447"
     license: hostable-eu
     projectTypes: [HVDC, OFTO]
@@ -621,7 +625,7 @@ documents:
     publisher: EU
     version: "Reg (EU) 2017/1485"
     date: "2017-08-02"
-    pdfUrl: "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32017R1485"
+    pdfUrl: "https://www.legislation.gov.uk/eur/2017/1485/adopted/data.pdf"
     landingUrl: "https://eur-lex.europa.eu/eli/reg/2017/1485"
     license: hostable-eu
     projectTypes: [Synch, PPM, HVDC, BESS]
@@ -636,7 +640,7 @@ documents:
     publisher: EU
     version: "Reg (EU) 2017/2196"
     date: "2017-11-24"
-    pdfUrl: "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32017R2196"
+    pdfUrl: "https://www.legislation.gov.uk/eur/2017/2196/adopted/data.pdf"
     landingUrl: "https://eur-lex.europa.eu/eli/reg/2017/2196"
     license: hostable-eu
     projectTypes: [Synch, BESS, PPM]

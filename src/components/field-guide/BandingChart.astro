@@ -1,6 +1,6 @@
 ---
 // Type A–D bands on a log MW axis: GB vs Ireland/NI, with the RfG ceilings.
-// Values: GB Grid Code GD; Ireland TSO banding position (SONI identical);
+// Values: GB Grid Code GD; EirGrid's 2018 banding position (SONI proposed the same);
 // RfG Article 5 Table 1.
 const MIN = 0.0008;   // 0.8 kW
 const MAX = 100;      // MW
@@ -41,8 +41,9 @@ const edgeShift = (p: number) => (p > 95 ? '-100%' : p < 5 ? '0' : '-50%');
     </div>
   </div>
   <p class="bc__note">
-    Bars: the bands each system chose. Ticks: RfG's maximum threshold for B, C and D. Ireland &amp; NI sit on the ceilings;
-    GB set C and D well below theirs. Any connection at 110 kV or above is Type D regardless of size.
+    Bars: the bands in the GB Grid Code, and those EirGrid put to its regulator in 2018 and SONI proposed. Dashed ticks:
+    RfG's highest allowed start for B, C and D. Any connection at 110 kV or above is Type D whatever its size. The EirGrid
+    and SONI grid codes do not use these letters: they sort plant into RfG and Non-RfG units.
   </p>
 </div>
 

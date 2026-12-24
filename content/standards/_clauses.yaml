@@ -7,12 +7,10 @@ _meta:
 
     pageStart is the PDF page index (what `#page=N` opens) of the document's
     catalogue pdfUrl, not the printed page label; 0 means "not pinned".
-      - GB Grid Code: NESO no longer publishes a consolidated PDF, so GB clause
-        numbers were checked against the digital code (dcm.neso.energy) and
-        pages stay 0.
-      - NC RfG: articles were checked against the legislation.gov.uk "adopted"
-        PDF, whose pagination differs from the EUR-Lex PDF the catalogue links,
-        so pages stay 0 and the article number is the anchor.
+      - GB Grid Code: pages are those of the full-text Issue 6 Revision 47 PDF.
+        Clause text was read there and in the digital code (dcm.neso.energy).
+      - EU codes: pages are those of the legislation.gov.uk "as adopted" PDFs,
+        which differ from EUR-Lex pagination.
     Summaries are paraphrases with the key numbers; read the clause itself
     before relying on one in a study.
 
@@ -30,7 +28,7 @@ clauses:
     docId: grid-code
     clauseId: "GD (Type A–D Power Generating Module)"
     title: "Type A/B/C/D Power Generating Module (definitions)"
-    pageStart: 0
+    pageStart: 94
     projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Synch, PPM]
     studyTypes:   []
     forms:        []
@@ -40,21 +38,41 @@ clauses:
     docId: grid-code
     clauseId: "GD (Synchronous Compensation Equipment)"
     title: "Synchronous Compensation (definitions)"
-    pageStart: 0
+    pageStart: 89
     projectTypes: [SynCon]
     studyTypes:   [Reactive]
     forms:        []
     summary: "GB defines Synchronous Compensation as rotating synchronous apparatus run to generate or absorb reactive power, and lists synchronous compensators as dynamic reactive compensation equipment. Unlike EirGrid SCU1 or SONI Schedule 4 there is no dedicated requirements section."
 
+  - ref: grid-code/GD.Slope
+    docId: grid-code
+    clauseId: "GD (Slope)"
+    title: "Slope (definition)"
+    pageStart: 84
+    projectTypes: [G99-C, G99-D, BESS, PPM]
+    studyTypes:   [AVR]
+    forms:        []
+    summary: "The percentage change in voltage that moves reactive power by 1 per unit of the plant's reactive capability, so from zero to its full lead or lag."
+
   - ref: grid-code/GD.EON-ION-FON
     docId: grid-code
     clauseId: "GD (EON / ION / FON)"
     title: "Operational Notifications — EON, ION, FON (definitions)"
-    pageStart: 0
+    pageStart: 31
     projectTypes: [G99-D, BESS, Synch, PPM, HVDC]
     studyTypes:   []
     forms:        ["EON", "ION", "FON"]
-    summary: "The staged notifications from NESO: Energisation (EON) for transmission-connected plant, Interim (ION) once the User has shown partial compliance, Final (FON) once compliance is demonstrated. Embedded plant can rely on G99 plus the network operator's final notification."
+    summary: "EON lets directly connected plant be energised; ION confirms compliance apart from listed Unresolved Issues and allows synchronising; FON confirms full compliance. Embedded Large plant gets these from NESO too. Type A plant uses an Installation Document instead."
+
+  - ref: grid-code/ECP.5-7
+    docId: grid-code
+    clauseId: "ECP.5–ECP.7"
+    title: "Operational notifications (EON, ION, FON)"
+    pageStart: 540
+    projectTypes: [G99-B, G99-C, G99-D, BESS, Synch, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "How NESO issues energisation, interim and final operational notifications to transmission-connected and embedded Large plant, and what must be submitted for each."
 
   # ─── Frequency / active-power cluster ────────────────────────────────────────
 
@@ -62,17 +80,27 @@ clauses:
     docId: grid-code
     clauseId: ECC.6.3.7
     title: "Frequency Response (FSM / LFSM-O / LFSM-U)"
-    pageStart: 0
+    pageStart: 389
     projectTypes: [G99-D, BESS, Synch, PPM, HVDC]
     studyTypes:   [FreqResp]
     forms:        ["DRC Sch 1", "G99 Form A.2"]
-    summary: "Mandatory Frequency Sensitive Mode (FSM) and Limited FSM Over/Under behaviour requirements for transmission-connected and large embedded generation."
+    summary: "LFSM-O for every Type and for HVDC; LFSM-U and FSM capability for Type C, Type D and HVDC; a separate low-frequency rule for storage while it is importing."
+
+  - ref: grid-code/ECC.6.1.2
+    docId: grid-code
+    clauseId: "ECC.6.1.2.1"
+    title: "Grid frequency variations"
+    pageStart: 356
+    projectTypes: [G99-B, G99-C, G99-D, BESS, Synch, PPM]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "49–51 Hz continuous; 47.5–49 and 51–51.5 Hz for at least 90 min; 51.5–52 Hz for at least 15 min; 47–47.5 Hz for at least 20 s. No disconnection by frequency or speed relays between 47.5 and 51.5 Hz (ECC.6.1.2.1.3)."
 
   - ref: grid-code/ECC.6.3.7.1
     docId: grid-code
     clauseId: ECC.6.3.7.1
     title: "LFSM-O (overfrequency)"
-    pageStart: 0
+    pageStart: 389
     projectTypes: [G99-B, G99-C, G99-D, BESS, Synch, PPM, HVDC]
     studyTypes:   [FreqResp]
     forms:        []
@@ -82,37 +110,37 @@ clauses:
     docId: grid-code
     clauseId: ECC.6.3.7.2
     title: "LFSM-U (underfrequency)"
-    pageStart: 0
+    pageStart: 391
     projectTypes: [G99-C, G99-D, BESS, Synch, PPM, HVDC]
     studyTypes:   [FreqResp]
     forms:        []
-    summary: "Type C/D: below 49.5 Hz raise active power at 2% of output per 0.1 Hz (10% droop), within available headroom. Storage importing has its own sub-clause."
+    summary: "Type C/D: below 49.5 Hz raise active power by at least 2% of Maximum Capacity in service per 0.1 Hz (droop 10% or steeper), within headroom. Importing storage of any Type: droop 0.6–1.2%, and trip if still importing at 48.9 Hz (ECC.6.3.7.2.3)."
 
   - ref: grid-code/ECC.6.3.7.3
     docId: grid-code
     clauseId: ECC.6.3.7.3
     title: "FSM (frequency sensitive mode)"
-    pageStart: 0
+    pageStart: 394
     projectTypes: [G99-C, G99-D, BESS, Synch, PPM, HVDC]
     studyTypes:   [FreqResp]
     forms:        []
-    summary: "Table ECC.6.3.7.3.3(a): FSM active-power range 10% of Pmax, insensitivity ±15 mHz (0.03%), deadband 0 mHz, droop 3–5%."
+    summary: "Type C/D and HVDC: response range 10% of Pmax, insensitivity ±15 mHz, deadband 0, droop 3–5%; full response within 10 s, starting within 2 s (1 s for plant without inertia, 0.5 s for HVDC)."
 
   - ref: grid-code/ECC.6.3.13
     docId: grid-code
     clauseId: ECC.6.3.13
     title: "Frequency, RoCoF and voltage protection settings"
-    pageStart: 0
+    pageStart: 404
     projectTypes: [G99-B, G99-C, G99-D, BESS, Synch, PPM, HVDC]
     studyTypes:   [FreqResp, Protection]
     forms:        []
-    summary: "Users protect their own plant against 47–52 Hz excursions. PGMs must withstand RoCoF of 1 Hz/s measured over a rolling 500 ms (2 Hz/s for grid-forming PPMs); HVDC and DC-connected PPMs have their own limits."
+    summary: "Owners decide how to protect their plant outside 47–52 Hz. Modules must withstand 1 Hz/s over a rolling 500 ms (2 Hz/s for grid forming PPMs); HVDC 2.5 Hz/s and DC-connected PPMs 2.0 Hz/s, each over 1 s."
 
   - ref: grid-code/ECP.A.5.6.3
     docId: grid-code
     clauseId: ECP.A.5.6.3
     title: "Compliance Test — excitation limiter procedure (synchronous)"
-    pageStart: 0
+    pageStart: 596
     projectTypes: [G99-D, Synch]
     studyTypes:   [AVR]
     forms:        ["Compliance Test Report"]
@@ -122,7 +150,7 @@ clauses:
     docId: grid-code
     clauseId: ECP.A.5.8
     title: "Compliance Test — governor & load controller response (synchronous)"
-    pageStart: 0
+    pageStart: 597
     projectTypes: [G99-D, Synch]
     studyTypes:   [FreqResp]
     forms:        ["Compliance Test Report"]
@@ -132,7 +160,7 @@ clauses:
     docId: grid-code
     clauseId: ECP.A.6.6
     title: "Compliance Test — PPM frequency response"
-    pageStart: 0
+    pageStart: 609
     projectTypes: [G99-D, BESS, PPM]
     studyTypes:   [FreqResp]
     forms:        ["Compliance Test Report"]
@@ -142,17 +170,17 @@ clauses:
     docId: grid-code
     clauseId: ECP.A.3.6
     title: "Simulation Study — LFSM-O"
-    pageStart: 0
+    pageStart: 572
     projectTypes: [G99-D, BESS, Synch, PPM]
     studyTypes:   [FreqResp]
     forms:        []
-    summary: "Simulation-study requirements for demonstrating LFSM-O behaviour."
+    summary: "LFSM-O load-rejection study (Types B–D, HVDC), LFSM-U ramp study (Type C/D, HVDC) and import-mode studies for storage."
 
   - ref: grid-code/BC3
     docId: grid-code
     clauseId: BC3
     title: "Frequency Control Process"
-    pageStart: 0
+    pageStart: 940
     projectTypes: [G99-D, BESS, Synch, PPM]
     studyTypes:   [FreqResp]
     forms:        []
@@ -162,11 +190,11 @@ clauses:
     docId: grid-code
     clauseId: CC.A.3.2
     title: "Legacy GB Frequency Response — operating range"
-    pageStart: 0
+    pageStart: 319
     projectTypes: [Synch]
     studyTypes:   [FreqResp]
     forms:        []
-    summary: "Part of CC Appendix 3, the legacy (pre-RfG) minimum frequency response profile: primary, secondary and high-frequency response. Retained for plant still under the CC."
+    summary: "Legacy plant operating range: Minimum Generation no more than 65% of Registered Capacity, Designed Minimum Operating Level no more than 55%. The minimum response profile itself is in CC.A.3.3."
 
   - ref: erec-g99/12.2
     docId: erec-g99
@@ -194,47 +222,57 @@ clauses:
     docId: grid-code
     clauseId: ECC.6.3.15
     title: "Fault Ride Through (FRT)"
-    pageStart: 0
+    pageStart: 405
     projectTypes: [G99-B, G99-C, G99-D, BESS, Synch, PPM, HVDC]
     studyTypes:   [FRT]
     forms:        ["ECP.A.3.5 study"]
     summary: "Stay connected and stable through balanced and unbalanced faults while the GEP/UsEP voltage stays on or above a voltage-against-time curve. Tables ECC.6.3.15.2–.6 give the curve per plant: synchronous B/C/D, PPM <110 kV (Uret 0.10 pu for 140 ms, 0.85 pu by 2.2 s) and Type D PPM at 110 kV+ (0 pu for 140 ms)."
 
+  - ref: grid-code/ECC.6.3.15.8
+    docId: grid-code
+    clauseId: "ECC.6.3.15.8"
+    title: "FRT: operating conditions, protection and power recovery"
+    pageStart: 409
+    projectTypes: [G99-B, G99-C, G99-D, BESS, Synch, PPM]
+    studyTypes:   [FRT]
+    forms:        []
+    summary: "Types B–D, for faults up to 140 ms. Study at Rated MW and maximum leading power factor. Undervoltage protection set to the widest possible range unless narrower settings are agreed (item vi). At least 90% of pre-fault active power within 0.5 s of voltage returning to 90% (item vii)."
+
   - ref: grid-code/ECC.6.3.15.9
     docId: grid-code
     clauseId: ECC.6.3.15.9
     title: "FRT — faults longer than 140 ms"
-    pageStart: 0
+    pageStart: 410
     projectTypes: [G99-C, G99-D, BESS, Synch, PPM]
     studyTypes:   [FRT]
     forms:        []
-    summary: "Extra ride-through conditions for longer-duration faults, including restoring active power to at least 90% of the pre-fault level."
+    summary: "Type C/D only: ride through balanced Supergrid voltage dips longer than 140 ms on Figures ECC.6.3.15.9(a) (synchronous) and (b) (PPM), and restore at least 90% of pre-dip active power within 1 s of voltage recovery."
 
   - ref: grid-code/ECC.6.3.15.10
     docId: grid-code
     clauseId: ECC.6.3.15.10
     title: "FRT — other requirements and exceptions"
-    pageStart: 0
+    pageStart: 413
     projectTypes: [G99-C, G99-D, BESS, PPM]
     studyTypes:   [FRT]
     forms:        []
-    summary: "Exceptions around the FRT rules, e.g. the longer-fault requirements of ECC.6.3.15.9 do not apply to a PPM running below 5% of Rated MW or in very high primary-energy conditions."
+    summary: "ECC.6.3.15.9 does not apply to a PPM below 5% of Rated MW, or in very high wind or sun when over 50% of units have shut down to protect themselves. Non-synchronous storage gets no such exemption. Also covers negative-sequence withstand, repeated faults, auto-reclosing and island trips in Scotland."
 
   - ref: grid-code/ECC.6.3.16
     docId: grid-code
     clauseId: ECC.6.3.16
     title: "Fast Fault Current Injection (FFCI)"
-    pageStart: 0
+    pageStart: 414
     projectTypes: [BESS, PPM, HVDC]
     studyTypes:   [FFCI, FRT]
     forms:        []
-    summary: "Type B/C/D PPMs and HVDC inject reactive current during a dip: no less than pre-fault, rising as voltage falls below 0.9 pu, within rating. Reactive current takes priority."
+    summary: "PPMs and HVDC: reactive current rises as voltage falls below 0.9 pu and has priority over active current; 65% of the required change by 60 ms and all of it by 120 ms. Does not apply in grid forming mode, where ECC.6.3.19 applies."
 
   - ref: grid-code/ECP.A.3.5
     docId: grid-code
     clauseId: ECP.A.3.5
     title: "Simulation Study — FRT and FFCI"
-    pageStart: 0
+    pageStart: 570
     projectTypes: [G99-C, G99-D, BESS, PPM, HVDC]
     studyTypes:   [FRT, FFCI, EMT]
     forms:        ["FRT Study Report"]
@@ -244,17 +282,17 @@ clauses:
     docId: grid-code
     clauseId: ECP.A.6.7
     title: "Compliance Test — PPM fault ride through"
-    pageStart: 0
+    pageStart: 615
     projectTypes: [G99-D, BESS, PPM]
     studyTypes:   [FRT]
     forms:        ["Compliance Test Report"]
-    summary: "FRT testing for power park modules, run for the fault types and durations of ECC.6.3.15."
+    summary: "FRT test on one Power Park Unit, for PPM power stations of 100 MW or more, using the ECC.6.3.15 fault types and times. Waived if NESO has accepted a Manufacturer's Data & Performance Report."
 
   - ref: grid-code/CC.6.3.15.3
     docId: grid-code
     clauseId: CC.6.3.15.3
     title: "FRT — other requirements (legacy CC)"
-    pageStart: 0
+    pageStart: 287
     projectTypes: [Synch, PPM, HVDC]
     studyTypes:   [FRT]
     forms:        []
@@ -288,7 +326,7 @@ clauses:
     projectTypes: [G99-C, G99-D, BESS]
     studyTypes:   [FRT]
     forms:        []
-    summary: "Type C/D fault ride through at distribution level. The distribution mirror of ECC.6.3.15."
+    summary: "Type C/D fault ride through for faults up to 140 ms, with the same curves as the ECC, at the Connection Point. No equivalent of the ECC's longer-dip curves (ECC.6.3.15.9)."
 
   - ref: erec-g99/13.6
     docId: erec-g99
@@ -306,57 +344,67 @@ clauses:
     docId: grid-code
     clauseId: ECC.6.3.2
     title: "Reactive Power Capability"
-    pageStart: 0
+    pageStart: 377
     projectTypes: [G99-B, G99-C, G99-D, BESS, Synch, PPM, HVDC]
     studyTypes:   [Reactive]
     forms:        ["DRC Sch 5", "G99 Form A.2"]
     summary: "Reactive capability by plant type. Type B synchronous and PPM: 0.95 pf lagging to leading at Maximum Capacity (ECC.6.3.2.1–.2.2); Type C/D synchronous in .2.3; Type C/D PPM and HVDC in .2.4."
 
+  - ref: grid-code/ECC.6.3.2.3
+    docId: grid-code
+    clauseId: "ECC.6.3.2.3"
+    title: "Reactive capability, Type C/D synchronous modules"
+    pageStart: 378
+    projectTypes: [G99-C, G99-D, Synch]
+    studyTypes:   [AVR]
+    forms:        []
+    summary: "0.92 power factor lagging to 0.92 leading at Maximum Capacity, over 0.95–1.05 pu voltage, at the Grid Entry Point or User System Entry Point (figure on PDF page 379)."
+
   - ref: grid-code/ECC.6.3.2.4
     docId: grid-code
     clauseId: ECC.6.3.2.4
     title: "Reactive Capability — Type C/D PPM and HVDC"
-    pageStart: 0
+    pageStart: 379
     projectTypes: [G99-C, G99-D, BESS, PPM, HVDC]
     studyTypes:   [Reactive]
     forms:        []
-    summary: "Type C/D PPMs connected above 33 kV follow Figure ECC.6.3.2.4(a) at the GEP/UsEP at Maximum Capacity; at 33 kV and below, Figure ECC.6.3.2.4(b)."
+    summary: "Onshore Type C/D PPMs and HVDC at Maximum Capacity: Figure (a) above 33 kV, Figure (b) at or below. Below Maximum Capacity: Figure (c). Offshore and DC-connected PPMs: ECC.6.3.2.5 and ECC.6.3.2.6."
 
   - ref: grid-code/CC.6.3.2
     docId: grid-code
     clauseId: CC.6.3.2
     title: "Reactive Power Capability (legacy)"
-    pageStart: 0
+    pageStart: 269
     projectTypes: [Synch]
     studyTypes:   [Reactive]
     forms:        []
-    summary: "Legacy (CC) reactive capability: synchronous units at Rated MW operate continuously between 0.85 pf lagging and 0.95 pf leading. Retained for plant still under the CC."
+    summary: "Legacy plant: onshore synchronous units 0.85 pf lagging to 0.95 leading at Rated MW, at the unit terminals; onshore PPMs completed from 1 January 2006, 0.95 lagging to 0.95 leading at the entry point."
 
   - ref: grid-code/ECC.6.3.8
     docId: grid-code
     clauseId: ECC.6.3.8
     title: "Excitation and Voltage Control Performance"
-    pageStart: 0
+    pageStart: 401
     projectTypes: [G99-C, G99-D, BESS, Synch, PPM]
     studyTypes:   [AVR]
     forms:        ["G99 Form A.2"]
-    summary: "Continuously acting voltage control: an AVR for synchronous plant (detailed in Appendix E6), a voltage controller for PPMs and HVDC (Appendix E7)."
+    summary: "Onshore Type C/D: AVR for synchronous plant (Appendix E6), continuously acting voltage control for PPMs and HVDC (Appendix E7). Type B: automatic excitation for synchronous plant; NESO or the network operator specifies voltage, reactive power or power factor control for PPMs."
 
   - ref: grid-code/ECC.A.6.1
     docId: grid-code
     clauseId: ECC.A.6.1
     title: "Excitation System Performance (App E6) — scope"
-    pageStart: 0
+    pageStart: 475
     projectTypes: [Synch]
     studyTypes:   [AVR]
     forms:        []
-    summary: "Appendix E6: performance requirements for continuously acting excitation control on onshore synchronous PGMs."
+    summary: "Appendix E6: performance requirements for continuously acting excitation control on onshore Type C and Type D synchronous modules."
 
   - ref: grid-code/ECC.A.6.2
     docId: grid-code
     clauseId: ECC.A.6.2
     title: "Excitation System Requirements (App E6)"
-    pageStart: 0
+    pageStart: 475
     projectTypes: [G99-C, G99-D, Synch]
     studyTypes:   [AVR, PSS]
     forms:        []
@@ -366,7 +414,7 @@ clauses:
     docId: grid-code
     clauseId: ECC.A.6.2.4
     title: "Transient Voltage Control (App E6)"
-    pageStart: 0
+    pageStart: 475
     projectTypes: [G99-C, G99-D, Synch]
     studyTypes:   [AVR]
     forms:        []
@@ -376,7 +424,7 @@ clauses:
     docId: grid-code
     clauseId: ECC.A.6.2.5
     title: "Power Oscillation Damping Control — PSS (App E6)"
-    pageStart: 0
+    pageStart: 476
     projectTypes: [G99-D, Synch]
     studyTypes:   [PSS, POD]
     forms:        ["PSS Commissioning Test"]
@@ -386,17 +434,17 @@ clauses:
     docId: grid-code
     clauseId: ECC.A.7.2
     title: "Voltage Control Performance — PPM and HVDC (App E7)"
-    pageStart: 0
+    pageStart: 479
     projectTypes: [G99-C, G99-D, BESS, PPM, HVDC]
     studyTypes:   [AVR, Reactive]
     forms:        []
-    summary: "Voltage setpoint 95–105% in 0.25% steps; slope 2–7% in 0.5% steps (ECC.A.7.2.2). After a step, reactive response starts within 0.2 s and reaches 90% of the change within 2 s (ECC.A.7.2.3)."
+    summary: "PPM voltage control. Set-point 95–105% in 0.25% steps; slope 2–7% in 0.5% steps. After a step, response starts within 0.2 s and reaches 90% within 1 s (zero to full lead or lag) or 2 s (full lead to full lag)."
 
   - ref: grid-code/ECP.A.3.4
     docId: grid-code
     clauseId: ECP.A.3.4
     title: "Simulation Study — voltage control and reactive stability"
-    pageStart: 0
+    pageStart: 569
     projectTypes: [G99-C, G99-D, BESS, Synch, PPM]
     studyTypes:   [AVR, Reactive]
     forms:        []
@@ -406,7 +454,7 @@ clauses:
     docId: grid-code
     clauseId: ECP.A.6.4
     title: "Compliance Test — PPM reactive capability"
-    pageStart: 0
+    pageStart: 606
     projectTypes: [G99-D, BESS, PPM]
     studyTypes:   [Reactive]
     forms:        ["Compliance Test Report"]
@@ -416,7 +464,7 @@ clauses:
     docId: grid-code
     clauseId: ECP.A.6.5
     title: "Compliance Test — PPM voltage control"
-    pageStart: 0
+    pageStart: 608
     projectTypes: [G99-D, BESS, PPM]
     studyTypes:   [AVR]
     forms:        ["Compliance Test Report"]
@@ -425,12 +473,12 @@ clauses:
   - ref: grid-code/BC2.11
     docId: grid-code
     clauseId: BC2.11
-    title: "NESO Attendance — PSS Commissioning"
-    pageStart: 0
+    title: "Liaison with Generators for Risk of Trip and AVR Testing"
+    pageStart: 922
     projectTypes: [G99-D, Synch]
     studyTypes:   [PSS]
     forms:        []
-    summary: "Operational requirement for NESO control engineer attendance during PSS commissioning tests."
+    summary: "How Large Power Stations run their AVRs, limiters, voltage control and stabilisers in operation. NESO witnesses on-load stabiliser commissioning and approves it before it goes into service (BC2.11.2(d))."
 
   - ref: erec-g99/12.4
     docId: erec-g99
@@ -475,8 +523,8 @@ clauses:
   - ref: erec-g99/D.4
     docId: erec-g99
     clauseId: "Annex D.4"
-    title: "Summary of Reactive and Voltage Control Requirements (all types)"
-    pageStart: 473
+    title: "Summary of requirements by Type"
+    pageStart: 472
     projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS]
     studyTypes:   [Reactive, AVR]
     forms:        []
@@ -487,12 +535,12 @@ clauses:
   - ref: grid-code/ECC.6.1.5
     docId: grid-code
     clauseId: ECC.6.1.5
-    title: "Harmonics"
-    pageStart: 0
+    title: "Voltage waveform quality: harmonics and phase unbalance"
+    pageStart: 360
     projectTypes: [G99-D, BESS, PPM, HVDC, Demand]
     studyTypes:   [Harmonics]
     forms:        ["G5/5 Stage 3"]
-    summary: "Connection-specific harmonic emission requirements — references EREC G5/5 for planning levels."
+    summary: "(a) Harmonics: G5/5 compatibility and planning levels, with any site limits in the Bilateral Agreement. (b) Phase unbalance: weekly 95th percentile below 1.5% above 150 kV in England and Wales; below 2% in Scotland and at 150 kV and below."
 
   - ref: erec-g55/8
     docId: erec-g55
@@ -518,21 +566,21 @@ clauses:
     docId: grid-code
     clauseId: ECC.6.1.7
     title: "Voltage Fluctuation / Flicker"
-    pageStart: 0
+    pageStart: 361
     projectTypes: [G99-D, BESS, PPM]
     studyTypes:   [Flicker]
     forms:        ["P28 Stage 2/3"]
-    summary: "Connection-specific flicker emission requirements — references EREC P28 for planning limits."
+    summary: "General limits at the Point of Common Coupling on the onshore transmission system, derived from P28 Issue 2: steady-state change up to 3%, rapid voltage change by category, and flicker planning levels Pst/Plt of 0.9/0.7 up to 33 kV and 0.8/0.6 at 66 kV and above."
 
   - ref: grid-code/ECC.6.1.6
     docId: grid-code
     clauseId: ECC.6.1.6
     title: "Voltage Unbalance"
-    pageStart: 0
+    pageStart: 361
     projectTypes: [G99-D, BESS, PPM, Demand]
     studyTypes:   [Unbalance]
     forms:        []
-    summary: "NPS limit ≤1% at EHV — references EREC P29 for distribution."
+    summary: "Phase unbalance: infrequent short peaks up to 2% are allowed above 150 kV with NESO's prior agreement. The standing limits are in ECC.6.1.5(b)."
 
   # ─── Loss of Mains / protection cluster ─────────────────────────────────────
 
@@ -544,25 +592,25 @@ clauses:
     projectTypes: [G99-A, G99-B, G99-C, BESS]
     studyTypes:   [LoM, Protection]
     forms:        ["ALoMCP witness test"]
-    summary: "Loss-of-mains protection for distribution-connected generation. Vector shift is not an acceptable loss-of-mains technique."
+    summary: "Loss-of-mains protection is required for Types A, B and C; for Type D the DNO decides. Vector shift is not an acceptable technique."
 
   # ─── Compliance process cluster ─────────────────────────────────────────────
 
   - ref: grid-code/CP.11
     docId: grid-code
     clauseId: CP.11
-    title: "Compliance Process — Data Submission"
-    pageStart: 0
+    title: "Manufacturer's Data & Performance Report"
+    pageStart: 517
     projectTypes: [G99-D, BESS, Synch, PPM, HVDC, OFTO]
     studyTypes:   []
     forms:        ["DRC Sch 1", "UDFS"]
-    summary: "Pre-energisation data submission — registered data schedules, User Data File for Studies."
+    summary: "Using type-level Power Park Unit data, already accepted by NESO, as compliance evidence. Pre-energisation submissions are in ECP.5 (RfG plant) and CP.5 (legacy plant)."
 
   - ref: grid-code/ECP.A.6
     docId: grid-code
     clauseId: ECP.A.6
     title: "Compliance Testing of Power Park Modules (ECP Appendix 6)"
-    pageStart: 0
+    pageStart: 604
     projectTypes: [G99-D, BESS, PPM]
     studyTypes:   [Reactive, AVR, FreqResp, FRT]
     forms:        ["Compliance Test Report"]
@@ -572,7 +620,7 @@ clauses:
     docId: grid-code
     clauseId: PC.A.9
     title: "Planning Code — Control System Model Requirements"
-    pageStart: 0
+    pageStart: 191
     projectTypes: [G99-D, BESS, PPM, HVDC]
     studyTypes:   [EMT, SSO]
     forms:        ["PSS/E or PowerFactory RMS model", "PSCAD EMT model"]
@@ -582,7 +630,7 @@ clauses:
     docId: grid-code
     clauseId: PC.A.5
     title: "Planning Code — Generating Plant Data"
-    pageStart: 0
+    pageStart: 160
     projectTypes: [G99-B, G99-C, G99-D, BESS, Synch, PPM, HVDC]
     studyTypes:   [LoadFlow, FaultLevel, Reactive]
     forms:        ["DRC Sch 1"]
@@ -592,7 +640,7 @@ clauses:
     docId: erec-g99
     clauseId: "Annex C.7"
     title: "Simulation Studies (Type C/D)"
-    pageStart: 437
+    pageStart: 436
     projectTypes: [G99-C, G99-D, BESS]
     studyTypes:   [Reactive, AVR, FRT, FFCI, FreqResp]
     forms:        []
@@ -604,7 +652,7 @@ clauses:
     docId: grid-code
     clauseId: ECC.6.3.19
     title: "Grid Forming Capability (GBGF)"
-    pageStart: 0
+    pageStart: 422
     projectTypes: [BESS, PPM, HVDC]
     studyTypes:   [BlackStart, SSO, FFCI]
     forms:        ["GBGF Study Report", "GFM Validation Report"]
@@ -613,14 +661,14 @@ clauses:
   - ref: grid-code/BC2
     docId: grid-code
     clauseId: BC2
-    title: "Operational Communications & Procedures"
-    pageStart: 0
+    title: "Post Gate Closure Process"
+    pageStart: 904
     projectTypes: [Synch, BESS, PPM]
     studyTypes:   [BlackStart]
     forms:        []
-    summary: "Balancing Code 2 — operational communications, telemetry, restoration support."
+    summary: "How NESO and Users operate after gate closure: physical notifications, Bid-Offer Acceptances, Ancillary Service instructions, emergency instructions and the communications for them."
 
-  # ─── IE: EirGrid Grid Code v17 ──────────────────────────────────────────────
+  # ─── IE: EirGrid Grid Code ──────────────────────────────────────────────
 
   - ref: eirgrid-grid-code/PC.A8
     docId: eirgrid-grid-code
@@ -630,17 +678,27 @@ clauses:
     projectTypes: [BESS, Synch, SynCon, PPM, HVDC]
     studyTypes:   [EMT, FRT]
     forms:        []
-    summary: "RMS positive-sequence model covering sub-transient to reserve timeframes (EMT where specified); one lumped, scalable plant model; block/Laplace documentation or a standard IEEE model; validate against compliance tests and resubmit within 90 Business Days; software and versions as the TSO publishes (the code does not name a tool); sample case of plant + grid transformer to an infinite bus."
+    summary: "Users provide a positive-sequence RMS model (sub-transient to secondary-reserve timescales) and a three-phase EMT model; harmonic model where specified. One lumped, scalable plant model, documented as Laplace blocks or a standard IEEE model, with a sample case of plant and grid transformer on an infinite bus. If compliance tests show the model is not valid, the revised model is due within 90 Business Days of the end of the tests (PC.A8.6). Software and versions are as the TSO publishes (PC.A8.8)."
 
   - ref: eirgrid-grid-code/CC.7.3
     docId: eirgrid-grid-code
     clauseId: CC.7.3
-    title: "Generator Requirements (synchronous)"
+    title: "Generators"
     pageStart: 100
     projectTypes: [Synch]
     studyTypes:   [Reactive, FRT, FreqResp, AVR]
     forms:        []
-    summary: "Technical requirements on Generation Units; reactive capability is CC.7.3.6. Synchronous condensers are excluded (they follow SCU1)."
+    summary: "Requirements on Generation Units, including reactive capability (CC.7.3.6). PPMs are excused only from the sub-clauses listed in PPM1.3.2; synchronous condensers follow SCU1 instead."
+
+  - ref: eirgrid-grid-code/CC.7.3.1.1
+    docId: eirgrid-grid-code
+    clauseId: "CC.7.3.1.1(h), (y)"
+    title: "FRT for synchronous Generation Units"
+    pageStart: 100
+    projectTypes: [Synch]
+    studyTypes:   [FRT]
+    forms:        []
+    summary: "RfG synchronous units: 0 pu to 150 ms, 0.5 pu to 450 ms, 0.9 pu after, at the connection point (item y, figure on PDF page 107). Non-RfG units: 5% for 150 ms and 50% for 450 ms (item h, PDF page 103)."
 
   - ref: eirgrid-grid-code/CC.7.3.6
     docId: eirgrid-grid-code
@@ -656,17 +714,47 @@ clauses:
     docId: eirgrid-grid-code
     clauseId: CC.15.10
     title: "Operational Notification Procedure (EON / ION / FON)"
-    pageStart: 166
+    pageStart: 167
     projectTypes: [BESS, Synch, SynCon, PPM, HVDC]
     studyTypes:   []
     forms:        ["EON", "ION", "FON"]
-    summary: "The staged permission to connect: Energisation (EON), Interim (ION) and Final (FON) Operational Notifications, with compliance evidence due at each stage."
+    summary: "Staged permission to connect for RfG Generation Units: EON, ION (24 months at most unless extended) and FON, each with a TSO checklist. Synchronous condensers have their own set in CC.15.25–15.29."
+
+  - ref: eirgrid-grid-code/CC.15.25
+    docId: eirgrid-grid-code
+    clauseId: "CC.15.25–CC.15.29"
+    title: "Operational notification for synchronous condensers"
+    pageStart: 181
+    projectTypes: [Synch]
+    studyTypes:   []
+    forms:        []
+    summary: "Synchronous condensers go through the same three stages as generators: EON, ION, FON."
+
+  - ref: eirgrid-grid-code/Glossary.RfG
+    docId: eirgrid-grid-code
+    clauseId: "Glossary (RfG / Non-RfG Generation Unit)"
+    title: "RfG and Non-RfG Generation Unit (definitions)"
+    pageStart: 480
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "Non-RfG means connected or contracted by 30 November 2018, or one of the exceptions. Energy storage other than pumped storage is an exception, so a new battery is Non-RfG. The RfG definition carries the same exception (PDF page 489)."
+
+  - ref: eirgrid-grid-code/Glossary.Slope
+    docId: eirgrid-grid-code
+    clauseId: "Glossary (Voltage Regulation System Slope Setting)"
+    title: "Voltage Regulation System Slope Setting (definition)"
+    pageStart: 498
+    projectTypes: [BESS, PPM]
+    studyTypes:   [AVR]
+    forms:        []
+    summary: "For a PPM, the percentage change in voltage that moves reactive output across its whole range, from +0.33 to −0.33 Q/Pmax. For an interconnector, from maximum production to maximum absorption."
 
   - ref: eirgrid-grid-code/PPM1
     docId: eirgrid-grid-code
     clauseId: PPM1
     title: "Controllable PPM Requirements"
-    pageStart: 379
+    pageStart: 380
     projectTypes: [BESS, PPM]
     studyTypes:   [FRT, FreqResp, AVR, Reactive, FFCI]
     forms:        []
@@ -676,7 +764,7 @@ clauses:
     docId: eirgrid-grid-code
     clauseId: PPM1.4.1
     title: "FRT — non-RfG PPMs"
-    pageStart: 382
+    pageStart: 383
     projectTypes: [BESS, PPM]
     studyTypes:   [FRT]
     forms:        []
@@ -690,33 +778,33 @@ clauses:
     projectTypes: [BESS, PPM]
     studyTypes:   [FRT, FFCI]
     forms:        []
-    summary: "Active power back to 90% of available within 500 ms of voltage recovery (faults ≤140 ms), 1 s for longer faults. Priority to ACTIVE power during and after faults; reactive current rise ≤100 ms, settle ≤300 ms. RfG curve (f) at the connection point: 0 pu to 150 ms, linear to 85% at 2.9 s."
+    summary: "All PPMs: active power back to 90% of available power or set-point, whichever is lower, within 500 ms of voltage reaching 90% of nominal (faults cleared within 140 ms), 1 s for longer faults; active power, scaled to retained voltage, has priority over reactive current, which must rise within 100 ms and settle within 300 ms. RfG PPMs only, curve (f) at the connection point: 0 pu to 150 ms, then linear to 0.85 pu at 2.9 s."
 
   - ref: eirgrid-grid-code/PPM1.5
     docId: eirgrid-grid-code
     clauseId: PPM1.5
     title: "Frequency Ranges and RoCoF"
-    pageStart: 386
+    pageStart: 387
     projectTypes: [BESS, PPM]
     studyTypes:   [FreqResp]
     forms:        []
-    summary: "49.5–50.5 Hz continuous; 47.5–52 Hz for 60 min; 47–47.5 Hz for 20 s. Withstand RoCoF of 1 Hz/s over a rolling 500 ms."
+    summary: "RfG PPMs: 49–51 Hz unlimited; 47.5–49 and 51–51.5 Hz for 90 min; 51.5–52 Hz for 60 min; 47–47.5 Hz for 20 s (table on PDF page 389). Non-RfG PPMs, which include batteries: 49.5–50.5 Hz continuous; 47.5–52 Hz for 60 min; 47–47.5 Hz for 20 s. Both: ride through 1 Hz/s over a rolling 500 ms."
 
   - ref: eirgrid-grid-code/PPM1.5.3
     docId: eirgrid-grid-code
     clauseId: PPM1.5.3
     title: "Active Power Frequency Response"
-    pageStart: 390
+    pageStart: 391
     projectTypes: [BESS, PPM]
     studyTypes:   [FreqResp]
     forms:        []
-    summary: "Droop on REGISTERED CAPACITY (non-RfG 2–10%, RfG 2–12%, default 4%), with deviation measured from 50 Hz, not from the deadband edge. 60% of response within 5 s, 100% within 15 s. Table PPM1.5.3.7.a sets the FA–FE breakpoints."
+    summary: "PPMs other than storage: droop on Registered Capacity, settable 2–10% (non-RfG) or 2–12% (RfG), default 4%. On the Resource Following Mode curve the deviation is counted from 50 Hz, not from the deadband edge. 60% of the response within 5 s, 100% within 15 s. Storage follows its own mode table (PPM1.5.3.7.b)."
 
   - ref: eirgrid-grid-code/PPM1.5.3.11
     docId: eirgrid-grid-code
     clauseId: PPM1.5.3.11
     title: "LFSM-O (RfG PPMs)"
-    pageStart: 397
+    pageStart: 398
     projectTypes: [BESS, PPM]
     studyTypes:   [FreqResp]
     forms:        []
@@ -726,7 +814,7 @@ clauses:
     docId: eirgrid-grid-code
     clauseId: PPM1.5.3.12
     title: "LFSM-U (RfG PPMs)"
-    pageStart: 398
+    pageStart: 399
     projectTypes: [BESS, PPM]
     studyTypes:   [FreqResp]
     forms:        []
@@ -736,31 +824,31 @@ clauses:
     docId: eirgrid-grid-code
     clauseId: PPM1.6.2
     title: "PPM Voltage Control (AVR)"
-    pageStart: 407
+    pageStart: 408
     projectTypes: [BESS, PPM]
     studyTypes:   [AVR]
     forms:        []
-    summary: "RfG: kV setpoint 0.95–1.05 pu in 0.01 pu steps, 90% of reactive response within 1 s and settled within 5 s, deadband 0 to ±5%, setpoint change within 20 s. Slope: non-RfG 1–10%, RfG 2–7% in 0.5% steps."
+    summary: "Onshore PPMs. All: 90% of the steady-state reactive response within 1 s; set-point change within 20 s. RfG: set-point 0.95–1.05 pu in 0.01 pu steps, settled within 5 s, deadband up to ±5% only if agreed. Slope: non-RfG 1–10%, RfG 2–7% in 0.5% steps, measured over the full swing from +0.33 to −0.33 Q/Pmax (Glossary)."
 
   - ref: eirgrid-grid-code/PPM1.6.3
     docId: eirgrid-grid-code
     clauseId: PPM1.6.3
     title: "PPM Reactive Power Capability"
-    pageStart: 409
+    pageStart: 410
     projectTypes: [BESS, PPM]
     studyTypes:   [Reactive]
     forms:        []
-    summary: "Q/Pmax ±0.33 (≈0.95 pf) at 100% of REGISTERED CAPACITY, the same MVAr held down to 12% of RC, tapering to cut-in (points A–F), measured at the connection point."
+    summary: "Onshore PPMs other than storage: ±0.33 Q/Pmax (0.95 pf) at 100% of Registered Capacity, the same MVAr down to 12%, then a step to a smaller range with no stated value, at the connection point (figure on PDF page 412). Storage: the same MVAr from full export to full import. Offshore PPMs: unity power factor or as agreed."
 
   - ref: eirgrid-grid-code/SCU1
     docId: eirgrid-grid-code
     clauseId: SCU1
     title: "Synchronous Condenser Unit Provisions"
-    pageStart: 430
+    pageStart: 431
     projectTypes: [SynCon]
     studyTypes:   [FRT, Reactive, AVR, Protection]
     forms:        []
-    summary: "A separate class (neither generator nor demand). The generator clauses CC.7.3–7.5 and all of PPM1 do not apply; compliance testing at TSO discretion."
+    summary: "A separate class, neither generator nor demand. CC.7.3 (generators), CC.7.4 (demand), CC.7.5 (interconnectors) and all of PPM1 do not apply. Grid Code testing is at the TSO's discretion; the EON/ION/FON process still applies (CC.15.25–15.29)."
 
   - ref: eirgrid-grid-code/SCU1.4.1
     docId: eirgrid-grid-code
@@ -770,7 +858,7 @@ clauses:
     projectTypes: [SynCon]
     studyTypes:   [FRT, FreqResp]
     forms:        []
-    summary: "RoCoF withstand 1 Hz/s (rolling 500 ms); synchronise within 30 min; unlimited-time voltage bands per level (110 kV 0.9–1.118 pu); FRT curve 0 pu to 150 ms, 0.5 pu to 450 ms, 0.9 pu after; disconnect on loss of angular stability; fault recorder with oscillation trigger."
+    summary: "Frequency and voltage ranges by nominal voltage, RoCoF 1 Hz/s over 500 ms, synchronising within 30 min, FRT curve 0 pu to 150 ms, 0.5 pu to 450 ms, 0.9 pu after; capable of automatic disconnection, with the loss-of-angular-stability criteria agreed with the TSO; fault recorder with a TSO-specified oscillation trigger."
 
   - ref: eirgrid-grid-code/SCU1.4.6
     docId: eirgrid-grid-code
@@ -786,7 +874,7 @@ clauses:
     docId: eirgrid-grid-code
     clauseId: SCU1.4.7
     title: "SCU AVR"
-    pageStart: 437
+    pageStart: 438
     projectTypes: [SynCon]
     studyTypes:   [AVR]
     forms:        []
@@ -796,7 +884,7 @@ clauses:
     docId: eirgrid-grid-code
     clauseId: SCU1.5
     title: "SCU Grid-Connected Transformers"
-    pageStart: 439
+    pageStart: 440
     projectTypes: [SynCon]
     studyTypes:   [Reactive]
     forms:        []
@@ -806,7 +894,7 @@ clauses:
     docId: eirgrid-grid-code
     clauseId: SCU1.6.1
     title: "SCU Fault Clearance Times"
-    pageStart: 440
+    pageStart: 441
     projectTypes: [SynCon]
     studyTypes:   [Protection]
     forms:        []
@@ -827,32 +915,62 @@ clauses:
   - ref: soni-grid-code/CC8.8.6
     docId: soni-grid-code
     clauseId: CC8.8.6
-    title: "Frequency Ranges (CDGUs & Controllable PPMs)"
-    pageStart: 145
+    title: "Frequency Ranges (RfG CDGUs and Controllable PPMs)"
+    pageStart: 144
     projectTypes: [BESS, Synch, PPM]
     studyTypes:   [FreqResp]
     forms:        []
-    summary: "Stay connected 49–51 Hz indefinitely; 47.5–49 Hz and 51–51.5 Hz for 90 min; 51.5–52 Hz for 60 min; 47–47.5 Hz for 20 s. Sits under the CC8.8 heading in this issue, so confirm applicability for your connection."
+    summary: "RfG plant: 49–51 Hz unlimited; 47.5–49 and 51–51.5 Hz for 90 min; 51.5–52 Hz for 60 min; 47–47.5 Hz for 20 s. Non-RfG PPMs, including batteries, follow CC.S2.1.11.2. CC11.1.1 disapplies CC8.8 for distribution-connected users: see G99/NI."
 
   - ref: soni-grid-code/CC8.8.7
     docId: soni-grid-code
     clauseId: CC8.8.7
-    title: "Frequency Response Modes (LFSM-O / LFSM-U / FSM)"
+    title: "Frequency Response Modes (RfG CDGUs and Controllable PPMs)"
     pageStart: 145
     projectTypes: [BESS, Synch, PPM]
     studyTypes:   [FreqResp]
     forms:        []
-    summary: "For CDGUs and Controllable PPMs: LFSM-O from 50.2 Hz and LFSM-U below 49.5 Hz, both at 5% of output per 0.1 Hz (4% droop) and settable 2–12%; FSM at 4% nominal droop with ±15 mHz insensitivity. Sits under the CC8.8 heading in this issue, so confirm applicability for your connection."
+    summary: "RfG plant only. LFSM-O from 50.2 Hz and LFSM-U below 49.5 Hz, both 5% of output per 0.1 Hz (4% droop), settable 2–12%. FSM: droop 4% default, settable 2–12%; insensitivity and deadband ±15 mHz each; no intentional delay; PPMs deliver 60% of the expected response in 5 s, CDGUs 10% of Registered Capacity in 5 s. Distribution-connected plant: see G99/NI (CC11.1.1)."
+
+  - ref: soni-grid-code/CC5.3.3
+    docId: soni-grid-code
+    clauseId: "CC5.3.3"
+    title: "RoCoF withstand"
+    pageStart: 128
+    projectTypes: [Synch, PPM]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "Plant stays synchronised for a rate of change of frequency up to 1 Hz/s over a rolling 500 ms. Item (iii) covers synchronous condensers."
+
+  - ref: soni-grid-code/Glossary.RfG
+    docId: soni-grid-code
+    clauseId: "Glossary (Non-RfG Generation Unit)"
+    title: "Non-RfG Generation Unit (definition)"
+    pageStart: 48
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "Non-RfG means connected before 27 April 2019, contracted by 17 May 2018 with evidence accepted, or one of the exceptions. Energy storage other than pumped storage is an exception, so batteries are Non-RfG whatever their date (PDF page 49)."
 
   - ref: soni-grid-code/CC16.2
     docId: soni-grid-code
     clauseId: CC16.2
     title: "Operational Notification Procedure (EON / ION / FON)"
-    pageStart: 167
+    pageStart: 174
     projectTypes: [BESS, Synch, SynCon, PPM, HVDC]
     studyTypes:   []
     forms:        ["EON", "ION", "FON"]
     summary: "NI's staged permission to connect: Energisation, Interim and Final Operational Notifications."
+
+  - ref: soni-grid-code/CC19
+    docId: soni-grid-code
+    clauseId: "CC19"
+    title: "Operational notification for synchronous condensers"
+    pageStart: 180
+    projectTypes: [Synch]
+    studyTypes:   []
+    forms:        []
+    summary: "SCU Operators show compliance through EON, ION and FON."
 
   - ref: soni-grid-code/CC.S2.1.3.2
     docId: soni-grid-code
@@ -862,7 +980,7 @@ clauses:
     projectTypes: [BESS, PPM]
     studyTypes:   [Reactive, AVR]
     forms:        []
-    summary: "Continuous voltage control at the connection point within a reactive envelope A–F: A/B at Registered Capacity, C/D at 12% of RC, E/F at cut-in (same structure as EirGrid PPM1.6.3)."
+    summary: "Transmission-connected PPMs: continuous voltage control at the connection point within an envelope. PPMs other than storage: ±0.33 Q/Registered Capacity (points A, B), held down to 12% of RC (C, D); E, F at the start of export are proposed by the Generator. Storage: ±0.33 from full export to full import (PDF page 201)."
 
   - ref: soni-grid-code/CC.S2.1.3.9
     docId: soni-grid-code
@@ -872,17 +990,17 @@ clauses:
     projectTypes: [BESS, PPM]
     studyTypes:   [FRT]
     forms:        []
-    summary: "Non-RfG curve measured at the PPM connection point: 15% retained voltage for 625 ms, recovering to 90% at 3 s."
+    summary: "Non-RfG PPMs, including storage, first connected to the transmission system on or after 1 April 2005, at the PPM connection point: 15% retained voltage for 625 ms, recovering to 90% at 3 s."
 
   - ref: soni-grid-code/CC.S2.1.4
     docId: soni-grid-code
     clauseId: CC.S2.1.4
-    title: "FRT — RfG PPMs"
+    title: "FRT — RfG PPMs, transmission-connected"
     pageStart: 207
     projectTypes: [BESS, PPM]
     studyTypes:   [FRT]
     forms:        []
-    summary: "RfG curve: 0 pu to 150 ms, then linear to 0.85 pu at 2.9 s. Pre- and post-fault short-circuit levels for the assessment come from the Transmission Forecast Statement (CC.S2.1.4.3)."
+    summary: "Transmission-connected RfG PPMs, at the connection point: 0 pu to 150 ms, then linear to 0.85 pu at 2.9 s. Distribution-connected RfG PPMs use CC.S2.2.3.4. Short-circuit levels come from the Transmission Forecast Statement (CC.S2.1.4.3), or site values on request."
 
   - ref: soni-grid-code/CC.S2.1.4.5
     docId: soni-grid-code
@@ -892,7 +1010,7 @@ clauses:
     projectTypes: [BESS, PPM]
     studyTypes:   [FFCI, FRT]
     forms:        []
-    summary: "Below 0.9 pu, inject fast fault current at the connection point, prioritising REACTIVE current; rise ≤100 ms, settle ≤300 ms."
+    summary: "RfG PPMs only. Below 0.9 pu, supply fast fault current at the connection point (or at unit terminals), reactive current first; rise within 100 ms, settle within 300 ms. The code sets no gain."
 
   - ref: soni-grid-code/CC.S2.1.4.6
     docId: soni-grid-code
@@ -904,15 +1022,25 @@ clauses:
     forms:        []
     summary: "90% of active power back within 500 ms for faults cleared ≤140 ms, within 1 s for longer faults."
 
+  - ref: soni-grid-code/CC.S2.2.3.4
+    docId: soni-grid-code
+    clauseId: "CC.S2.2.3.4"
+    title: "FRT — RfG PPMs, distribution-connected"
+    pageStart: 220
+    projectTypes: [PPM]
+    studyTypes:   [FRT]
+    forms:        []
+    summary: "Distribution-connected RfG PPMs of 5 MW or more: 0.15 pu for 250 ms, then linear to 0.85 pu at 2.9 s (figure on PDF page 221). Non-RfG PPMs keep the 15%/625 ms curve (CC.S2.2.3.3)."
+
   - ref: soni-grid-code/CC.S2.1.7.2
     docId: soni-grid-code
     clauseId: CC.S2.1.7.2
-    title: "PPM Frequency Control (governor)"
+    title: "PPM Frequency Control (governor), non-RfG"
     pageStart: 211
     projectTypes: [BESS, PPM]
     studyTypes:   [FreqResp]
     forms:        []
-    summary: "Fast-acting proportional power governor: droop settable 2–20%, adjustable deadband edges (49–50 Hz low, 50–51 Hz high, 0.05 Hz steps), high-frequency trip settable 51–52 Hz, and the ability to run curtailed (50–100%) to carry reserve."
+    summary: "Non-RfG PPMs only, which includes storage: fast proportional governor, droop settable 2–20%, deadband edges 49–50 Hz and 50–51 Hz in 0.05 Hz steps, high-frequency trip settable 51–52 Hz, curtailed running at 50–100% of available output. RfG PPMs follow CC8.8.7."
 
   - ref: soni-grid-code/CC.S2.1.7.3
     docId: soni-grid-code
@@ -923,6 +1051,16 @@ clauses:
     studyTypes:   [AVR, POD]
     forms:        []
     summary: "Switchable voltage, power-factor or Q control at the connection point (reverting to voltage control outside the band), plus a damping loop so MW oscillations between 0.25 and 1.75 Hz stay under 1% of Registered Capacity peak-to-peak."
+
+  - ref: soni-grid-code/CC.S2.1.11.2
+    docId: soni-grid-code
+    clauseId: "CC.S2.1.11.2"
+    title: "Frequency Ranges, non-RfG PPMs"
+    pageStart: 214
+    projectTypes: [BESS, PPM]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "Non-RfG PPMs, including storage: 49.5–50.5 Hz continuous, 47.5–52 Hz for 60 min, 47–47.5 Hz for 20 s."
 
   - ref: soni-grid-code/CC.S4.1.3.2
     docId: soni-grid-code
@@ -952,7 +1090,7 @@ clauses:
     projectTypes: [SynCon]
     studyTypes:   [Protection]
     forms:        []
-    summary: "Unless agreed otherwise, connection-agreement clearance times are no more than 80 ms at 275 kV and 80 ms at 110 kV and below. CC.S4.1.5.4 adds breaker-fail, loss-of-excitation and pole-slip protection."
+    summary: "Unless agreed otherwise, protection clears within 80 ms at 275 kV and at 110 kV and below. The Connection Agreement may also require breaker-fail, loss-of-excitation and pole-slip protection (CC.S4.1.5.4)."
 
   - ref: soni-grid-code/CC.S4.1.8.1
     docId: soni-grid-code
@@ -984,7 +1122,7 @@ clauses:
     projectTypes: [BESS, Synch, PPM]
     studyTypes:   []
     forms:        []
-    summary: "Below 110 kV: Type A 0.8 kW to <100 kW, B 100 kW to <5 MW, C 5 to <10 MW; Type D 10 MW and above or any connection at 110 kV+. SONI proposed the same for NI."
+    summary: "Ireland: Type B from 0.1 MW, C from 5 MW, D from 10 MW or any connection at 110 kV or above. This is EirGrid's final position of 15 May 2018, submitted to the CRU for approval; the paper records that SONI proposed the same. Cite the CRU decision if you rely on the approved status."
 
   # ─── EU Network Code key articles ───────────────────────────────────────────
   # RfG numbering: Art 13 = type A (and the base every larger type inherits),
@@ -994,7 +1132,7 @@ clauses:
     docId: nc-rfg
     clauseId: "Article 5"
     title: "RfG Article 5 — Type A/B/C/D thresholds"
-    pageStart: 0
+    pageStart: 13
     projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Synch, PPM]
     studyTypes:   []
     forms:        []
@@ -1004,17 +1142,17 @@ clauses:
     docId: nc-rfg
     clauseId: "Article 13"
     title: "RfG Article 13 — General requirements for type A"
-    pageStart: 0
+    pageStart: 18
     projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Synch, PPM]
     studyTypes:   [FreqResp]
     forms:        []
-    summary: "The base layer every type inherits: frequency ranges, RoCoF withstand (13(1)(b)) and LFSM-O (13(2))."
+    summary: "The base layer: frequency ranges, RoCoF withstand (13(1)(b)) and LFSM-O (13(2)). Higher types inherit it apart from 13(2)(b) (types C and D), 13(6) (C and D) and 13(7) (D)."
 
   - ref: nc-rfg/Art.14
     docId: nc-rfg
     clauseId: "Article 14"
     title: "RfG Article 14 — General requirements for type B"
-    pageStart: 0
+    pageStart: 22
     projectTypes: [G99-B, G99-C, BESS, Synch, PPM]
     studyTypes:   [FRT, FreqResp]
     forms:        []
@@ -1024,27 +1162,27 @@ clauses:
     docId: nc-rfg
     clauseId: "Article 15"
     title: "RfG Article 15 — General requirements for type C"
-    pageStart: 0
+    pageStart: 26
     projectTypes: [G99-C, G99-D, BESS, Synch, PPM]
     studyTypes:   [FreqResp, AVR]
     forms:        []
-    summary: "Adds LFSM-U (15(2)(c)) and FSM (15(2)(d)): Table 4 ranges are active-power range 1.5–10% of Pmax, insensitivity 10–30 mHz, deadband 0–500 mHz, droop 2–12%; Table 5 activation ≤2 s and full response ≤30 s."
+    summary: "Adds LFSM-U (15(2)(c)) and FSM (15(2)(d)). Table 4 ranges: active-power range 1.5–10% of Pmax, insensitivity 10–30 mHz, deadband 0–500 mHz, droop 2–12%. Table 5: initial delay up to 2 s for modules with inertia (the TSO sets it for those without) and full response within 30 s."
 
   - ref: nc-rfg/Art.16
     docId: nc-rfg
     clauseId: "Article 16"
     title: "RfG Article 16 — General requirements for type D"
-    pageStart: 0
+    pageStart: 35
     projectTypes: [G99-D, BESS, Synch, PPM]
     studyTypes:   [FRT]
     forms:        []
-    summary: "Type D-specific requirements, including the deeper fault ride through profile of 16(3)(a) (Tables 7.1 synchronous / 7.2 PPM)."
+    summary: "Type D: voltage ranges, synchronisation and fault ride through. At 110 kV or above, Tables 7.1 (synchronous) and 7.2 (PPM) start from 0 pu; below 110 kV, Tables 3.1 and 3.2 still apply (16(3)(a))."
 
   - ref: nc-rfg/Art.18
     docId: nc-rfg
     clauseId: "Article 18"
     title: "RfG Article 18 — Synchronous type C (voltage stability)"
-    pageStart: 0
+    pageStart: 40
     projectTypes: [G99-C, G99-D, Synch]
     studyTypes:   [Reactive]
     forms:        []
@@ -1054,17 +1192,17 @@ clauses:
     docId: nc-rfg
     clauseId: "Article 20"
     title: "RfG Article 20 — PPM type B"
-    pageStart: 0
+    pageStart: 43
     projectTypes: [G99-B, BESS, PPM]
     studyTypes:   [FFCI, Reactive]
     forms:        []
-    summary: "PPM type B requirements, including fast fault current (20(2)(b))."
+    summary: "PPM type B: post-fault active power recovery is required (20(3)). Reactive capability and fast fault current are things the relevant system operator has the right to require (20(2))."
 
   - ref: nc-rfg/Art.21
     docId: nc-rfg
     clauseId: "Article 21"
     title: "RfG Article 21 — PPM type C"
-    pageStart: 0
+    pageStart: 44
     projectTypes: [G99-C, G99-D, BESS, PPM]
     studyTypes:   [Reactive]
     forms:        []
@@ -1110,17 +1248,37 @@ clauses:
     projectTypes: [G99-A]
     studyTypes:   [FreqResp, FRT, AVR]
     forms:        ["G99 Form A.1"]
-    summary: "Type A requirements: frequency response (11.2), fault ride through (11.3), voltage limits and control (11.4). Protection, including loss of mains, is section 10."
+    summary: "Type A requirements: frequency response, including LFSM-O (11.2); voltage limits and control (11.4). Fault ride through (11.3) applies only if agreed with the DNO. Protection, including loss of mains, is in Section 10."
 
-  - ref: erec-g99/15.3
+  - ref: erec-g99/4
     docId: erec-g99
-    clauseId: "15.3"
-    title: "Harmonic Emission Compliance"
-    pageStart: 0
+    clauseId: "Section 4 (Type A–D)"
+    title: "Type A/B/C/D (definitions)"
+    pageStart: 35
+    projectTypes: [G99-A, G99-B, G99-C, G99-D]
+    studyTypes:   []
+    forms:        []
+    summary: "Same bands as the Grid Code, on Registered Capacity: Type B 1 to under 10 MW, Type C 10 to under 50 MW, Type D 50 MW or more, or any connection at 110 kV or above."
+
+  - ref: erec-g99/6.3.8
+    docId: erec-g99
+    clauseId: "6.3.8"
+    title: "Simulation models"
+    pageStart: 68
+    projectTypes: [G99-B, G99-C, G99-D]
+    studyTypes:   []
+    forms:        []
+    summary: "Type C and Type D generators submit simulation models of the plant (6.3.8.4); Type B submits modelling information (6.3.8.3)."
+
+  - ref: erec-g99/9.4.3
+    docId: erec-g99
+    clauseId: "9.4.3"
+    title: "Harmonic Emissions"
+    pageStart: 102
     projectTypes: [G99-A, G99-B, G99-C, BESS]
     studyTypes:   [Harmonics]
     forms:        ["G99 Form A.2-1/A.2-2/A.2-3"]
-    summary: "Cross-reference to EREC G5/5 for harmonic limits. Form A.2-1 (LV), A.2-2 (HV), A.2-3 (EHV)."
+    summary: "Installations must meet EREC G5 planning criteria. Up to 17 kW per phase or 50 kW three-phase, BS EN 61000-3-12 measurements go on Form A2-1, A2-2 or A2-3, chosen by technology and size."
 
   # ─── Storage-specific ──────────────────────────────────────────────────────
 

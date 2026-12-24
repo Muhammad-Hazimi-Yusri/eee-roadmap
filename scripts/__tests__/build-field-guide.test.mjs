@@ -53,7 +53,7 @@ describe('build-field-guide on the real content', () => {
 
   it('pinned PDF pages become #page deep links', () => {
     const scu = guide.cited.find(c => c.ref === 'eirgrid-grid-code/SCU1');
-    expect(scu.href).toMatch(/GridCodeVersion17\.pdf#page=430$/);
+    expect(scu.href).toMatch(/GridCodeVersion18\.pdf#page=431$/);
   });
 
   it('concepts resolve to names and roadmap locations', () => {

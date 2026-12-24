@@ -2,48 +2,45 @@ id: landscape
 title: "The rulebook map"
 kicker: "Who sets the rules, which document applies, and why Type matters"
 order: 1
-checked: "2026-10-24"
+checked: "2026-12-24"
 
 asks:
   - "Who sets the technical rules for connecting a generator in GB, Ireland and Northern Ireland?"
   - "Grid Code or G99 — which one applies to this site?"
+  - "Is a new battery an RfG unit in Ireland or Northern Ireland?"
   - "Why is a 6 MW wind farm Type C in Ireland but Type B in GB?"
   - "What are EON, ION and FON?"
 
 summary: >-
-  One EU template (RfG) sets the menu of requirements and the maximum size
-  bands. Each system operator turns it into its own code. A plant's Type
-  (A–D), connection voltage and RfG status then decide which clauses apply,
-  and compliance is proven in stages before full operation.
+  One EU regulation (RfG) sets the menu of requirements and the largest size
+  bands a country may use. Each system operator turns it into its own code.
+  Where the plant connects, how big it is, what it is and when it was
+  contracted then decide which clauses apply.
 
 bigPicture: |
-  - **Layers, top to bottom.** EU Regulation 2016/631 (RfG) is the template. GB
-    keeps a retained copy and implements it through the **Grid Code** (NESO,
-    transmission) and **EREC G99** (ENA, distribution). On the island of Ireland
-    the implementers are the **EirGrid Grid Code** (Ireland) and the **SONI Grid
-    Code** (Northern Ireland). Your connection agreement then fixes the
-    site-specific numbers.
-  - **Ireland and Northern Ireland are one synchronous system.** RfG groups them
-    as one area, which is why their thresholds and curves are near-identical and
-    why both are stricter than GB: a small system sees bigger frequency swings
-    for the same loss.
-  - **Type is the dial.** Size (and voltage) puts a plant in Type A–D. Each step
-    up inherits everything below and adds more — LFSM-O for all, fault ride
-    through from B, frequency sensitive mode and LFSM-U from C, the deepest
-    curves at D.
-  - **Minimum capability vs bought services.** Codes set what plant must be
-    *able* to do. Anything extra (GB grid forming, faster frequency services) is
-    usually procured through markets, not mandated.
+  - **Layers, top to bottom.** Regulation (EU) 2016/631 (RfG) is the template.
+    GB implements it through the **Grid Code** (NESO) and **EREC G99**
+    (distribution). On the island of Ireland the transmission codes are the
+    **EirGrid Grid Code** and the **SONI Grid Code**. The connection agreement
+    then fixes the site-specific numbers.
+  - **GB sorts plant by Type A–D.** LFSM-O applies to all, fault ride through
+    from B, frequency sensitive mode and LFSM-U from C, and the 0 pu fault
+    curve to Type D connected at 110 kV or above.
+  - **Ireland and NI sort by RfG status.** Neither grid code uses the Type
+    letters. Clauses carry a marker for RfG or Non-RfG units; a clause with no
+    marker applies to both.
+  - **Capability first, services second.** The codes set what plant must be
+    *able* to do. Commercial services sit on top, under separate contracts.
 
 visuals: [landscape-map, document-stack, banding-chart, lifecycle]
 
 keyIdeas:
   - title: "RfG is a menu with ceilings"
     body: >-
-      Article 5 lets each synchronous area pick Type B/C/D thresholds up to a
-      ceiling: GB 1/50/75 MW, Ireland & NI 0.1/5/10 MW. Ireland and NI took the
-      ceilings; GB set C and D lower (10 and 50 MW), so more GB plant carries
-      Type C/D duties than RfG requires.
+      Article 5 lets each TSO propose where Types B, C and D start, up to a
+      ceiling: GB 1/50/75 MW, Ireland and NI 0.1/5/10 MW. GB set 1/10/50 MW.
+      EirGrid proposed the ceilings to its regulator in May 2018 and recorded
+      that SONI proposed the same.
     refs:
       - "nc-rfg/Art.5"
       - "grid-code/GD.PGM-Types"
@@ -57,36 +54,53 @@ keyIdeas:
       - "ie-rfg-banding/Table"
   - title: "Transmission vs distribution in GB"
     body: >-
-      Transmission-connected plant answers to the Grid Code's ECC. Distribution-
-      connected plant answers to G99, whose Type C/D clauses mirror the ECC
-      (FRT, FFCI, reactive capability, frequency response).
+      Transmission-connected plant answers to the ECC. So does embedded Large
+      plant, and embedded Medium stations must meet the main ECC clauses
+      through the DNO. Other distribution-connected plant answers to G99, whose
+      Sections 12 (Type B) and 13 (Types C and D) closely follow the ECC.
     refs:
-      - { clause: "erec-g99/13.3", pin: "mirrors ECC.6.3.15" }
-      - { clause: "erec-g99/13.2", pin: "mirrors ECC.6.3.7" }
+      - { clause: "erec-g99/13.3", pin: "same curves as ECC.6.3.15, to 140 ms" }
+      - { clause: "erec-g99/12.3", pin: "Type B" }
+      - "grid-code/ECP.5-7"
   - title: "Legacy vs RfG plant"
     body: >-
-      GB keeps two parallel sets: CC for plant connected under the old rules,
-      ECC for RfG-era plant. The EirGrid code marks each clause with a circle
-      (RfG units) or struck circle (non-RfG units) — read the marker before the
-      number.
+      GB keeps two sets: CC for plant under the old rules, ECC for RfG-era
+      plant. EirGrid and SONI keep one set and mark some clauses with a circle
+      (RfG units) or a struck circle (Non-RfG units). Read the marker before
+      the number.
     refs:
       - { clause: "grid-code/CC.6.3.2", pin: "legacy CC example" }
-      - { clause: "eirgrid-grid-code/PPM1", pin: "RfG / non-RfG markers" }
+      - "eirgrid-grid-code/Glossary.RfG"
+      - "soni-grid-code/Glossary.RfG"
+  - title: "In Ireland and NI, a new battery is Non-RfG"
+    body: >-
+      Both codes leave energy storage, other than pumped storage, out of the
+      RfG unit definition whatever its date. As marked, a new battery takes the
+      Non-RfG ride-through curve and frequency bands. "Non-RfG" does not mean
+      "old". The connection agreement can still ask for more.
+    refs:
+      - "eirgrid-grid-code/Glossary.RfG"
+      - "soni-grid-code/Glossary.RfG"
   - title: "Compliance is staged"
     body: >-
-      Energisation (EON) lets you energise plant; Interim (ION) lets you export
-      and test; Final (FON) follows when the evidence is complete. GB, Ireland
-      and NI all use the same three labels.
+      Energisation (EON) lets you energise plant; Interim (ION) lets you
+      synchronise, export and test; Final (FON) follows when the evidence is
+      complete. GB, Ireland and NI all use the same three labels, and
+      synchronous condensers go through them too.
     refs:
       - "grid-code/GD.EON-ION-FON"
       - "eirgrid-grid-code/CC.15.10"
+      - "eirgrid-grid-code/CC.15.25"
       - "soni-grid-code/CC16.2"
+      - "soni-grid-code/CC19"
   - title: "Capability is mandatory, services are bought"
     body: >-
-      GB grid forming capability is specified in the code but not mandatory —
-      it is procured. Day-to-day frequency control is directed under BC3; the
-      response products themselves are contracted outside the code.
+      In GB, Type C and D plant must be capable of frequency response, and NESO
+      instructs it under BC3. Grid forming is specified in the code but not
+      mandatory: it is procured. Faster commercial products are contracted
+      separately.
     refs:
+      - "grid-code/ECC.6.3.7"
       - "grid-code/ECC.6.3.19"
       - "grid-code/BC3"
 
@@ -95,78 +109,92 @@ matrix:
   rows:
     - param: "Main generator rulebook"
       cells:
-        GB:  { text: "Grid Code — ECC (RfG plant), CC (legacy)", ref: "grid-code" }
-        G99: { text: "EREC G99 + Distribution Code", ref: "erec-g99" }
-        IE:  { text: "EirGrid Grid Code v17 — CC.7 (synchronous), PPM1, SCU1", ref: "eirgrid-grid-code" }
-        NI:  { text: "SONI Grid Code — CC Schedules 1 (synchronous), 2 (PPM), 4 (SCU)", ref: "soni-grid-code" }
+        GB:  { text: "Grid Code: ECC (RfG plant), CC (legacy)", ref: "grid-code" }
+        G99: { text: "EREC G99 and the Distribution Code", ref: "erec-g99" }
+        IE:  { text: "EirGrid Grid Code: CC.7.3 (generators), PPM1 (PPMs), SCU1 (synchronous condensers)", ref: "eirgrid-grid-code" }
+        NI:  { text: "SONI Grid Code: CC Schedules 1 (synchronous), 2 (PPM), 4 (synchronous condensers)", ref: "soni-grid-code" }
         RfG: { text: "Regulation (EU) 2016/631", ref: "nc-rfg" }
+    - param: "How plant is sorted"
+      cells:
+        GB:  { text: "Type A–D by Maximum Capacity and voltage", ref: "grid-code/GD.PGM-Types" }
+        G99: { text: "Type A–D by Registered Capacity and voltage", ref: "erec-g99/4" }
+        IE:  { text: "RfG or Non-RfG unit; storage is Non-RfG", ref: "eirgrid-grid-code/Glossary.RfG" }
+        NI:  { text: "RfG or Non-RfG unit; storage is Non-RfG", ref: "soni-grid-code/Glossary.RfG" }
+        RfG: { text: "Type A–D", ref: "nc-rfg/Art.5" }
     - param: "Type B from"
       cells:
         GB:  { text: "1 MW", ref: "grid-code/GD.PGM-Types" }
-        G99: { text: "1 MW (same bands)", ref: "grid-code/GD.PGM-Types" }
-        IE:  { text: "100 kW", ref: "ie-rfg-banding/Table" }
-        NI:  { text: "100 kW (SONI proposed the same as IE)", ref: "ie-rfg-banding/Table" }
-        RfG: { text: "Ceiling: 1 MW (GB) · 0.1 MW (IE & NI)", ref: "nc-rfg/Art.5" }
+        G99: { text: "1 MW", ref: "erec-g99/4" }
+        IE:  { text: "100 kW (EirGrid's 2018 position)", ref: "ie-rfg-banding/Table" }
+        NI:  { text: "100 kW (as proposed by SONI)", ref: "ie-rfg-banding/Table" }
+        RfG: { text: "Ceiling: 1 MW (GB), 0.1 MW (IE and NI)", ref: "nc-rfg/Art.5" }
     - param: "Type C from"
       cells:
         GB:  { text: "10 MW", ref: "grid-code/GD.PGM-Types" }
-        G99: { text: "10 MW", ref: "grid-code/GD.PGM-Types" }
-        IE:  { text: "5 MW", ref: "ie-rfg-banding/Table" }
-        NI:  { text: "5 MW", ref: "ie-rfg-banding/Table" }
-        RfG: { text: "Ceiling: 50 MW (GB) · 5 MW (IE & NI)", ref: "nc-rfg/Art.5" }
+        G99: { text: "10 MW", ref: "erec-g99/4" }
+        IE:  { text: "5 MW (EirGrid's 2018 position)", ref: "ie-rfg-banding/Table" }
+        NI:  { text: "5 MW (as proposed by SONI)", ref: "ie-rfg-banding/Table" }
+        RfG: { text: "Ceiling: 50 MW (GB), 5 MW (IE and NI)", ref: "nc-rfg/Art.5" }
     - param: "Type D from"
       cells:
-        GB:  { text: "50 MW, or any connection at 110 kV+", ref: "grid-code/GD.PGM-Types" }
-        G99: { text: "50 MW, or 110 kV+", ref: "grid-code/GD.PGM-Types" }
-        IE:  { text: "10 MW, or 110 kV+", ref: "ie-rfg-banding/Table" }
-        NI:  { text: "10 MW, or 110 kV+", ref: "ie-rfg-banding/Table" }
-        RfG: { text: "Ceiling: 75 MW (GB) · 10 MW (IE & NI); always D at 110 kV+", ref: "nc-rfg/Art.5" }
+        GB:  { text: "50 MW, or any connection at 110 kV or above", ref: "grid-code/GD.PGM-Types" }
+        G99: { text: "50 MW, or 110 kV or above", ref: "erec-g99/4" }
+        IE:  { text: "10 MW, or 110 kV or above (EirGrid's 2018 position)", ref: "ie-rfg-banding/Table" }
+        NI:  { text: "10 MW (as proposed by SONI), or 110 kV or above", refs: ["ie-rfg-banding/Table", "nc-rfg/Art.5"] }
+        RfG: { text: "Ceiling: 75 MW (GB), 10 MW (IE and NI); always D at 110 kV or above", ref: "nc-rfg/Art.5" }
     - param: "Staged permission to operate"
       cells:
-        GB:  { text: "EON → ION → FON (transmission); embedded plant via G99 and the DNO", refs: ["grid-code/GD.EON-ION-FON", "grid-code/ECP.A.6"] }
-        IE:  { text: "EON → ION → FON", ref: "eirgrid-grid-code/CC.15.10" }
-        NI:  { text: "EON → ION → FON", ref: "soni-grid-code/CC16.2" }
+        GB:  { text: "Types B–D: EON, ION, FON from NESO for transmission-connected and embedded Large plant. Type A: Installation Document", refs: ["grid-code/ECP.5-7", "grid-code/GD.EON-ION-FON"] }
+        IE:  { text: "EON, ION, FON (RfG units); condensers CC.15.25–15.29", refs: ["eirgrid-grid-code/CC.15.10", "eirgrid-grid-code/CC.15.25"] }
+        NI:  { text: "EON, ION, FON; condensers CC19", refs: ["soni-grid-code/CC16.2", "soni-grid-code/CC19"] }
     - param: "Dynamic model requirements"
       cells:
-        GB:  { text: "PC Appendix 9 — control system models", ref: "grid-code/PC.A.9" }
-        G99: { text: "Annex C.7.8 — model verification & validation", ref: "erec-g99/C.7" }
-        IE:  { text: "PC.A8 — RMS (and EMT where specified)", ref: "eirgrid-grid-code/PC.A8" }
+        GB:  { text: "PC.A.9: control system models", ref: "grid-code/PC.A.9" }
+        G99: { text: "Type C/D: simulation models (6.3.8), verified and validated under Annex C.7.8. Type B: modelling information", refs: ["erec-g99/6.3.8", "erec-g99/C.7"] }
+        IE:  { text: "PC.A8: RMS and EMT models; harmonic model where specified", ref: "eirgrid-grid-code/PC.A8" }
         NI:  { text: "PC Appendix D (PC.D2)", ref: "soni-grid-code/PC.D2" }
 
 pitfalls:
   - title: "Same Type letter, different plant"
     body: >-
-      Type letters are only comparable within one synchronous area. A 6 MW
-      wind farm is Type C in Ireland (C from 5 MW) but Type B in GB (C from
-      10 MW) — it picks up LFSM-U and FSM duties in Ireland that it would not
-      have in GB.
+      Type letters only compare within one synchronous area. On the bands
+      EirGrid put forward, a 6 MW wind farm is Type C in Ireland but Type B in
+      GB, where C starts at 10 MW.
     refs: ["ie-rfg-banding/Table", "grid-code/GD.PGM-Types"]
   - title: "Citing GB Grid Code page numbers"
     body: >-
-      NESO now publishes changes as update packs; the consolidated text lives
-      in the digital code (dcm.neso.energy). Cite clause numbers and the issue
-      and revision, not PDF pages. This site's GB clauses were checked against
-      Issue 6 Revision 46.
-    refs: ["digitalised-grid-code"]
+      NESO issues most changes as packs holding only the changed sections, and
+      now and then a full-text PDF. Page numbers move, so cite the clause, issue
+      and revision. GB links here open the full text of Issue 6 Revision 47;
+      Revision 48 changed the General Conditions only.
+    refs: ["grid-code", "digitalised-grid-code"]
   - title: "Measurement point is part of the requirement"
     body: >-
-      Curves and capability envelopes are defined at a named point — GB's Grid
-      Entry Point or User System Entry Point, Ireland's connection point (RfG
-      plant) or the grid transformer's HV terminals (non-RfG PPMs). Put the
-      measurement in your model at that point, not at the inverter terminals.
+      GB uses the Grid Entry Point or User System Entry Point. In Ireland, ride
+      through is at the connection point for RfG PPMs but at the grid
+      transformer's HV terminals for Non-RfG PPMs, while reactive capability is
+      at the connection point for both. Measure there in the model, not at the
+      inverter terminals.
     refs:
       - { clause: "grid-code/ECC.6.3.15", pin: "ECC.6.3.15.1" }
       - "eirgrid-grid-code/PPM1.4.1"
+      - { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(f)" }
       - "eirgrid-grid-code/PPM1.6.3"
+  - title: "RfG is being replaced"
+    body: >-
+      The clause numbers here are from the 2016 text of RfG. A replacement
+      regulation went out for consultation in 2026. We could not confirm that it
+      has been adopted. Check EUR-Lex before quoting an RfG article in new work.
+    refs: ["nc-rfg"]
 
 inStudies:
   - title: "Start with an applicability table"
     body: >-
-      Before any study: jurisdiction, transmission or distribution, Type,
-      connection voltage, RfG or non-RfG status, technology. Those six facts
-      select the clause set. The matrices on each topic page are that table,
-      pre-filled.
-    refs: []
+      Before any study, write down seven facts: jurisdiction, transmission or
+      distribution, size, connection voltage, technology (synchronous, PPM,
+      storage), RfG status, and contract date. They select the clause set. The
+      side-by-side tables on each topic page are that table, part filled in.
+    refs: ["grid-code/GD.PGM-Types", "eirgrid-grid-code/Glossary.RfG", "soni-grid-code/Glossary.RfG"]
 
 reading:
   - { source: "ieee-stability-2021", why: "The current vocabulary for stability classes, including converter-driven stability" }

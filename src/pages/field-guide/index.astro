@@ -21,37 +21,38 @@ const refs = (...ids: string[]): ClauseRef[] => ids.map(id => {
 });
 
 const contrasts = [
-  { what: 'Fast fault current priority', detail: 'GB and NI put reactive current first; Ireland puts active power first.',
+  { what: 'What a new battery counts as', detail: 'Ireland and NI: a Non-RfG unit, so it takes the 0.15 pu, 625 ms ride-through curve. GB: sorted by Type like any other plant.',
+    refs: refs('eirgrid-grid-code/Glossary.RfG', 'soni-grid-code/Glossary.RfG', 'grid-code/GD.PGM-Types'), topic: 'landscape' },
+  { what: 'Fast fault current priority', detail: 'GB PPMs and NI RfG PPMs put reactive current first. Irish PPMs put active power first.',
     refs: refs('grid-code/ECC.6.3.16', 'soni-grid-code/CC.S2.1.4.5', 'eirgrid-grid-code/PPM1.4.2'), topic: 'fault-ride-through' },
-  { what: 'LFSM-O start and slope', detail: 'GB: 50.4 Hz at 10% droop. Ireland and NI: 50.2 Hz at a 4% default.',
+  { what: 'What 4% slope means', detail: 'GB: 4% voltage takes Q from zero to full. Ireland: 4% takes it from full lag to full lead, so twice as stiff.',
+    refs: refs('grid-code/GD.Slope', 'eirgrid-grid-code/Glossary.Slope'), topic: 'reactive-voltage' },
+  { what: 'LFSM-O start and slope', detail: 'GB, every Type: 50.4 Hz, droop 10% or steeper. Ireland and NI, RfG units: 50.2 Hz, 4% by default.',
     refs: refs('grid-code/ECC.6.3.7.1', 'eirgrid-grid-code/PPM1.5.3.11', 'soni-grid-code/CC8.8.7'), topic: 'frequency-response' },
-  { what: 'Type thresholds', detail: 'Ireland and NI took the RfG ceilings (0.1 / 5 / 10 MW); GB set 1 / 10 / 50 MW, below its own ceilings.',
-    refs: refs('nc-rfg/Art.5', 'grid-code/GD.PGM-Types', 'ie-rfg-banding/Table'), topic: 'landscape' },
-  { what: 'Where non-RfG FRT is measured', detail: 'Ireland: HV terminals of the grid transformer. NI: the connection point. Same curve, different place.',
+  { what: 'NI ride through depends on where you connect', detail: 'RfG PPMs: 0 pu for 150 ms on transmission, 0.15 pu for 250 ms on distribution (5 MW and above).',
+    refs: refs('soni-grid-code/CC.S2.1.4', 'soni-grid-code/CC.S2.2.3.4'), topic: 'fault-ride-through' },
+  { what: 'Where Non-RfG ride through is measured', detail: 'Ireland: HV terminals of the grid transformer. NI: the connection point. Same curve, different place.',
     refs: refs('eirgrid-grid-code/PPM1.4.1', 'soni-grid-code/CC.S2.1.3.9'), topic: 'fault-ride-through' },
-  { what: 'Base for PPM reactive capability', detail: 'GB: Maximum Capacity. Ireland and NI: Registered Capacity, at the connection point.',
-    refs: refs('grid-code/ECC.6.3.2', 'eirgrid-grid-code/PPM1.6.3', 'soni-grid-code/CC.S2.1.3.2'), topic: 'reactive-voltage' },
-  { what: 'SynCon fault clearance at 110 kV', detail: 'Ireland: 120 ms. NI: 80 ms.',
+  { what: 'GB has a second ride-through test', detail: 'Type C/D plant must also survive balanced dips longer than 140 ms, judged by depth against duration.',
+    refs: refs('grid-code/ECC.6.3.15.9'), topic: 'fault-ride-through' },
+  { what: 'SynCon fault clearance at 110 kV', detail: 'The longest the owner’s protection may take for faults on its own plant. Ireland: 120 ms. NI: 80 ms.',
     refs: refs('eirgrid-grid-code/SCU1.6.1', 'soni-grid-code/CC.S4.1.5.2'), topic: 'inertia-syncons' },
 ];
 
 const asks = guide.topics.flatMap(t => t.asks.map(q => ({ q, topic: t })));
 
-// Topic map layout (desktop only; cards below carry the same links).
-const NODE: Record<string, { x: number; y: number; short: string }> = {
-  'landscape': { x: 320, y: 40, short: 'Rulebook map' },
-  'inertia-syncons': { x: 120, y: 165, short: 'Inertia & SynCons' },
-  'frequency-response': { x: 520, y: 165, short: 'Frequency response' },
-  'fault-ride-through': { x: 150, y: 295, short: 'Fault ride-through' },
-  'reactive-voltage': { x: 490, y: 295, short: 'Reactive & voltage' },
-};
-const boxW = (s: string) => Math.max(150, s.length * 7.6 + 28);
-const EDGES: { a: string; b: string; label: string[]; lx: number; ly: number; anchor: string }[] = [
-  { a: 'inertia-syncons', b: 'frequency-response', label: ['inertia sets RoCoF · droop sets the nadir'], lx: 320, ly: 138, anchor: 'middle' },
-  { a: 'inertia-syncons', b: 'fault-ride-through', label: ['SynCons add', 'fault current'], lx: 24, ly: 228, anchor: 'start' },
-  { a: 'fault-ride-through', b: 'reactive-voltage', label: ['FFCI = reactive current in the dip'], lx: 320, ly: 268, anchor: 'middle' },
-  { a: 'inertia-syncons', b: 'reactive-voltage', label: ['SynCon AVR & Q range'], lx: 330, ly: 216, anchor: 'middle' },
-];
+// How the topics hang together: what the network gives you, what the plant must
+// do about it, and how you show that it does.
+const BANDS = [
+  { title: 'Which rules', why: 'Jurisdiction, connection level, size, technology and date pick the clauses.', ids: ['landscape'] },
+  { title: 'What the network is like', why: 'These set the conditions every plant study starts from.', ids: ['planning-standards', 'fault-level', 'grid-strength', 'inertia-syncons'] },
+  { title: 'What the plant must do', why: 'The duties in the grid codes.', ids: ['fault-ride-through', 'reactive-voltage', 'frequency-response', 'power-quality', 'protection'] },
+  { title: 'How you prove it', why: 'Models, studies, tests and sign-off.', ids: ['models-compliance'] },
+].map(b => ({ ...b, topics: b.ids.map(id => guide.topics.find(t => t.id === id)).filter(t => t !== undefined) }))
+  .filter(b => b.topics.length > 0);
+const unplaced = guide.topics.filter(t => !BANDS.some(b => b.topics.includes(t)));
+if (unplaced.length) throw new Error(`field-guide hub: add ${unplaced.map(t => t.id).join(', ')} to BANDS`);
+const checked = guide.claims.filter(c => c.status === 'checked').length;
 const citedByDoc = new Map<string, typeof guide.cited>();
 for (const c of guide.cited) {
   const key = `${c.doc.publisher} — ${c.doc.title}`;
@@ -73,8 +74,11 @@ const STATUS_MARK = { checked: '✓', inferred: '~', memory: '?' } as const;
         <h1>Answer the question, then show the clause.</h1>
         <p>
           The big picture of a grid-connection topic, how the rulebooks differ across GB, Ireland and NI,
-          and the exact clause, table or textbook section behind every statement — checked against the
-          current codes.
+          and the clause, table or textbook section behind each statement.
+        </p>
+        <p class="fg-hero__checks">
+          <a href={internalHref('field-guide/checks')}>{checked} of {guide.claims.length} statements independently checked →</a>
+          Start there if you have ten minutes.
         </p>
         <ol class="fg-steps">
           <li><strong>Find the topic</strong> from the question you were asked.</li>
@@ -101,22 +105,16 @@ const STATUS_MARK = { checked: '✓', inferred: '~', memory: '?' } as const;
       <p class="fg-empty" id="fg-ask-empty" hidden>No question matches — try the topic cards below.</p>
 
       <h2 class="fg-h2" id="topics">Topics</h2>
-      <svg viewBox="0 0 640 330" class="fg-svg fg-map" role="img" aria-label="Map of how the field guide topics connect">
-        {EDGES.map(e => (
-          <line x1={NODE[e.a].x} y1={NODE[e.a].y} x2={NODE[e.b].x} y2={NODE[e.b].y} stroke="var(--color-border)" stroke-width="1.5" />
+      <div class="fg-bands">
+        {BANDS.map(b => (
+          <section class="fg-band">
+            <div class="fg-band__head"><strong>{b.title}</strong><span>{b.why}</span></div>
+            <ul>
+              {b.topics.map(t => <li><a href={internalHref(`field-guide/${t.id}`)}>{t.title}</a></li>)}
+            </ul>
+          </section>
         ))}
-        {EDGES.map(e => (
-          <text x={e.lx} y={e.ly} text-anchor={e.anchor} font-size="10" class="fg-svg__muted fg-map__label">{e.label.map((l, i) => <tspan x={e.lx} dy={i === 0 ? 0 : 12}>{l}</tspan>)}</text>
-        ))}
-        <text x={NODE.landscape.x} y={NODE.landscape.y + 34} text-anchor="middle" font-size="10" fill="var(--color-copper)">Type + jurisdiction select the clauses in every topic below</text>
-        {guide.topics.map(t => (
-          <a href={internalHref(`field-guide/${t.id}`)}>
-            <rect x={NODE[t.id].x - boxW(NODE[t.id].short) / 2} y={NODE[t.id].y - 17} width={boxW(NODE[t.id].short)} height="34" rx="6"
-              fill="var(--color-bg)" stroke="var(--color-text)" stroke-width="1.5" />
-            <text x={NODE[t.id].x} y={NODE[t.id].y + 4} text-anchor="middle" font-size="12" font-weight="700">{NODE[t.id].short}</text>
-          </a>
-        ))}
-      </svg>
+      </div>
 
       <div class="fg-cards">
         {guide.topics.map(t => (
@@ -145,7 +143,7 @@ const STATUS_MARK = { checked: '✓', inferred: '~', memory: '?' } as const;
       <ul class="fg-legend">
         <li><span class="fg-chip fg-chip--gb"><span class="fg-chip__main"><span class="fg-chip__doc">NESO GC</span>ECC.6.3.15</span></span> GB transmission (blue) · <span class="fg-swatch fg-swatch--ie">IE</span> EirGrid (green) · <span class="fg-swatch fg-swatch--ni">NI</span> SONI (purple) · <span class="fg-swatch fg-swatch--eu">RfG</span> EU (amber)</li>
         <li>Click a chip to open the publisher's document — at the clause's page where one is pinned. ⧉ opens it in the <a href={internalHref('tools/grid-code-viewer')}>Grid Code Viewer</a>.</li>
-        <li>GB Grid Code clauses are cited by number only: NESO now publishes changes as update packs, so the consolidated text lives in the digital code. These were checked against Issue 6 Revision 46.</li>
+        <li>Page numbers are PDF pages of the issues used here: {guide.rulebooks.map(r => `${r.id === 'nc-rfg' ? 'RfG' : r.id === 'grid-code' ? 'GB Grid Code' : r.id === 'erec-g99' ? 'G99' : r.id === 'eirgrid-grid-code' ? 'EirGrid Grid Code' : 'SONI Grid Code'} ${r.version}`).join('; ')}. When a publisher issues a new version, trust the clause number, not the page.</li>
         <li>Clause summaries are paraphrases with the key numbers. Read the clause itself before relying on one in a study.</li>
         <li>Textbook chips: ✓ location checked against the table of contents · ~ chapter inferred · ? not checked.</li>
       </ul>
@@ -313,22 +311,69 @@ const STATUS_MARK = { checked: '✓', inferred: '~', memory: '?' } as const;
     color: var(--color-text-muted);
   }
 
-  .fg-map {
-    display: none;
-    max-width: 760px;
-    margin: 0 auto 1.25rem;
+  .fg-hero__checks {
+    font-size: 0.88rem;
+  }
+
+  .fg-bands {
+    display: grid;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .fg-band {
+    display: grid;
+    gap: 0.4rem 1rem;
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-copper);
+    border-radius: 6px;
+    padding: 0.7rem 0.9rem;
+    background: var(--fg-card);
   }
 
   @media (width >= 760px) {
-    .fg-map {
-      display: block;
+    .fg-band {
+      grid-template-columns: 15rem 1fr;
+      align-items: center;
     }
   }
 
-  .fg-map__label {
-    paint-order: stroke;
-    stroke: var(--color-bg);
-    stroke-width: 4px;
+  .fg-band__head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .fg-band__head span {
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    line-height: 1.4;
+  }
+
+  .fg-band ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .fg-band a {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--color-text);
+    border-radius: 6px;
+    color: var(--color-text);
+    text-decoration: none;
+    background: var(--color-bg);
+  }
+
+  .fg-band a:hover {
+    border-color: var(--color-copper);
+    color: var(--color-copper);
   }
 
   .fg-map a:hover rect {

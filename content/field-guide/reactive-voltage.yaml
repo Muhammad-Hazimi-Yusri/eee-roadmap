@@ -2,7 +2,7 @@ id: reactive-voltage
 title: "Reactive capability & voltage control"
 kicker: "How much Q the plant can make, and how it decides how much to make"
 order: 4
-checked: "2026-10-24"
+checked: "2026-12-24"
 
 asks:
   - "What reactive capability must the plant have at full output — and at 10% output?"
@@ -45,37 +45,46 @@ keyIdeas:
       - "grid-code/ECC.6.3.8"
   - title: "Know the base and the point"
     body: >-
-      GB Type B: 0.95 pf lagging to leading at Maximum Capacity. Ireland PPMs:
-      ±0.33 Q/Pmax at 100% of Registered Capacity, held at the same MVAr down to
-      12% of RC, measured at the connection point. NI uses the same A–F
-      envelope structure.
+      GB Type B PPMs: 0.95 pf lagging to leading at Maximum Capacity. Ireland
+      and NI, onshore PPMs: ±0.33 Q/Pmax at Registered Capacity and the same
+      MVAr down to 12% of it, at the connection point. Batteries there hold
+      that MVAr from full export through zero to full import.
     refs:
-      - { clause: "grid-code/ECC.6.3.2", pin: "ECC.6.3.2.1–.2.2" }
-      - "eirgrid-grid-code/PPM1.6.3"
+      - { clause: "grid-code/ECC.6.3.2", pin: "ECC.6.3.2.2.1" }
+      - { clause: "eirgrid-grid-code/PPM1.6.3", pin: "PPM1.6.3.1(a), (c)" }
       - "soni-grid-code/CC.S2.1.3.2"
   - title: "RfG's 0.66 is ±0.33 is 0.95 pf"
     body: >-
-      RfG Table 9 limits the PPM inner envelope to a Q/Pmax *range* of 0.66 —
-      split evenly, ±0.33, which is 0.95 pf at full output. Synchronous plant
-      (Table 8) is allowed a wider range: 0.95 in GB, 1.08 in Ireland & NI.
+      For GB and for Ireland and NI, RfG caps the PPM envelope at a Q/Pmax range
+      of 0.66. The Irish and NI codes split it evenly: ±0.33, or 0.95 pf at full
+      output. Synchronous plant may be asked for more, up to 0.95 in GB and 1.08
+      in Ireland and NI. GB asks for less than its ceiling: 0.92 pf lag to lead,
+      a range of about 0.85.
     refs:
       - { clause: "nc-rfg/Art.21", pin: "21(3)(b), Table 9" }
       - { clause: "nc-rfg/Art.18", pin: "18(2)(b), Table 8" }
+      - "grid-code/ECC.6.3.2.3"
   - title: "Slope sets how stiff the plant is"
     body: >-
-      GB: setpoint 95–105% in 0.25% steps, slope 2–7% in 0.5% steps. Ireland
-      RfG PPMs: 2–7% (non-RfG 1–10%). Irish synchronous condensers: 1–10%,
-      settable online by the TSO.
+      GB PPMs: set-point 95–105% in 0.25% steps, slope 2–7% in 0.5% steps,
+      starting at 4%. Ireland: RfG PPMs 2–7%, Non-RfG PPMs and synchronous
+      condensers 1–10%. GB counts slope from zero to full Q; EirGrid counts a
+      PPM's whole swing from full lag to full lead. So 4% in Ireland is as stiff
+      as 2% in GB.
     refs:
-      - { clause: "grid-code/ECC.A.7.2", pin: "ECC.A.7.2.2" }
+      - { clause: "grid-code/ECC.A.7.2", pin: "ECC.A.7.2.2.2, .2.3" }
+      - "grid-code/GD.Slope"
       - "eirgrid-grid-code/PPM1.6.2"
+      - "eirgrid-grid-code/Glossary.Slope"
       - "eirgrid-grid-code/SCU1.4.7"
-  - title: "Speed: GB 2 s, Ireland 1 s"
+  - title: "Speed: 90% within a second or two"
     body: >-
-      GB PPMs: reactive response starts within 0.2 s and reaches 90% of the
-      change within 2 s. Ireland RfG PPMs: 90% within 1 s, settled within 5 s.
+      GB Type C/D PPMs start within 0.2 s and reach 90% of the change within 1 s
+      for a step from zero to full lead or lag, or 2 s for a full swing between
+      them. Irish PPMs reach 90% within 1 s; RfG units must also settle within
+      5 s.
     refs:
-      - { clause: "grid-code/ECC.A.7.2", pin: "ECC.A.7.2.3" }
+      - { clause: "grid-code/ECC.A.7.2", pin: "ECC.A.7.2.3.1" }
       - "eirgrid-grid-code/PPM1.6.2"
   - title: "Synchronous plant: AVR, limiters, PSS"
     body: >-
@@ -95,19 +104,20 @@ keyIdeas:
     refs: ["soni-grid-code/CC.S2.1.7.3"]
 
 matrix:
-  caption: "Reactive capability and voltage control"
+  caption: "Reactive capability and voltage control (onshore plant)"
   rows:
     - param: "Q at full output (PPM)"
       cells:
-        GB:  { text: "Type B: 0.95 pf lag–lead · Type C/D: Fig ECC.6.3.2.4(a) above 33 kV, (b) at/below", ref: "grid-code/ECC.6.3.2.4" }
-        G99: { text: "Type B 12.5 · Type C/D 13.5 (summary in Annex D.4)", ref: "erec-g99/D.4" }
-        IE:  { text: "±0.33 Q/Pmax at 100% RC", ref: "eirgrid-grid-code/PPM1.6.3" }
-        NI:  { text: "Points A/B at RC", ref: "soni-grid-code/CC.S2.1.3.2" }
-        RfG: { text: "Inner envelope Q/Pmax range ≤0.66 (GB and IE/NI)", ref: { clause: "nc-rfg/Art.21", pin: "Table 9" } }
+        GB:  { text: "Type B: 0.95 pf lag to lead. Type C/D: Figure ECC.6.3.2.4(a) above 33 kV, (b) at or below", refs: ["grid-code/ECC.6.3.2", "grid-code/ECC.6.3.2.4"] }
+        G99: { text: "Type B: 12.5. Type C/D: 13.5 (summary in Annex D.4)", refs: ["erec-g99/12.5", "erec-g99/13.5"] }
+        IE:  { text: "±0.33 Q/Pmax at 100% of Registered Capacity", ref: "eirgrid-grid-code/PPM1.6.3" }
+        NI:  { text: "±0.33 Q/Registered Capacity (points A, B)", ref: "soni-grid-code/CC.S2.1.3.2" }
+        RfG: { text: "Envelope up to 0.66 wide in Q/Pmax (GB, and IE and NI)", ref: { clause: "nc-rfg/Art.21", pin: "Table 9" } }
     - param: "Q at low output (PPM)"
       cells:
-        IE:  { text: "Same MVAr down to 12% RC, taper to cut-in (points C–F)", ref: "eirgrid-grid-code/PPM1.6.3" }
-        NI:  { text: "C/D at 12% RC, E/F at cut-in", ref: "soni-grid-code/CC.S2.1.3.2" }
+        GB:  { text: "Type C/D: Figure ECC.6.3.2.4(c)", ref: "grid-code/ECC.6.3.2.4" }
+        IE:  { text: "Same MVAr down to 12% of RC, then a smaller range with no stated value. Batteries: same MVAr from full export to full import", ref: "eirgrid-grid-code/PPM1.6.3" }
+        NI:  { text: "±0.33 down to 12% of RC (C, D); E and F proposed by the Generator. Storage: ±0.33 from full export to full import", ref: "soni-grid-code/CC.S2.1.3.2" }
     - param: "Base for Q/P"
       cells:
         GB:  { text: "Maximum Capacity", ref: "grid-code/ECC.6.3.2" }
@@ -116,27 +126,69 @@ matrix:
         RfG: { text: "Maximum capacity (Pmax)", ref: "nc-rfg/Art.21" }
     - param: "Measured at"
       cells:
-        GB:  { text: "Grid Entry Point / User System Entry Point", ref: "grid-code/ECC.6.3.2.4" }
-        IE:  { text: "Connection point", ref: "eirgrid-grid-code/PPM1.6.3" }
-        NI:  { text: "Connection point", ref: "soni-grid-code/CC.S2.1.3.2" }
-    - param: "Voltage setpoint"
+        GB:  { text: "Grid Entry Point or User System Entry Point", ref: "grid-code/ECC.6.3.2.4" }
+        IE:  { text: "PPM: connection point. Synchronous: alternator terminals, plus connection point for RfG units", refs: ["eirgrid-grid-code/PPM1.6.3", "eirgrid-grid-code/CC.7.3.6"] }
+        NI:  { text: "PPM: connection point", ref: "soni-grid-code/CC.S2.1.3.2" }
+    - param: "Voltage set-point (PPM)"
       cells:
         GB:  { text: "95–105% in 0.25% steps", ref: { clause: "grid-code/ECC.A.7.2", pin: "ECC.A.7.2.2.2" } }
         IE:  { text: "0.95–1.05 pu in 0.01 pu steps (RfG)", ref: "eirgrid-grid-code/PPM1.6.2" }
         NI:  { text: "Band set in the Connection Agreement", ref: "soni-grid-code/CC.S2.1.7.3" }
     - param: "Slope"
       cells:
-        GB:  { text: "2–7% in 0.5% steps", ref: { clause: "grid-code/ECC.A.7.2", pin: "ECC.A.7.2.2.3" } }
-        IE:  { text: "RfG 2–7% (0.5% steps) · non-RfG 1–10% · SCU 1–10%", ref: "eirgrid-grid-code/PPM1.6.2" }
-    - param: "Response time"
+        GB:  { text: "2–7% in 0.5% steps; % voltage for zero to full Q", refs: [{ clause: "grid-code/ECC.A.7.2", pin: "ECC.A.7.2.2.3" }, "grid-code/GD.Slope"] }
+        IE:  { text: "RfG 2–7% (0.5% steps), Non-RfG 1–10%; % voltage for the full lag-to-lead swing", refs: ["eirgrid-grid-code/PPM1.6.2", "eirgrid-grid-code/Glossary.Slope"] }
+    - param: "Response time (PPM)"
       cells:
-        GB:  { text: "Starts ≤0.2 s; 90% ≤2 s", ref: { clause: "grid-code/ECC.A.7.2", pin: "ECC.A.7.2.3.1" } }
-        IE:  { text: "90% ≤1 s; settled ≤5 s (RfG)", ref: "eirgrid-grid-code/PPM1.6.2" }
-    - param: "Synchronous, Type C (RfG Table 8)"
+        GB:  { text: "Starts within 0.2 s; 90% within 1 s (zero to full Q) or 2 s (full lead to full lag)", ref: { clause: "grid-code/ECC.A.7.2", pin: "ECC.A.7.2.3.1" } }
+        IE:  { text: "90% within 1 s; RfG units settled within 5 s", ref: "eirgrid-grid-code/PPM1.6.2" }
+    - param: "Synchronous Type C/D"
       cells:
-        GB:  { text: "Q/Pmax range ≤0.95; voltage range ≤0.225 pu", ref: { clause: "nc-rfg/Art.18", pin: "Table 8" } }
-        IE:  { text: "Q/Pmax range ≤1.08; voltage range ≤0.218 pu", ref: { clause: "nc-rfg/Art.18", pin: "Table 8" } }
-        NI:  { text: "Same as IE (one synchronous area)", ref: { clause: "nc-rfg/Art.18", pin: "Table 8" } }
+        GB:  { text: "0.92 pf lag to lead over 0.95–1.05 pu voltage", ref: "grid-code/ECC.6.3.2.3" }
+        RfG: { text: "Ceilings: GB 0.95 wide over 0.225 pu voltage; IE and NI 1.08 over 0.218 pu", ref: { clause: "nc-rfg/Art.18", pin: "Table 8" } }
+
+examples:
+  - id: pcc-reactive
+    title: "MVAr at the connection point, and what the inverters must make"
+    question: >-
+      A {P} MW onshore wind farm in Ireland must hold ±0.33 Q/Pmax at the
+      connection point. Its grid transformer is {St} MVA with {xt}% reactance.
+      Ignoring cables and resistance, and taking 1 pu voltage, how much
+      reactive power must reach the transformer's LV side for full lagging
+      output? What power factor is the plant at when output falls to 12%?
+    given:
+      - { name: P, tex: 'P', value: 100, unit: "MW", say: "Registered Capacity" }
+      - { name: k, tex: 'Q/P_{max}', value: 0.33, digits: 2 }
+      - { name: St, tex: 'S_T', value: 120, unit: "MVA" }
+      - { name: xt, tex: 'x_T', value: 12, unit: "%" }
+    steps:
+      - { name: Q, tex: 'Q_{CP}', expr: "k * P", unit: "MVAr", digits: 1, say: "Required at the connection point", expect: 33 }
+      - { name: S, tex: 'S', expr: "sqrt(P^2 + Q^2)", unit: "MVA", digits: 1, say: "Apparent power through the transformer", expect: 105.3 }
+      - { name: Qx, tex: 'Q_X', expr: "xt / 100 * S^2 / St", unit: "MVAr", digits: 1, say: "Absorbed by the transformer reactance", expect: 11.09 }
+      - { name: Qlv, tex: 'Q_{LV}', expr: "Q + Qx", unit: "MVAr", digits: 1, say: "Needed on the LV side", expect: 44.09 }
+      - { name: P12, tex: 'P_{12\%}', expr: "0.12 * P", unit: "MW", digits: 0, say: "Output at 12% of Registered Capacity" }
+      - { name: pf, tex: '\cos\varphi', expr: "P12 / sqrt(P12^2 + Q^2)", digits: 2, say: "The MVAr duty has not changed, so the power factor falls", expect: 0.342 }
+    answer: "{Qlv} MVAr on the LV side, about a third more than the {Q} MVAr at the connection point. At 12% output the plant runs at {pf} power factor."
+    takeaway: "A fixed power-factor template fails at low output: the requirement is in MVAr, not power factor. Cables work the other way and add MVAr, so check the leading case at light load too."
+    refs:
+      - { clause: "eirgrid-grid-code/PPM1.6.3", pin: "PPM1.6.3.1(a)" }
+  - id: slope-two-codes
+    title: "The same 4% slope in two codes"
+    question: >-
+      Voltage at the connection point falls {dv}% below set-point. Two PPMs of
+      {P} MW are both set to {s}% slope, one in GB and one in Ireland, and each
+      has a full reactive range of ±{Qm} MVAr. How much does each export?
+    given:
+      - { name: P, tex: 'P', value: 100, unit: "MW" }
+      - { name: Qm, tex: 'Q_{max}', value: 33, unit: "MVAr" }
+      - { name: s, tex: 's', value: 4, unit: "%" }
+      - { name: dv, tex: '\Delta V', value: 1, unit: "%" }
+    steps:
+      - { name: Qg, tex: 'Q_{GB}', expr: "dv / s * Qm", unit: "MVAr", digits: 2, say: "GB: the slope spans zero to full Q", expect: 8.25 }
+      - { name: Qi, tex: 'Q_{IE}', expr: "dv / s * 2 * Qm", unit: "MVAr", digits: 2, say: "EirGrid: the slope spans full lag to full lead", expect: 16.5 }
+    answer: "{Qg} MVAr in GB and {Qi} MVAr in Ireland."
+    takeaway: "Write the definition next to the number in the model and the settings sheet. A controller vendor may use either."
+    refs: ["grid-code/GD.Slope", "eirgrid-grid-code/Glossary.Slope"]
 
 pitfalls:
   - title: "MEC is not Registered Capacity"
@@ -148,11 +200,11 @@ pitfalls:
     refs: ["eirgrid-grid-code/PPM1.6.3"]
   - title: "Slope definitions differ"
     body: >-
-      "4% slope" can mean 4% voltage change for full Q, for Q equal to Pmax, or
-      on a different voltage base. Read each code's definition before setting
-      the controller or the model parameter — the same number gives different
-      stiffness.
-    refs: ["grid-code/ECC.A.7.2", "eirgrid-grid-code/PPM1.6.2"]
+      GB: the voltage change for 1 pu of reactive capability. EirGrid, for a
+      PPM: the voltage change that takes Q from +0.33 to −0.33 Q/Pmax. The same
+      percentage is twice as stiff in Ireland. EirGrid's definition does not
+      mention synchronous condensers, so agree theirs with the TSO.
+    refs: ["grid-code/GD.Slope", "eirgrid-grid-code/Glossary.Slope"]
   - title: "Terminal capability is not connection-point capability"
     body: >-
       Transformer reactance absorbs Q; long cables generate it. Size inverter
@@ -162,8 +214,10 @@ pitfalls:
   - title: "Reusing legacy GB numbers"
     body: >-
       The old CC asked synchronous units for 0.85 pf lagging to 0.95 leading at
-      Rated MW. RfG-era plant follows ECC.6.3.2 instead.
-    refs: ["grid-code/CC.6.3.2", "grid-code/ECC.6.3.2"]
+      the unit terminals. RfG-era Type C/D plant gives 0.92 lagging to 0.92
+      leading at the entry point. Different place, so the two cannot be compared
+      directly.
+    refs: ["grid-code/CC.6.3.2", "grid-code/ECC.6.3.2.3"]
 
 inStudies:
   - title: "Reactive capability study"

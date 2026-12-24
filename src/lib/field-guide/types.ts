@@ -76,6 +76,41 @@ export interface ConceptLink {
   locations: { track: string; trackTitle: string; topicId: string; topicTitle: string }[];
 }
 
+export interface Example {
+  id: string;
+  title: string;
+  question: string;
+  given: { say: string; tex: string }[];
+  steps: { say: string; tex: string }[];
+  answer: string;
+  takeaway: string;
+  refs: ResolvedRef[];
+}
+
+export type CheckStatus = 'checked' | 'stale' | 'unchecked';
+
+export interface Evidence {
+  doc: string;
+  version: string;
+  clause: string;
+  page: number;
+  note: string;
+  href: string;
+}
+
+/** One checkable statement and the outcome of its independent check. */
+export interface Claim {
+  id: string;
+  kind: 'summary' | 'big-picture' | 'idea' | 'pitfall' | 'study' | 'matrix' | 'example';
+  text: string;
+  status: CheckStatus;
+  refs: ResolvedRef[];
+  date: string;
+  /** Why this one is on the ten-minute shortlist; empty when it is not. */
+  spot: string;
+  evidence: Evidence[];
+}
+
 export interface Topic {
   id: string;
   title: string;
@@ -92,6 +127,7 @@ export interface Topic {
   inStudies: Block[];
   reading: SourceRef[];
   concepts: ConceptLink[];
+  examples: Example[];
   related: string[];
 }
 
@@ -114,6 +150,8 @@ export interface Source {
 export interface Guide {
   _meta: { generatedAt: string; topicCount: number; citedCount: number };
   jurisdictions: Column[];
+  rulebooks: { id: string; version: string; date: string }[];
+  claims: Claim[];
   topics: Topic[];
   cited: (ClauseRef & { topics: string[] })[];
   sources: Source[];

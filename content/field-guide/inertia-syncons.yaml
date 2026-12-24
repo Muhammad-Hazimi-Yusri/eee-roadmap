@@ -2,7 +2,7 @@ id: inertia-syncons
 title: "Inertia & synchronous condensers"
 kicker: "What spinning mass buys you, and what a SynCon must do"
 order: 2
-checked: "2026-10-24"
+checked: "2026-12-24"
 
 asks:
   - "Why does less inertia mean a faster RoCoF, and where does 1 Hz/s come from?"
@@ -48,27 +48,32 @@ keyIdeas:
       - { source: "machowski-2020", section: "5.1" }
   - title: "1 Hz/s over 500 ms is the common withstand"
     body: >-
-      GB power generating modules must ride through 1 Hz/s on a rolling 500 ms
-      window (2 Hz/s for grid-forming PPMs). Ireland asks the same of PPMs and
-      of synchronous condensers.
+      GB power generating modules must withstand 1 Hz/s over a rolling 500 ms
+      (2 Hz/s for grid forming PPMs). Ireland asks the same 1 Hz/s of PPMs and
+      synchronous condensers, and so does NI.
     refs:
       - "grid-code/ECC.6.3.13"
       - "eirgrid-grid-code/PPM1.5"
       - "eirgrid-grid-code/SCU1.4.1"
+      - { clause: "soni-grid-code/CC5.3.3", pin: "CC5.3.3(iii)" }
   - title: "A SynCon is neither generator nor demand"
     body: >-
-      In Ireland the generator clauses CC.7.3–7.5 and all of PPM1 do not apply
-      to an SCU; SCU1 replaces them. Compliance testing is at the TSO's
-      discretion. A joint EirGrid/SONI note maps the rest of the code onto SCUs.
+      In Ireland the generator (CC.7.3), demand (CC.7.4) and interconnector
+      (CC.7.5) clauses and all of PPM1 do not apply; SCU1 replaces them. Grid Code
+      testing is at the TSO's discretion, but EON, ION and FON still apply. The
+      joint EirGrid/SONI note of October 2022 predates SCU1: treat it as
+      background.
     refs:
       - "eirgrid-grid-code/SCU1"
+      - "eirgrid-grid-code/CC.15.25"
       - "eirgrid-scu-impl-note"
   - title: "What an SCU must do in Ireland"
     body: >-
-      Ride through 0 pu for 150 ms, 0.5 pu to 450 ms, 0.9 pu after; supply
-      0.8 × MVA lagging to 0.4 × MVA leading at the connection point; AVR with
-      Q and kV setpoint modes and a 1–10% slope; OLTC on the grid transformer;
-      synchronise within 30 min; trip on loss of angular stability.
+      Ride through 0 pu for 150 ms, 0.5 pu to 450 ms, 0.9 pu after. Supply
+      0.8 × MVA lagging to 0.4 × MVA leading at the connection point. AVR with Q
+      and kV set-point modes and a 1–10% slope; OLTC on the grid transformer.
+      Synchronise within 30 min. Be able to disconnect itself, with the
+      loss-of-stability criteria agreed with the TSO.
     refs:
       - "eirgrid-grid-code/SCU1.4.1"
       - "eirgrid-grid-code/SCU1.4.6"
@@ -98,9 +103,9 @@ matrix:
   rows:
     - param: "Where the rules live"
       cells:
-        GB: { text: "Glossary definition only; stability-service assets follow NESO's Stability Pathfinder guidance", ref: "grid-code/GD.Synchronous-Compensation" }
-        IE: { text: "SCU1 — own section; CC.7.3–7.5 and PPM1 excluded", ref: "eirgrid-grid-code/SCU1" }
-        NI: { text: "CC Schedule 4 Part I", ref: "soni-grid-code/CC.S4.1.3.2" }
+        GB: { text: "Glossary definition; no section of its own", ref: "grid-code/GD.Synchronous-Compensation" }
+        IE: { text: "SCU1, its own section; CC.7.3–7.5 and PPM1 do not apply", ref: "eirgrid-grid-code/SCU1" }
+        NI: { text: "CC Schedule 4 Part I, plus CC5.3.3(iii) (RoCoF), CC6.4 (protection) and CC19 (EON, ION, FON)", refs: ["soni-grid-code/CC.S4.1.3.2", "soni-grid-code/CC5.3.3", "soni-grid-code/CC19"] }
     - param: "Fault ride through"
       cells:
         IE: { text: "0 pu to 150 ms → 0.5 pu to 450 ms → 0.9 pu", ref: { clause: "eirgrid-grid-code/SCU1.4.1", pin: "Figure SCU1.4.1" } }
@@ -117,6 +122,7 @@ matrix:
       cells:
         GB: { text: "1 Hz/s, rolling 500 ms (applies to PGMs)", ref: "grid-code/ECC.6.3.13" }
         IE: { text: "1 Hz/s, rolling 500 ms", ref: "eirgrid-grid-code/SCU1.4.1" }
+        NI: { text: "1 Hz/s, rolling 500 ms", ref: { clause: "soni-grid-code/CC5.3.3", pin: "CC5.3.3(iii)" } }
     - param: "Voltage control"
       cells:
         IE: { text: "AVR to BS 4999-140; Q or kV setpoint; slope 1–10% set online", ref: "eirgrid-grid-code/SCU1.4.7" }
@@ -131,18 +137,41 @@ matrix:
         NI: { text: "≤ 80 ms at 275 kV and at ≤110 kV", ref: "soni-grid-code/CC.S4.1.5.2" }
     - param: "Dynamic models"
       cells:
-        GB: { text: "PC Appendix 9 (control system models)", ref: "grid-code/PC.A.9" }
+        GB: { text: "PC.A.9 (control system models)", ref: "grid-code/PC.A.9" }
         IE: { text: "All of PC.A8 applies + SCU EMT model spec", ref: "eirgrid-scu-impl-note/Table-A5" }
         NI: { text: "PC Appendix D", ref: "soni-grid-code/PC.D2" }
+
+examples:
+  - id: rocof-with-syncon
+    title: "What one synchronous condenser does to RoCoF"
+    question: >-
+      A system stores {E0} MW·s when it loses {dP} MW. What is the initial RoCoF?
+      How much does a {S} MVA synchronous condenser with a flywheel, H = {H} s,
+      change it? How much stored energy would hold RoCoF to {lim} Hz/s?
+    given:
+      - { name: E0, tex: 'E_0', value: 20000, unit: "MW·s", say: "Stored energy" }
+      - { name: dP, tex: '\Delta P', value: 500, unit: "MW", say: "Loss" }
+      - { name: S, tex: 'S', value: 100, unit: "MVA" }
+      - { name: H, tex: 'H', value: 7, unit: "s", say: "On the machine's own MVA" }
+      - { name: lim, tex: 'r_{max}', value: 0.5, unit: "Hz/s" }
+    steps:
+      - { name: r0, tex: 'r_0', expr: "dP * 50 / (2 * E0)", unit: "Hz/s", digits: 3, say: "Before", expect: 0.625 }
+      - { name: Es, tex: 'E_{SC}', expr: "H * S", unit: "MW·s", digits: 0, say: "Stored in the condenser", expect: 700 }
+      - { name: r1, tex: 'r_1', expr: "dP * 50 / (2 * (E0 + Es))", unit: "Hz/s", digits: 3, say: "After", expect: 0.6039 }
+      - { name: Er, tex: 'E_{req}', expr: "dP * 50 / (2 * lim)", unit: "MW·s", digits: 0, say: "Stored energy needed for the target", expect: 25000 }
+      - { name: gap, tex: 'E_{gap}', expr: "Er - E0", unit: "MW·s", digits: 0, say: "Still to find", expect: 5000 }
+    answer: "RoCoF falls from {r0} to {r1} Hz/s. Holding {lim} Hz/s needs {gap} MW·s more, about seven machines like this one."
+    takeaway: "One condenser barely moves system RoCoF. Its local value is usually fault level and voltage support."
+    refs: [{ source: "machowski-2020", section: "17.2.1.2" }]
 
 pitfalls:
   - title: "Building an SCU compliance matrix from a generator template"
     body: >-
       In Ireland a generator or PPM template lists clauses that do not apply
-      (CC.7.3–7.5, PPM1) and misses SCU-only ones: angular-stability agreement,
-      disconnection on loss of synchronism, fault recorder with an oscillation
-      trigger, the OLTC requirement.
-    refs: ["eirgrid-grid-code/SCU1", "eirgrid-grid-code/SCU1.4.1", "eirgrid-grid-code/SCU1.5"]
+      (CC.7.3–7.5, PPM1) and misses the SCU numbers: +0.8/−0.4 × MVA, Q and kV
+      set-point modes with a slope settable online, 30 min to synchronise, SCU1.6
+      protection, and the notifications in CC.15.25–15.29.
+    refs: ["eirgrid-grid-code/SCU1", "eirgrid-grid-code/SCU1.4.6", "eirgrid-grid-code/SCU1.4.7", "eirgrid-grid-code/SCU1.6.1", "eirgrid-grid-code/CC.15.25"]
   - title: "Mixing H bases"
     body: >-
       H is quoted on the machine's own MVA rating. Convert to stored energy
@@ -158,14 +187,17 @@ pitfalls:
     refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.8" }]
   - title: "The 90 Business Day model clock"
     body: >-
-      After compliance tests, the validated (revised) model is due within 90
-      Business Days. Plan the validation work before the test date, not after.
-    refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.6" }]
+      If compliance tests show the model is not valid, the revised model, source
+      code and documentation are due as soon as practicable and within 90 Business
+      Days of the end of the tests. A TSO request to move to a newer software
+      version starts a clock of the same length.
+    refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.6, PC.A8.8" }]
   - title: "Using Irish clearance times in an NI study (or vice versa)"
     body: >-
-      120 ms at 110 kV in Ireland becomes 80 ms in NI. Critical clearing time
-      margins change accordingly.
-    refs: ["eirgrid-grid-code/SCU1.6.1", "soni-grid-code/CC.S4.1.5.2"]
+      120 ms at 110 kV in Ireland becomes 80 ms in NI. Both are the longest your
+      own protection may take for faults on your own plant. Ride through is a
+      separate duty: 0 pu for 150 ms at the connection point.
+    refs: ["eirgrid-grid-code/SCU1.6.1", "soni-grid-code/CC.S4.1.5.2", "eirgrid-grid-code/SCU1.4.1"]
 
 inStudies:
   - title: "The RMS model EirGrid expects"
@@ -180,9 +212,9 @@ inStudies:
       - "eirgrid-scu-impl-note/Table-A5"
   - title: "The EMT model"
     body: >-
-      SCUs also need an EMT model to EirGrid's SCU specification, used where
-      converter interactions or fast transients matter.
-    refs: ["eirgrid-scu-emt-spec"]
+      PC.A8.3 obliges users to provide a three-phase EMT model as well as the RMS
+      one. For condensers, EirGrid's SCU specification says what it must contain.
+    refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.3" }, "eirgrid-scu-emt-spec"]
   - title: "Typical SCU study set"
     body: >-
       FRT against the stepped curve; U–Q capability across the voltage range at

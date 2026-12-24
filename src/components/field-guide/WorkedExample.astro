@@ -1,0 +1,101 @@
+---
+// One worked example. Every number was computed at build time by
+// scripts/field-guide-examples.mjs, so the text and the arithmetic cannot drift apart.
+import katex from 'katex';
+import RefList from './RefList.astro';
+import { parseNotes } from '../../utils/parseNotes';
+import type { Example } from '../../lib/field-guide/types';
+
+interface Props {
+  ex: Example;
+}
+
+const { ex } = Astro.props;
+const tex = (s: string) => katex.renderToString(s, { throwOnError: true });
+---
+
+<article class="fg-card fg-ex" id={`example-${ex.id}`}>
+  <h3>{ex.title}</h3>
+  <div class="fg-prose" set:html={parseNotes(ex.question)} />
+  {ex.given.length > 0 && (
+    <ul class="fg-ex__given" aria-label="Given">
+      {ex.given.map(g => <li><span set:html={tex(g.tex)} />{g.say && <span class="fg-muted">{g.say}</span>}</li>)}
+    </ul>
+  )}
+  <ol class="fg-ex__steps">
+    {ex.steps.map(s => (
+      <li>
+        {s.say && <p>{s.say}</p>}
+        <div class="fg-ex__math" tabindex="0" role="group" aria-label="Calculation" set:html={tex(s.tex)} />
+      </li>
+    ))}
+  </ol>
+  <div class="fg-ex__answer"><strong>Answer</strong><div class="fg-prose" set:html={parseNotes(ex.answer)} /></div>
+  {ex.takeaway && <div class="fg-prose fg-ex__takeaway" set:html={parseNotes(ex.takeaway)} />}
+  <RefList refs={ex.refs} />
+</article>
+
+<style>
+  .fg-ex h3 {
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    margin: 0 0 0.4rem;
+  }
+
+  .fg-ex__given {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.1rem;
+    margin: 0.6rem 0;
+    padding: 0.5rem 0.75rem;
+    border: 1px dashed var(--color-border);
+    border-radius: 4px;
+    font-size: 0.85rem;
+  }
+
+  .fg-ex__given li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: baseline;
+  }
+
+  .fg-ex__steps {
+    margin: 0.6rem 0;
+    padding-left: 1.4rem;
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .fg-ex__steps li + li {
+    margin-top: 0.6rem;
+  }
+
+  .fg-ex__steps p {
+    margin: 0;
+  }
+
+  .fg-ex__math {
+    overflow: auto hidden;
+    padding: 0.3rem 0;
+  }
+
+  .fg-ex__answer {
+    border-left: 4px solid var(--color-copper);
+    padding: 0.3rem 0.9rem;
+    margin: 0.6rem 0;
+  }
+
+  .fg-ex__answer strong {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-copper);
+  }
+
+  .fg-ex__takeaway {
+    margin: 0.5rem 0;
+  }
+</style>
