@@ -125,16 +125,19 @@ matrix:
         GB:  { text: "3% above 66 kV", ref: { clause: "erec-g55/5", pin: "Table 1" } }
         G99: { text: "4.5% above 0.4 kV to 25 kV; 3.7% to 66 kV; 3% above", ref: { clause: "erec-g55/5", pin: "Table 1" } }
         IE:  { text: "3%", ref: "eirgrid-harmonics-policy/levels" }
+        NI:  { text: "No figure from SONI. Its September 2015 standard points to G5/4-1, not read for this page. G5/5, written for UK networks, has 3% above 66 kV. Ask SONI which issue applies", refs: ["soni-tssps/power-quality", "soni-grid-code/CC5.5", { clause: "erec-g55/5", pin: "Table 1, PDF page 21" }] }
     - param: "Harmonic orders"
       cells:
         GB:  { text: "Up to the 100th (5 kHz); the network operator may stop at the 50th", ref: { clause: "erec-g55/5", pin: "5.1" } }
         G99: { text: "Same", ref: { clause: "erec-g55/5", pin: "5.1" } }
         IE:  { text: "2nd to 40th", ref: "eirgrid-harmonics-policy/levels" }
+        NI:  { text: "Not stated by SONI. Its September 2015 standard points to G5/4-1, not read for this page. G5/5 goes to the 100th, or the 50th if the operator chooses. Ask SONI which issue applies", refs: ["soni-tssps/power-quality", "soni-grid-code/CC5.5", { clause: "erec-g55/5", pin: "5.1, PDF page 21" }] }
     - param: "Share of headroom"
       cells:
         GB:  { text: "Above 132 kV: 10% to 66%, by MVA. At 132 kV and below: 50%", ref: { clause: "erec-g55/10.4", pin: "10.4.3, PDF pages 83 and 84" } }
         G99: { text: "50% wherever Stage 3 applies", ref: { clause: "erec-g55/10.4", pin: "10.4.3.1" } }
         IE:  { text: "30%, after raising the measured background by 20%", ref: "eirgrid-harmonics-policy/allocation" }
+        NI:  { text: "Not stated by SONI. For users' loads on transmission, it notifies the criteria during the connection application. G5/5's shares (GB column) count only if SONI works to that issue: ask", refs: [{ clause: "soni-grid-code/CC6.7", pin: "PDF page 138" }, "soni-tssps/power-quality"] }
     - param: "Voltage step, once settled"
       cells:
         GB:  { text: "3%", ref: { clause: "grid-code/ECC.6.1.7", pin: "item (f), PDF page 364" } }
@@ -152,6 +155,7 @@ matrix:
         GB:  { text: "0.8 / 0.6 at 66 kV and above; 0.9 / 0.7 up to 33 kV", ref: { clause: "grid-code/ECC.6.1.7", pin: "flicker table, PDF page 365" } }
         G99: { text: "Same, and 1.0 / 0.8 at LV", ref: { clause: "erec-p28/5.2", pin: "Table 2" } }
         IE:  { text: "0.8 / 0.6 for the system. Your own limit is allocated, never below 0.35 / 0.25", ref: { clause: "eirgrid-pq-req/3", pin: "3.2; planning levels on PDF page 9" } }
+        NI:  { text: "P28/2, for UK networks: 0.8 / 0.6 at 66 to 400 kV, 0.9 / 0.7 at 3.3 to 33 kV, 1.0 / 0.8 at LV. SONI's 2015 standard names P28 without an issue number: confirm with SONI", refs: [{ clause: "erec-p28/5.2", pin: "Table 2, PDF page 24" }, "soni-tssps/power-quality"] }
     - param: "Voltage unbalance"
       cells:
         GB:  { text: "Transmission connections, 132 kV included. A level the system stays below and plant withstands: weekly 95th percentile, under planned outages. At 150 kV and below: 2%. Above: 1.5% in England and Wales, 2% in Scotland. Offshore: in the Bilateral Agreement", refs: [{ clause: "grid-code/ECC.6.1.5", pin: "item (b)" }] }

@@ -222,6 +222,10 @@ export function buildFieldGuide(inputs, { generatedAt = new Date().toISOString()
             errors.push(`${where} matrix[${i}]: unknown column "${jur}"`);
             continue;
           }
+          if (!cell?.text) {
+            errors.push(`${where} matrix[${i}] "${row.param}": empty cell for ${jur}. Give it text, or leave the column out.`);
+            continue;
+          }
           const refs = [
             ...(cell.ref ? [cell.ref] : []),
             ...(cell.refs ?? []),

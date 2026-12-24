@@ -135,30 +135,40 @@ matrix:
     - param: "Base for Q/P"
       cells:
         GB:  { text: "Maximum Capacity", ref: "grid-code/ECC.6.3.2" }
+        G99: { text: "Registered Capacity, every Type. Below full output, Type C/D PPM limits shrink in proportion to the plant in service", refs: [{ clause: "erec-g99/11", pin: "11.1.5" }, { clause: "erec-g99/12.5", pin: "12.5.1" }, { clause: "erec-g99/13.5", pin: "13.5.1, 13.5.4 to 13.5.6" }] }
         IE:  { text: "Registered Capacity", ref: "eirgrid-grid-code/PPM1.6.3" }
         NI:  { text: "Registered Capacity. If that is above MEC, compliance is shown at the MEC: confirm the base with SONI", refs: ["soni-grid-code/CC.S2.1.3.2", { clause: "soni-grid-code/CC.S2.1.1", pin: "item (e)" }] }
         RfG: { text: "Maximum capacity (Pmax)", ref: "nc-rfg/Art.21" }
     - param: "Measured at"
       cells:
         GB:  { text: "Grid Entry Point or User System Entry Point", ref: "grid-code/ECC.6.3.2.4" }
+        G99: { text: "Type C/D: the Connection Point; synchronous plant inside a larger site can agree another point. Type B: Connection Point or unit terminals, as agreed with the DNO. Type A: not stated", refs: [{ clause: "erec-g99/13.5", pin: "13.5.1, 13.5.4 to 13.5.6" }, { clause: "erec-g99/12.5", pin: "12.5.1, 12.5.3" }, { clause: "erec-g99/11", pin: "11.1.5" }] }
         IE:  { text: "PPM: connection point. Synchronous: alternator terminals, plus connection point for RfG units", refs: ["eirgrid-grid-code/PPM1.6.3", "eirgrid-grid-code/CC.7.3.6"] }
         NI:  { text: "PPM: connection point", ref: "soni-grid-code/CC.S2.1.3.2" }
     - param: "Voltage set-point (PPM)"
       cells:
         GB:  { text: "Type C/D: 95–105% in 0.25% steps", ref: { clause: "grid-code/ECC.A.7.2", pin: "ECC.A.7.2.2.2" } }
+        G99: { text: "Type C/D: 95–105% in 0.25% steps, starting at 100%. Types A and B: no range given; the set-point is agreed with the DNO", refs: [{ clause: "erec-g99/C.5", pin: "C.5.3.2, PDF pages 417 and 418" }, { clause: "erec-g99/12.4", pin: "12.4.3.3" }, { clause: "erec-g99/11", pin: "11.1.6" }] }
         IE:  { text: "0.95–1.05 pu in 0.01 pu steps (RfG)", ref: "eirgrid-grid-code/PPM1.6.2" }
         NI:  { text: "Band set in the Connection Agreement", ref: "soni-grid-code/CC.S2.1.7.3" }
     - param: "Slope"
       cells:
         GB:  { text: "Type C/D: 2–7% in 0.5% steps; % voltage for zero to full Q", refs: [{ clause: "grid-code/ECC.A.7.2", pin: "ECC.A.7.2.2.3" }, "grid-code/GD.Slope"] }
+        G99: { text: "Type C/D PPMs: 2–7% in 0.5% steps, starting at 4%; % voltage for zero to full Q, as GB. Type B: agreed with the DNO. Type A: not mentioned", refs: [{ clause: "erec-g99/C.5", pin: "C.5.3.3, PDF page 418; Figure C.5.1, page 417" }, { clause: "erec-g99/12.4", pin: "12.4.3.2" }, { clause: "erec-g99/11", pin: "11.1.6" }] }
         IE:  { text: "RfG 2–7% (0.5% steps), Non-RfG 1–10%; % voltage for the full lag-to-lead swing", refs: ["eirgrid-grid-code/PPM1.6.2", "eirgrid-grid-code/Glossary.Slope"] }
+        NI:  { text: "The Grid Code gives no slope for a PPM. Ask SONI, and check its PPM Settings Schedule, which counts as part of the code (not read for this page)", refs: ["soni-grid-code/CC.S2.1.7.3", "soni-grid-code/CC7.2"] }
     - param: "Response time (PPM)"
       cells:
         GB:  { text: "Type C/D: starts within 0.2 s; 90% within 1 s (zero to full Q) or 2 s (full lead to full lag)", ref: { clause: "grid-code/ECC.A.7.2", pin: "ECC.A.7.2.3.1" } }
+        G99: { text: "Type C/D: as GB. Starts within 0.2 s; 90% within 1 s (zero to full Q) or 2 s (full lead to full lag). Types A and B: no time given, control settings agreed with the DNO", refs: [{ clause: "erec-g99/C.5", pin: "C.5.4.1, PDF page 420" }, { clause: "erec-g99/12.4", pin: "12.4.3.2" }, { clause: "erec-g99/11", pin: "11.1.6" }] }
         IE:  { text: "90% within 1 s; RfG units settled within 5 s", ref: "eirgrid-grid-code/PPM1.6.2" }
+        NI:  { text: "No time in the Grid Code. Transmission PPMs of 5 MW or more need Fast Acting control, but that term is defined only for frequency. Ask SONI, and check its PPM Settings Schedule (not read)", refs: [{ clause: "soni-grid-code/CC.S2.1.7.3", pin: "(a)" }, "soni-grid-code/Glossary.Fast-Acting", "soni-grid-code/CC7.2"] }
     - param: "Synchronous Type C/D"
       cells:
         GB:  { text: "0.92 pf lag to lead over 0.95–1.05 pu voltage", ref: "grid-code/ECC.6.3.2.3" }
+        G99: { text: "0.92 pf lag to lead at Registered Capacity, over 0.95–1.05 pu voltage at the Connection Point. Inside a larger site, the DNO may agree a smaller range", refs: [{ clause: "erec-g99/13.5", pin: "13.5.1, Figure 13.12, PDF page 179" }] }
+        IE:  { text: "No Types; transmission units. At the alternator: 0.93 pf lead to 0.85 lag (no lead at 350–360 kV). RfG units also, at the connection point: −0.50 to +0.52 Q/Pmax, from 0.90 pu to 1.05–1.118 pu by voltage level", refs: [{ clause: "eirgrid-grid-code/CC.7.3.6", pin: "CC.7.3.6.1, PDF page 112; CC.7.3.6.5, pages 113 and 114" }] }
+        NI:  { text: "No Types here. Steam and gas units of 5 MW or more on transmission. RfG: −0.48 to +0.6 Q/Registered Capacity over 0.9–1.1 pu (400 kV: 0.875–1.05). Non-RfG CDGUs and CCGTs: rated pf 0.8 lag, 0.95 lead", refs: [{ clause: "soni-grid-code/CC.S1.1.3.3", pin: "(a), PDF pages 183 and 184" }, "soni-grid-code/CC.S1.1.3.2"] }
         RfG: { text: "Ceilings: GB 0.95 wide over 0.225 pu voltage; IE and NI 1.08 over 0.218 pu", ref: { clause: "nc-rfg/Art.18", pin: "Table 8" } }
 
 examples:

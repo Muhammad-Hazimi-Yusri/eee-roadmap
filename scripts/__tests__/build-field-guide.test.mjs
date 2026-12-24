@@ -94,6 +94,12 @@ describe('build-field-guide error reporting', () => {
     expect(errors.some(e => e.includes('has no section "99.9"'))).toBe(true);
   });
 
+  it('reports a table cell that is there but says nothing, instead of showing it as blank', () => {
+    const rows = [{ param: 'p', cells: { GB: null, IE: { text: '' }, NI: { text: 'fine' } } }];
+    const { errors } = buildFieldGuide(withTopic(inputs, { matrix: { caption: '', rows } }), FIXED_TIME);
+    expect(errors.filter(e => /empty cell/.test(e))).toHaveLength(2);
+  });
+
   it('reports an unknown concept, visual, related topic and matrix column', () => {
     const bad = withTopic(inputs, {
       concepts: ['no-such-concept'],

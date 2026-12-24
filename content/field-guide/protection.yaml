@@ -137,6 +137,7 @@ matrix:
     - param: "Back-up protection"
       cells:
         GB:  { text: "Generators: 300 ms at minimum infeed, for faults on the HV connections. Completed before 20 January 2016: 800 ms in England and Wales, 300 ms in Scotland. Demand above 132 kV: 300 ms on its own apparatus", refs: [ { clause: "grid-code/ECC.6.2.2.2.2", pin: "(b)" }, { clause: "grid-code/CC.6.2.2.2.2", pin: "(b), PDF page 264" }, { clause: "grid-code/ECC.6.2.3.1.1", pin: "(b)(iv), PDF page 374" } ] }
+        G99: { text: "No time given. Overcurrent may be enough as back-up for network faults; if not, directional or voltage-based relays. The DNO may also want overcurrent, earth fault, reverse power or neutral displacement protection, normally on its own equipment", refs: [{ clause: "erec-g99/10.7", pin: "note c, PDF page 130" }, "erec-g99/10.5.1"] }
         IE:  { text: "Generators, PPMs and condensers: overcurrent, voltage-controlled overcurrent or distance, as EirGrid requires. No time given", refs: [ { clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.1(b)" }, { clause: "eirgrid-grid-code/SCU1.6.8", pin: "SCU1.6.9(b)" }, "eirgrid-grid-code/PPM1.3.2" ] }
         NI:  { text: "Generators and PPMs provide it, and it must discriminate with the grid's. No time given", refs: [ { clause: "soni-grid-code/CC.S1.1.6", pin: "CC.S1.1.6.3" }, { clause: "soni-grid-code/CC.S2.1.8", pin: "CC.S2.1.8.3" } ] }
     - param: "Breaker fails to open"

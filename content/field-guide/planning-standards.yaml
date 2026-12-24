@@ -173,11 +173,13 @@ matrix:
     - param: "Loading allowed after the trip"
       cells:
         GB:  { text: "The equipment's time-related rating, for the season and pre-fault load. No percentage given", ref: "sqss/time-related-rating" }
+        G99: { text: "No percentage in G99 or the Distribution Code. Equipment stays within the thermal rating in its own standards. Generation may be disconnected or constrained fast if an outage would overload a circuit", refs: [{ clause: "dcode/DPC4.4.1", pin: "(f), PDF page 58" }, { clause: "erec-g99/13.1.6", pin: "Type C/D; 12.1.5 for B, 11.1.7 for A" }] }
         IE:  { text: "Overhead line: 110% of normal rating for 30 min. Cable, transformer: within half-hour and two-hour limits", ref: "eirgrid-tssps/2.3.5" }
         NI:  { text: "2015 edition: as GB, no percentage given", ref: { clause: "soni-tssps/transient-time-phase", pin: "Unacceptable Overloading; confirm with SONI" } }
     - param: "Network voltage before the trip"
       cells:
         GB:  { text: "Above 300 kV: 0.975–1.025 pu. 132 to 300 kV: 0.95–1.05 pu", ref: "sqss/Table-6.1" }
+        G99: { text: "No separate planning band in G99 or the Distribution Code: the statutory limits (ESQCR, not read) apply. G99 quotes their upper end as +6% on HV and +10% on LV, without splitting out 132 kV", refs: [{ clause: "dcode/DPC4.2.2", pin: "DPC4.2.2.1, PDF page 55" }, { clause: "erec-g99/10.6.3", pin: "10.6.4, PDF page 123" }] }
         IE:  { text: "400 kV: 370–410 kV. 220 kV: 210–240 kV. 110 kV: 105–120 kV. Meshed network", ref: "eirgrid-tssps/2.3.6" }
         NI:  { text: "2015 edition: 275 kV: 261–289 kV. 110 kV: 105–120 kV", ref: { clause: "soni-tssps/Table-6.1", pin: "confirm with SONI" } }
     - param: "Network voltage after the trip, planning limit"

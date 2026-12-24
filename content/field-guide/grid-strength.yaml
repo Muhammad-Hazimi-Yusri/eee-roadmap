@@ -135,6 +135,9 @@ matrix:
     - param: "Grid forming"
       cells:
         GB:  { text: "Not mandatory. Full specification for anyone who offers it", ref: { clause: "grid-code/ECC.6.3.19", pin: "ECC.6.3.19.2, .19.3" } }
+        G99: { text: "Not mentioned in G99 or the Distribution Code. The Grid Code's optional specification reaches embedded plant that offers it: it also applies at the User System Entry Point", refs: [{ clause: "grid-code/ECC.6.3.19", pin: "ECC.6.3.19.3" }, { clause: "erec-g99/6.1.6", pin: "6.1.6.2" }] }
+        IE:  { text: "The Grid Code does not mention it. For RfG units, its protection and control ranking lists synthetic inertia, if applicable, with no requirement behind it. Ask EirGrid", refs: [{ clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.6, PDF page 149" }] }
+        NI:  { text: "The Grid Code does not mention it. For RfG units, its protection and control ranking lists synthetic inertia, if applicable, with no requirement behind it. Ask SONI", refs: [{ clause: "soni-grid-code/CC6.4.4", pin: "(c), PDF page 134" }] }
     - param: "Fault level to use in ride-through studies"
       cells:
         GB:
@@ -165,6 +168,7 @@ matrix:
           refs:
             - { clause: "grid-code/ECC.A.7.2", pin: "ECC.A.7.2.3.1(iv) and .7.2.4.1, PDF pages 483 and 484" }
             - { clause: "grid-code/ECC.6.3.8", pin: "ECC.6.3.8.4" }
+        G99: { text: "Type C/D PPMs: after a voltage step, MVAr oscillation under 5% peak to peak of the change in steady-state maximum MVAr, within 5 s of reaching 90%. Types B–D: MW oscillation after a fault adequately damped, no figure", refs: [{ clause: "erec-g99/C.5", pin: "C.5.4.1(iv), PDF page 420" }, { clause: "erec-g99/12.3", pin: "12.3.1.7(e), PDF pages 153 and 154" }, { clause: "erec-g99/13.3", pin: "13.3.1.11(e), PDF page 176" }] }
         IE:
           text: "RfG PPMs: keep steady-state stability during power oscillations"
           ref: "eirgrid-grid-code/PPM1.6.3.5"
@@ -206,6 +210,7 @@ matrix:
         GB:
           text: "Converter plant that is transmission-connected, or an embedded Large Power Station: required"
           ref: { clause: "grid-code/PC.A.9", pin: "PC.A.9.2.2" }
+        G99: { text: "Not mentioned. Type C/D: a simulation model in the software the DNO or NESO uses. Embedded Large stations follow the Grid Code, so converter plant there needs one", refs: [{ clause: "erec-g99/6.3.8", pin: "6.3.8.4" }, { clause: "erec-g99/6.1.6", pin: "6.1.6.5" }, { clause: "grid-code/PC.A.9.2", pin: "PC.A.9.2.2" }] }
         IE:
           text: "Users connected or connecting to the transmission system: RMS and EMT models"
           ref: { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.1 to A8.3" }

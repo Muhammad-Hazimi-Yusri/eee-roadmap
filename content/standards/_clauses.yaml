@@ -4194,6 +4194,76 @@ clauses:
     forms:        []
     summary: "Any actual or proposed alteration by a generator to a power generating module or to how it is operated. Unlike the Grid Code definition, it has no cost or effect threshold."
 
+  - ref: erec-g99/7.1.7
+    docId: erec-g99
+    clauseId: "7.1.7"
+    title: "Synchronous compensators, flywheels and rotary UPS"
+    pageStart: 73
+    projectTypes: [SynCon]
+    studyTypes:   [Protection, FaultLevel]
+    forms:        []
+    summary: "G99's technical requirements do not in general apply to synchronous compensators, synchronous flywheels or rotary uninterruptible supplies. If the equipment can supply energy for more than a few seconds (typically 20 s), the DNO says case by case whether it needs, for example, reverse power protection or a fault current assessment."
+
+  - ref: erec-g99/10.5.1
+    docId: erec-g99
+    clauseId: "10.5.1"
+    title: "Extra protection the DNO may ask for"
+    pageStart: 121
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS]
+    studyTypes:   [Protection]
+    forms:        []
+    summary: "After its connection study, the DNO may ask for neutral voltage displacement, overcurrent, earth fault or reverse power protection. It normally sits on the DNO's equipment. What is needed depends on the module's size, the point of connection, network design and the DNO's planning policy."
+
+  - ref: erec-g99/B.5
+    docId: erec-g99
+    clauseId: "Annex B.5"
+    title: "Compliance tests: synchronous modules (Type B)"
+    pageStart: 373
+    projectTypes: [G99-B, Synch]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "Site tests for Type B synchronous modules: LFSM-O by injected frequency (B.5.2) and output as frequency falls (B.5.3, PDF page 378). The DNO witnesses them unless it says otherwise, and may relax them where the maker's test evidence covers the same equipment and settings."
+
+  - ref: erec-g99/B.6
+    docId: erec-g99
+    clauseId: "Annex B.6"
+    title: "Compliance tests: power park modules (Type B)"
+    pageStart: 380
+    projectTypes: [G99-B, PPM, BESS]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "Site tests for Type B PPMs: LFSM-O by injected frequency (B.6.2, PDF page 381), with at least 95% of the units in service. The DNO witnesses them unless it says otherwise, and may relax them where the maker's test evidence covers the same equipment and settings."
+
+  - ref: erec-g99/C.5
+    docId: erec-g99
+    clauseId: "Annex C.5"
+    title: "Automatic voltage control for PPMs (Type C/D)"
+    pageStart: 417
+    projectTypes: [G99-C, G99-D, PPM, BESS]
+    studyTypes:   [AVR]
+    forms:        []
+    summary: "Type C/D PPMs control voltage at the Connection Point. Set-point 95 to 105% in 0.25% steps, starting at 100%. Slope 2 to 7% in 0.5% steps, starting at 4% (PDF page 418). After a voltage step: start within 0.2 s, 90% of the change within 1 s (zero to full Q) or 2 s (full lead to full lag), then oscillation under 5% peak to peak within 5 s (page 420)."
+
+  - ref: erec-g99/C.8
+    docId: erec-g99
+    clauseId: "Annex C.8"
+    title: "Compliance tests: synchronous modules (Type C/D)"
+    pageStart: 443
+    projectTypes: [G99-C, G99-D, Synch]
+    studyTypes:   [AVR, Reactive, FreqResp]
+    forms:        []
+    summary: "Site tests for Type C/D synchronous modules: excitation system open circuit and on load, including the limiters (C.8.2 to C.8.4), reactive capability (C.8.5), governor response (C.8.6) and output as frequency falls (C.8.7). Fault ride through is not among them."
+
+  - ref: erec-g99/C.9
+    docId: erec-g99
+    clauseId: "Annex C.9"
+    title: "Compliance tests: power park modules (Type C/D)"
+    pageStart: 451
+    projectTypes: [G99-C, G99-D, PPM, BESS]
+    studyTypes:   [AVR, Reactive, FreqResp]
+    forms:        []
+    summary: "Site tests for Type C/D PPMs: reactive capability (C.9.3), voltage control steps (C.9.4) and frequency response (C.9.5). The DNO may agree fewer tests where a maker's data and performance report covers them (C.9.1.2). Fault ride through is not among them."
+
   - ref: dcode/DPC4.4.4
     docId: dcode
     clauseId: DPC4.4.4
@@ -4243,6 +4313,26 @@ clauses:
     studyTypes:   [Protection, LoM]
     forms:        []
     summary: "The older rules, tied to EREC G59. A 1 s auto-reclose dead time implies loss-of-mains operation in 0.5 s. Larger stations and any 132 kV connection are considered individually, with loss of mains only if NESO approves (PDF page 76)."
+
+  - ref: dcode/DPC4.2.2
+    docId: dcode
+    clauseId: DPC4.2.2
+    title: "Frequency and voltage on the distribution system"
+    pageStart: 55
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "The distribution system and the connections to it are designed so that the voltage and frequency supplied to customers comply with the ESQCR. The clause gives no voltage figures. Frequency is nominally 50 Hz, normally held within 49.5 to 50.5 Hz."
+
+  - ref: dcode/DPC4.4.1
+    docId: dcode
+    clauseId: DPC4.4.1
+    title: "Specification of equipment, lines and cables"
+    pageStart: 58
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Demand]
+    studyTypes:   [LoadFlow, FaultLevel]
+    forms:        []
+    summary: "Equipment suits the operating voltage range and design fault rating of the network it connects to (d). Cables, lines and transformers run within the thermal rating conditions of their own standards, taking the intended use into account; the DNO supplies the information on request (f). No loading percentage is given."
 
   - ref: eirgrid-grid-code/CC.10.1
     docId: eirgrid-grid-code
@@ -4763,3 +4853,63 @@ clauses:
     studyTypes:   []
     forms:        []
     summary: "Covers testing before connection or reconnection, and testing to find the new values of a plant's parameters after a material alteration or modification."
+
+  - ref: soni-grid-code/Glossary.Fast-Acting
+    docId: soni-grid-code
+    clauseId: "Glossary (Fast Acting)"
+    title: "What 'Fast Acting' means"
+    pageStart: 33
+    projectTypes: [BESS, PPM, Synch]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "The definition is tied to frequency control. It gives no response time for voltage or reactive power control, although CC.S2.1.7.3 uses the term there."
+
+  - ref: soni-grid-code/CC6.4.4
+    docId: soni-grid-code
+    clauseId: CC6.4.4
+    title: "Protection and control management (RfG units)"
+    pageStart: 132
+    projectTypes: [Synch, PPM]
+    studyTypes:   [Protection]
+    forms:        []
+    summary: "Marked for RfG units. Control and protection schemes and settings are agreed with SONI. Priority, highest first: network and unit protection, synthetic inertia if applicable, frequency control, power restriction, power gradient (PDF page 134)."
+
+  - ref: soni-grid-code/CC7.2
+    docId: soni-grid-code
+    clauseId: CC7.2
+    title: "The WFPS and PPM Settings Schedules"
+    pageStart: 139
+    projectTypes: [PPM, BESS]
+    studyTypes:   [AVR, FreqResp]
+    forms:        []
+    summary: "Some technical criteria for wind farm power stations and PPMs are set in the Settings Schedules on SONI's website. The current version is treated as part of the Grid Code."
+
+  - ref: soni-grid-code/CC.S1.1.3.3
+    docId: soni-grid-code
+    clauseId: CC.S1.1.3.3
+    title: "Reactive capability, RfG units on transmission"
+    pageStart: 183
+    projectTypes: [Synch]
+    studyTypes:   [Reactive]
+    forms:        []
+    summary: "Marked for RfG units: steam, gas and CCGT units of 5 MW or more on transmission. At the connection point at Registered Capacity, Q/Registered Capacity from −0.48 to +0.6, over 0.9 to 1.1 pu at 110 and 275 kV, or 0.875 to 1.05 pu at 400 kV (PDF page 184)."
+
+  - ref: soni-grid-code/CC.S1.1.9
+    docId: soni-grid-code
+    clauseId: CC.S1.1.9
+    title: "FRT, RfG synchronous units on transmission"
+    pageStart: 190
+    projectTypes: [Synch]
+    studyTypes:   [FRT]
+    forms:        []
+    summary: "Marked for RfG units: steam, gas and CCGT units of 5 MW or more on transmission. Stay connected through 0 pu to 150 ms, 0.5 pu to 450 ms and 0.9 pu after (figure on PDF page 191)."
+
+  - ref: soni-grid-code/CC.S1.2.5
+    docId: soni-grid-code
+    clauseId: CC.S1.2.5
+    title: "FRT, RfG synchronous units on distribution"
+    pageStart: 195
+    projectTypes: [Synch]
+    studyTypes:   [FRT]
+    forms:        []
+    summary: "Marked for RfG units: distribution-connected units with a Registered Capacity of 5 MW or more. Stay connected through 0.05 pu to 150 ms, 0.7 pu to 450 ms and 0.9 pu after (figure on PDF page 196)."

@@ -11,6 +11,18 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.36.1] - 2026-12-24
+
+### Added
+
+- 40 table cells that were blank, most of them for G99. Where a document gives no figure, the cell says so and names the nearest clause.
+- Irish Non-RfG synchronous plant: 5% retained voltage for 150 ms and 50% for 450 ms, as two separate dips.
+- 15 clause entries.
+
+### Changed
+
+- The site build stops on a table cell that exists but has no text.
+
 ## [0.36.0] - 2026-12-24
 
 **Six questions the guide could not answer**

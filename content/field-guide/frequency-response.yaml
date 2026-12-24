@@ -154,17 +154,20 @@ matrix:
     - param: "LFSM-O droop"
       cells:
         GB:  { text: "10% or steeper, down to 2% (at least 2% of Maximum Capacity in service per 0.1 Hz)", ref: "grid-code/ECC.6.3.7.1" }
+        G99: { text: "Every Type: 10% or steeper, down to 2% (at least 2% of Registered Capacity in service per 0.1 Hz). Storage commissioned before 1 September 2022: exempt", refs: [{ clause: "erec-g99/11", pin: "11.2.4.1(a), Figure 11.4" }, { clause: "erec-g99/12.2", pin: "12.2.4.1(a), Figure 12.4" }, { clause: "erec-g99/13.2", pin: "13.2.4.1(a), Figure 13.2" }, { clause: "erec-g99/A.4.2", pin: "A.4.2.1" }] }
         IE:  { text: "2–12%, default 4%", ref: "eirgrid-grid-code/PPM1.5.3.11" }
         NI:  { text: "RfG units: 2–12%, default 4% (5% per 0.1 Hz). Every PPM of 5 MW or more: 2–5% of output per 0.1 Hz, counted from target frequency", refs: ["soni-grid-code/CC8.8.7", "soni-grid-code/SDC3.6.1"] }
     - param: "LFSM-U"
       cells:
         GB:  { text: "Type C/D: below 49.5 Hz, 10% or steeper. Importing storage, any Type: 0.6–1.2%", ref: "grid-code/ECC.6.3.7.2" }
+        G99: { text: "Type C/D: below 49.5 Hz, 10% or steeper, if there is headroom; storage commissioned before 1 September 2022 exempt. Storage of any Type first connected from 1 March 2026: 0.6–1.2%. Other Type A and B plant: none", refs: [{ clause: "erec-g99/13.2", pin: "13.2.5.1, 13.2.5.2, PDF pages 164 to 167" }, { clause: "erec-g99/11", pin: "11.2.3.3" }, { clause: "erec-g99/12.2", pin: "12.2.3.3" }, "erec-g99/2", { clause: "erec-g99/A.4.2", pin: "A.4.2.1" }] }
         IE:  { text: "RfG units: below 49.5 Hz, default 4%", ref: "eirgrid-grid-code/PPM1.5.3.12" }
         NI:  { text: "RfG units: below 49.5 Hz, default 4%", ref: "soni-grid-code/CC8.8.7" }
         RfG: { text: "Type C and up", ref: { clause: "nc-rfg/Art.15", pin: "15(2)(c)" } }
     - param: "FSM droop"
       cells:
         GB:  { text: "3–5% (Type C/D)", ref: "grid-code/ECC.6.3.7.3" }
+        G99: { text: "3–5% (Type C/D). Storage commissioned before 1 September 2022: exempt", refs: [{ clause: "erec-g99/13.2", pin: "Table 13.1, PDF page 168" }, { clause: "erec-g99/A.4.2", pin: "A.4.2.1" }] }
         IE:  { text: "PPMs except storage: Non-RfG 2–10%, RfG 2–12%, default 4%", ref: "eirgrid-grid-code/PPM1.5.3" }
         NI:  { text: "RfG plant: 2–12%, default 4%. Non-RfG PPMs, incl. storage: settable 2–20%", refs: ["soni-grid-code/CC8.8.7", "soni-grid-code/CC.S2.1.7.2"] }
         RfG: { text: "2–12%", ref: { clause: "nc-rfg/Art.15", pin: "Table 4" } }
@@ -184,6 +187,7 @@ matrix:
     - param: "FSM speed"
       cells:
         GB:  { text: "Starts within 2 s (1 s without inertia); full within 10 s", ref: "grid-code/ECC.6.3.7.3" }
+        G99: { text: "Type C/D: starts within 2 s (1 s without inertia) unless a longer delay is justified; the full 10% of Registered Capacity within 10 s. Storage commissioned before 1 September 2022: exempt", refs: [{ clause: "erec-g99/13.2", pin: "13.2.6.4, Table 13.2, PDF pages 170 and 171" }, { clause: "erec-g99/A.4.2", pin: "A.4.2.1" }] }
         IE:  { text: "PPMs: 60% in 5 s, 100% in 15 s", ref: { clause: "eirgrid-grid-code/PPM1.5.3", pin: "PPM1.5.3.3" } }
         NI:  { text: "RfG plant: no intentional delay; PPMs 60% of the expected response in 5 s, CDGUs 10% of Registered Capacity in 5 s", ref: { clause: "soni-grid-code/CC8.8.7", pin: "CC8.8.7.3.3" } }
         RfG: { text: "Starts within 2 s with inertia, TSO's choice without; full within 30 s", ref: { clause: "nc-rfg/Art.15", pin: "Table 5" } }
