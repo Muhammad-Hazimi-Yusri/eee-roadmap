@@ -88,9 +88,9 @@ keyIdeas:
     body: >-
       Energisation (EON) lets you energise plant; Interim (ION) lets you
       synchronise, export and test; Final (FON) follows when the evidence is
-      complete. GB, Ireland and NI share the labels, for synchronous condensers
-      too. EirGrid marks its generator version for RfG units only, so ask how it
-      treats a battery.
+      complete. GB, Ireland and NI share the labels; in Ireland and NI
+      synchronous condensers go through them too. EirGrid marks its generator
+      version for RfG units only, so ask how it treats a battery.
     refs:
       - "grid-code/GD.EON-ION-FON"
       - "eirgrid-grid-code/CC.15.10"

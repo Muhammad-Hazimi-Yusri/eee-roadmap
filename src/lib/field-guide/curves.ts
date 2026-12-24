@@ -219,7 +219,7 @@ export function mustRideThrough(curve: Pt[], d: Dip, tEnd = 3.5): boolean {
 
 /**
  * GB's second test, for balanced Supergrid dips longer than 140 ms. These lines
- * plot depth against DURATION, not voltage against time: each point (t, u) is a
+ * plot RETAINED voltage against DURATION, not voltage against time: each point (t, u) is a
  * whole dip that sits at u for t seconds. The plant must ride through any dip
  * whose point is on or above the line.
  */
@@ -249,7 +249,7 @@ export const GB_LONG_DIP_CURVES: DurationCurve[] = [
 ];
 
 /**
- * Judge a dip by its depth and duration only. Returns null for dips of 140 ms
+ * Judge a dip by its retained voltage and duration only. Returns null for dips of 140 ms
  * or less, which the voltage-against-time curves cover instead. At a step the
  * lower value applies: the figure gives 80% for 2.5 s as a dip to ride through.
  */

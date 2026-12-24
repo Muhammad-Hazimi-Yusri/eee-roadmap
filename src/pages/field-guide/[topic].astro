@@ -138,17 +138,26 @@ const sections = [
         ))}
       </div>
 
-      <h2 class="fg-h2" id="reading">Reading</h2>
-      <ul class="fg-reading">
-        {topic.reading.map(r => (
-          <li>
-            <RefChip r={r} />
-            <span class="fg-reading__title">{r.sectionTitle ?? r.title}</span>
-            {r.why && <span class="fg-reading__why">— {r.why}</span>}
-          </li>
-        ))}
-      </ul>
-      <p class="fg-note">✓ location checked against the table of contents · ~ chapter inferred, confirm in your copy · ? not checked, cite by title. Locations are for the edition listed on the <a href={internalHref('field-guide') + '#sources'}>sources list</a>.</p>
+      {topic.reading.length > 0 ? (
+        <>
+          <h2 class="fg-h2" id="reading">Reading</h2>
+          <ul class="fg-reading">
+            {topic.reading.map(r => (
+              <li>
+                <RefChip r={r} />
+                <span class="fg-reading__title">{r.sectionTitle ?? r.title}</span>
+                {r.why && <span class="fg-reading__why">— {r.why}</span>}
+              </li>
+            ))}
+          </ul>
+          <p class="fg-note">✓ location checked against the table of contents · ~ chapter inferred, confirm in your copy · ? not checked, cite by title. Locations are for the edition listed on the <a href={internalHref('field-guide') + '#sources'}>sources list</a>.</p>
+        </>
+      ) : (
+        <>
+          <h2 class="fg-h2" id="reading">Reading</h2>
+          <p class="fg-note">No textbook on this topic is on the <a href={internalHref('field-guide') + '#sources'}>sources list</a> yet. The documents cited above are the reading.</p>
+        </>
+      )}
 
       <h2 class="fg-h2" id="roadmap">On the roadmap</h2>
       <p class="fg-muted fg-small">Concepts behind this topic, and where the roadmaps teach them.</p>

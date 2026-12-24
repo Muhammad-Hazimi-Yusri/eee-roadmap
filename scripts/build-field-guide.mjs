@@ -46,6 +46,8 @@ export const VISUALS = new Set([
   'frt-explorer', 'ffci-sketch',
   'voltage-slope',
   'droop-explorer', 'frequency-timeline',
+  'voltage-ladder',
+  'voltage-step-envelope',
   'grid-strength-matrix',
   'model-swimlane',
   'fault-waveform',

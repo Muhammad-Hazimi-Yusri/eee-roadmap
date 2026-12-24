@@ -31,7 +31,8 @@ const LICENSE_PATH  = join(OUT_DIR, 'LICENSE.md');
 
 const LICENSE_BODY = `# EU Network Code PDFs — Re-use Notice
 
-This directory hosts copies of EU Network Code regulations sourced from EUR-Lex.
+This directory hosts copies of EU Network Code regulations, as published on
+legislation.gov.uk.
 
 Files here are © European Union, 1998-${new Date().getFullYear()}, re-used under
 **Commission Decision 2011/833/EU on the re-use of Commission documents**.

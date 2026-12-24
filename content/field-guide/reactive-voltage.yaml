@@ -66,11 +66,11 @@ keyIdeas:
       - "grid-code/ECC.6.3.2.3"
   - title: "Slope sets how stiff the plant is"
     body: >-
-      GB PPMs: set-point 95–105% in 0.25% steps, slope 2–7% in 0.5% steps,
-      starting at 4%. Ireland: RfG PPMs 2–7%, Non-RfG PPMs and synchronous
-      condensers 1–10%. GB counts slope from zero to full Q; EirGrid counts a
-      PPM's whole swing from full lag to full lead. So 4% in Ireland is as stiff
-      as 2% in GB.
+      GB Type C/D PPMs: set-point 95–105% in 0.25% steps, slope 2–7% in 0.5%
+      steps, starting at 4%. Ireland: RfG PPMs 2–7%, Non-RfG PPMs and
+      synchronous condensers 1–10%. GB counts slope from zero to full Q;
+      EirGrid counts a PPM's whole swing from full lag to full lead. So 4% in
+      Ireland is as stiff as 2% in GB.
     refs:
       - { clause: "grid-code/ECC.A.7.2", pin: "ECC.A.7.2.2.2, .2.3" }
       - "grid-code/GD.Slope"
@@ -88,8 +88,9 @@ keyIdeas:
       - "eirgrid-grid-code/PPM1.6.2"
   - title: "Synchronous plant: AVR, limiters, PSS"
     body: >-
-      Type C/D synchronous modules need a continuously acting AVR; Type D also
-      a power system stabiliser to damp electromechanical oscillations. The
+      Type C/D synchronous modules need a continuously acting AVR. Under the
+      Grid Code, Type D also needs a power system stabiliser to damp
+      electromechanical oscillations; G99 does not ask for one by default. The
       under- and over-excitation limiters set the practical edge of the
       capability curve.
     refs:
@@ -131,16 +132,16 @@ matrix:
         NI:  { text: "PPM: connection point", ref: "soni-grid-code/CC.S2.1.3.2" }
     - param: "Voltage set-point (PPM)"
       cells:
-        GB:  { text: "95–105% in 0.25% steps", ref: { clause: "grid-code/ECC.A.7.2", pin: "ECC.A.7.2.2.2" } }
+        GB:  { text: "Type C/D: 95–105% in 0.25% steps", ref: { clause: "grid-code/ECC.A.7.2", pin: "ECC.A.7.2.2.2" } }
         IE:  { text: "0.95–1.05 pu in 0.01 pu steps (RfG)", ref: "eirgrid-grid-code/PPM1.6.2" }
         NI:  { text: "Band set in the Connection Agreement", ref: "soni-grid-code/CC.S2.1.7.3" }
     - param: "Slope"
       cells:
-        GB:  { text: "2–7% in 0.5% steps; % voltage for zero to full Q", refs: [{ clause: "grid-code/ECC.A.7.2", pin: "ECC.A.7.2.2.3" }, "grid-code/GD.Slope"] }
+        GB:  { text: "Type C/D: 2–7% in 0.5% steps; % voltage for zero to full Q", refs: [{ clause: "grid-code/ECC.A.7.2", pin: "ECC.A.7.2.2.3" }, "grid-code/GD.Slope"] }
         IE:  { text: "RfG 2–7% (0.5% steps), Non-RfG 1–10%; % voltage for the full lag-to-lead swing", refs: ["eirgrid-grid-code/PPM1.6.2", "eirgrid-grid-code/Glossary.Slope"] }
     - param: "Response time (PPM)"
       cells:
-        GB:  { text: "Starts within 0.2 s; 90% within 1 s (zero to full Q) or 2 s (full lead to full lag)", ref: { clause: "grid-code/ECC.A.7.2", pin: "ECC.A.7.2.3.1" } }
+        GB:  { text: "Type C/D: starts within 0.2 s; 90% within 1 s (zero to full Q) or 2 s (full lead to full lag)", ref: { clause: "grid-code/ECC.A.7.2", pin: "ECC.A.7.2.3.1" } }
         IE:  { text: "90% within 1 s; RfG units settled within 5 s", ref: "eirgrid-grid-code/PPM1.6.2" }
     - param: "Synchronous Type C/D"
       cells:

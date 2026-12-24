@@ -103,7 +103,7 @@ concepts:
 
       ![Arc flash hazard warning sign](https://commons.wikimedia.org/wiki/Special:FilePath/Warnzeichen_St%C3%B6rlichtbogen_-_Fehlerlichtbogen.svg)
 
-      *Image: Arc flash hazard warning sign — Wikimedia Commons, Public Domain*
+      *Image: Arc flash hazard warning sign — Clemenspool, Wikimedia Commons, CC0*
   arc-flash-safety:
     name: Arc Flash Safety
     notes: |
@@ -258,13 +258,13 @@ concepts:
 
       ![Busbar arrangement](https://commons.wikimedia.org/wiki/Special:FilePath/Non_sectional_system_of_busbar.svg)
 
-      *Image: Wikimedia Commons, Public Domain*
+      *Image: FearChild, Wikimedia Commons, Public Domain*
   cable-construction:
     name: Cable Construction
     notes: |
       ![Cable cross-section](https://commons.wikimedia.org/wiki/Special:FilePath/Hochspannungskabel_400kV_Querschnitt.JPG)
 
-      *Image: Wikimedia Commons, CC BY-SA 3.0*
+      *Image: Wdwd, Wikimedia Commons, CC BY-SA 3.0*
 
       **Layers (inside out):**
       1. Conductor (copper or aluminium)
@@ -296,7 +296,7 @@ concepts:
     notes: |
       ![Generator capability curve](https://commons.wikimedia.org/wiki/Special:FilePath/Capability_curve_with_minimum_power_level.svg)
 
-      *Image: Wikimedia Commons, CC BY-SA 4.0*
+      *Image: Викидим, Wikimedia Commons, CC BY-SA 4.0*
 
       P-Q diagram showing operating limits:
 
@@ -340,14 +340,14 @@ concepts:
     notes: |
       **Steps to connect:**
 
-      1. **Application:** Submit G99 form A to DNO
-      2. **Assessment:** DNO studies impact (4-12 weeks)
+      1. **Application:** Submit the ENA standard application form to the DNO
+      2. **Assessment:** DNO studies the impact. GB standard for a generation quote: 45 working days at LV, 65 at HV or EHV
       3. **Offer:** Connection offer with costs and timescales
       4. **Acceptance:** Sign agreement, pay charges
       5. **Design:** Detailed design and approval
       6. **Construction:** Install equipment
-      7. **Commissioning:** Witness tests, settings verification
-      8. **Energisation:** Final Operating Notification (FON)
+      7. **Energisation and commissioning:** Witness tests, settings verification
+      8. **Permission to operate:** Final Operational Notification (FON), once the evidence is accepted. Type D plant also needs an EON to energise and an ION to run while testing
 
       **Typical timescales:** 3-18 months depending on complexity
   connection-voltage-selection:
@@ -361,7 +361,7 @@ concepts:
       | 50kW - 1MW | 400V or 11kV | LV or HV feeder |
       | 1 - 10 MW | 11kV or 33kV | Primary substation |
       | 10 - 50 MW | 33kV or 132kV | BSP or GSP |
-      | >50 MW | 132kV+ | Transmission |
+      | >50 MW | 132kV and above | BSP, GSP or transmission |
 
       DNO specifies minimum connection voltage in offer.
   constraint-management:
@@ -379,7 +379,7 @@ concepts:
       - Curtail wind/solar
       - Intertrips (automatic post-fault)
 
-      **Constraint costs:** £500M+ annually (growing with renewables)
+      **Constraint costs:** NESO reported about £2.0bn of thermal constraint costs for 2025/26, out of £3.1bn of balancing costs
   convergence:
     name: Convergence
     notes: |
@@ -686,7 +686,7 @@ concepts:
     notes: |
       ![Relay symbols](https://commons.wikimedia.org/wiki/Special:FilePath/Relay_symbols.svg)
 
-      *Image: Relay circuit symbols — Wikimedia Commons, Public Domain*
+      *Image: Relay circuit symbols — Electrical_symbols_library.svg : FDominec et al. SPST-Switch.svg : Iainf SPDT-Switch.svg : Iainf DPST-symbol.svg : Iainf derivative work: Moxfyre, Wikimedia Commons, Public Domain*
 
       Differential protection applies Kirchhoff's Current Law: under
       healthy conditions, current entering a protected zone equals
@@ -736,7 +736,7 @@ concepts:
     notes: |
       ![Electrical substation](https://commons.wikimedia.org/wiki/Special:FilePath/Electrical_Substation.JPG)
 
-      *Image: Electrical substation — Wtshymanski, Wikimedia Commons, Public Domain*
+      *Image: Electrical substation — Wtshymanski at English Wikipedia, Wikimedia Commons, Public Domain*
 
       Distance relays measure impedance to determine fault location.
       The apparent impedance during a fault:
@@ -801,7 +801,7 @@ concepts:
 
       **Zones:**
       - **Zone 1:** 80-85% of line, instantaneous
-      - **Zone 2:** 100-120% of line, ~0.3s delay
+      - **Zone 2:** at least 120% of line, ~0.3-0.5s delay (it must reach past the far end even with measurement error)
       - **Zone 3:** 150-200%, backup, ~1s delay
 
       **Application:** Transmission line protection
@@ -817,7 +817,7 @@ concepts:
       | **SP Energy Networks** | Merseyside, North Wales, Central/Southern Scotland |
       | **SSE Networks** | Northern Scotland, Southern England |
       | **Northern Powergrid** | North East, Yorkshire |
-      | **Electricity North West** | North West England |
+      | **SP Electricity North West** (Electricity North West until August 2025) | North West England |
 
       **14 licensed DNO areas** across GB.
 
@@ -828,13 +828,13 @@ concepts:
       | Voltage | Name | Typical Use |
       |---------|------|-------------|
       | 132kV | EHV (E&W only) | Grid Supply Points, large industrial |
-      | 33kV | HV | Primary distribution, bulk supply |
+      | 33kV | EHV | Primary distribution, bulk supply |
       | 11kV | HV | Secondary distribution, commercial |
       | 6.6kV | HV | Some older urban networks |
       | 400V | LV (3-phase) | Commercial, small industrial |
       | 230V | LV (1-phase) | Domestic consumers |
 
-      **Note:** Some areas have 20kV or 22kV instead of 11kV.
+      **Note:** Some areas have 20kV or 22kV instead of 11kV. DNOs call 22kV and above EHV; safety and wiring rules use "HV" for anything above 1kV.
   double-line-to-ground-llg:
     name: Double Line-to-Ground (LLG)
     notes: |
@@ -851,16 +851,16 @@ concepts:
       | Config | Description | Relative Energy |
       |--------|-------------|-----------------|
       | VCB | Vertical conductors in box | Baseline |
-      | VCBB | Vertical with insulating barrier | Lower |
-      | HCB | Horizontal in box | **2–3× higher** |
+      | VCBB | Vertical with insulating barrier | Often higher than VCB at low voltage |
+      | HCB | Horizontal in box | Usually highest |
       | VOA | Vertical open air | Lower |
       | HOA | Horizontal open air | Moderate |
 
-      **HCB is worst-case** — arc plasma is directed toward the worker.
+      **HCB is usually the worst case** because the arc plasma is directed toward the worker. It is not guaranteed: calculate every configuration the equipment can present.
 
       ![Electric arc welding diagram](https://commons.wikimedia.org/wiki/Special:FilePath/Welding-electric-arc.svg)
 
-      *Image: Electric arc diagram — Wikimedia Commons, CC BY-SA 3.0*
+      *Image: Electric arc diagram — Alu.cz, Wikimedia Commons, Public Domain*
   engineering-recommendations-overview:
     name: Engineering Recommendations Overview
     notes: |
@@ -965,19 +965,19 @@ concepts:
   fault-severity-ranking:
     name: Fault Severity Ranking
     notes: |
-      For **solidly grounded** systems (typical UK distribution):
+      For **solidly earthed** systems (UK: LV, and 132 kV and above):
 
       $$I_{3\phi} > I_{SLG} > I_{LLG} > I_{LL}$$
 
-      For **impedance grounded** systems:
+      For **impedance earthed** systems (typical UK 11 kV and 33 kV):
 
       $$I_{3\phi} > I_{LLG} > I_{LL} > I_{SLG}$$
 
-      Three-phase fault is usually used for **equipment rating** as it's the worst case.
+      The orders are typical, not guaranteed. The three-phase fault is usually the worst case for **equipment rating**, but close to generators or earthed-star/delta transformers the zero-sequence impedance is low and an earth fault can be higher. Check both.
   frequency-control:
     name: Frequency Control
     notes: |
-      **Target:** 50.00 Hz ± 0.2 Hz (normal operating range)
+      **Target:** 50 Hz, normally held within ±0.2 Hz. The statutory limit is ±0.5 Hz
 
       **Frequency rises** when generation > demand
       **Frequency falls** when demand > generation
@@ -987,11 +987,11 @@ concepts:
       | Service | Speed | Duration |
       |---------|-------|----------|
       | Inertia | Instantaneous | Seconds |
-      | Primary response | 10 seconds | 30 seconds |
-      | Secondary response | 30 seconds | 30 minutes |
+      | Primary response | Within 10 seconds | A further 20 seconds |
+      | Secondary response | Within 30 seconds | A further 30 minutes |
       | Tertiary / reserve | Minutes | Hours |
 
-      NESO procures these services from generators and batteries.
+      NESO now buys most response as Dynamic Containment, Dynamic Moderation and Dynamic Regulation, largely from batteries. Primary, secondary and high response remain the Grid Code terms.
   future-challenges:
     name: Future Challenges
     notes: |
@@ -1024,29 +1024,35 @@ concepts:
   g5-harmonics:
     name: G5 - Harmonics
     notes: |
-      **G5/4-1:** Planning levels for harmonic voltage distortion
+      **EREC G5/5 (2020):** UK planning levels for harmonic voltage distortion, and how a new connection is assessed
 
       **THD (Total Harmonic Distortion):**
 
-      $$THD = \frac{\sqrt{\sum_{h=2}^{40} V_h^2}}{V_1} \times 100\%$$
+      $$THD = \frac{\sqrt{\sum_{h=2}^{100} V_h^2}}{V_1} \times 100\%$$
 
-      **Planning limits (% of fundamental):**
+      G5/5 assesses harmonics up to 5 kHz (the 100th). The older G5/4-1 stopped at the 50th.
 
-      | Voltage | THD | Individual (odd) |
+      **Planning levels (% of fundamental):**
+
+      | Nominal voltage | THD | 5th harmonic |
       |---------|-----|------------------|
-      | LV | 5% | 4-5% |
-      | MV (11-33kV) | 4% | 3-4% |
-      | HV (132kV) | 3% | 2-3% |
+      | Up to 0.4 kV | 5% | 4% |
+      | Above 0.4 to 25 kV | 4.5% | 3% |
+      | Above 25 to 66 kV | 3.7% | 2.8% |
+      | Above 66 to 230 kV | 3% | 2.5% |
+      | Above 230 kV | 3% | see G5/5 Table 6 |
 
-      **Causes:** Power electronics, VFDs, rectifiers, LED lighting
+      A planning level is for the whole network at that point. One connection only gets a share of it.
+
+      **Causes:** Power electronics, VFDs, rectifiers, LED lighting. Cables and capacitors can amplify harmonics already there.
   g99-generator-connections:
     name: G99 - Generator Connections
     notes: |
       **G99:** Requirements for connection of generation equipment
 
-      Replaced G59 (large) and G83 (small) in April 2019.
+      Replaced G59 in April 2019. Its companion G98 replaced G83 for small units.
 
-      **Scope:** All generation 0.8kW to 50MW connecting at <110kV
+      **Scope:** Generation in parallel with a distribution network in GB, above G98's limit of 16A per phase. It covers all four types, Type D included
 
       **Key requirements:**
       - Frequency and voltage ride-through
@@ -1082,7 +1088,7 @@ concepts:
     notes: |
       ![UK National Grid map](https://commons.wikimedia.org/wiki/Special:FilePath/Map_of_the_National_Grid_in_Great_Britain.svg)
 
-      *Image: Wikimedia Commons, CC BY-SA 3.0*
+      *Image: Russss, OpenStreetMap contributors, Wikimedia Commons, CC BY-SA 4.0*
 
       Great Britain has a **unified synchronous grid** covering England, Wales, and Scotland.
 
@@ -1092,7 +1098,7 @@ concepts:
   generator-classification:
     name: Generator Classification
     notes: |
-      Based on capacity and connection voltage:
+      GB bands, by capacity and connection voltage (Ireland and Northern Ireland start Type B at 0.1 MW, C at 5 MW and D at 10 MW):
 
       | Type | Capacity | Voltage | Requirements |
       |------|----------|---------|--------------|
@@ -1151,7 +1157,7 @@ concepts:
       - Increased stray losses in structural parts
       - K-factor rating quantifies harmonic heating:
 
-      $$K = \sum_{h=1}^{H} \left(\frac{I_h}{I_1}\right)^2 \times h^2$$
+      $$K = \frac{\sum_{h=1}^{H} I_h^2 \, h^2}{\sum_{h=1}^{H} I_h^2}$$
 
       K-factor rated transformers (K-4, K-13, K-20, K-30)
       are designed for harmonic-rich loads without derating.
@@ -1207,7 +1213,7 @@ concepts:
     notes: |
       ![3-phase AC waveform](https://commons.wikimedia.org/wiki/Special:FilePath/3_phase_AC_waveform.svg)
 
-      *Image: Three-phase AC waveform (fundamental) — Wikimedia Commons*
+      *Image: Three-phase AC waveform (fundamental) — J JMesserly modification of original svg by SiriusA, Wikimedia Commons, Public Domain*
 
       Harmonics are sinusoidal components at integer multiples
       of the fundamental frequency (50/60 Hz), originating
@@ -1225,7 +1231,9 @@ concepts:
       | 17th | 850 Hz | 5% |
       | 19th | 950 Hz | 4% |
 
-      Without mitigation, six-pulse drives produce
+      These magnitudes follow $1/h$, which assumes smooth DC current
+      (THDi about 30%). A drive with a capacitor on its DC link and
+      no reactor draws current in short pulses and can reach
       **THDi of 80–100%**.
 
       **Higher pulse configurations:**
@@ -1243,7 +1251,7 @@ concepts:
 
       ![Time-current characteristic](https://commons.wikimedia.org/wiki/Special:FilePath/Standard_Trip_Characteristic_of_a_Thermomagnetic_Circuit_Breaker.svg)
 
-      *Image: Wikimedia Commons, CC BY-SA 4.0*
+      *Image: Biezl, Wikimedia Commons, Public Domain*
 
       $$t = \frac{TMS \times k}{(I/I_s)^\alpha - 1}$$
 
@@ -1264,7 +1272,7 @@ concepts:
     notes: |
       ![Protective relay panel](https://commons.wikimedia.org/wiki/Special:FilePath/Protective_Relays_Hydroelectric_Station.JPG)
 
-      *Image: Electromechanical protective relays — Wtshymanski, Wikimedia Commons, CC BY-SA 3.0*
+      *Image: Electromechanical protective relays — Wtshymanski at en.wikipedia, Wikimedia Commons, CC BY-SA 3.0*
 
       The general IEC 60255 inverse-time equation:
 
@@ -1295,10 +1303,12 @@ concepts:
     notes: |
       ![Electrical substation](https://commons.wikimedia.org/wiki/Special:FilePath/Electrical_Substation.JPG)
 
-      *Image: Electrical substation — Wtshymanski, Wikimedia Commons, Public Domain*
+      *Image: Electrical substation — Wtshymanski at English Wikipedia, Wikimedia Commons, Public Domain*
 
       **IEEE Std 421.5-2016** defines standard models for
-      excitation systems used in stability studies. Key model types:
+      excitation systems used in stability studies. The 2016 edition
+      renamed them with a C (ST1C, AC4C, DC1C); the 2005 names below
+      are still what many programs show. Key model types:
 
       | Model | Type | Description |
       |---|---|---|
@@ -1401,7 +1411,7 @@ concepts:
       - Intertrip receive (from DNO)
       - Status monitoring and event logging
 
-      **Must be type-tested** to G99 requirements.
+      **Must meet G99:** either type tested or proved by tests on site.
 
       Common manufacturers: Woodward, Schneider, ABB, Siemens
   inverter-based-resources-ibr:
@@ -1432,14 +1442,15 @@ concepts:
       - Out-of-phase reclosing (severe damage)
       - Fault clearance failure (no grid fault current)
 
-      **Requirement:** Disconnect within **2 seconds** of island forming.
+      **Requirement:** Detect the island and disconnect quickly. G99's RoCoF protection has a 0.5 s delay; 2 seconds is the limit in the inverter anti-islanding test (IEC 62116) and in IEEE 1547.
   key-technical-requirements:
     name: Key Technical Requirements
     notes: |
       **Frequency response:**
-      - LFSM-O: Reduce output above 50.4Hz
-      - LFSM-U: Maintain output down to 47.5Hz
-      - FSM: Optional fast frequency response
+      - LFSM-O (all types): reduce output above 50.4Hz
+      - LFSM-U (Type C and D): raise output below 49.5Hz if there is headroom
+      - FSM (Type C and D): follow frequency continuously on a droop
+      - Stay connected from 47Hz to 52Hz for the set times
 
       **Voltage ride-through:**
       - Must stay connected during voltage dips
@@ -1452,7 +1463,7 @@ concepts:
       **Protection settings:**
       - Over/under frequency and voltage
       - Rate of Change of Frequency (RoCoF)
-      - Vector shift (Loss of Mains)
+      - Loss of mains by RoCoF or intertrip (vector shift is no longer accepted)
   kirchhoffs-laws:
     name: Kirchhoff's Laws
     notes: |
@@ -1475,7 +1486,7 @@ concepts:
     notes: |
       ![Transmission tower](https://commons.wikimedia.org/wiki/Special:FilePath/Crossing_electricity_pylon_330_kV_01.jpg)
 
-      *Image: Wikimedia Commons, CC BY-SA 4.0*
+      *Image: Novoklimov, Wikimedia Commons, CC BY 4.0*
 
       **Conductor types:**
       - ACSR: Aluminium Conductor Steel Reinforced
@@ -1523,7 +1534,7 @@ concepts:
     notes: |
       ![Stator and rotor of an electric motor](https://commons.wikimedia.org/wiki/Special:FilePath/Stator_and_rotor_by_Zureks.JPG)
 
-      *Image: Stator and rotor — Wikimedia Commons, CC BY-SA 3.0*
+      *Image: Stator and rotor — Zureks, Wikimedia Commons, CC BY-SA 3.0*
 
       At standstill, an induction motor has no back-EMF, producing
       **locked-rotor currents of 5–8 times full-load amperes (FLA)**
@@ -1619,7 +1630,7 @@ concepts:
     notes: |
       ![Transmission lines](https://commons.wikimedia.org/wiki/Special:FilePath/Transmission_Lines_at_Sunset.jpg)
 
-      *Image: Transmission lines — Wikimedia Commons*
+      *Image: Transmission lines — Kkiefuik, Wikimedia Commons, CC BY 4.0*
 
       The **N-1 criterion** requires that power systems withstand
       loss of any single major component — transmission line,
@@ -1638,8 +1649,8 @@ concepts:
 
       **Regulatory frameworks:**
       - **NERC TPL-001-5.1** (North America): Transmission
-        planning requirements for Category B (N-1) and
-        Category C (N-1-1) events
+        planning events P1 (loss of a single element), P3 and P6
+        (N-1-1) and P7 (two circuits on one structure)
       - **ENTSO-E System Operation Guideline** (EU 2017/1485):
         European transmission security standards
   national-energy-system-operator-neso:
@@ -1675,21 +1686,20 @@ concepts:
   nfpa-70e-ppe-categories:
     name: NFPA 70E PPE Categories
     notes: |
-      NFPA 70E translates IEEE 1584 incident energy into PPE categories:
+      NFPA 70E (USA) defines PPE categories by minimum arc rating. The table method and an IEEE 1584 incident energy study are **alternatives**: pick one, do not use a calculated energy to choose a category.
 
-      | Category | Max Incident Energy | Typical PPE |
+      | Category | Minimum arc rating | Typical PPE |
       |----------|-------------------|-------------|
       | 1 | 4 cal/cm² | Arc-rated shirt + pants, safety glasses |
       | 2 | 8 cal/cm² | Arc-rated coveralls, face shield |
       | 3 | 25 cal/cm² | Arc flash suit, hood |
       | 4 | 40 cal/cm² | Multi-layer arc flash suit |
-      | **>40 cal/cm²** | — | **No standard PPE rated** |
-
-      Above 40 cal/cm², engineering controls are mandatory: de-energisation, remote operation, or arc energy reduction.
+      
+      Above 40 cal/cm² the blast itself becomes a serious hazard, so de-energise, operate remotely or cut the arc energy. De-energising comes first at any level.
 
       ![Electrical substation equipment](https://commons.wikimedia.org/wiki/Special:FilePath/Electrical_Substation.JPG)
 
-      *Image: Electrical substation — Wikimedia Commons, CC BY 2.0*
+      *Image: Electrical substation — Wtshymanski at English Wikipedia, Wikimedia Commons, Public Domain*
   node-bus:
     name: Node (Bus)
     notes: |
@@ -1719,18 +1729,18 @@ concepts:
       | Reliability | Weather-affected | Protected |
       | Fault rate | Higher | Lower |
       | Repair time | Faster | Slower |
-      | Reactive power | Generates (line charging) | Consumes |
+      | Reactive power | Small charging; absorbs when heavily loaded | Large charging: generates, most visible at light load |
       | Urban use | Limited | Preferred |
   other-key-standards:
     name: Other Key Standards
     notes: |
       **Security standards:**
       - **SQSS:** Security and Quality of Supply Standard (transmission)
-      - **P2/6:** Security of supply (distribution) - being replaced by P2/8
+      - **EREC P2/8:** Security of supply (distribution)
 
       **Design standards:**
       - **BS 7671:** Wiring Regulations (LV installations)
-      - **ENA TS 41-24:** Guidelines for LV connections
+      - **ENA TS 41-24:** Earthing systems in substations
 
       **Grid codes:**
       - **Grid Code:** Transmission-connected parties
@@ -1753,34 +1763,39 @@ concepts:
   p28-voltage-fluctuations:
     name: P28 - Voltage Fluctuations
     notes: |
-      **P28:** Planning limits for voltage fluctuations
+      **EREC P28/2 (2019):** Planning levels for flicker and rapid voltage changes in the UK
 
-      **Flicker:** Rapid voltage variations causing visible light flicker
+      **Flicker planning levels:**
 
-      **Limits:**
-      - Short-term severity $P_{st} \leq 1.0$
-      - Long-term severity $P_{lt} \leq 0.8$
-      - Step changes $\leq 3\%$ (frequent) or 6% (infrequent)
+      | Nominal voltage | $P_{st}$ | $P_{lt}$ |
+      |---|---|---|
+      | LV | 1.0 | 0.8 |
+      | 3.3 to 33 kV | 0.9 | 0.7 |
+      | 66 to 400 kV | 0.8 | 0.6 |
 
-      **Causes:** Motor starting, arc furnaces, wind turbines
+      **Rapid voltage changes:** the settled change stays within **3%** in every category. What varies with how rare the event is, is the brief dip allowed before it settles:
+      - Infrequent (up to 4 a month): down 10%, up 6%
+      - Very infrequent (once in 3 months): down 12%, up 6%
 
-      **Assessment:** Required for large loads or generation connections
+      **Causes:** Motor starting, transformer energisation, arc furnaces, plant tripping
+
+      **Assessment:** Required for large fluctuating loads and generation connections
   p29-voltage-unbalance:
     name: P29 - Voltage Unbalance
     notes: |
-      **P29:** Planning limits for voltage unbalance
+      **EREC P29:** Planning limits for voltage unbalance in the UK, for 132 kV and below
 
-      **Unbalance:** Difference between phase voltages
+      **Unbalance:** Negative sequence voltage as a share of positive sequence
 
       $$\text{VUF} = \frac{V_2}{V_1} \times 100\%$$
 
       Where $V_2$ = negative sequence, $V_1$ = positive sequence
 
-      **Limits:**
-      - Planning level: 1.3%
-      - Compatibility level: 2.0%
+      **Limits, as EREC G99 repeats them:**
+      - 1.3% at the point of common coupling below 33 kV
+      - 1% for other systems up to 132 kV
 
-      **Causes:** Single-phase loads, unbalanced three-phase loads
+      **Causes:** Single-phase loads, unbalanced three-phase loads, untransposed lines
   parallel-operation:
     name: Parallel Operation
     notes: |
@@ -1798,12 +1813,13 @@ concepts:
 
       | Method | Setting | Notes |
       |--------|---------|-------|
-      | Under-voltage (27) | 0.8 pu | 0.5s delay |
-      | Over-voltage (59) | 1.1 pu | 1.0s delay |
-      | Under-frequency (81U) | 47.5 Hz | 0.5s delay |
+      | Under-voltage (27) | 0.8 pu | 2.5s delay, so it does not fight fault ride-through |
+      | Over-voltage (59), HV | 1.1 pu, then 1.13 pu | 1.0s, then 0.5s |
+      | Under-frequency (81U) | 47.5 Hz, then 47.0 Hz | 20s, then 0.5s |
       | Over-frequency (81O) | 52 Hz | 0.5s delay |
       | RoCoF (81R) | 1.0 Hz/s | 0.5s delay |
-      | Vector Shift (VS) | 6° | Instantaneous |
+
+      Settings from EREC G99 Issue 2, Table 10.1 (Types A to C). **Vector shift** (6° under the old G59) is no longer an accepted method because it tripped plant for distant faults.
 
       **Limitation:** May not detect balanced island (generation = load).
   peak-current-ip:
@@ -1821,7 +1837,7 @@ concepts:
 
       ![Short-circuit current waveform showing DC offset](https://commons.wikimedia.org/wiki/Special:FilePath/Short_Circuit_Current.svg)
 
-      *Image: Short-circuit current waveform with DC offset — Wikimedia Commons, Public Domain*
+      *Image: Short-circuit current waveform with DC offset — Inductiveload, Wikimedia Commons, Public Domain*
   per-unit-basics:
     name: Per-Unit Basics
     notes: |
@@ -1896,11 +1912,12 @@ concepts:
       **Operating principle:**
       The PSS detects rotor speed deviations and applies a
       compensating signal to the AVR voltage reference. When the
-      rotor accelerates, PSS reduces excitation (reducing electrical
-      torque), and vice versa — providing a **damping torque**
-      component in phase with speed deviation.
+      rotor speeds up, the PSS raises excitation, which raises
+      electrical torque and brakes the rotor; when it slows, the
+      opposite. The result is a **damping torque**: electrical
+      torque in phase with speed deviation.
 
-      **PSS2B (dual-input stabilizer):**
+      **PSS2C (dual-input stabilizer; PSS2B in the 2005 edition of IEEE 421.5):**
       Uses both electrical power and shaft speed as inputs:
       - Speed signal: direct measure of rotor oscillation
       - Power signal: provides better transient response
@@ -1924,7 +1941,7 @@ concepts:
       Graphical representation relating P, Q, and S:
       ![Power triangle](https://commons.wikimedia.org/wiki/Special:FilePath/Power_Triangle_01.svg)
 
-      *Image: Wikimedia Commons, CC BY-SA 3.0*
+      *Image: C J Cowie, Wikimedia Commons, CC BY-SA 3.0*
 
       - Horizontal: Active power P
       - Vertical: Reactive power Q  
@@ -2007,7 +2024,7 @@ concepts:
     notes: |
       ![Protection relay panel](https://commons.wikimedia.org/wiki/Special:FilePath/Protective_Relays_Hydroelectric_Station.JPG)
 
-      *Image: Wtshymanski, Wikimedia Commons, CC BY-SA 3.0*
+      *Image: Wtshymanski at en.wikipedia, Wikimedia Commons, CC BY-SA 3.0*
 
       **CT (Current Transformer):** Measures current, isolates relay from HV
 
@@ -2023,7 +2040,7 @@ concepts:
     notes: |
       ![Electrical substation model](https://commons.wikimedia.org/wiki/Special:FilePath/Electrical_substation_model_(side-view).PNG)
 
-      *Image: Electrical substation model — Wikimedia Commons*
+      *Image: Electrical substation model — Shigeru23, Wikimedia Commons, CC BY-SA 3.0*
 
       **PSS/E (Siemens PTI)** provides the `psspy` module,
       the industry-standard power system simulation API.
@@ -2162,7 +2179,7 @@ concepts:
     notes: |
       ![Electrical substation](https://commons.wikimedia.org/wiki/Special:FilePath/Electrical_Substation.JPG)
 
-      *Image: Electrical substation with capacitor banks — Wikimedia Commons*
+      *Image: Electrical substation with capacitor banks — Wtshymanski at English Wikipedia, Wikimedia Commons, Public Domain*
 
       The critical concern is **resonance between system
       inductance and power factor correction capacitors**.
@@ -2305,7 +2322,7 @@ concepts:
 
       ![Symmetrical components diagram](https://commons.wikimedia.org/wiki/Special:FilePath/Symmetrical_components_three_phase.svg)
 
-      *Image: Symmetrical components — Wikimedia Commons, CC BY-SA 4.0*
+      *Image: Symmetrical components — wdwd, Wikimedia Commons, CC BY-SA 4.0*
   sequential-starting-strategy:
     name: Sequential Starting Strategy
     notes: |
@@ -2350,7 +2367,7 @@ concepts:
 
       ![Example SLD](https://commons.wikimedia.org/wiki/Special:FilePath/One-line_diagram.svg)
 
-      *Image: Wikimedia Commons, CC BY-SA 3.0*
+      *Image: BillC, Wikimedia Commons, CC BY 3.0*
   soft-starters-and-vfds:
     name: Soft Starters and VFDs
     notes: |
@@ -2389,7 +2406,7 @@ concepts:
     notes: |
       ![Solar PV array](https://commons.wikimedia.org/wiki/Special:FilePath/Photovoltaik_Dachanlage_Hannover_-_Schwarze_Heide_-_1_MW.jpg)
 
-      *Image: Wikimedia Commons, CC BY-SA 3.0*
+      *Image: AleSpa, Wikimedia Commons, CC BY-SA 3.0*
 
       **Connection chain:**
 
@@ -2440,7 +2457,7 @@ concepts:
 
       - **IEC 60909:** International standard, uses voltage factors
       - **IEEE C37 series:** North American practice
-      - **ENA G74:** UK-specific for DG connections
+      - **ENA EREC G74:** how the UK applies IEC 60909 in computer studies, including fault infeed from general load
 
       IPSA supports IEC 60909 and multiple other methods.
   star-delta-and-autotransformer-starting:
@@ -2448,7 +2465,7 @@ concepts:
     notes: |
       ![Induction motor internals](https://commons.wikimedia.org/wiki/Special:FilePath/Motor_internals.JPG)
 
-      *Image: Induction motor internals — Wikimedia Commons, Public Domain*
+      *Image: Induction motor internals — Jfer91, Wikimedia Commons, CC BY-SA 3.0*
 
       **Star-delta starting (Y-Δ):**
       - Motor windings connected in star during start, then switched to delta
@@ -2469,12 +2486,13 @@ concepts:
       | **Line current** | **42% of DOL** ($0.65^2 = 0.42$) |
       | Motor torque | 42% of DOL ($\propto V^2$) |
 
-      The autotransformer provides better **torque-per-line-ampere**
-      ratio than star-delta because the transformer action reduces
-      line current by the square of the voltage ratio.
+      Line current = DOL current × tap², and torque falls by the same
+      factor. Star-delta behaves the same way with a fixed tap of 58%
+      ($1/\sqrt{3}$), so torque per line ampere is equal.
 
-      **Key advantage:** Line current = motor current × tap²,
-      giving more starting torque for the same line current impact.
+      **Key advantage:** the tap is a choice, so starting torque can be
+      matched to the load. Reactor or resistor starting is worse: line
+      current falls only with tap, torque with tap².
   substation-diagram:
     name: Substation Diagram
     notes: |
@@ -2497,7 +2515,7 @@ concepts:
     notes: |
       ![Synchronous generator](https://commons.wikimedia.org/wiki/Special:FilePath/Turbogenerator01.jpg)
 
-      *Image: Wikimedia Commons, Public Domain*
+      *Image: Siemens, Wikimedia Commons, CC BY-SA 3.0*
 
       **Speed-frequency relationship:**
 
@@ -2639,7 +2657,7 @@ concepts:
     notes: |
       ![Steam turbine rotor](https://commons.wikimedia.org/wiki/Special:FilePath/Dampfturbine_Laeufer01.jpg)
 
-      *Image: Steam turbine rotor — Wikimedia Commons, CC BY-SA 3.0*
+      *Image: Steam turbine rotor — Siemens Pressebild, http://www.siemens.com, Wikimedia Commons, CC BY-SA 3.0*
 
       The **swing equation** governs rotor angle dynamics following
       a disturbance. It balances mechanical input against electrical
@@ -2661,10 +2679,11 @@ concepts:
       |---|---|
       | Steam turbine generators | 4–9 |
       | Hydro units | 2–4 |
-      | Wind (DFIG) | 2–6 |
+      | Wind turbine rotor | 2–6, but behind a converter |
 
-      Higher $H$ means more stored kinetic energy and longer time
-      to respond to disturbances. This explains concern about
+      Higher $H$ means more stored kinetic energy, so speed changes
+      more slowly after a disturbance. A converter hides a wind
+      turbine's inertia from the grid unless its controls release it. This explains concern about
       **reduced system inertia** as synchronous generation is
       displaced by converter-interfaced renewables.
 
@@ -2677,7 +2696,7 @@ concepts:
     notes: |
       ![Symmetrical components](https://commons.wikimedia.org/wiki/Special:FilePath/Symmetrical_components_three_phase.svg)
 
-      *Image: Wikimedia Commons, CC BY-SA 4.0*
+      *Image: wdwd, Wikimedia Commons, CC BY-SA 4.0*
 
       **Positive sequence (1):** ABC rotation (normal operating condition)
       - Generators produce only positive sequence EMF
@@ -2704,13 +2723,13 @@ concepts:
       (Voltage rises at DG location)
       ```
 
-      Voltage may exceed statutory limits (+10% / -6% in UK).
+      Voltage may exceed statutory limits (UK: +10% / -6% at LV, ±6% at 11kV and 33kV).
   thermal-and-voltage-limits:
     name: Thermal and Voltage Limits
     notes: |
       ![Electrical substation](https://commons.wikimedia.org/wiki/Special:FilePath/Electrical_Substation.JPG)
 
-      *Image: Electrical substation — Wikimedia Commons*
+      *Image: Electrical substation — Wtshymanski at English Wikipedia, Wikimedia Commons, Public Domain*
 
       **Transmission line thermal ratings:**
 
@@ -2759,7 +2778,7 @@ concepts:
 
       ![Three-phase fault](https://commons.wikimedia.org/wiki/Special:FilePath/Threephaseshortcircuit.svg)
 
-      *Image: Wikimedia Commons, CC BY-SA 3.0*
+      *Image: Psemdel, Wikimedia Commons, CC BY-SA 4.0*
 
       - **Severity:** Most severe (highest current)
       - **Frequency:** Rarest (~5% of faults)
@@ -2795,7 +2814,7 @@ concepts:
     notes: |
       ![Power transformer](https://commons.wikimedia.org/wiki/Special:FilePath/Transformer3d_col3.svg)
 
-      *Image: Wikimedia Commons, CC BY-SA 3.0*
+      *Image: BillC at English Wikipedia, Wikimedia Commons, CC BY-SA 3.0*
 
       Voltage transformation by turns ratio:
 
@@ -2860,11 +2879,11 @@ concepts:
       |----|------|----------|
       | **NGET** | England & Wales | 275kV, 400kV |
       | **SP Transmission** | Southern Scotland | 132kV, 275kV, 400kV |
-      | **SHET** (SSE) | Northern Scotland | 132kV, 275kV |
+      | **SSEN Transmission** (SHET) | Northern Scotland | 132kV, 275kV, 400kV |
 
       **Note:** 132kV is transmission in Scotland, distribution in England & Wales.
 
-      Regulated by Ofgem under RIIO-T2 price control.
+      Regulated by Ofgem under the RIIO-T3 price control, which started in April 2026. The offshore transmission owners (OFTOs) own the links to offshore wind farms.
   transmission-voltages:
     name: Transmission Voltages
     notes: |
@@ -2877,8 +2896,8 @@ concepts:
       - 132kV - Transmission (not distribution)
 
       **Interconnectors:**
-      - HVDC links to France, Netherlands, Belgium, Norway, Ireland
-      - Typically ±320kV to ±525kV DC
+      - HVDC links to France, Netherlands, Belgium, Norway, Denmark, Ireland and Northern Ireland
+      - Older links ±250kV to ±270kV DC, newer ones ±320kV to ±525kV
   typical-protection-schemes:
     name: Typical Protection Schemes
     notes: |
@@ -2896,21 +2915,24 @@ concepts:
 
       | Protection | Setting | Delay |
       |------------|---------|-------|
-      | Under-frequency | 47.5 Hz | 0.5s |
+      | Under-frequency, stage 1 | 47.5 Hz | 20s |
+      | Under-frequency, stage 2 | 47.0 Hz | 0.5s |
       | Over-frequency | 52.0 Hz | 0.5s |
       | Under-voltage | 0.8 pu | 2.5s |
-      | Over-voltage | 1.1 pu | 1.0s |
+      | Over-voltage (HV), stage 1 | 1.1 pu | 1.0s |
+      | Over-voltage (HV), stage 2 | 1.13 pu | 0.5s |
       | RoCoF | 1.0 Hz/s | 0.5s |
 
       **Note:** RoCoF settings relaxed from 0.125 Hz/s to 1.0 Hz/s to improve stability with low inertia.
 
-      Vector shift generally **not used** in UK (nuisance tripping).
+      Vector shift is **not accepted** by G99 (nuisance tripping). Settings from G99 Issue 2, Table 10.1; LV-measured over-voltage stages are 14% and 19%.
   uk-voltage-limits:
     name: UK Voltage Limits
     notes: |
       **Statutory limits (ESQCR):**
       - LV: 230V +10% / -6% (216V to 253V)
-      - HV: ±6% of nominal
+      - Above 1kV and below 132kV: ±6% of nominal
+      - 132kV and above: ±10% of nominal
 
       **DNO planning limits (more conservative):**
       - Typically allow +3% rise from DG at minimum load
@@ -2920,7 +2942,7 @@ concepts:
     notes: |
       ![Transformer vector groups](https://commons.wikimedia.org/wiki/Special:FilePath/Delta-Wye_Transformer.png)
 
-      *Image: Wikimedia Commons*
+      *Image: Alexandra von Meier, Wikimedia Commons, CC BY-SA 4.0*
 
       Notation describes winding connections and phase shift.
 
@@ -2935,9 +2957,9 @@ concepts:
       **Common groups:**
       | Group | Shift | Application |
       |-------|-------|-------------|
-      | Dyn11 | -30° | Distribution |
-      | YNd1 | +30° | Generator step-up |
-      | Yy0 | 0° | Auto-transformer |
+      | Dyn11 | LV leads HV by 30° | Distribution |
+      | YNd1 | LV lags HV by 30° | 132/33kV, generator step-up |
+      | Yy0 | 0° | Star-star units; an auto-transformer is written YNa0 |
   voltage-classifications:
     name: Voltage Classifications
     notes: |
@@ -2971,12 +2993,11 @@ concepts:
       limits fault contribution, making voltage dips deeper
       compared to utility-supplied systems.
 
-      **Generator sizing rules of thumb:**
+      **Generator size for an acceptable dip** (reactance only):
 
-      | Starting Method | Generator kVA : Motor HP |
-      |---|---|
-      | Direct-on-line (DOL) | 10–15× |
-      | Reduced-voltage methods | 3–4× |
+      $$kVA_{gen} \approx kVA_{start} \times X'_d \times \frac{1 - \Delta V}{\Delta V}$$
+
+      Example: a motor drawing 6 kVA per HP direct-on-line, $X'_d$ = 0.2 and a 25% dip need about 3.6 kVA of generator per motor HP. A 15% dip needs 6.8.
 
       **IEEE 1453** addresses voltage flicker using Pst
       (short-term) and Plt (long-term) indices, with planning
@@ -3004,7 +3025,8 @@ concepts:
 
       | Voltage Level | $c_{max}$ | $c_{min}$ |
       |---------------|-----------|-----------|
-      | LV (≤1 kV) | 1.05 | 0.95 |
+      | LV, tolerance ±6% | 1.05 | 0.95 |
+      | LV, tolerance up to +10% (UK) | 1.10 | 0.95 or 0.90: see Table 1 of the edition you use |
       | MV/HV (>1 kV) | 1.10 | 1.00 |
 
       - $c_{max}$: equipment rating (maximum fault current)
@@ -3012,7 +3034,7 @@ concepts:
 
       ![Three-phase short circuit diagram](https://commons.wikimedia.org/wiki/Special:FilePath/Threephaseshortcircuit.svg)
 
-      *Image: Three-phase short circuit — Wikimedia Commons, CC BY-SA 3.0*
+      *Image: Three-phase short circuit — Psemdel, Wikimedia Commons, CC BY-SA 4.0*
   voltage-profile:
     name: Voltage Profile
     notes: |
@@ -3070,7 +3092,7 @@ concepts:
     notes: |
       ![Grid connection with storage](https://commons.wikimedia.org/wiki/Special:FilePath/BESS_(battery_energy_storage_system).svg)
 
-      *Image: Wikimedia Commons, CC BY-SA 4.0*
+      *Image: Droompny, Wikimedia Commons, CC BY-SA 4.0*
 
       **Islanding:** DG continues to energise a section of network that has been disconnected from the main grid.
 
@@ -3104,13 +3126,13 @@ concepts:
 
       **Example:** 100 MW at 400 kV vs 11 kV
       - At 400 kV: I = 144 A
-      - At 11 kV: I = 5,249 A (36× higher losses!)
+      - At 11 kV: I = 5,249 A: 36× the current, so about 1,300× the loss in the same conductor
   wind-turbine-connection:
     name: Wind Turbine Connection
     notes: |
       ![Wind turbine](https://commons.wikimedia.org/wiki/Special:FilePath/Wind_turbine_int.svg)
 
-      *Image: Arne Nordmann, Wikimedia Commons, CC BY-SA 2.5*
+      *Image: Arne Nordmann (norro), Wikimedia Commons, CC BY-SA 3.0*
 
       **Two main types:**
 
@@ -3136,8 +3158,9 @@ concepts:
 
       **Typical values:**
       - Transmission: X/R = 15-30
-      - Distribution: X/R = 5-15
-      - LV systems: X/R = 2-5
+      - Distribution substation busbars: X/R = 5-15
+      - Out along 11kV feeders: around 0.5-1
+      - LV cables: X/R = 0.2-0.5, so resistance dominates
   zero-sequence-impedance:
     name: Zero-Sequence Impedance
     notes: |
@@ -3154,7 +3177,7 @@ concepts:
 
       ![Delta-Wye transformer connection](https://commons.wikimedia.org/wiki/Special:FilePath/Delta-Wye_Transformer.png)
 
-      *Image: Wye-Delta transformer connection — Wikimedia Commons, Public Domain*
+      *Image: Wye-Delta transformer connection — Alexandra von Meier, Wikimedia Commons, CC BY-SA 4.0*
   zone-definition:
     name: Zone Definition
     notes: |

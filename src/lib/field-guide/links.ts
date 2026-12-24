@@ -24,6 +24,23 @@ const SHORT_DOC: Record<string, string> = {
   'gn-grid-forming': 'NESO GFM guide',
   'gn-stability-pathfinder': 'NESO Pathfinder',
   'gn-storage': 'NESO storage GN',
+  'gn-ppm': 'NESO PPM GN',
+  'gn-modelling': 'NESO modelling GN',
+  'gn-oscillation': 'NESO oscillation GN',
+  'gn-phase-jump': 'NESO phase jump GN',
+  'etys-appendix-d': 'ETYS App D',
+  sqss: 'SQSS',
+  dcode: 'DCode',
+  'erec-g55': 'G5/5',
+  'erec-p28': 'P28/2',
+  'tytfs-2022': 'TYTFS 2022',
+  'eirgrid-tssps': 'EirGrid TSSPS',
+  'eirgrid-oss': 'EirGrid OSS',
+  'eirgrid-harmonics-policy': 'EirGrid harmonics',
+  'eirgrid-pq-req': 'EirGrid PQ',
+  'soni-tssps': 'SONI TSSPS 2015',
+  'soni-tssps-review-2023': 'SONI TSSPS review',
+  'soni-oss': 'SONI OSS',
 };
 
 /** Short document label for a reference chip, e.g. "EirGrid GC". */

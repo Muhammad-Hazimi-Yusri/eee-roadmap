@@ -16,6 +16,8 @@ import SynconAnatomy from './SynconAnatomy.astro';
 import FaultWaveform from './FaultWaveform.astro';
 import ModelSwimlane from './ModelSwimlane.astro';
 import GridStrengthMatrix from './GridStrengthMatrix.astro';
+import VoltageStepEnvelope from './VoltageStepEnvelope.astro';
+import VoltageLadder from './VoltageLadder.astro';
 
 interface Props {
   kind: string;
@@ -39,6 +41,8 @@ const CAPTIONS: Record<string, string> = {
   'fault-waveform': 'Fault current over time, and how hard each kind of plant pushes.',
   'model-swimlane': 'Which model, study or test is due when, from design to operation.',
   'grid-strength-matrix': 'Grid following and grid forming, on a strong and a weak grid.',
+  'voltage-step-envelope': 'How far the voltage may move, and for how long, for each kind of event.',
+  'voltage-ladder': 'Voltage limits before a fault, straight after it and once things settle: GB, Ireland and NI.',
 };
 ---
 
@@ -58,5 +62,7 @@ const CAPTIONS: Record<string, string> = {
   {kind === 'fault-waveform' && <FaultWaveform />}
   {kind === 'model-swimlane' && <ModelSwimlane />}
   {kind === 'grid-strength-matrix' && <GridStrengthMatrix />}
+  {kind === 'voltage-step-envelope' && <VoltageStepEnvelope />}
+  {kind === 'voltage-ladder' && <VoltageLadder />}
   <figcaption>{CAPTIONS[kind] ?? ''}</figcaption>
 </figure>

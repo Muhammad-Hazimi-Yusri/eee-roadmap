@@ -407,7 +407,7 @@ documents:
     studyTypes: [Harmonics]
     jurisdiction: GB
     sizeMb: 4
-    pages: 180
+    pages: 104
     summary: "Planning limits for harmonic distortion at LV/MV/HV/EHV — Stages 1, 2, 3 assessment methodology."
 
   - id: erec-g100
@@ -438,7 +438,7 @@ documents:
     studyTypes: [Flicker]
     jurisdiction: GB
     sizeMb: 3
-    pages: 120
+    pages: 82
     summary: "Planning limits for voltage fluctuation and flicker — Stages 1, 2, 3 assessment."
 
   - id: erec-p29
@@ -880,3 +880,65 @@ documents:
     sizeMb: 0.5
     pages: 16
     summary: "The standard SONI operates the Northern Ireland transmission system to. Section 6 lists the stability categories in line with the 2021 IEEE definitions, including converter-driven and resonance stability."
+
+  # ─── Added with the power-quality topic ───
+
+  - id: eirgrid-harmonics-policy
+    title: "EirGrid Policy on Harmonics"
+    publisher: EirGrid
+    version: "Issue 3"
+    date: "2021-08-16"
+    pdfUrl: "https://cms.eirgrid.ie/sites/default/files/publications/EirGrid-Policy-on-Harmonics-2021.pdf"
+    landingUrl: "https://cms.eirgrid.ie/sites/default/files/publications/EirGrid-Policy-on-Harmonics-2021.pdf"
+    license: link-only
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes: [Harmonics]
+    jurisdiction: IE
+    sizeMb: 1
+    pages: 4
+    summary: "Four pages: the harmonic planning levels EirGrid uses on the Irish transmission system and how it allocates a share of the headroom to each new user. Replaces Issue 2 (December 2013), which is still printed at the back of the 2015 power quality requirements."
+
+  - id: eirgrid-pq-req
+    title: "EirGrid Power Quality Requirements for Connection to the Transmission System"
+    publisher: EirGrid
+    version: "Revision 1.0"
+    date: "2015-09-01"
+    pdfUrl: "https://cms.eirgrid.ie/sites/default/files/publications/Power-Quality-Requirements-for-Connection-to-the-Transmission-System-v1.0.pdf"
+    landingUrl: "https://cms.eirgrid.ie/power-quality-requirements-connection-transmission-system-v10"
+    license: link-only
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes: [Harmonics, Flicker, EMT]
+    jurisdiction: IE
+    sizeMb: 1.5
+    pages: 32
+    summary: "What EirGrid gives a new transmission customer, what the customer's power quality report must contain and when, and a suggested harmonic, flicker and rapid voltage change method. Its appendix is an old issue of the harmonics policy."
+
+  - id: soni-tssps
+    title: "Northern Ireland Transmission System Security and Planning Standards"
+    publisher: SONI
+    version: "September 2015 (a June 2023 edition exists)"
+    date: "2015-09-01"
+    pdfUrl: "https://cms.soni.ltd.uk/sites/default/files/media/Northern-Ireland-TSSPS-September-2015.pdf"
+    landingUrl: "https://consult.soni.ltd.uk/consultation/transmission-system-security-and-planning-standards-review"
+    license: link-only
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes: [LoadFlow, FaultLevel, Harmonics, Flicker, Unbalance]
+    jurisdiction: NI
+    sizeMb: 1
+    pages: 56
+    summary: "The planning standard for the Northern Ireland transmission system. The September 2015 edition is the one cited here. SONI's consultation page attaches a June 2023 edition with updated voltage step criteria, which has not been read for this site."
+
+  - id: soni-tssps-review-2023
+    title: "Review of the Northern Ireland TSSPS — voltage step consultation"
+    publisher: SONI
+    version: "Consultation, April 2023"
+    date: "2023-04-21"
+    pdfUrl: "https://cms.soni.ltd.uk/sites/default/files/media/documents/TSSPS-Review-consultation-paper.pdf"
+    landingUrl: "https://consult.soni.ltd.uk/consultation/transmission-system-security-and-planning-standards-review"
+    license: link-only
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes: [Flicker]
+    jurisdiction: NI
+    sizeMb: 0.3
+    pages: 9
+    summary: "SONI's proposal to replace P28 with P28/2 in Table 6.2 of the planning standard, to match the distribution standards. A proposal, not the adopted text."

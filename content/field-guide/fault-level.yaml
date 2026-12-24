@@ -137,7 +137,7 @@ matrix:
         GB:  { text: "A breaker controlling each connection that can interrupt the maximum short-circuit current at the point of connection", ref: "grid-code/ECC.6.2.1.2-e" }
         G99: { text: "Not less than the design fault level of the DNO's system at the connection point", ref: { clause: "dcode/DPC6.5", pin: "DPC6.5.1" } }
         IE:  { text: "Plant at the connection point takes account of the CC.8.6 levels. The user decides any extra margin", ref: "eirgrid-grid-code/CC.7.2.2.2" }
-        NI:  { text: "Not less than the connection agreement says. Demand and distribution facilities: 50 kA (400 and 275 kV), 40 kA (110 kV)", refs: [ "soni-grid-code/CC6.2.2", { clause: "soni-grid-code/CC.14.2", pin: "CC.14.2.1 (DCC marker)" } ] }
+        NI:  { text: "Not less than the connection agreement says. Demand and distribution facilities newer than 7 September 2019: 50 kA (400 and 275 kV), 40 kA (110 kV)", refs: [ "soni-grid-code/CC6.2.2", { clause: "soni-grid-code/CC.14.2", pin: "CC.14.2.1 (DCC marker)" } ] }
     - param: "Infeed data you send"
       cells:
         GB:  { text: "Power park modules: RMS sequence currents for four fault types, every 10 ms from 0 to 140 ms. A manufacturer's report can stand in", refs: [ { clause: "grid-code/PC.A.2.5.5.7" }, { clause: "grid-code/PC.A.2.5.6", pin: "(a)(vii), PDF page 145" } ] }
@@ -150,7 +150,7 @@ matrix:
         G99: { text: "Type B to D: the minimum the DNO notifies. 50 MVA is the generic minimum", refs: [ "erec-g99/B.4.4", { clause: "erec-g99/C.7", pin: "C.7.5.3, PDF page 439" } ] }
         IE:  { text: "RfG PPMs: the TSO sets pre- and post-fault minimum MVA case by case, where the PPM asks", ref: { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(f), PDF page 386" } }
         NI:  { text: "RfG PPMs: the TSO sets pre- and post-fault minimum MVA and publishes them; it may give generic values", ref: { clause: "soni-grid-code/CC.S2.1.4", pin: "CC.S2.1.4.3 and .4, PDF page 208" } }
-        RfG: { text: "Type B and C: the TSO publishes pre- and post-fault minimum short-circuit capacity; the operator may give generic values instead", ref: { clause: "nc-rfg/Art.14", pin: "14(3)(a)(iv), (v)" } }
+        RfG: { text: "Type B to D: the TSO publishes how the pre- and post-fault minimum is calculated; the operator gives site values on request, or generic ones", refs: [ { clause: "nc-rfg/Art.14", pin: "14(3)(a)(iv), (v)" }, { clause: "nc-rfg/Art.16", pin: "16(3)(a)(ii) and (b), Type D" } ] }
     - param: "Published tables"
       cells:
         GB:  { text: "ETYS Appendix D: winter peak and summer minimum. The 2025 edition gives the minimum for 2025/26 only", ref: { clause: "etys-appendix-d/results" } }
@@ -181,7 +181,7 @@ examples:
       - { name: Sf, tex: 'S_k', expr: "Sb / sqrt(R^2 + X^2)", unit: "MVA", digits: 0, say: "Fault level at the 33 kV busbar", expect: 344.9 }
       - { name: Ik, tex: 'I_k''''', expr: "Sf / (sqrt(3) * U)", unit: "kA", digits: 2, say: "Initial symmetrical current", expect: 6.034 }
       - { name: kx, tex: 'k', expr: "X / R", digits: 1, say: "X/R at the fault", expect: 20.73 }
-      - { name: ip, tex: 'i_p', expr: "sqrt(2) * (1.02 + 0.98 * exp(-3 / kx)) * Ik", unit: "kA", digits: 1, say: "Peak make, by the equation in the 2022 forecast statement", expect: 15.88 }
+      - { name: ip, tex: 'i_p', expr: "sqrt(2) * (1.02 + 0.98 * exp(-3 / kx)) * Ik", unit: "kA", digits: 1, say: "Peak make, by the equation in the 2022 forecast statement", expect: 15.94 }
       - { name: m, tex: 'm', expr: "ip / Ik", digits: 2, say: "Peak as a multiple of the RMS value", expect: 2.64 }
     answer: "The busbar sees {Ik} kA ({Sf} MVA) with X/R of {kx}, and a first peak of {ip} kA."
     takeaway: >-
@@ -289,16 +289,33 @@ pitfalls:
       - { clause: "grid-code/PC.A.2.5.6", pin: "(c), (f), PDF page 145" }
   - title: "One limit per voltage level"
     body: >-
-      At 110 kV, EirGrid's planning standard prints 23.4 kA, although 90% of the
-      Grid Code's 25 kA is 22.5 kA. At 275 kV in NI, the 2022 statement
-      recommends 40 kA for users' plant, but the current code asks demand and
-      distribution facilities for 50 kA, and five substations were temporarily
-      rated at 10 kA. Get the site figure in writing.
+      At 275 kV in NI, the 2022 statement recommends 40 kA for users' plant, the
+      current code asks demand and distribution sites newer than 7 September
+      2019 for 50 kA, and five substations were temporarily rated at 10 kA. Get
+      the site figure in writing.
     refs:
-      - "eirgrid-tssps/2.3.1"
-      - "eirgrid-grid-code/CC.8.6"
       - { clause: "tytfs-2022/5.3", pin: "Table 5-1, PDF page 83; ratings, PDF page 86" }
       - { clause: "soni-grid-code/CC.14.2", pin: "CC.14.2.1" }
+  - title: "Ireland's documents limit different currents"
+    body: >-
+      The Grid Code's 25 kA at 110 kV is an initial symmetrical current. The
+      planning standard's 23.4 kA is a break current. The 2022 statement calls
+      the Grid Code limits RMS break, and takes 80 ms to break at 110 kV
+      stations but 50 ms at higher voltages. Say which current, and at what
+      time, before comparing.
+    refs:
+      - "eirgrid-grid-code/CC.8.6"
+      - "eirgrid-tssps/2.3.1"
+      - { clause: "tytfs-2022/E.2", pin: "PDF page 242" }
+      - { clause: "tytfs-2022/E.3", pin: "E.3.1, PDF page 243" }
+  - title: "Using 1.0 pu voltage for a maximum"
+    body: >-
+      The examples here use 1.0 pu to keep the sums clear. A real maximum study
+      uses the load-flow voltage at each node, or a voltage factor of up to 1.1
+      in IEC 60909. Current scales with voltage, so 1.0 pu can understate
+      switchgear duty by about 10%.
+    refs:
+      - { clause: "tytfs-2022/E.3", pin: "E.3.1, pre-fault voltage, PDF page 243" }
 
 inStudies:
   - title: "Get the current edition first"
@@ -362,4 +379,4 @@ concepts:
   - synchronous-machine-basics
   - inverter-based-resources-ibr
 
-related: [grid-strength, inertia-syncons, fault-ride-through, models-compliance, landscape]
+related: [grid-strength, power-quality, inertia-syncons, fault-ride-through, models-compliance]

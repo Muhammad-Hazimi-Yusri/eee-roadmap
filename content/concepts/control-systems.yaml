@@ -123,7 +123,7 @@ concepts:
       Where $b$ and $c$ are setpoint weights (0 to 1).
 
       - $b = 1$, $c = 0$: P on error, D on measurement (common)
-      - $b = c = 0$: PI on error, D on measurement
+      - $b = c = 0$: only I acts on the error (I-PD); the smoothest response to setpoint changes
       - $b = c = 1$: Standard PID (with kick)
 
       ## Practical Default
@@ -168,7 +168,7 @@ concepts:
 
       $$\zeta \approx \frac{PM}{100}$$ (rough approximation)
 
-      - PM = 45° → $\zeta \approx 0.45$ → ~25% overshoot
+      - PM = 45° → $\zeta \approx 0.45$ → ~20% overshoot
       - PM = 60° → $\zeta \approx 0.6$ → ~10% overshoot
 
       ## Design Use
@@ -349,8 +349,8 @@ concepts:
 
       - Adding zero in LHP: Pulls locus left (more stable, faster)
       - Adding pole in LHP: Pushes locus right (less stable)
-      - Lead compensator (zero left of pole): Improves stability margins
-      - Lag compensator (pole left of zero): Improves steady-state error
+      - Lead compensator (zero nearer the origin than the pole): Improves stability margins
+      - Lag compensator (pole nearer the origin than the zero): Improves steady-state error
 
       ## Software Tools
 
@@ -392,9 +392,9 @@ concepts:
 
       ## Design Implications
 
-      To track ramps with zero steady-state error, you need at least one integrator (Type 1 system). PID controllers add an integrator via the I term.
+      To track a **step** with zero steady-state error you need one integrator (Type 1). To track a **ramp** with zero error you need two (Type 2); Type 1 leaves a constant lag of $1/K_v$. PID controllers add one integrator via the I term.
 
-      Higher type = better tracking but harder to stabilize. Type 2+ systems are rarely used in practice.
+      Higher type = better tracking but harder to stabilize. Type 2 loops are common where a ramp must be followed exactly, such as a phase-locked loop; Type 3 and above are rare.
 
       ## Disturbance Rejection
 

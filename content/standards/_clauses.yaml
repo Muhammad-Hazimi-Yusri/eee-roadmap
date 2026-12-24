@@ -28,7 +28,7 @@ clauses:
     docId: grid-code
     clauseId: "GD (Type A–D Power Generating Module)"
     title: "Type A/B/C/D Power Generating Module (definitions)"
-    pageStart: 94
+    pageStart: 95
     projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Synch, PPM]
     studyTypes:   []
     forms:        []
@@ -545,22 +545,12 @@ clauses:
   - ref: erec-g55/8
     docId: erec-g55
     clauseId: "8"
-    title: "Stage 2 Assessment Methodology"
-    pageStart: 0
+    title: "Stage 2 assessment procedure"
+    pageStart: 58
     projectTypes: [G99-A, G99-B, G99-C, BESS, PPM]
     studyTypes:   [Harmonics]
     forms:        ["G5/5 Stage 2 Report"]
-    summary: "Allocated emission limits per harmonic order — Stage 2 (most distribution-connected projects)."
-
-  - ref: erec-g55/9
-    docId: erec-g55
-    clauseId: "9"
-    title: "Stage 3 Assessment Methodology"
-    pageStart: 0
-    projectTypes: [G99-C, G99-D, BESS, PPM, HVDC]
-    studyTypes:   [Harmonics]
-    forms:        ["G5/5 Stage 3 Report", "BCA Appendix F"]
-    summary: "Detailed harmonic network analysis with frequency-dependent impedance models — required for EHV connections and large IBR."
+    summary: "Three sub-stages, 2A to 2C, for connection points below 33 kV. A pass or fail check against tabulated ratings or levels, not a set of emission limits per harmonic. LV connections go straight to 2C."
 
   - ref: grid-code/ECC.6.1.7
     docId: grid-code
@@ -593,6 +583,16 @@ clauses:
     studyTypes:   [LoM, Protection]
     forms:        ["ALoMCP witness test"]
     summary: "Loss-of-mains protection is required for Types A, B and C; for Type D the DNO decides. Vector shift is not an acceptable technique."
+
+  - ref: erec-g99/10.6.7
+    docId: erec-g99
+    clauseId: "10.6.7, Table 10.1"
+    title: "Protection settings for long-term parallel operation"
+    pageStart: 125
+    projectTypes: [G99-A, G99-B, G99-C, G99-D]
+    studyTypes:   [Protection, FRT]
+    forms:        []
+    summary: "Undervoltage at 20% below nominal, 2.5 s, for every Type; overvoltage and frequency stages; RoCoF 1 Hz/s for 0.5 s where intertripping is not used. Undervoltage delay may need to be shorter where auto-reclose is under 3 s."
 
   # ─── Compliance process cluster ─────────────────────────────────────────────
 
@@ -1271,32 +1271,32 @@ clauses:
   - ref: nc-hvdc/Art.11
     docId: nc-hvdc
     clauseId: "Article 11"
-    title: "HVDC Active-power & Frequency Support"
-    pageStart: 0
+    title: "HVDC Article 11 — Frequency ranges"
+    pageStart: 11
     projectTypes: [HVDC]
     studyTypes:   [FreqResp]
     forms:        []
-    summary: "EU NC HVDC active-power control and frequency support requirements."
+    summary: "The frequency ranges and times for which an HVDC system must stay connected. Rate of change of frequency is Article 12, active power control Article 13, FSM and LFSM Article 15."
 
   - ref: nc-dcc/Art.14
     docId: nc-dcc
     clauseId: "Article 14"
-    title: "DCC Demand FRT"
-    pageStart: 0
+    title: "DCC Article 14 — Short-circuit requirements"
+    pageStart: 14
     projectTypes: [Demand]
     studyTypes:   [FRT]
     forms:        []
-    summary: "EU NC DCC demand facility fault ride-through requirements."
+    summary: "How short-circuit withstand at the connection point is specified and exchanged between the TSO and a demand facility or distribution system. The DCC has no fault ride-through article for demand."
 
   - ref: nc-dcc/Art.15
     docId: nc-dcc
     clauseId: "Article 15"
-    title: "DCC Reactive Power Capability"
-    pageStart: 0
+    title: "DCC Article 15 — Reactive power requirements"
+    pageStart: 15
     projectTypes: [Demand]
     studyTypes:   [Reactive]
     forms:        []
-    summary: "EU NC DCC demand reactive capability requirements."
+    summary: "Reactive power ranges for transmission-connected demand facilities and distribution systems."
 
   # ─── EREC G99 key sections ──────────────────────────────────────────────────
 
@@ -1320,6 +1320,16 @@ clauses:
     forms:        []
     summary: "Same bands as the Grid Code, on Registered Capacity: Type B 1 to under 10 MW, Type C 10 to under 50 MW, Type D 50 MW or more, or any connection at 110 kV or above."
 
+  - ref: erec-g99/2
+    docId: erec-g99
+    clauseId: "2 (storage)"
+    title: "When the storage frequency rules start"
+    pageStart: 20
+    projectTypes: [BESS]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "The low-frequency rules for electricity storage (11.2.3.3, 12.2.3.3, 13.2.5.2) apply to storage first connected on or after 1 March 2026."
+
   - ref: erec-g99/6.3.8
     docId: erec-g99
     clauseId: "6.3.8"
@@ -1342,15 +1352,15 @@ clauses:
 
   # ─── Storage-specific ──────────────────────────────────────────────────────
 
-  - ref: gn-storage/A.6
+  - ref: gn-storage/App-C
     docId: gn-storage
-    clauseId: "Appendix A.6"
-    title: "Storage Frequency Response (carve-outs)"
-    pageStart: 0
+    clauseId: "Appendix C"
+    title: "Frequency control for storage"
+    pageStart: 26
     projectTypes: [BESS]
     studyTypes:   [FreqResp]
     forms:        []
-    summary: "Storage-specific carve-outs and clarifications for frequency response — covers state-of-charge dependency and discharge-direction asymmetry."
+    summary: "NESO's summary of the frequency control requirements for storage and the typical test injections, limited frequency sensitive mode included."
 
   # ─── Added with the fault-level topic ───
 
@@ -1806,6 +1816,16 @@ clauses:
     forms:        ["FON", "Compliance Statement"]
     summary: "Before a FON: reactive capability, voltage control and frequency response tests, plus fault ride-through tests for power stations of 100 MW or more made up of PPMs (waived if accepted manufacturer results exist), and evidence that the submitted controller models represent the plant."
 
+  - ref: grid-code/ECP.7.2.2
+    docId: grid-code
+    clauseId: "ECP.7.2.2(d)"
+    title: "Manufacturer's data and type tests"
+    pageStart: 552
+    projectTypes: [PPM]
+    studyTypes:   [FRT]
+    forms:        []
+    summary: "Where a PPM power station is 100 MW or more, the fault ride-through test applies unless NESO has accepted a manufacturer's report."
+
   - ref: grid-code/ECP.8
     docId: grid-code
     clauseId: ECP.8
@@ -1815,6 +1835,16 @@ clauses:
     studyTypes:   []
     forms:        ["Compliance Statement"]
     summary: "Compliance is confirmed again no later than five years after the FON, with a compliance statement and up-to-date planning data. Appendix 3 studies and test results are not required for it."
+
+  - ref: grid-code/ECP.11
+    docId: grid-code
+    clauseId: "ECP.11"
+    title: "Manufacturer's Data & Performance Report"
+    pageStart: 561
+    projectTypes: [PPM]
+    studyTypes:   [FRT]
+    forms:        []
+    summary: "How a manufacturer registers type-test evidence, fault ride-through included, for EU Code plant."
 
   - ref: grid-code/ECP.A.3.1
     docId: grid-code
@@ -2377,3 +2407,987 @@ clauses:
     studyTypes:   [SSO]
     forms:        []
     summary: "How SONI judges the system, not a plant requirement. Uses the 2021 IEEE classes: rotor angle, voltage and frequency stability are monitored and secured in operation; resonance and converter-driven stability are technical design principles. The glossary (PDF pages 14 and 15) sets the same 15% after 20 s damping test as the GB SQSS."
+
+  # ─── Added with the power-quality topic ───
+
+  - ref: erec-g55/5
+    docId: erec-g55
+    clauseId: "5.2–5.3 (Tables 1–12)"
+    title: "Planning and compatibility levels"
+    pageStart: 21
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Synch, PPM, HVDC, Demand]
+    studyTypes:   [Harmonics]
+    forms:        []
+    summary: "Planning levels by voltage band in Tables 1 to 6 (PDF pages 21–24), compatibility levels in Tables 7 to 12 (24–27). THD planning level: 5% up to 0.4 kV, 4.5% to 25 kV, 3.7% to 66 kV, 3% above. Above 230 kV the 5th harmonic is 2.0% planning and 3.0% compatibility; the 7th is 2.0% for both. Assessments should run to 5 kHz (100th); the network operator may stop at 2.5 kHz."
+
+  - ref: erec-g55/6.1
+    docId: erec-g55
+    clauseId: "6.1"
+    title: "The three assessment stages"
+    pageStart: 33
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Synch, PPM, HVDC, Demand]
+    studyTypes:   [Harmonics]
+    forms:        []
+    summary: "Stage 1: harmonic sources on LV. Stage 2: above LV and below 33 kV, plus LV sources that fail Stage 1. Stage 3: every point of common coupling at 33 kV or above, resonant plant at 33 kV or above, and medium-voltage connections that fail Stage 2. An LV connection that fails Stage 2 needs mitigation first."
+
+  - ref: erec-g55/6.2
+    docId: erec-g55
+    clauseId: "6.2"
+    title: "When background already exceeds the planning level"
+    pageStart: 33
+    projectTypes: [G99-B, G99-C, G99-D, BESS, Synch, PPM, HVDC, Demand]
+    studyTypes:   [Harmonics]
+    forms:        []
+    summary: "Background between planning and compatibility level: the network operator may set a network-specific planning level, never above the compatibility level. Background above the compatibility level: there is no headroom, and the operator of that node must bring it down. THD planning levels do not move (PDF page 34)."
+
+  - ref: erec-g55/6.3.3
+    docId: erec-g55
+    clauseId: "6.3.3 (Table 16)"
+    title: "Adding harmonics: the summation law"
+    pageStart: 36
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Synch, PPM, HVDC, Demand]
+    studyTypes:   [Harmonics]
+    forms:        []
+    summary: "Add the contributions raised to an exponent, then take the root. Exponent 1.0 below the 5th harmonic, 1.4 from the 5th to the 10th, 2.0 above the 10th. For several items of equipment it needs a declared diversity; without one, add them linearly."
+
+  - ref: erec-g55/9.1
+    docId: erec-g55
+    clauseId: "9 (resonant plant)"
+    title: "Resonant plant that emits nothing"
+    pageStart: 74
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Synch, PPM, HVDC, Demand]
+    studyTypes:   [Harmonics]
+    forms:        []
+    summary: "Capacitors, long cables and other mostly capacitive plant are assessed whether or not they emit. Below 33 kV: magnification up to 1.33 is accepted for a resonance up to the 15th harmonic, up to 2 above it, then a check against 75% of the planning level. Resonance order is the root of reactive short-circuit level over plant MVAr (with a factor k above 0.4 kV). At 33 kV and above: Stage 3."
+
+  - ref: erec-g55/10.1
+    docId: erec-g55
+    clauseId: "10.1–10.3"
+    title: "Stage 3: the harmonic specification"
+    pageStart: 78
+    projectTypes: [G99-C, G99-D, BESS, Synch, PPM, HVDC, Demand]
+    studyTypes:   [Harmonics]
+    forms:        ["Harmonic specification"]
+    summary: "The host network operator issues, as a minimum: the network impedance (loci or tables), the background levels, incremental limits and total limits, all at the point of common coupling. They form part of the connection agreement. Loci cover the year of connection and different demand, generation and outage patterns. Background is the 95th percentile of at least seven days."
+
+  - ref: erec-g55/10.4
+    docId: erec-g55
+    clauseId: "10.4 (Table 23, Figure 16)"
+    title: "Stage 3: headroom and your share of it"
+    pageStart: 80
+    projectTypes: [G99-C, G99-D, BESS, Synch, PPM, HVDC, Demand]
+    studyTypes:   [Harmonics]
+    forms:        []
+    summary: "Headroom is planning level less background by the summation law, at the connection and at remote nodes (transferred back through a transfer coefficient). The incremental limit is M times the smallest. M is 0.5 at 132 kV and below. Above 132 kV it depends on MVA over a constant (1000, 1500 at 275 kV, 2000 at 400 kV): 0.1 at the low end, 0.5 at a ratio of 0.25, 0.66 above 1 (PDF pages 82–84)."
+
+  - ref: erec-g55/10.5
+    docId: erec-g55
+    clauseId: "10.5–10.7"
+    title: "Stage 3: total limit and the two compliance tests"
+    pageStart: 85
+    projectTypes: [G99-C, G99-D, BESS, Synch, PPM, HVDC, Demand]
+    studyTypes:   [Harmonics]
+    forms:        []
+    summary: "The total limit adds M times the headroom at the connection to the background, by the summation law. Two tests must both pass: the voltage your emission produces against the incremental limit, and emission plus modified background against the total limit. Background is modified by the ratio of network impedance after and before connection (equation 69, PDF page 88)."
+
+  - ref: erec-g55/10.8
+    docId: erec-g55
+    clauseId: "10.8–10.9"
+    title: "Stage 3: compliance report and measurement"
+    pageStart: 88
+    projectTypes: [G99-C, G99-D, BESS, Synch, PPM, HVDC, Demand]
+    studyTypes:   [Harmonics]
+    forms:        ["Harmonic compliance report"]
+    summary: "The new user's report shows both limits are met for all operating conditions and configurations, and gives the plant's harmonic impedance and its Thévenin or Norton source at the connection point. At least four weeks of measurement before commissioning is desirable. A correct design can still measure high if the network sits outside the loci."
+
+  - ref: erec-p28/4
+    docId: erec-p28
+    clauseId: "4.2–4.7"
+    title: "Compatibility level, planning level, emission limit"
+    pageStart: 18
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Synch, PPM, Demand]
+    studyTypes:   [Flicker]
+    forms:        []
+    summary: "Compatibility level: the whole-system reference, with a small probability (typically 5%) of being exceeded. Planning level: used to work out limits for individual installations. Emission limit: what one installation must stay within at a defined point. Also defines flicker and rapid voltage change."
+
+  - ref: erec-p28/5.2
+    docId: erec-p28
+    clauseId: "5.2 (Tables 1–3)"
+    title: "Flicker planning levels"
+    pageStart: 23
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Synch, PPM, Demand]
+    studyTypes:   [Flicker]
+    forms:        []
+    summary: "Planning levels Pst / Plt: 1.0 / 0.8 at LV, 0.9 / 0.7 from 3.3 to 33 kV, 0.8 / 0.6 from 66 to 400 kV (Table 2, PDF page 24). Table 3 gives typical transfer coefficients from higher to lower voltages."
+
+  - ref: erec-p28/5.3.2
+    docId: erec-p28
+    clauseId: "5.3.2 (Table 4, Figures 5–7)"
+    title: "Rapid voltage change: categories and envelopes"
+    pageStart: 25
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Synch, PPM, Demand]
+    studyTypes:   [Flicker]
+    forms:        []
+    summary: "Category 1, frequent: ±6% for 100 ms, then ±3%, and flicker limits too. Category 2, up to 4 events a month: −10% for 100 ms, −6% to 2 s, then −3%. Category 3, 1 event in 3 months: −12% for 100 ms, −10% to 2 s, then −3%. Rises in 2 and 3: +6% for 0.8 s, then +3%. One event a day at most, of up to 4 changes at least 10 minutes apart within 2 hours. Table on PDF page 26, figures on 28 and 29."
+
+  - ref: erec-p28/5.4
+    docId: erec-p28
+    clauseId: "5.4"
+    title: "Step voltage change limit"
+    pageStart: 29
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Synch, PPM, Demand]
+    studyTypes:   [Flicker]
+    forms:        []
+    summary: "A general 3% limit on the step between two steady states, whatever the frequency of occurrence, as a percentage of nominal voltage at the point of common coupling. Clause 6.2 lets the network operator allow more in special cases. Footnote 15 on the same page says lower limits than Figure 7 apply in Northern Ireland while G59/1/NI is applied."
+
+  - ref: erec-p28/6.3
+    docId: erec-p28
+    clauseId: "6.3.1–6.3.4"
+    title: "Flicker assessment stages"
+    pageStart: 40
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Synch, PPM, Demand]
+    studyTypes:   [Flicker]
+    forms:        []
+    summary: "Stage 1: LV equipment judged by product standards. Stage 2: all HV connections start here; Pst up to 0.5 at the worst normal operating condition passes without a background measurement. Stage 3: only with the operator's agreement; measured background is added with exponent 3 unless another is justified (PDF pages 48–50)."
+
+  - ref: erec-p28/6.4
+    docId: erec-p28
+    clauseId: "6.4 (and Annex C)"
+    title: "Rapid voltage change and transformer energisation study"
+    pageStart: 52
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Synch, PPM, Demand]
+    studyTypes:   [Flicker, EMT]
+    forms:        []
+    summary: "Minimum conditions: minimum fault level, 0.5 pu remanent flux, pre-event voltage at both statutory limits, worst point on wave, and sympathetic inrush unless shown insignificant. Best done with electromagnetic transient software. Annex C (PDF page 80) gives a first estimate of the initial dip; simplified modelling can underestimate it by up to 30% (PDF page 54)."
+
+  - ref: erec-p28/8.7
+    docId: erec-p28
+    clauseId: "8.7–8.9"
+    title: "Wind, solar and storage"
+    pageStart: 62
+    projectTypes: [G99-B, G99-C, G99-D, BESS, PPM]
+    studyTypes:   [Flicker]
+    forms:        []
+    summary: "Wind: assess continuous operation (exponent 2) and switching (exponent 3.2), and pay attention to step-up transformer energisation. Solar: moving cloud gives ramps, rarely flicker unless the network is weak. Storage: fast swings between import and export can make large steps, and frequency-response units are very likely to swing together; ramping is recommended."
+
+  - ref: grid-code/GD.G5
+    docId: grid-code
+    clauseId: "GD (Engineering Recommendation G5)"
+    title: "Which G5 the Grid Code means"
+    pageStart: 31
+    projectTypes: [G99-D, BESS, Synch, PPM, HVDC, Demand]
+    studyTypes:   [Harmonics]
+    forms:        []
+    summary: "The Grid Code defines Engineering Recommendation G5 as G5/5."
+
+  - ref: grid-code/OC5.5.4-VQ
+    docId: grid-code
+    clauseId: "OC5.5.4 (voltage quality)"
+    title: "Voltage quality test criteria"
+    pageStart: 683
+    projectTypes: [G99-D, BESS, Synch, PPM, HVDC, Demand]
+    studyTypes:   [Harmonics, Flicker, Unbalance]
+    forms:        []
+    summary: "How NESO judges measured harmonics, unbalance, rapid voltage change and flicker. It repeats the connection condition limits, except that it still gives 1% for unbalance in England and Wales, where ECC.6.1.5(b) gives 1.5% above 150 kV and 2% at 150 kV and below."
+
+  - ref: sqss/Table-6.5
+    docId: sqss
+    clauseId: "6.7–6.8 (Table 6.5)"
+    title: "Voltage step limits for network events"
+    pageStart: 34
+    projectTypes: [Synch, PPM, HVDC, Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "Voltage steps the transmission system may cause at its interface with users: ±3% for routine switching more than 8 minutes apart, ±6% for infrequent switching, and falls of 6% or 12% after faults, depending on the event and voltage. The table runs over to PDF page 35."
+
+  - ref: gn-storage/PQ
+    docId: gn-storage
+    clauseId: "Power Quality Requirements (p. 15)"
+    title: "How power quality limits are set for transmission-connected storage"
+    pageStart: 15
+    projectTypes: [BESS]
+    studyTypes:   [Harmonics, Flicker]
+    forms:        []
+    summary: "The Transmission Owner assesses the scheme, using Stage 3 for harmonics and P28/2 for voltage fluctuation, and the limits go in the Bilateral Agreement. The transmission or distribution operator monitors compliance. The May 2024 text still names G5/4; the Grid Code now means G5/5."
+
+  - ref: gn-ppm/PQ
+    docId: gn-ppm
+    clauseId: "Power Quality Requirements (pp. 20–21)"
+    title: "How power quality limits are set for transmission-connected PPMs"
+    pageStart: 20
+    projectTypes: [PPM]
+    studyTypes:   [Harmonics, Flicker]
+    forms:        []
+    summary: "Same process as for storage: assessment by the Transmission Owner, Stage 3 for harmonics, P28/2 and IEC 61400-21 for voltage fluctuation, limits in the Bilateral Agreement. The June 2024 text still names G5/4."
+
+  - ref: erec-g99/9.3
+    docId: erec-g99
+    clauseId: "9.3"
+    title: "Step and rapid voltage change"
+    pageStart: 101
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS]
+    studyTypes:   [Flicker]
+    forms:        []
+    summary: "Voltage changes from connecting and disconnecting plant should be within EREC P28 at the point of common coupling. Routine transformer energisation must respect it too, which may mean switching transformers in stages."
+
+  - ref: erec-g99/9.4.4
+    docId: erec-g99
+    clauseId: "9.4.4"
+    title: "Voltage unbalance"
+    pageStart: 103
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS]
+    studyTypes:   [Unbalance]
+    forms:        []
+    summary: "Unbalance at the point of common coupling should be no more than 1.3% below 33 kV and 1% for other systems up to 132 kV, and should not exceed 2% over any one minute. G99 cites EREC P29 for these. Plant of 50 kW or less is covered by section 7.5 instead."
+
+  - ref: dcode/DPC4.2.3
+    docId: dcode
+    clauseId: DPC4.2.3
+    title: "Voltage disturbances and harmonic distortion"
+    pageStart: 56
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Demand]
+    studyTypes:   [Harmonics, Flicker, Unbalance]
+    forms:        []
+    summary: "Loads on a DNO system must meet P28 Issue 2, G5 Issue 5 and P29. Steps from connecting or disconnecting equipment: a general limit of ±3%. The DNO may agree other limits in some circumstances."
+
+  - ref: dcode/DGD-Annex1
+    docId: dcode
+    clauseId: "DGD Annex 1"
+    title: "Qualifying standards in force"
+    pageStart: 29
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Demand]
+    studyTypes:   [Harmonics, Flicker, Unbalance]
+    forms:        []
+    summary: "The issue 62 list (27 August 2026) names G5 Issue 5, P28 Issue 2 and P29 with no issue number. No amendment to G5/5 or P28/2 is listed."
+
+  - ref: eirgrid-grid-code/CC.10.13.1
+    docId: eirgrid-grid-code
+    clauseId: CC.10.13.1
+    title: "Power quality: harmonics, flicker, rapid voltage change"
+    pageStart: 157
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [Harmonics, Flicker]
+    forms:        []
+    summary: "All users. (a) Harmonics: stay within the increment EirGrid allocates, set to keep the system within IEC/TR 61000-3-6. (b) Flicker: the allocated limit. Rapid change: a temporary depression up to 5% that recovers within 3 seconds, and a step up to 3%, or another limit EirGrid allocates. Studies come before connection; a marginal breach may get a conditional connection. No unbalance limit is given."
+
+  - ref: eirgrid-harmonics-policy/levels
+    docId: eirgrid-harmonics-policy
+    clauseId: "Harmonic Planning Levels (p. 2)"
+    title: "Irish harmonic planning levels"
+    pageStart: 2
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [Harmonics]
+    forms:        []
+    summary: "HV-EHV indicative levels from IEC/TR 61000-3-6:2008: 2% for the 5th and 7th, 1.5% for the 11th and 13th, THD 3%. They apply to orders 2 to 40, with the network intact and after a single contingency."
+
+  - ref: eirgrid-harmonics-policy/allocation
+    docId: eirgrid-harmonics-policy
+    clauseId: "Allocated limits (p. 3)"
+    title: "How EirGrid allocates harmonic limits"
+    pageStart: 3
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [Harmonics]
+    forms:        []
+    summary: "Measure background at the nearest nodes, raise it by 20%, then give the user 30% of the headroom left, allowing for N-1 and nearby nodes. Zero allocations are rounded up by 0.05–0.1% unless that order is already in breach. Limits and loci are issued about 18 months before energisation; distortion is monitored for three months after it."
+
+  - ref: eirgrid-pq-req/roles
+    docId: eirgrid-pq-req
+    clauseId: "Roles and data exchange (pp. 2–4)"
+    title: "Who supplies what, and when"
+    pageStart: 2
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [Harmonics, Flicker]
+    forms:        []
+    summary: "Applies to all new transmission connections and to material changes. EirGrid provides limits, background, loci and minimum short-circuit power 18 months before energisation. The customer's report is due at least 12 months before. EirGrid must fix amplification caused by the shallow connection circuit itself."
+
+  - ref: eirgrid-pq-req/3
+    docId: eirgrid-pq-req
+    clauseId: "3 (Tables 3–5)"
+    title: "Voltage fluctuation limits"
+    pageStart: 14
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [Flicker]
+    forms:        []
+    summary: "Typical limits for changes up to 10 times an hour: −5% temporary depression with recovery in 3 seconds, ±3% step. More frequent changes fall under flicker. Flicker limits are set case by case but not below Pst 0.35 and Plt 0.25. All apply at the minimum short-circuit power EirGrid states. System flicker planning levels of 0.8 and 0.6 are on PDF page 9."
+
+  - ref: eirgrid-pq-req/4
+    docId: eirgrid-pq-req
+    clauseId: "4.2–4.3"
+    title: "What the customer's power quality study must cover"
+    pageStart: 15
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [Harmonics, Flicker, EMT]
+    forms:        []
+    summary: "Harmonics: test every facility operating state against every point on and inside the impedance locus, orders 2 to 40; increment = (k − 1) × background + new distortion, added linearly as a first test (PDF pages 20–23). Voltage: transformer energisation at the worst instant with at least 60% remanent flux, several transformers at once, sympathetic inrush; trip of part or all of the plant at leading and lagging power factor (24–25)."
+
+  - ref: eirgrid-pq-req/appendix
+    docId: eirgrid-pq-req
+    clauseId: "Appendix (pp. 26–32)"
+    title: "Superseded harmonics policy (Issue 2, 2013)"
+    pageStart: 27
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [Harmonics]
+    forms:        []
+    summary: "The appendix reprints Issue 2 of the harmonics policy (December 2013): headroom by the summation law, 25% kept as margin, the rest shared by MW. Issue 3 (August 2021) replaced that method."
+
+  - ref: soni-grid-code/CC5.5
+    docId: soni-grid-code
+    clauseId: "CC5.4.2, CC5.5, CC5.6"
+    title: "Voltage fluctuation, harmonics and unbalance on the system"
+    pageStart: 129
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [Harmonics, Flicker, Unbalance]
+    forms:        []
+    summary: "Design criteria for voltage fluctuation, harmonics and phase unbalance follow the Licence Standards. The code gives no numbers here and names no edition of G5, P28 or P29. CC5.5 and CC5.6 are on PDF page 130."
+
+  - ref: soni-grid-code/CC6.7
+    docId: soni-grid-code
+    clauseId: CC6.7
+    title: "Limits on users' loads"
+    pageStart: 137
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [Harmonics, Flicker, Unbalance]
+    forms:        []
+    summary: "For users other than the DNO: the criteria that limit voltage fluctuation, unbalance and harmonics from their loads are notified during the connection application, in line with the Licence Standards. SONI can require a user in breach to act without delay. The text is on PDF page 138."
+
+  - ref: soni-grid-code/Glossary.Licence-Standards
+    docId: soni-grid-code
+    clauseId: "Glossary (Licence Standards)"
+    title: "What 'Licence Standards' means"
+    pageStart: 41
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   []
+    forms:        []
+    summary: "The standards set out or referred to in Condition 20 of SONI's TSO licence."
+
+  - ref: soni-tssps/power-quality
+    docId: soni-tssps
+    clauseId: "10 (Unacceptable power quality)"
+    title: "Which recommendations set NI power quality limits"
+    pageStart: 45
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [Harmonics, Flicker, Unbalance]
+    forms:        []
+    summary: "The September 2015 edition defines unacceptable power quality as exceeding G5/4-1, P16, P28 or P29, and says filters may be needed in a user's system to meet G5/4-1."
+
+  - ref: soni-tssps/Table-6.2
+    docId: soni-tssps
+    clauseId: "6.2–6.4 (Table 6.2)"
+    title: "Voltage step limits in planning"
+    pageStart: 22
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [LoadFlow, Flicker]
+    forms:        []
+    summary: "September 2015 edition, step at the interface with a customer: −6% / +6% after losing a single circuit, −10% / +6% after a double-circuit line, ±3% for switching less frequent than ER P28 covers, and ER P28 itself for the rest. The voltage step criteria were updated in 2023."
+
+  - ref: soni-tssps-review-2023/p4
+    docId: soni-tssps-review-2023
+    clauseId: "Introduction, scope and proposal (pp. 2–4)"
+    title: "Proposal to move from P28 to P28/2"
+    pageStart: 2
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [Flicker]
+    forms:        []
+    summary: "Condition 20 of SONI's licence has it plan the system to this standard, among others. SONI notes that P28 has been superseded by P28/2, that NIE Networks already uses P28/2 in the distribution planning standards, and proposes the same for transmission."
+
+  # ─── Added with the planning-standards topic ───
+
+  - ref: sqss/1.1
+    docId: sqss
+    clauseId: "1.1"
+    title: "Role and scope of the SQSS"
+    pageStart: 3
+    projectTypes: [Synch, PPM, HVDC, OFTO, Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "The criteria are for licensees (transmission licensees and NESO) to use when planning and operating the GB transmission system. Planning criteria set the capacity needed; operational criteria apply in real time and in operational planning (1.2). They are minimum requirements (1.6)."
+
+  - ref: sqss/2.6
+    docId: sqss
+    clauseId: "2.5–2.6"
+    title: "Generation connections — limits to loss of power infeed"
+    pageStart: 11
+    projectTypes: [Synch, PPM, HVDC]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "From an intact system: no infeed lost for a fault on a single transmission circuit or a planned busbar outage. Up to the infrequent infeed loss risk for a fault on a single generation circuit or busbar section, two circuits on one tower line, a busbar coupler or section breaker, or a circuit or busbar trip during a planned outage (PDF page 12)."
+
+  - ref: sqss/2.8
+    docId: sqss
+    clauseId: "2.8"
+    title: "Generation connections — background conditions"
+    pageStart: 12
+    projectTypes: [Synch, PPM, HVDC]
+    studyTypes:   [LoadFlow, SSO]
+    forms:        []
+    summary: "Station at Registered Capacity, at the full leading or lagging MVAr that goes with it (for stability and voltage control, what may reasonably be expected). The rest of the system as it could reasonably be over a year: demand cycles, station running patterns and planned outages. No separate case is given for storage importing."
+
+  - ref: sqss/2.10
+    docId: sqss
+    clauseId: "2.10"
+    title: "Generation connections — secured events"
+    pageStart: 13
+    projectTypes: [Synch, PPM, HVDC]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "Fault outages to test: a single circuit, generating unit, power park module, DC converter or reactive device; a double circuit overhead line on the supergrid, or anywhere with a part in NGET's or SHET's system; a busbar section; and a circuit with a prior outage of another circuit or unit. None may cause unacceptable overloading, voltage or instability (PDF page 14)."
+
+  - ref: sqss/2.15
+    docId: sqss
+    clauseId: "2.15–2.17"
+    title: "Variations to generation connection designs"
+    pageStart: 14
+    projectTypes: [Synch, PPM, HVDC]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "A generation customer can ask for a design that departs from 2.5 to 2.13. It must not weaken the main system below Section 4, cost or harm other customers without their agreement, or stop a licensee meeting its obligations. If conditions change later, new arrangements are needed."
+
+  - ref: sqss/3.10
+    docId: sqss
+    clauseId: "3.10"
+    title: "Demand connections — secured events"
+    pageStart: 17
+    projectTypes: [Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "From an intact system, or with one planned outage of another circuit, unit or reactive device: a fault on a single transmission circuit, generation circuit, unit, power park module or DC converter (PDF page 18). Supply is judged against Table 3.1. A double circuit line is not listed as one event."
+
+  - ref: sqss/Table-3.1
+    docId: sqss
+    clauseId: "Table 3.1"
+    title: "Demand connections — supply capacity after a secured event"
+    pageStart: 19
+    projectTypes: [Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "Six demand classes. After a single fault from an intact system: above 300 MW, all demand kept (up to 60 MW may be lost for 60 s in the 300 to 1,500 MW class); above 60 up to 300 MW, all but 20 MW kept and the rest back within 3 hours; above 12 up to 60 MW, part within 15 minutes and all within 3 hours. A second column covers a fault during a planned outage."
+
+  - ref: sqss/4.4
+    docId: sqss
+    clauseId: "4.4"
+    title: "Main system — Security and Economy backgrounds"
+    pageStart: 22
+    projectTypes: [Synch, PPM, HVDC, Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "At average cold spell peak demand with an intact system, the main interconnected system must pass under both a Security and an Economy background. Without better data, reactive capability is taken as no more than 90% of the Grid Code or contracted value (4.4.6, PDF page 23). A year-round test follows in 4.7."
+
+  - ref: sqss/4.6
+    docId: sqss
+    clauseId: "4.6"
+    title: "Main system — secured events at peak"
+    pageStart: 23
+    projectTypes: [Synch, PPM, HVDC, Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "Single circuits, units and reactive devices, busbar sections, and double circuit lines on the supergrid or with a part in NGET's or SHET's system. At peak, a trip during another outage is tested only within NGET's area and for listed prior outages (4.6.6)."
+
+  - ref: sqss/4.7
+    docId: sqss
+    clauseId: "4.7–4.10"
+    title: "Main system — conditions through the year"
+    pageStart: 24
+    projectTypes: [Synch, PPM, HVDC, Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "The main system is also planned for conditions reasonably foreseen over a year, including typical planned outages. The operating criteria of Section 5 must be achievable then, by investment or by economic operating measures such as re-selecting generation."
+
+  - ref: sqss/5.1
+    docId: sqss
+    clauseId: "5.1–5.5"
+    title: "Operating criteria — events secured in real time"
+    pageStart: 26
+    projectTypes: [Synch, PPM, HVDC, Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "Single trips, the largest infeed and the largest outfeed are always secured (5.1). For a double circuit line or busbar section, loss of supply is limited to 1,500 MW with no instability (5.3); in NGET's system the supergrid must also avoid overload and unacceptable voltage (5.4, PDF page 27). Full double circuit security applies in adverse conditions or where it costs little (5.5, page 28)."
+
+  - ref: sqss/6.1
+    docId: sqss
+    clauseId: "6.1–6.2"
+    title: "Unacceptable voltage in planning timescales"
+    pageStart: 30
+    projectTypes: [Synch, PPM, HVDC, OFTO, Demand]
+    studyTypes:   [LoadFlow, Reactive]
+    forms:        []
+    summary: "Three tests: pre-fault steady state (Table 6.1); after a secured event or operational switching, the step (Table 6.5) and the steady state (Table 6.2); and enough voltage margin, including reactive reserve. Steady state is reached after local reactive switching and grid transformer taps, without widespread changes to generator MVAr or SVC set-points (PDF page 31)."
+
+  - ref: sqss/Table-6.1
+    docId: sqss
+    clauseId: "Table 6.1"
+    title: "Planning voltage limits before a fault"
+    pageStart: 31
+    projectTypes: [Synch, PPM, HVDC, OFTO, Demand]
+    studyTypes:   [LoadFlow, Reactive]
+    forms:        []
+    summary: "Above 300 kV: 0.975 to 1.025 pu, relaxable to 1.05 pu if operation can hold it. 132 kV up to 300 kV: 0.95 to 1.05 pu. The limits may be relaxed to Table 6.2 if the post-fault limits can still be met."
+
+  - ref: sqss/Table-6.2
+    docId: sqss
+    clauseId: "Table 6.2"
+    title: "Planning voltage limits after a secured event (steady state)"
+    pageStart: 32
+    projectTypes: [Synch, PPM, HVDC, OFTO, Demand]
+    studyTypes:   [LoadFlow, Reactive]
+    forms:        []
+    summary: "Above 300 kV: 0.95 to 1.025 pu (0.90 pu allowed on some radial spurs, 1.05 pu if operational measures are identified). 132 kV up to 300 kV: 0.90 to 1.05 pu."
+
+  - ref: sqss/Table-6.4
+    docId: sqss
+    clauseId: "Table 6.4"
+    title: "Operating voltage limits after a secured event (steady state)"
+    pageStart: 34
+    projectTypes: [Synch, PPM, HVDC, OFTO, Demand]
+    studyTypes:   [LoadFlow, Reactive]
+    forms:        []
+    summary: "Above 300 kV: 0.90 to 1.05 pu (1.10 pu for up to 15 minutes). 132 kV up to 300 kV: 0.90 to 1.10 pu. Interfaces below 132 kV: 0.94 to 1.06 pu. Wider than the planning limits in Table 6.2."
+
+  - ref: sqss/infeed-loss-risk
+    docId: sqss
+    clauseId: "11 (Infrequent / Normal Infeed Loss Risk)"
+    title: "Infeed loss risks (definitions)"
+    pageStart: 55
+    projectTypes: [Synch, PPM, HVDC]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "Since 1 April 2014 the infrequent infeed loss risk is 1,800 MW and the normal infeed loss risk is 1,320 MW (PDF page 58)."
+
+  - ref: sqss/loss-of-outfeed
+    docId: sqss
+    clauseId: "11 (Loss of Power Outfeed)"
+    title: "Loss of power outfeed (definition)"
+    pageStart: 57
+    projectTypes: [BESS, HVDC, Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "Load cut off by a secured event, less any generation lost with it. For the operating criteria it includes the import of battery, pumped and other storage, non-embedded customers and HVDC exports."
+
+  - ref: sqss/secured-event
+    docId: sqss
+    clauseId: "11 (Secured Event)"
+    title: "Secured event (definition)"
+    pageStart: 62
+    projectTypes: [Synch, PPM, HVDC, Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "A contingency considered when judging security, after which the remaining system must not breach the criteria. Each section of the standard lists its own. Worse events may occur and are met with other operational measures."
+
+  - ref: sqss/transient-time-phase
+    docId: sqss
+    clauseId: "11 (Transient Time Phase; Voltage Step Change; Steady State)"
+    title: "Voltage step, transient phase and steady state (definitions)"
+    pageStart: 63
+    projectTypes: [Synch, PPM, HVDC, Demand]
+    studyTypes:   [LoadFlow, Flicker]
+    forms:        []
+    summary: "The step is the difference between the voltage just before the event and at the end of the transient time phase (PDF page 66): typically 0 to 5 s, covering fault clearance, auto-switching and fast AVR and SVC action. Steady state is after all automatic and manual corrective actions, which include tap changing."
+
+  - ref: sqss/time-related-rating
+    docId: sqss
+    clauseId: "11 (Unacceptable Overloading)"
+    title: "Unacceptable overloading and pre-fault rating (definitions)"
+    pageStart: 64
+    projectTypes: [Synch, PPM, HVDC, Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "Overloading is unacceptable when it goes beyond the equipment's specified time-related capability, allowing for ambient or seasonal temperature and pre-fault loading. No percentage is given. The pre-fault rating is defined on PDF page 61."
+
+  - ref: sqss/transmission-capacity
+    docId: sqss
+    clauseId: "11 (Transmission Capacity)"
+    title: "Transmission capacity (definition)"
+    pageStart: 64
+    projectTypes: [Synch, PPM, HVDC]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "The ability of a network to transmit electricity. Operational intertripping does not count, except under paragraphs 2.13, 4.10, 7.7 to 7.13 and 7.16."
+
+  - ref: sqss/App-C
+    docId: sqss
+    clauseId: "C.3"
+    title: "Security background — availability factors"
+    pageStart: 73
+    projectTypes: [Synch, PPM, HVDC]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "Wind, wave and tidal stations are set to zero and so are external systems. All other power stations have an availability factor of 1.0, then are scaled to meet average cold spell peak demand."
+
+  - ref: sqss/App-E
+    docId: sqss
+    clauseId: "E.3"
+    title: "Economy background — fixed scaling factors"
+    pageStart: 78
+    projectTypes: [Synch, PPM, HVDC]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "Nuclear and carbon-capture stations 0.85, wind, wave and tidal 0.70, pumped storage 0.5, importing interconnectors 1.0. Remaining plant is scaled by one factor so that generation meets demand (E.5). Batteries are not named."
+
+  - ref: grid-code/PC.6
+    docId: grid-code
+    clauseId: PC.6
+    title: "Planning standards — who applies them"
+    pageStart: 113
+    projectTypes: [G99-D, BESS, Synch, PPM, HVDC, OFTO, Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "NESO applies the Licence Standards (which include the SQSS), makes sure transmission licensees do, and makes sure a user applies them to any offshore transmission assets it designs and builds (OTSUA)."
+
+  - ref: dcode/DPC4.2.1
+    docId: dcode
+    clauseId: DPC4.2.1
+    title: "Security standard for distribution networks"
+    pageStart: 55
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "DNOs plan to at least EREC P2, in the version listed in Annex 1: Issue 8 (PDF page 29). Scottish Hydro Electric Power Distribution uses its own PO-PS-037, based on P2/6."
+
+  - ref: dcode/DPC4.2.3.3
+    docId: dcode
+    clauseId: DPC4.2.3.3
+    title: "Voltage step changes from user equipment"
+    pageStart: 56
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Demand]
+    studyTypes:   [LoadFlow, Flicker]
+    forms:        []
+    summary: "A general limit of ±3% applies to voltage steps caused by connecting or disconnecting a user's equipment or demand, in accordance with EREC P28 Issue 2."
+
+  - ref: dcode/revision-41
+    docId: dcode
+    clauseId: "Revision history, item 41"
+    title: "EREC P2/7 — generator security taken out of scope"
+    pageStart: 212
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "Records the August 2019 move from P2/6 to P2/7. Among the changes: security of supply to distributed generation installations was specifically left out of EREC P2. Item 52 (PDF page 213) records the move to P2/8 in 2023."
+
+  - ref: erec-g99/9.2
+    docId: erec-g99
+    clauseId: "9.2"
+    title: "Network connection design — firm and non-firm"
+    pageStart: 100
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "A firm connection should allow full export at Registered Capacity, across the required power factor range, at all times of the year and after one outage on any one distribution circuit (9.2.3). Firm or not is agreed between DNO and generator, with an indication of constraints (9.2.4). The DNO reviews maximum and minimum load and generation, intact and in maintenance outages (9.2.8, PDF page 101)."
+
+  - ref: erec-g99/13.1.6
+    docId: erec-g99
+    clauseId: "13.1.6"
+    title: "Load flow studies for n-1 and n-2 (Type C and D)"
+    pageStart: 160
+    projectTypes: [G99-C, G99-D, BESS]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "Load flow and stability studies may be needed to find output constraints or post-fault actions for n-1 and credible n-2 conditions. The Connection Agreement should state the outage conditions. The module may have to be disconnected or constrained quickly (PDF page 161). 12.1.5 says the same for Type B and 11.1.7 for Type A."
+
+  - ref: eirgrid-grid-code/PC.7
+    docId: eirgrid-grid-code
+    clauseId: PC.7
+    title: "Planning standards — who applies them"
+    pageStart: 39
+    projectTypes: [Synch, SynCon, PPM, HVDC, BESS, Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "The TSO applies the Transmission System Security Planning Standards when it plans and develops the transmission system. The Glossary (PDF page 496) adds that their application may vary to match local conditions."
+
+  - ref: eirgrid-tssps/2.1
+    docId: eirgrid-tssps
+    clauseId: "2.1"
+    title: "Contingencies — more and less probable"
+    pageStart: 4
+    projectTypes: [Synch, PPM, HVDC, Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "More probable: any single item (N-1), a trip with one infeed already off (N-G-1), and a trip during maintenance (N-1-1), which is tested for outage-season cases only. Less probable: busbar and breaker failures and loss of a double circuit (PDF page 5)."
+
+  - ref: eirgrid-tssps/2.2
+    docId: eirgrid-tssps
+    clauseId: "2.2 and Table 1"
+    title: "Contingency performance tests"
+    pageStart: 5
+    projectTypes: [Synch, PPM, HVDC, Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "Order of tests after a single trip: stable; then post-contingency voltages and emergency thermal limits with automatic action only; then back to normal limits using listed actions within the emergency time (PDF page 6). For less probable events the steady-state test is only no voltage collapse and no cascading (Table 1, PDF pages 7 and 8)."
+
+  - ref: eirgrid-tssps/2.3.5
+    docId: eirgrid-tssps
+    clauseId: "2.3.5"
+    title: "Thermal limits, normal and emergency"
+    pageStart: 9
+    projectTypes: [Synch, PPM, HVDC, Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "Overhead lines: 110% of normal rating for 30 minutes. Cables and transformers: within their half-hour and two-hour limits. Ratings follow the assumed ambient conditions. Overloading is accepted only just after a disturbance, while corrective action is taken."
+
+  - ref: eirgrid-tssps/2.3.6
+    docId: eirgrid-tssps
+    clauseId: "2.3.6, Table 3"
+    title: "Planning voltage ranges"
+    pageStart: 9
+    projectTypes: [Synch, PPM, HVDC, Demand]
+    studyTypes:   [LoadFlow, Reactive]
+    forms:        []
+    summary: "Base case (meshed network): 370–410, 210–240 and 105–120 kV at 400, 220 and 110 kV. Post-contingency (all buses): 360–410, 200–240 and 99–120 kV. For 275 kV: 260–300 and 250–303 kV."
+
+  - ref: eirgrid-tssps/2.3.8
+    docId: eirgrid-tssps
+    clauseId: "2.3.8"
+    title: "Voltage step limits"
+    pageStart: 10
+    projectTypes: [Synch, PPM, HVDC, Demand]
+    studyTypes:   [LoadFlow, Flicker]
+    forms:        []
+    summary: "3.0% for switching reactive compensation with all lines in service. For outages, no more than 10% between the steady-state voltages before and after."
+
+  - ref: eirgrid-tssps/2.4
+    docId: eirgrid-tssps
+    clauseId: "2.4"
+    title: "Remedial actions before and after a contingency"
+    pageStart: 10
+    projectTypes: [Synch, PPM, HVDC, Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "Between the two outages of an N-1-1 or N-G-1 case, taps, reactive compensation, power flow controllers, busbar sectionalising and infeed redispatch may be used without a limit on number. After N-1-1, up to 15 MW of load may be shed (PDF page 11)."
+
+  - ref: eirgrid-tssps/3.3
+    docId: eirgrid-tssps
+    clauseId: "3.3"
+    title: "Dispatch assumptions"
+    pageStart: 13
+    projectTypes: [Synch, PPM, HVDC]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "Planning uses a credible range of dispatches. The network should not limit any station's output with all lines in service. A pre-arranged full or partial station shutdown in a low-load period may be tolerated. Storage is not mentioned anywhere in the document."
+
+  - ref: eirgrid-tssps/4.1.1
+    docId: eirgrid-tssps
+    clauseId: "4.1.1"
+    title: "Supply to 220 kV bulk supply points"
+    pageStart: 14
+    projectTypes: [Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "Two circuits are adequate for a 220 kV bulk supply point below 300 MVA, if one third of winter peak load can be restored within two hours when both are out."
+
+  - ref: eirgrid-tssps/4.2
+    docId: eirgrid-tssps
+    clauseId: "4.2"
+    title: "Generation and interconnector station arrangements"
+    pageStart: 15
+    projectTypes: [Synch, PPM, HVDC]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "A busbar fault may lose no more infeed than the largest infeed unit on the system; a busbar coupler or section breaker fault, no more than twice the largest. A generation block larger than the largest generating unit needs at least two circuits."
+
+  - ref: eirgrid-oss/4
+    docId: eirgrid-oss
+    clauseId: "4.1–4.3"
+    title: "Security framework and contingency list"
+    pageStart: 5
+    projectTypes: [Synch, PPM, HVDC, Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "In operation the network must stay N-1 secure for the contingency list. Ordinary contingencies (single items) are always on it. Two circuits on one tower are an exceptional contingency (Table 1, PDF page 6), secured when an occurrence increasing factor applies, for example for location or weather."
+
+  - ref: eirgrid-oss/7
+    docId: eirgrid-oss
+    clauseId: "7"
+    title: "Operating voltage limits"
+    pageStart: 9
+    projectTypes: [Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [LoadFlow, Reactive]
+    forms:        []
+    summary: "Normal state: 370–410, 210–240 and 105–120 kV at 400, 220 and 110 kV. Post-contingency: 360–420, 200–245 and 99–123 kV. For 275 kV: 260–300 and 250–303 kV. Step for operational switching and ordinary contingencies: no more than 10%."
+
+  - ref: soni-grid-code/PC4.1
+    docId: soni-grid-code
+    clauseId: PC4.1
+    title: "Planning criteria — who applies them"
+    pageStart: 73
+    projectTypes: [Synch, SynCon, PPM, HVDC, BESS, Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "The TSO makes sure the Licence Standards are applied in planning the transmission system. Users take them into account in planning their own plant. CC4.1 (PDF page 128) says connections are designed in accordance with the Licence Standards."
+
+  - ref: soni-tssps/2.6
+    docId: soni-tssps
+    clauseId: "2.5–2.6"
+    title: "Generation connections — limits to loss of power infeed"
+    pageStart: 8
+    projectTypes: [Synch, PPM, HVDC]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "2015 edition. None for a fault on a single main interconnected circuit. Up to the largest single infeed for a single generation circuit or busbar section. Up to 1.3 times it for two circuits on one tower line, a coupler or section breaker, or a trip during a planned outage (PDF page 9)."
+
+  - ref: soni-tssps/2.9
+    docId: soni-tssps
+    clauseId: "2.9"
+    title: "Generation connections — secured events"
+    pageStart: 10
+    projectTypes: [Synch, PPM, HVDC]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "2015 edition. A single circuit or reactive device; a double circuit overhead line on the 275 kV network; a busbar section; and a circuit with a prior outage of another circuit, a generating unit or a reactive device. No unacceptable overloading, voltage, instability or power quality."
+
+  - ref: soni-tssps/2.14
+    docId: soni-tssps
+    clauseId: "2.14–2.16"
+    title: "Variations to generation connections, and intertripping"
+    pageStart: 11
+    projectTypes: [Synch, PPM, HVDC]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "2015 edition. A generation customer or the distribution licensee may ask for a varied design that does not weaken the main system or breach obligations. Intertripping of distribution-connected generation may be used, case by case, to avoid overloading a second transformer or radial circuit when the first trips (2.16)."
+
+  - ref: soni-tssps/Table-3.1
+    docId: soni-tssps
+    clauseId: "Table 3.1"
+    title: "Demand connections — supply capacity after a secured event"
+    pageStart: 15
+    projectTypes: [Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "2015 edition. After a single fault from an intact system: over 300 MW, all demand kept; over 60 up to 300 MW, all but 20 MW kept and the rest within 3 hours; over 24 up to 60 MW, two thirds within 15 minutes and all within 3 hours. The lower class boundaries differ from GB."
+
+  - ref: soni-tssps/4.6
+    docId: soni-tssps
+    clauseId: "4.6"
+    title: "Main system — secured events"
+    pageStart: 18
+    projectTypes: [Synch, PPM, HVDC, Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "2015 edition. Single circuit or reactive device, double circuit line on the 275 kV network, busbar section, and any single circuit with a planned outage of another circuit, unit or reactive device, with economic re-dispatch allowed during the planned outage."
+
+  - ref: soni-tssps/5
+    docId: soni-tssps
+    clauseId: "5"
+    title: "Mitigation allowed in operation"
+    pageStart: 21
+    projectTypes: [Synch, PPM, HVDC, Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "2015 edition. Re-dispatch is acceptable during a generator outage (N-G-1) or a circuit outage (N-1-1), before the next trip, where economic. After a fault: power flow controllers, taps, automatic reactive switching and intertripping. Constraining generation counts only if the transmission owner gives pre-fault and post-fault ratings."
+
+  - ref: soni-tssps/Table-6.1
+    docId: soni-tssps
+    clauseId: "Table 6.1"
+    title: "Planning voltage limits before a fault"
+    pageStart: 22
+    projectTypes: [Synch, PPM, HVDC, Demand]
+    studyTypes:   [LoadFlow, Reactive]
+    forms:        []
+    summary: "2015 edition. 400 kV: 370–410 kV. 275 kV: 261–289 kV. 110 kV: 105–120 kV."
+
+  - ref: soni-tssps/Table-6.3
+    docId: soni-tssps
+    clauseId: "Table 6.3"
+    title: "Planning voltage limits after a fault (steady state)"
+    pageStart: 23
+    projectTypes: [Synch, PPM, HVDC, Demand]
+    studyTypes:   [LoadFlow, Reactive]
+    forms:        []
+    summary: "2015 edition. 400 kV: 380–410 kV. 275 kV: 248–289 kV. 110 kV: maximum 115 kV; no minimum in kV, but the lower voltage busbar of a bulk supply point must be able to run at 100% of nominal after tap changing."
+
+  - ref: soni-tssps/largest-infeed
+    docId: soni-tssps
+    clauseId: "10 (Largest Single Infeed)"
+    title: "Largest single infeed (definition)"
+    pageStart: 40
+    projectTypes: [Synch, PPM, HVDC]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "2015 edition. The largest block of generation, or importing interconnector, on the all-island system behind a single circuit: fixed at 500 MW."
+
+  - ref: soni-tssps/transient-time-phase
+    docId: soni-tssps
+    clauseId: "10 (Transient Time Phase; Unacceptable Overloading; Voltage Step Change)"
+    title: "Voltage step, transient phase and overloading (definitions)"
+    pageStart: 45
+    projectTypes: [Synch, PPM, HVDC, Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "2015 edition. The step is measured at the end of the transient phase, typically 0 to 5 s (step definition on PDF page 46). Overloading is judged against specified time-related capability, allowing for season and pre-fault loading."
+
+  - ref: soni-tssps/C.2
+    docId: soni-tssps
+    clauseId: "C.2"
+    title: "Stressed dispatch — high wind and tidal"
+    pageStart: 53
+    projectTypes: [Synch, PPM, HVDC]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "2015 edition. Wind studied at no more than 70% of installed capacity in the summer valley, 80% at summer peak and 90% at winter peak, unless statistics support other values. Tidal at 100%. No more than three conventional sets running in Northern Ireland."
+
+  - ref: soni-oss/2
+    docId: soni-oss
+    clauseId: "2.1–2.5"
+    title: "N-1 criteria and contingency types in operation"
+    pageStart: 5
+    projectTypes: [Synch, PPM, HVDC, Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "The system is run so that a single contingency causes no unacceptable frequency, overload, voltage or instability. The list contains ordinary contingencies and exceptional ones, such as two circuits on one tower; independent double failures are not covered (Table 2.1, PDF page 6)."
+
+  - ref: soni-oss/5
+    docId: soni-oss
+    clauseId: "5"
+    title: "Operating voltage limits"
+    pageStart: 10
+    projectTypes: [Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [LoadFlow, Reactive]
+    forms:        []
+    summary: "Steady state after an event: 247.5–302.5 kV at 275 kV and 99–121 kV at 110 kV. Step: −6%/+6% for a single circuit, −10%/+6% for a double circuit overhead line, ±3% for operational switching. Pre-fault voltage no lower than 95% where possible."
+
+  - ref: tytfs-2022/FAQ
+    docId: tytfs-2022
+    clauseId: "Glossary (Firm Access Quantity)"
+    title: "Firm access quantity (definition)"
+    pageStart: 7
+    projectTypes: [Synch, PPM, BESS]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "The level of firm financial access a generator has: if it is constrained on or off, it is eligible for compensation under the Trading and Settlement Code. A commercial term, not a statement about N-1 capacity."
+
+  - ref: tytfs-2022/3.2
+    docId: tytfs-2022
+    clauseId: "3.2, Table 3-2"
+    title: "Seasonal demand levels used in studies"
+    pageStart: 58
+    projectTypes: [Synch, PPM, BESS, Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "Share of winter peak demand, Ireland and Northern Ireland: summer peak 80% and 79%, summer valley 35% and 29%, autumn peak 87% (NI only). The summer valley matters for new generation because low local demand leaves more to export. Overhead line ratings are lower in summer."
+
+  - ref: tytfs-2022/6.2
+    docId: tytfs-2022
+    clauseId: "6.2.2"
+    title: "Demand studies — contingencies tested"
+    pageStart: 96
+    projectTypes: [Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "Ireland: N-1, plus a trip during maintenance (N-1-1), because demand usually cannot be dispatched. NI: N-1 and loss of a double circuit all year, plus N-1-1 for specific cases in summer."
+
+  - ref: tytfs-2022/6.3
+    docId: tytfs-2022
+    clauseId: "6.3.1"
+    title: "Generation studies — cases tested"
+    pageStart: 100
+    projectTypes: [Synch, PPM, BESS]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "Local generation at maximum, then new output added against a remote reduction. N-1 and double circuit contingencies only, at winter peak, summer peak, summer valley and, in NI, autumn peak. The lowest result sets the capacity (PDF page 101)."
+
+  - ref: tytfs-2022/B.1
+    docId: tytfs-2022
+    clauseId: "Appendix B"
+    title: "Circuit impedances and seasonal ratings"
+    pageStart: 157
+    projectTypes: [Synch, PPM, BESS, Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "R, X and B in per unit on 100 MVA, with summer, autumn and winter continuous ratings in MVA, for each circuit (tables start on PDF page 159). Reference ambient temperature: 11 °C in winter, 25 °C in summer."

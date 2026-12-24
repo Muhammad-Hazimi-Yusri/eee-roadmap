@@ -43,7 +43,7 @@ xrefs:
   - { from: "erec-g99/13.2",           to: "grid-code/ECC.6.3.7",        relation: mirrors,      note: "Transmission counterpart" }
   - { from: "erec-g99/13.2",           to: "gn-lfsm",                    relation: see-also,     note: "LFSM implementation guidance" }
   - { from: "erec-g99/12.2",           to: "erec-g99/13.2",              relation: see-also,     note: "Type B vs Type C/D frequency requirements" }
-  - { from: "gn-storage/A.6",          to: "grid-code/ECC.6.3.7",        relation: see-also,     note: "Storage carve-outs from ECC.6.3.7" }
+  - { from: "gn-storage/App-C",          to: "grid-code/ECC.6.3.7",        relation: see-also,     note: "Storage carve-outs from ECC.6.3.7" }
   - { from: "eirgrid-grid-code/PPM1.5.3", to: "nc-rfg/Art.15",           relation: defined-in,   note: "RfG Table 4 droop range 2–12%" }
 
   # ─── FRT cluster ────────────────────────────────────────────────────────────
@@ -117,9 +117,9 @@ xrefs:
   - { from: "grid-code/GD.EON-ION-FON", to: "grid-code/ECP.A.6",       relation: see-also,     note: "PPM tests that build the evidence" }
 
   # ─── Harmonics cluster ──────────────────────────────────────────────────────
-  - { from: "grid-code/ECC.6.1.5",     to: "erec-g55/9",                 relation: defined-in,   note: "Stage 3 methodology" }
+  - { from: "grid-code/ECC.6.1.5",     to: "erec-g55/10.1",                 relation: defined-in,   note: "Stage 3 methodology" }
   - { from: "erec-g55/8",              to: "erec-g99/9.4.3",              relation: evidenced-by, note: "Stage 2 emission form" }
-  - { from: "erec-g55/9",              to: "cusc-bca",                   relation: see-also,     note: "BCA App F site-specific harmonic limits" }
+  - { from: "erec-g55/10.1",              to: "cusc-bca",                   relation: see-also,     note: "BCA App F site-specific harmonic limits" }
   - { from: "grid-code/ECC.6.1.7",     to: "erec-p28",                   relation: defined-in,   note: "P28 flicker planning levels" }
   - { from: "grid-code/ECC.6.1.6",     to: "erec-p29",                   relation: defined-in,   note: "P29 unbalance planning levels" }
   - { from: "erec-g99/9.4.3",           to: "erec-g55/8",                 relation: see-also,     note: "Distribution G5/5 Stage 2 reference" }

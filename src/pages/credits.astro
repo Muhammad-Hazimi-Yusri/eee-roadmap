@@ -1,0 +1,155 @@
+---
+// What the site is built on: documents, pictures, software.
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import images from '../../content/image-credits.json';
+import guideJson from '../data/field-guide/guide.json';
+import type { Guide } from '../lib/field-guide/types';
+import { internalHref } from '../utils/url';
+
+const guide = guideJson as unknown as Guide;
+const publishers = new Map<string, Map<string, string>>();
+for (const c of guide.claims) for (const r of c.refs) {
+  if (r.kind === 'source') continue;
+  const docs = publishers.get(r.doc.publisher) ?? new Map<string, string>();
+  docs.set(r.doc.title, r.doc.landingUrl);
+  publishers.set(r.doc.publisher, docs);
+}
+const byPublisher = [...publishers].sort(([a], [b]) => a.localeCompare(b))
+  .map(([name, docs]) => ({ name, docs: [...docs].sort(([a], [b]) => a.localeCompare(b)) }));
+
+const pictures = Object.entries(images as Record<string, { author: string; licence: string; licenceUrl?: string; page: string }>)
+  .map(([file, c]) => ({ file: file.replace(/\.\w+$/, ''), ...c }));
+
+const software = [
+  ['Astro', 'MIT', 'https://astro.build'], ['React', 'MIT', 'https://react.dev'], ['Tailwind CSS', 'MIT', 'https://tailwindcss.com'],
+  ['KaTeX', 'MIT', 'https://katex.org'], ['Marked', 'MIT', 'https://marked.js.org'], ['marked-katex-extension', 'MIT', 'https://github.com/UziTech/marked-katex-extension'],
+  ['Math.js', 'Apache-2.0', 'https://mathjs.org'], ['PDF.js', 'Apache-2.0', 'https://mozilla.github.io/pdf.js/'], ['pdf-lib', 'MIT', 'https://pdf-lib.js.org'],
+  ['Cytoscape.js', 'MIT', 'https://js.cytoscape.org'], ['cytoscape-dagre', 'MIT', 'https://github.com/cytoscape/cytoscape.js-dagre'],
+  ['WaveDrom', 'MIT', 'https://wavedrom.com'], ['web-gerber', 'Apache-2.0', 'https://github.com/rakirizu/WebGerber'],
+  ['Fuse.js', 'Apache-2.0', 'https://www.fusejs.io'], ['Papa Parse', 'MIT', 'https://www.papaparse.com'], ['SheetJS Community Edition', 'Apache-2.0', 'https://sheetjs.com'],
+  ['Lucide icons', 'ISC', 'https://lucide.dev'], ['SortableJS', 'MIT', 'https://sortablejs.github.io/Sortable/'], ['Tippy.js', 'MIT', 'https://atomiks.github.io/tippyjs/'],
+  ['node-qrcode', 'MIT', 'https://github.com/soldair/node-qrcode'], ['supabase-js', 'MIT', 'https://github.com/supabase/supabase-js'],
+  ['IBM Plex Mono', 'SIL OFL 1.1', 'https://github.com/IBM/plex'],
+];
+---
+
+<Layout title="Credits" description="The documents, pictures and software EEE Roadmap is built on.">
+  <Header />
+  <main id="main-content" class="container credits">
+    <h1>Credits</h1>
+    <p class="credits__lead">
+      This site explains other people's rules, uses other people's pictures and runs on other people's software. Here they are.
+    </p>
+
+    <h2 id="documents">Codes, standards and guides</h2>
+    <p>
+      The <a href={internalHref('field-guide')}>field guide</a> describes these documents in its own words and links to the publisher's copy.
+      They belong to their publishers, who have not reviewed or endorsed this site. The published document always wins.
+    </p>
+    <dl class="credits__docs">
+      {byPublisher.map(p => (
+        <div>
+          <dt>{p.name}</dt>
+          <dd>{p.docs.map(([title, url], i) => <>{i > 0 && ', '}<a href={url} rel="noopener">{title}</a></>)}</dd>
+        </div>
+      ))}
+    </dl>
+    <p>
+      The EU network codes hosted here are © European Union, re-used under Commission Decision 2011/833/EU. The copies come from
+      <a href="https://www.legislation.gov.uk" rel="noopener">legislation.gov.uk</a>, which contains public sector information licensed under the
+      <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="noopener">Open Government Licence v3.0</a>.
+      Textbooks and papers are listed at the foot of each field-guide topic.
+    </p>
+
+    <h2 id="software">Software</h2>
+    <ul class="credits__list">
+      {software.map(([name, licence, url]) => <li><a href={url} rel="noopener">{name}</a> <span>{licence}</span></li>)}
+    </ul>
+
+    <h2 id="pictures">Pictures</h2>
+    <p>
+      {pictures.length} pictures come from <a href="https://commons.wikimedia.org" rel="noopener">Wikimedia Commons</a>, shown unmodified.
+      Each links to its file page, where the author and licence are given in full.
+    </p>
+    <ul class="credits__list credits__list--pictures">
+      {pictures.map(p => (
+        <li>
+          <a href={p.page} rel="noopener">{p.file}</a>
+          <span>{p.author}, {p.licenceUrl ? <a href={p.licenceUrl} rel="noopener license">{p.licence}</a> : p.licence}</span>
+        </li>
+      ))}
+    </ul>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .credits {
+    max-width: 60rem;
+    padding-block: 3rem;
+  }
+
+  .credits h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+
+  .credits h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 2.25rem 0 0.6rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .credits p {
+    max-width: 44rem;
+    line-height: 1.6;
+    margin-bottom: 0.9rem;
+  }
+
+  .credits a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    overflow-wrap: anywhere;
+  }
+
+  .credits__lead {
+    color: var(--color-text-muted);
+  }
+
+  .credits__docs {
+    display: grid;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .credits__docs dt {
+    font-weight: 700;
+  }
+
+  .credits__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 0.45rem 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+
+  .credits__list span {
+    color: var(--color-text-muted);
+  }
+
+  .credits__list--pictures span {
+    display: block;
+    font-size: 0.78rem;
+  }
+</style>

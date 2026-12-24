@@ -37,7 +37,7 @@ export default function FrtExplorer() {
     [shown, dip],
   );
 
-  // GB's longer-dip lines judge the dip as one point: how deep, for how long.
+  // GB's longer-dip lines judge the dip as one point: voltage left, for how long.
   const longShown = GB_LONG_DIP_CURVES.filter(c => selected.includes(c.id));
 
   const dipPath = useMemo(() => {
@@ -114,7 +114,7 @@ export default function FrtExplorer() {
                   <tr key={c.id} style={{ borderTop: '1px solid var(--color-border)' }}>
                     <td style={{ padding: '4px', color: TONE[c.jurisdiction], fontWeight: 600 }}>
                       {c.label}
-                      <span style={{ display: 'block', color: 'var(--color-text-muted)', fontWeight: 400 }}>{c.pin} · depth against duration</span>
+                      <span style={{ display: 'block', color: 'var(--color-text-muted)', fontWeight: 400 }}>{c.pin} · retained voltage, by duration</span>
                     </td>
                     <td style={{ padding: '4px' }}>{c.measuredAt}</td>
                     <td style={{ padding: '4px', color: ok ? 'var(--fg-ok)' : ok === null ? 'var(--color-text-muted)' : 'var(--fg-bad)', fontWeight: 600 }}>
@@ -161,7 +161,7 @@ export default function FrtExplorer() {
           <p style={{ fontSize: '0.64rem', color: 'var(--color-text-muted)', lineHeight: 1.5, margin: 0 }}>
             Solid: RfG-era converter plant. Dashed: Non-RfG. Dotted: synchronous. Each curve is a lower
             limit: above it the plant must stay on. GB Type C/D plant has a second test for balanced
-            dips over 140 ms. Those fine-dotted lines plot depth against duration, so compare them with
+            dips over 140 ms. Those fine-dotted lines plot retained voltage against duration, so compare them with
             the round marker, not the thin trace. If either test says &quot;must ride through&quot;, it must.
             Real assessments use the TSO&apos;s pre- and post-fault conditions, not a free-hand dip.
           </p>

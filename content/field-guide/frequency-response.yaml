@@ -48,13 +48,15 @@ keyIdeas:
       - "soni-grid-code/CC8.8.7"
   - title: "LFSM-U: Type C and up, with a storage exception"
     body: >-
-      Below 49.5 Hz in all three codes, within the headroom available. GB, Type
-      C/D: 10% droop or steeper. Ireland and NI, RfG units: 4% default. In GB,
-      storage that is importing must cut its import below 49.5 Hz at 0.6–1.2%
-      droop, whatever its Type.
+      Below 49.5 Hz in all three codes, within the headroom available. GB,
+      Type C/D: 10% droop or steeper. Ireland and NI, RfG units: 4% default.
+      GB storage of any Type must cut import below 49.5 Hz at 0.6–1.2% droop.
+      Under G99 that starts with storage connected from 1 March 2026, and
+      covers exporting too.
     refs:
       - { clause: "nc-rfg/Art.15", pin: "15(2)(c)" }
       - { clause: "grid-code/ECC.6.3.7.2", pin: "ECC.6.3.7.2.2, .2.3" }
+      - "erec-g99/2"
       - "eirgrid-grid-code/PPM1.5.3.12"
       - "soni-grid-code/CC8.8.7"
   - title: "FSM: the TSO picks inside RfG's ranges"
@@ -213,22 +215,25 @@ pitfalls:
     refs: ["soni-grid-code/CC8.8.7", "grid-code/ECC.6.3.7.2"]
   - title: "Storage has its own rules"
     body: >-
-      GB: an importing battery must run back its import below 49.5 Hz at 0.6–1.2%
-      droop, and trip if it is still importing at 48.9 Hz. Ireland gives storage
-      its own mode parameters, and NI puts it under the Non-RfG governor clause.
-      Generator settings do not carry over.
+      GB: an importing battery (under G99, one connected from 1 March 2026)
+      must run back its import below 49.5 Hz at 0.6–1.2% droop, and trip if it
+      is still importing at 48.9 Hz. Ireland gives storage its own mode
+      parameters, and NI puts it under the Non-RfG governor clause. Generator
+      settings do not carry over.
     refs:
       - { clause: "grid-code/ECC.6.3.7.2", pin: "ECC.6.3.7.2.3.1" }
+      - "erec-g99/2"
       - { clause: "eirgrid-grid-code/PPM1.5.3", pin: "Table PPM 1.5.3.7.b" }
       - "soni-grid-code/CC.S2.1.7.2"
 
 inStudies:
   - title: "Frequency response study and tests"
     body: >-
-      GB: show LFSM-O by leaving the plant on a small island and keeping
-      frequency under 52 Hz (Types B to D); show LFSM-U with a 10 s frequency
-      ramp from 80% output (Type C/D). Storage adds import-mode studies. Site
-      injection tests then validate the model.
+      GB LFSM-O: leave the plant on a small island and keep frequency under 52
+      Hz (Grid Code Types B to D; G99 only for plant that may run a DNO
+      island, otherwise a 10 s ramp). LFSM-U: a 10 s ramp from 80% output
+      (Type C/D). Storage adds import-mode studies. Site injection tests then
+      validate the model.
     refs:
       - { clause: "grid-code/ECP.A.3.6", pin: "ECP.A.3.6.2 to .12" }
       - "grid-code/ECP.A.6.6"

@@ -138,7 +138,7 @@ concepts:
       | Module | At each module | Individual module |
       | Inverter | Integrated | Entire array |
 
-      US NEC 690.11 requires AFCI for all new PV installations. UK currently recommends but doesn't mandate.
+      US NEC 690.11 requires it for PV circuits of 80 V or more on or in buildings. The UK does not mandate it for PV.
 
       ### Limitations
 
@@ -269,7 +269,7 @@ concepts:
       | Modbus TCP | 20-100ms | Network meters |
       | Pulse output | Per-pulse | Simple metering |
 
-      ![Current transformer](https://upload.wikimedia.org/wikipedia/commons/1/14/Current_transformer.jpg)
+      ![Current transformers in a metering cabinet](https://commons.wikimedia.org/wiki/Special:FilePath/CurrentTransformers.jpg)
   data-logging:
     name: Data logging
     notes: |
@@ -392,7 +392,7 @@ concepts:
 
       ### Firefighter Safety Switch
 
-      Rapid shutdown requirement (increasing adoption):
+      Rapid shutdown is a US rule (NEC 690.12) for arrays on buildings. The UK does not require it:
       - Reduces array voltage to < 30V within seconds
       - Triggered by AC disconnect
       - Module-level or string-level shutdown
@@ -418,7 +418,6 @@ concepts:
       | $V_{OC}$ | Multimeter | Within ±5% of expected |
       | $I_{SC}$ | Clamp meter | Within ±10% of expected |
 
-      ![PV isolator](https://upload.wikimedia.org/wikipedia/commons/5/56/DC_isolator.jpg)
   dno-notification:
     name: DNO notification
     notes: |
@@ -431,11 +430,11 @@ concepts:
       | Region | DNO |
       |--------|-----|
       | South/South East | UK Power Networks (UKPN) |
-      | North West | Electricity North West (ENWL) |
-      | Midlands | Western Power Distribution (WPD) |
+      | North West | SP Electricity North West (Electricity North West until 2025) |
+      | Midlands, South West, South Wales | National Grid Electricity Distribution (Western Power Distribution until 2022) |
       | North East/Yorkshire | Northern Powergrid |
-      | Scotland South | SP Energy Networks |
-      | Scotland North | SSE Networks |
+      | Central/Southern Scotland, Merseyside, North Wales | SP Energy Networks |
+      | North Scotland, central Southern England | SSEN Distribution |
 
       ### G98 Notification (Simple)
 
@@ -467,14 +466,7 @@ concepts:
 
       ### Application Fees
 
-      | Capacity | Typical Fee |
-      |----------|-------------|
-      | G98 | Free |
-      | G99 Type A (< 50 kW) | £0 - £300 |
-      | G99 Type B (< 1 MW) | £500 - £2,000 |
-      | G99 Type C/D | £2,000+ |
-
-      Additional costs for network reinforcement may apply.
+      Fees vary by DNO, size and voltage, and change every year. G98 notification is free. For G99, read the charging statement on the DNO's website. Network reinforcement is charged separately.
 
       ### Common Issues
 
@@ -483,7 +475,7 @@ concepts:
       - **Protection coordination**: Settings adjustment needed
       - **Reverse power flow**: Transformer issues
 
-      ![Distribution network](https://upload.wikimedia.org/wikipedia/commons/a/a7/Edf_branch_electricity_distribution.jpg)
+      ![Generation, transmission and distribution network](https://commons.wikimedia.org/wiki/Special:FilePath/Electricity_Grid_Schematic_English.svg)
   dynamic-curtailment:
     name: Dynamic curtailment
     notes: |
@@ -502,7 +494,8 @@ concepts:
 
       ### Volt-Watt Response
 
-      G98/G99 mandates Volt-Watt curtailment:
+      Volt-Watt reduces active power as voltage rises. G98 and G99 do not require it, but many inverters offer it and a DNO may agree it for a site. Some other countries do require it:
+
       ```
       P(%)
       100├────────┐
@@ -528,9 +521,9 @@ concepts:
 
       $$\Delta P = -k_f \cdot \Delta f$$
 
-      Where $k_f$ = droop coefficient (typically 40%/Hz).
+      Where $k_f$ follows from the droop. GB's LFSM-O default is 10% droop, which is 20% of capacity per Hz (2% per 0.1 Hz).
 
-      At $f > 50.5$ Hz: Begin reducing power
+      At $f > 50.4$ Hz (GB): begin reducing power
       At $f > 52$ Hz: Disconnect (protection)
 
       ### Curtailment Calculation
@@ -622,13 +615,13 @@ concepts:
 
       ### Comparison Table
 
-      | Arrangement | Zs Typical | RCD Required? | PV Suitability |
+      | Arrangement | External impedance Ze, usual maximum | RCD Required? | PV Suitability |
       |-------------|------------|---------------|----------------|
       | TN-C-S (PME) | 0.35Ω | Recommended | Restrictions apply |
       | TN-S | 0.8Ω | Recommended | Good |
       | TT | 20-200Ω | Mandatory | Excellent |
 
-      ![Earthing systems](https://upload.wikimedia.org/wikipedia/commons/8/80/Earthing_Systems_%28TN-S%2C_TN-C%2C_TN-C-S%2C_TT%2C_IT%29.svg)
+      ![TN-C-S earthing](https://commons.wikimedia.org/wiki/Special:FilePath/TN-C-S-earthing.svg)
   export-limiting:
     name: Export limiting
     notes: |
@@ -761,14 +754,16 @@ concepts:
       | Standard | Rapid Voltage Change | Flicker Limit |
       |----------|---------------------|---------------|
       | EN 50160 | ±10% max | $P_{lt} < 1.0$ |
-      | G98 | 3% per event | $P_{st} < 1.0$ |
+      | EREC P28/2 (UK) | 3% settled; brief dips of 10% or 12% for rare events | $P_{st} \leq 1.0$, $P_{lt} \leq 0.8$ at LV |
       | IEEE 1547 | 5% per event | Per utility |
 
       ### Flicker from PV Systems
 
       Cloud-induced ramp rates can be severe:
 
-      $$\frac{dP}{dt} \text{ up to } 100\%/\text{second}$$
+      $$\frac{dP}{dt} \text{ up to tens of } \% \text{ per second for a small array}$$
+
+      A large solar farm changes more slowly, because the cloud edge takes time to cross it.
 
       Voltage change per power step:
       $$\Delta V = \frac{\Delta P \cdot R}{V}$$
@@ -808,17 +803,19 @@ concepts:
       - Protection settings factory-configured
       - Installer cannot modify protection
 
-      **Protection Settings** (fixed):
+      **Protection settings** (LV values published in EREC G99 Issue 2, Table 10.1; confirm against the current EREC G98 table):
 
-      | Function | Setting | Time |
+      | Function | Setting | Delay |
       |----------|---------|------|
-      | Over-voltage stage 1 | 264V (+14.8%) | 1.0s |
-      | Over-voltage stage 2 | 253V (+10%) | Instantaneous |
-      | Under-voltage stage 1 | 207V (-10%) | 2.5s |
-      | Under-voltage stage 2 | 195.5V (-15%) | 0.5s |
-      | Over-frequency | 52 Hz | 0.5s |
-      | Under-frequency | 47.5 Hz | 20s |
-      | Loss of mains | Per type test | 0.5s |
+      | Under-voltage | 184 V (-20%) | 2.5 s |
+      | Over-voltage stage 1 | 262.2 V (+14%) | 1.0 s |
+      | Over-voltage stage 2 | 273.7 V (+19%) | 0.5 s |
+      | Under-frequency stage 1 | 47.5 Hz | 20 s |
+      | Under-frequency stage 2 | 47.0 Hz | 0.5 s |
+      | Over-frequency | 52.0 Hz | 0.5 s |
+      | Loss of mains (RoCoF) | 1 Hz/s | 0.5 s |
+
+      These are wide on purpose. Tight settings would make thousands of small units trip together in a grid disturbance and make it worse.
 
       ### Notification Process
 
@@ -827,11 +824,11 @@ concepts:
       3. **Commission**: Inverter self-tests on first power-up
       4. **Confirm**: DNO may inspect (rarely for G98)
 
-      Notification is via DNO portals or the national [MCS portal](https://www.microgenerationcertification.org/).
+      Notification is via DNO portals or the national [MCS](https://mcscertified.com/) database.
 
       ### No Approval Required
 
-      Unlike G99, G98 installations **do not require prior DNO approval**. The installer simply notifies after completion.
+      Unlike G99, a single G98 installation **does not require prior DNO approval**. The installer notifies after completion. Several installations in a close area, or more than 16 A per phase in one premises, do need an application first.
 
       ![Smart meter](https://upload.wikimedia.org/wikipedia/commons/8/87/Intelligenter_zaehler-_Smart_meter.jpg)
   g99-formerly-g59:
@@ -843,18 +840,20 @@ concepts:
 
       ### Scope
 
-      | Type | Capacity | Process |
+      G99 covers generation above 16 A per phase. In GB the Type depends on Registered Capacity and voltage:
+
+      | Type | Registered Capacity | What it adds |
       |------|----------|---------|
-      | Type A | > 3.68 kW to 50 kW | Notification + approval |
-      | Type B | 50 kW to 1 MW | Full application |
-      | Type C | 1 MW to 10 MW | Detailed study |
-      | Type D | > 10 MW | Bespoke connection |
+      | Type A | 0.8 kW to below 1 MW | Frequency range, LFSM-O, protection |
+      | Type B | 1 MW to below 10 MW | Fault ride-through, fast fault current |
+      | Type C | 10 MW to below 50 MW | LFSM-U, frequency sensitive mode, continuous voltage control |
+      | Type D | 50 MW and above, or any size at 110 kV or above | Staged permission to operate (EON, ION, FON) |
 
       ### Application Process
       ```
       Application → DNO Assessment → Offer → Acceptance → Install → Commission
           ↓              ↓              ↓         ↓           ↓          ↓
-       4 weeks      4-12 weeks     28 days   Sign + pay   Build    Witness test
+       45 or 65 working days          Sign + pay   Build    Witness test
       ```
 
       **Assessment includes**:
@@ -865,17 +864,19 @@ concepts:
 
       ### Technical Requirements
 
-      **Protection** (Type A example):
+      **Protection** (LV measured, EREC G99 Issue 2, Table 10.1, Types A to C):
 
-      | Function | Default | Range |
-      |----------|---------|-------|
-      | OV1 | 262.2V | 253-270V |
-      | UV1 | 216.2V | 195.5-216.2V |
-      | OF1 | 52 Hz | 50.5-52 Hz |
-      | UF1 | 47.5 Hz | 47-47.5 Hz |
-      | RoCoF | 1.0 Hz/s | 0.125-1.0 Hz/s |
+      | Function | Setting | Delay |
+      |----------|---------|------|
+      | Under-voltage | 184 V (-20%) | 2.5 s |
+      | Over-voltage stage 1 | 262.2 V (+14%) | 1.0 s |
+      | Over-voltage stage 2 | 273.7 V (+19%) | 0.5 s |
+      | Under-frequency stage 1 | 47.5 Hz | 20 s |
+      | Under-frequency stage 2 | 47.0 Hz | 0.5 s |
+      | Over-frequency | 52.0 Hz | 0.5 s |
+      | Loss of mains (RoCoF) | 1 Hz/s | 0.5 s |
 
-      Settings may be adjusted by DNO based on local network.
+      HV-measured voltage stages are +10% and +13%. The DNO can agree different settings for the site.
 
       ### Additional Features (vs G98)
 
@@ -960,7 +961,7 @@ concepts:
       | June | 12-14% |
       | July | 12-14% |
 
-      Winter months produce ~10× less than summer months.
+      A midwinter month produces about a fifth of a midsummer month.
 
       ### Shading Analysis
 
@@ -1015,9 +1016,8 @@ concepts:
       - **Stability concerns**: High penetration can cause voltage/frequency issues
       - **No black start capability**: Cannot energize a dead grid
 
-      Grid-following inverters comply with IEEE 1547 and G98/G99 requirements for anti-islanding - they must disconnect within 2 seconds of grid loss.
+      Grid-following inverters need anti-islanding protection. IEEE 1547 allows 2 seconds to stop energising an island; G98 and G99 specify RoCoF protection of 1 Hz/s with a 0.5 second delay.
 
-      ![Solar inverter](https://upload.wikimedia.org/wikipedia/commons/0/09/SMA_Sunny_Boy_3000.jpg)
   grid-forming-inverter:
     name: Grid-forming inverter
     notes: |
@@ -1064,7 +1064,7 @@ concepts:
 
       Advanced grid-forming control emulates synchronous generator behaviour:
 
-      $$J \frac{d\omega}{dt} = P_{ref} - P_{out} - D(\omega - \omega_0)$$
+      $$J \omega_0 \frac{d\omega}{dt} = P_{ref} - P_{out} - D(\omega - \omega_0)$$
 
       Where $J$ = virtual inertia, $D$ = damping coefficient.
 
@@ -1084,7 +1084,7 @@ concepts:
 
       | Parameter | Tolerance | Typical Grid (UK) |
       |-----------|-----------|-------------------|
-      | Voltage magnitude | ±5% | 230V ±10% |
+      | Voltage magnitude | ±5% | 230V +10%/-6% |
       | Frequency | ±0.1 Hz | 50 Hz ±0.5 Hz |
       | Phase angle | ±5° | 0° reference |
 
@@ -1110,7 +1110,7 @@ concepts:
 
       The synchronization time typically ranges from 20ms to 5 seconds depending on grid stability and inverter design.
 
-      ![Grid-tied inverter diagram](https://upload.wikimedia.org/wikipedia/commons/b/b0/Grid-tied_inverter_system_diagram.svg)
+      ![Residential PV system schematic](https://commons.wikimedia.org/wiki/Special:FilePath/PV-system-schematics-residential-Eng.png)
 
       ![NREL Inverter Testing](https://docs.nrel.gov/docs/fy21osti/73476.pdf)
   grid-tied-vs-off-grid:
@@ -1123,7 +1123,7 @@ concepts:
       **Architecture:**
       PV array → Grid-tie inverter → AC panel → Utility meter → Grid
 
-      ![Photovoltaic power station diagram](https://upload.wikimedia.org/wikipedia/commons/4/40/Photovoltaic-power-station-diagram.svg)
+      ![From a solar cell to a PV system](https://commons.wikimedia.org/wiki/Special:FilePath/From_a_solar_cell_to_a_PV_system.svg)
 
       **Advantages:**
       - Lower initial cost (no batteries)
@@ -1199,8 +1199,9 @@ concepts:
 
       | Standard | Current THD Limit | Voltage THD Limit |
       |----------|-------------------|-------------------|
-      | IEEE 519 | 5% (general) | 5% |
-      | G98/G99 | 5% | N/A (result of current) |
+      | IEEE 519 | 5% to 20% TDD, by short-circuit ratio | 5% at 1 to 69 kV, 8% below 1 kV |
+      | IEEE 1547 | 5% | N/A |
+      | G98/G99 | Limits per harmonic: BS EN 61000-3-2 or 3-12 for small units, EREC G5 above that | EREC G5 planning levels |
       | EN 50160 | N/A | 8% |
 
       ### Harmonic Effects
@@ -1212,7 +1213,6 @@ concepts:
 
       Inverters use output filters (L, LC, or LCL) to limit harmonic injection below regulatory limits.
 
-      ![Harmonic waveform](https://upload.wikimedia.org/wikipedia/commons/9/9a/Mains_hum_harmonics.svg)
 
       ![NREL Power Quality Study](https://docs.nrel.gov/docs/fy21osti/73476.pdf)
   islanding:
@@ -1259,12 +1259,11 @@ concepts:
       | Standard | Disconnection Time |
       |----------|-------------------|
       | IEEE 1547 | < 2 seconds |
-      | G98/G99 | < 0.5 seconds (LoM) |
-      | VDE-AR-N 4105 | < 0.2 seconds |
+      | G98/G99 | RoCoF protection, 1 Hz/s with a 0.5 second delay |
+      | VDE-AR-N 4105 | < 5 seconds to detect an island |
 
       All grid-tied inverters must include anti-islanding protection as a fundamental safety feature.
 
-      ![Islanding diagram](https://upload.wikimedia.org/wikipedia/commons/0/08/Islanding.svg)
   load-analysis:
     name: Load analysis
     notes: |
@@ -1286,7 +1285,7 @@ concepts:
       **Annual consumption**:
       $$E_{annual} = \sum_{i=1}^{12} E_{month,i} \text{ kWh}$$
 
-      UK domestic average: ~2,900 kWh (without electric heating)
+      Ofgem's typical medium household: 2,500 kWh a year (since July 2026), without electric heating
 
       **Daily average**:
       $$E_{daily,avg} = \frac{E_{annual}}{365} \text{ kWh/day}$$
@@ -1360,19 +1359,25 @@ concepts:
       | Under/over voltage | Passive | Fast | Moderate |
       | Under/over frequency | Passive | Fast | Moderate |
       | Rate of change of frequency (RoCoF) | Passive | Very fast | Good |
-      | Vector shift | Passive | Very fast | Good |
+      | Vector shift | Passive | Very fast | Poor: trips for distant faults. G99 does not accept it |
       | Impedance measurement | Active | Moderate | Excellent |
       | Frequency shift | Active | Moderate | Excellent |
 
       ### G98/G99 Requirements
 
-      UK installations must implement:
+      G99 separates two jobs. **Loss of mains** protection is RoCoF at 1 Hz/s for 0.5 s, or intertripping. **Interface protection** covers voltage and frequency and backs it up:
 
-      1. **Under-voltage**: Trip if $V < 0.87 \times V_{nom}$ for > 0.5s
-      2. **Over-voltage**: Trip if $V > 1.10 \times V_{nom}$ for > 1.0s
-      3. **Under-frequency**: Trip if $f < 47.5$ Hz for > 0.5s
-      4. **Over-frequency**: Trip if $f > 52$ Hz for > 0.5s
-      5. **RoCoF**: Trip if $|df/dt| > 1$ Hz/s (adjustable)
+      | Function | Setting | Delay |
+      |----------|---------|------|
+      | Under-voltage | 184 V (-20%) | 2.5 s |
+      | Over-voltage stage 1 | 262.2 V (+14%) | 1.0 s |
+      | Over-voltage stage 2 | 273.7 V (+19%) | 0.5 s |
+      | Under-frequency stage 1 | 47.5 Hz | 20 s |
+      | Under-frequency stage 2 | 47.0 Hz | 0.5 s |
+      | Over-frequency | 52.0 Hz | 0.5 s |
+      | Loss of mains (RoCoF) | 1 Hz/s | 0.5 s |
+
+      Voltages are for 230 V supplies (EREC G99 Issue 2, Table 10.1).
 
       ### RoCoF Calculation
 
@@ -1382,12 +1387,8 @@ concepts:
 
       ### Reconnection Requirements
 
-      After LoM trip, reconnection only permitted when:
-      - Voltage within ±10% for > 60 seconds
-      - Frequency within ±0.5 Hz for > 60 seconds
-      - Minimum delay: 20 seconds (G98) to 3 minutes (some utilities)
+      G99 lets a unit reconnect automatically once voltage and frequency at the connection point have stayed inside the interface protection settings for at least **20 seconds**. For Type B, C and D, automatic reconnection needs the DNO's authorisation first.
 
-      ![NREL Anti-Islanding](https://docs.nrel.gov/docs/fy21osti/73476.pdf)
   lv-definitions:
     name: LV definitions
     notes: |
@@ -1420,7 +1421,7 @@ concepts:
       Per EN 50160 and BS EN 50160:
       $$V_{supply} = V_{nominal} \pm 10\%$$
 
-      For 230V nominal: $207V \leq V_{supply} \leq 253V$
+      For 230V nominal: $207V \leq V_{supply} \leq 253V$. UK law is tighter on the low side: +10%/-6%, 216.2V to 253V.
 
       ## Why LV Matters for Distributed Generation
 
@@ -1516,7 +1517,7 @@ concepts:
 
       A PV panel's output varies with voltage:
 
-      ![PV I-V curve](https://upload.wikimedia.org/wikipedia/commons/2/21/PVcurve.svg)
+      ![PV I-V and P-V curves with the maximum power point](https://commons.wikimedia.org/wiki/Special:FilePath/I-V_Curve_MPP.png)
 
       The maximum power point (MPP) occurs where:
 
@@ -1570,12 +1571,11 @@ concepts:
 
       $$V_{min} < V_{measured} < V_{max}$$
 
-      | Stage | Threshold (G98/G99) | Trip Time |
+      | Stage | Threshold (G99 Issue 2) | Delay |
       |-------|---------------------|-----------|
-      | UV2 | < 0.80 × Vnom | < 0.5s |
-      | UV1 | < 0.87 × Vnom | < 2.5s |
-      | OV1 | > 1.10 × Vnom | < 1.0s |
-      | OV2 | > 1.14 × Vnom | < 0.5s |
+      | UV | < 0.80 × Vnom | 2.5s |
+      | OV1 | > 1.14 × Vnom at LV, 1.10 at HV | 1.0s |
+      | OV2 | > 1.19 × Vnom at LV, 1.13 at HV | 0.5s |
 
       ### Under/Over Frequency Protection (U/OFP)
 
@@ -1595,7 +1595,7 @@ concepts:
 
       $$\left|\frac{df}{dt}\right| > RoCoF_{setting}$$
 
-      Typical setting: 0.5 - 1.0 Hz/s over 500ms window.
+      G99 setting: 1.0 Hz/s with a 0.5 s delay.
 
       **Advantages**: Fast detection, simple implementation
       **Disadvantages**: May trip on genuine grid events
@@ -1608,7 +1608,7 @@ concepts:
 
       Where $T$ = one cycle (20ms at 50Hz).
 
-      Trip if $|\Delta\theta| > 6°$ to $12°$ (adjustable).
+      The older G59 used 6° to 12°. **G99 no longer accepts vector shift** for loss of mains, because faults elsewhere on the network trip it.
 
       ### Limitations of Passive Methods
 
@@ -1619,7 +1619,6 @@ concepts:
 
       This is why active methods are also required.
 
-      ![Frequency response](https://upload.wikimedia.org/wikipedia/commons/8/89/50Hz_frequency_time_domain.svg)
   performance-metrics:
     name: Performance metrics
     notes: |
@@ -1726,7 +1725,7 @@ concepts:
       ## Why PCC Matters for Distributed Generation
 
       **Power Quality Control:**
-      - THD limits measured at PCC (typically <5%)
+      - Harmonic limits apply at the PCC (EREC G5 in the UK, IEEE 519 in the US)
       - Voltage regulation requirements apply at PCC
       - Flicker limits (Pst, Plt) assessed at PCC
 
@@ -1735,7 +1734,7 @@ concepts:
 
       ## Protection Coordination at PCC
 
-      IEEE 1547 voltage ride-through requirements:
+      IEEE 1547 (US) voltage trip settings, Category II or III ranges. UK sites use G99 instead:
 
       | Condition | Voltage Range | Max Trip Time |
       |-----------|---------------|---------------|
@@ -1760,8 +1759,9 @@ concepts:
 
       $$SCR = \frac{S_{SC}}{S_{DER}}$$
 
-      - SCR > 20: Stiff grid (small voltage impact)
-      - SCR < 10: Weak grid (significant voltage impact)
+      - SCR > 20: small voltage impact, typical target on distribution networks
+      - SCR < 10: check voltage steps carefully
+      - SCR < 3: weak for a converter's controls; expect detailed (EMT) studies
   power-factor:
     name: Power factor
     notes: |
@@ -1808,7 +1808,7 @@ concepts:
       | Condition | G98/G99 Requirement |
       |-----------|---------------------|
       | Default | Unity PF (1.0) |
-      | Volt-VAr mode | 0.95 leading to 0.95 lagging |
+      | Capability at Registered Capacity | 0.95 lagging to 0.95 leading |
       | DNO request | Adjustable setpoint |
 
       ### Inverter Capability
@@ -1825,7 +1825,7 @@ concepts:
       Reactive power capability is limited by inverter VA rating:
       $$Q_{max} = \sqrt{S_{rated}^2 - P^2}$$
 
-      ![Power triangle](https://upload.wikimedia.org/wikipedia/commons/6/6a/Power_Triangle.svg)
+      ![Power triangle](https://commons.wikimedia.org/wiki/Special:FilePath/Power_Triangle_01.svg)
   rcd-protection:
     name: RCD protection
     notes: |
@@ -1854,7 +1854,7 @@ concepts:
       | F | AC + high frequency | VFDs, inverters |
       | B | AC + smooth DC | PV, EV chargers |
 
-      **PV systems require Type B or Type A + upstream detection** due to potential DC fault currents from inverter.
+      **Where an RCD is needed on a PV supply cable, it must be Type B** unless the inverter gives simple separation or its maker states that it cannot feed DC fault current into the AC side.
 
       ### Sensitivity Ratings
 
@@ -1866,8 +1866,7 @@ concepts:
 
       For shock protection, trip time at 5× $I_{\Delta n}$:
       - 30mA RCD: < 40ms at 150mA
-      - Limits energy: $I^2t < 40 \text{ A}^2\text{s}$
-
+      
       ### RCBO (RCD + MCB)
 
       Combined device provides:
@@ -1884,11 +1883,11 @@ concepts:
       - Type A acceptable if inverter has internal DC detection
 
       **Nuisance tripping**: High-frequency leakage from long DC cables can cause unwanted trips. Solutions:
-      - Type B RCD (less sensitive to HF)
-      - Ensure DC cable capacitance is low
+      - A higher-rated or time-delayed RCD where shock protection allows
+      - Keep array capacitance to earth low (transformerless inverters leak through it)
       - Quality inverter with internal filtering
 
-      ![RCD schematic](https://upload.wikimedia.org/wikipedia/commons/d/d3/RCD_principle_of_operation.svg)
+      ![How an RCD detects a residual current](https://commons.wikimedia.org/wiki/Special:FilePath/Fi-rele2.gif)
   single-phase-supply:
     name: Single-phase supply
     notes: |
@@ -2216,7 +2215,7 @@ concepts:
 
       $$C_{backup} = P_{critical} \times t_{autonomy} \times \frac{1}{\eta_{inverter}}$$
 
-      **Example**: 1 kW critical loads × 4 hours × 1.05 = 4.2 kWh minimum.
+      **Example**: 1 kW critical loads × 4 hours ÷ 0.95 = 4.2 kWh usable, minimum.
 
       ![NREL Battery Sizing](https://docs.nrel.gov/docs/fy21osti/79393.pdf)
   three-phase-supply:
@@ -2273,7 +2272,7 @@ concepts:
       - More power for same conductor size
       - Constant instantaneous power (no pulsation)
       - More efficient for motors
-      - Required for generation >3.68kW single-phase
+      - Above 3.68kW per phase, G99 applies instead of G98; DNOs often want larger units spread over three phases
 
       ![Three-Phase Fundamentals - Oregon State](https://web.engr.oregonstate.edu/~webbky/ENGR202_files/SECTION%207%20Three%20Phase%20Circuit%20Fundamentals.pdf)
   type-testing:
@@ -2299,18 +2298,18 @@ concepts:
 
       | Test | Requirement |
       |------|-------------|
-      | Anti-islanding | Detect island < 0.5s |
+      | Loss of mains | Trips on a real island, stays on for RoCoF up to 1 Hz/s and a phase jump |
       | Over/under voltage | Trip within specified times |
       | Over/under frequency | Trip within specified times |
       | RoCoF | Detect and respond correctly |
       | Reconnection | Correct delay and ramping |
-      | Power quality | THD < 5%, PF adjustable |
+      | Power quality | Harmonics per BS EN 61000-3-2 or 3-12, flicker, DC injection |
       | EMC | EN 61000-6-1/2/3/4 |
 
       ### Test Laboratories
 
       UK-recognised test houses:
-      - **DNV GL** (KEMA)
+      - **DNV** and **KEMA Labs**
       - **TÜV Rheinland/SÜD**
       - **CSA Group**
       - **Intertek**
@@ -2340,12 +2339,12 @@ concepts:
 
       ### G100 (Power Limiting)
 
-      New standard for power limiting devices:
+      Technical requirements for customer export and import limitation schemes:
       - Tested separately from inverter
       - Ensures export limits are enforced
       - Required for flexible connections
 
-      ![CE marking](https://upload.wikimedia.org/wikipedia/commons/e/e4/CE_marking_logo.svg)
+      ![CE marking](https://commons.wikimedia.org/wiki/Special:FilePath/Conformit%C3%A9_Europ%C3%A9enne_%28logo%29.svg)
   voltage-rise:
     name: Voltage rise
     notes: |
@@ -2383,9 +2382,10 @@ concepts:
 
       | Standard | Steady-State Limit |
       |----------|-------------------|
-      | EN 50160 | 230V +10%/-6% (216-253V) |
+      | UK statutory (ESQCR) | 230V +10%/-6% (216-253V) |
+      | EN 50160 | 230V ±10%, for 95% of the time |
       | G98/G99 | Must not cause voltage >+10% |
-      | DNO planning | Typically +6% headroom |
+      | DNO planning | Often 1% to 3% rise allowed for one connection |
 
       ### Mitigation Strategies
 
@@ -2399,7 +2399,7 @@ concepts:
 
       4. **Network reinforcement**: DNO upgrades cables/transformers
 
-      Modern inverters implement Volt-VAr and Volt-Watt response curves per G98/G99 requirements.
+      Many inverters offer Volt-VAr and Volt-Watt curves. G98 and G99 do not require them, so agree their use with the DNO.
 
       ![Distribution network](https://upload.wikimedia.org/wikipedia/commons/c/c5/Electricity_grid_simple-_North_America.svg)
   zero-export:

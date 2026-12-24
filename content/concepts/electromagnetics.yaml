@@ -224,7 +224,7 @@ concepts:
       | Quarter-wave ground plane | 2-3 |
       | 3-element Yagi | 7-8 |
       | 10-element Yagi | 12-14 |
-      | 1m dish at 10 GHz | ~30 |
+      | 1m dish at 10 GHz | ~38 |
 
       **Effective aperture**: $A_e = \frac{G \lambda^2}{4\pi}$
   gausss-law:
@@ -517,11 +517,11 @@ concepts:
 
       A quarter-wavelength section of this impedance transforms $Z_L$ to $Z_0$.
 
-      **L-network** - two reactive elements (L and C) for wideband match:
+      **L-network** - two reactive elements (L and C). Narrowband: the two resistances fix its Q, so there is no freedom to widen it ($R_s > R_L$):
       - Series element: $X_s = \pm\sqrt{R_L(R_s - R_L)}$
       - Shunt element: $X_p = \pm\frac{R_s R_L}{X_s}$
 
-      **Pi and T networks** - three elements for better bandwidth or specific Q.
+      **Pi and T networks** - three elements, so you can choose a higher Q than the L-network. For a wider match, cascade several L-sections.
 
       **Stub matching:**
       - Short or open transmission line sections

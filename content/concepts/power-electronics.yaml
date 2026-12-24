@@ -134,7 +134,7 @@ concepts:
 
       ## Boundary Condition
 
-      The CCM/DCM boundary occurs when minimum inductor current just touches zero:
+      The CCM/DCM boundary occurs when minimum inductor current just touches zero. For a buck converter:
 
       $$L_{crit} = \frac{(1-D) \cdot R_{load}}{2 \cdot f_{sw}}$$
 
@@ -163,19 +163,19 @@ concepts:
 
       | Primary | Secondary | Phase Shift | Typical Use |
       |---------|-----------|-------------|-------------|
-      | Δ | Y | 30° lag | Step-up at generators |
-      | Y | Δ | 30° lead | Step-down distribution |
-      | Y | Y | 0° | Autotransformers |
+      | Δ | Y | 30° either way, by vector group | Generator step-up (YNd seen from the grid side), distribution (Dyn11) |
+      | Y | Δ | 30° either way | Grid supply transformers, e.g. 132/33 kV YNd1 |
+      | Y | Y | 0° | Star-star units, usually with a delta tertiary |
       | Δ | Δ | 0° | Industrial loads |
 
-      **Vector groups** (IEC notation): Dy11 means Delta primary, wye secondary, 30° lag (11 o'clock position).
+      **Vector groups** (IEC notation): Dy11 means delta HV, star LV, with the LV at 11 o'clock when the HV is at 12: the LV **leads** by 30°. In Yd1 the LV lags by 30°.
 
       **Grounding considerations:**
       - Wye: Can ground neutral (limits fault current, allows ground fault detection)
       - Delta: Ungrounded or corner-grounded
       - Zig-zag: Creates neutral for grounding ungrounded delta
 
-      ![Delta-Wye transformer](https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Transformer_wye-delta.svg/300px-Transformer_wye-delta.svg.png)
+      ![Delta-wye transformer](https://commons.wikimedia.org/wiki/Special:FilePath/Delta-Wye_Transformer.png)
   duty-cycle:
     name: Duty cycle
     notes: |
@@ -437,16 +437,16 @@ concepts:
       - Variable speed → power electronics interface
       - Doubly-fed induction generator (DFIG) common
       - Direct-drive permanent magnet becoming popular
-      - Typical: 2-8 MW per turbine
+      - Typical: 2-7 MW onshore, up to about 15 MW offshore
 
-      **Efficiency comparison:**
+      **Efficiency comparison** (not capacity factor, which says how much of the year a plant runs):
       | Type | Typical Efficiency |
       |------|-------------------|
       | Hydro | 85-95% |
       | Combined cycle gas | 55-62% |
       | Steam (coal) | 33-40% |
       | Nuclear | 33-37% |
-      | Wind | 35-45% (capacity factor) |
+      | Wind | 35-45% of the wind's energy (the Betz limit is 59%) |
   protective-relays:
     name: Protective relays
     notes: |
@@ -503,9 +503,9 @@ concepts:
 
       **Sag magnitude calculation:**
 
-      $$V_{sag} = V_{nom} \cdot \frac{Z_{load}}{Z_{source} + Z_{load}}$$
+      $$V_{sag} = V_{nom} \cdot \frac{Z_{fault}}{Z_{source} + Z_{fault}}$$
 
-      During upstream fault, source impedance effectively increases.
+      $Z_{source}$ is the impedance from the source to the common busbar and $Z_{fault}$ the impedance from that busbar to the fault. The closer the fault, the deeper the sag.
 
       **Mitigation:**
       - UPS (battery backup for complete outages and sags)
@@ -592,7 +592,7 @@ concepts:
   synchronous-generator:
     name: Synchronous generator
     notes: |
-      **Synchronous generators** (alternators) produce nearly all grid electricity. Rotor spins at synchronous speed, creating rotating magnetic field that induces AC in stator windings.
+      **Synchronous generators** (alternators) produce most of the world's grid electricity, though in Britain and Ireland converter-connected wind, solar and imports now often lead. Rotor spins at synchronous speed, creating rotating magnetic field that induces AC in stator windings.
 
       **Synchronous speed:**
 
@@ -622,7 +622,7 @@ concepts:
 
       Where $\delta$ is power angle (load angle) between $E_a$ and $V_t$.
 
-      ![Synchronous generator diagram](https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Synchronous_machine_rotor.svg/300px-Synchronous_machine_rotor.svg.png)
+      ![Cross-section of a round-rotor synchronous machine](https://commons.wikimedia.org/wiki/Special:FilePath/Vollpolmaschine.svg)
   thd:
     name: THD
     notes: |

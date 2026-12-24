@@ -60,9 +60,10 @@ keyIdeas:
   - title: "GB: a second test for longer dips"
     body: >-
       Type C and D plant must also ride through balanced Supergrid dips longer
-      than 140 ms. These lines plot depth against duration. PPMs: 15% at 0.14 s
-      rising to 80% at 1.2 s, 80% to 2.5 s, 85% to 3 min. Synchronous: 33% at
-      0.14 s rising to 85% at 1.088 s, 85% to 3 min. G99 has no equivalent.
+      than 140 ms. These lines plot retained voltage against duration. PPMs:
+      15% at 0.14 s rising to 80% at 1.2 s, 80% to 2.5 s, 85% to 3 min.
+      Synchronous: 33% at 0.14 s rising to 85% at 1.088 s, 85% to 3 min. G99
+      has no equivalent.
     refs:
       - { clause: "grid-code/ECC.6.3.15.9", pin: "Figures ECC.6.3.15.9(a), (b)" }
       - "erec-g99/13.3"
@@ -83,11 +84,12 @@ keyIdeas:
       - "soni-grid-code/CC.S2.1.12.2"
   - title: "Give the megawatts back"
     body: >-
-      GB, Types B to D: 90% of pre-fault power within 0.5 s of voltage returning
-      to 0.9 pu; Type C and D get 1 s after a dip longer than 140 ms. Ireland
-      and NI PPMs: 90% within 500 ms for faults cleared within 140 ms, 1 s for
-      longer. Ireland counts 90% of available power or set-point, whichever is
-      lower; NI counts steady-state power.
+      GB, Types B to D: 90% of pre-fault power within 0.5 s of voltage
+      reaching 0.9 pu; after dips over 140 ms, Type C and D get 1 s
+      (synchronous plant counts it from 1.0 pu). Ireland and NI PPMs: 90%
+      within 500 ms for faults cleared within 140 ms, 1 s for longer. Ireland
+      counts 90% of available power or set-point, whichever is lower; NI
+      counts steady-state power.
     refs:
       - { clause: "grid-code/ECC.6.3.15.8", pin: "item (vii)" }
       - "grid-code/ECC.6.3.15.9"
@@ -107,11 +109,13 @@ keyIdeas:
       - "soni-grid-code/CC.S2.1.12.2"
   - title: "Protection must not undo the curve"
     body: >-
-      In GB, undervoltage protection is set to the widest range the plant can
-      stand unless NESO and the generator agree narrower settings. Trips for
-      faults inside the plant are allowed.
+      Under the Grid Code, undervoltage protection is set as wide as the plant
+      can stand, unless NESO and the generator agree narrower settings. G99
+      fixes it: 20% below nominal for 2.5 s. Trips for faults inside the plant
+      are allowed.
     refs:
       - { clause: "grid-code/ECC.6.3.15.8", pin: "item (vi)" }
+      - "erec-g99/10.6.7"
       - { clause: "nc-rfg/Art.14", pin: "14(3)(a)(vii)" }
 
 matrix:
@@ -132,7 +136,7 @@ matrix:
         RfG: { text: "Urec2 0.85 pu at trec3 1.5–3.0 s", ref: { clause: "nc-rfg/Art.14", pin: "Table 3.2" } }
     - param: "Dips longer than 140 ms"
       cells:
-        GB:  { text: "Type C/D: 15% at 0.14 s to 80% at 1.2 s; 80% to 2.5 s; 85% to 3 min (depth against duration)", ref: { clause: "grid-code/ECC.6.3.15.9", pin: "Figure ECC.6.3.15.9(b)" } }
+        GB:  { text: "Type C/D: 15% at 0.14 s to 80% at 1.2 s; 80% to 2.5 s; 85% to 3 min (retained voltage, by duration)", ref: { clause: "grid-code/ECC.6.3.15.9", pin: "Figure ECC.6.3.15.9(b)" } }
         G99: { text: "No equivalent curve", ref: "erec-g99/13.3" }
     - param: "Measured at"
       cells:
@@ -147,13 +151,13 @@ matrix:
         RfG: { text: "At 110 kV or above: Uret 0 pu, tclear 0.14–0.15 s (up to 0.25 s)", ref: { clause: "nc-rfg/Art.16", pin: "Table 7.1" } }
     - param: "Active power recovery"
       cells:
-        GB:  { text: "90% of pre-fault within 0.5 s (faults up to 140 ms, Types B–D) or 1 s (longer dips, Type C/D)", refs: ["grid-code/ECC.6.3.15.8", "grid-code/ECC.6.3.15.9"] }
+        GB:  { text: "Of pre-fault power, 90% within 0.5 s (dips to 140 ms, Types B–D) or 1 s (longer, C/D) of voltage reaching 0.9 pu; synchronous C/D count the 1 s from 1.0 pu", refs: ["grid-code/ECC.6.3.15.8", "grid-code/ECC.6.3.15.9"] }
         IE:  { text: "90% within 500 ms (faults up to 140 ms) or 1 s", ref: { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(b)" } }
         NI:  { text: "90% within 500 ms (faults up to 140 ms) or 1 s", ref: "soni-grid-code/CC.S2.1.4.6" }
     - param: "Current priority during the dip"
       cells:
         GB:  { text: "Reactive (not in grid forming mode)", ref: { clause: "grid-code/ECC.6.3.16", pin: "ECC.6.3.16.1.5" } }
-        G99: { text: "Type C/D: same as ECC.6.3.16", ref: "erec-g99/13.6" }
+        G99: { text: "Types B–D: same as ECC.6.3.16", refs: ["erec-g99/12.6", "erec-g99/13.6"] }
         IE:  { text: "ACTIVE, scaled to retained voltage", ref: { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(c)" } }
         NI:  { text: "Reactive (RfG PPMs only)", ref: "soni-grid-code/CC.S2.1.4.5" }
         RfG: { text: "The TSO chooses, for PPM types C and D. Fast fault current itself is the system operator's option", refs: [{ clause: "nc-rfg/Art.21", pin: "21(3)(e)" }, { clause: "nc-rfg/Art.20", pin: "20(2)(b)" }] }
@@ -198,11 +202,12 @@ pitfalls:
     refs:
       - { clause: "grid-code/ECC.6.3.15", pin: "ECC.6.3.15.1" }
       - "eirgrid-grid-code/PPM1.4.1"
-  - title: "Reading a depth–duration line as a voltage trace"
+  - title: "Reading a voltage–duration line as a voltage trace"
     body: >-
       GB's long-dip figures look like a ride-through curve but are not one. Each
-      point is a whole dip, held at that depth for that long. NESO's PPM study
-      cases (30% for 0.384 s, 50% for 0.71 s) are points on the line.
+      point is a whole dip, held at that voltage for that long. NESO's PPM study
+      cases (30% retained for 0.384 s, 50% retained for 0.71 s) are points on the
+      line. Percentages are voltage left, not voltage lost.
     refs: ["grid-code/ECC.6.3.15.9", "grid-code/ECP.A.3.5"]
   - title: "Ignoring the grid-strength inputs"
     body: >-
@@ -230,7 +235,7 @@ inStudies:
       GB: PPM power stations of 100 MW or more test one Power Park Unit with the
       fault types and times of ECC.6.3.15, unless NESO has accepted a
       manufacturer's report. The results help validate the model.
-    refs: ["grid-code/ECP.A.6.7", "grid-code/CP.11"]
+    refs: ["grid-code/ECP.A.6.7", "grid-code/ECP.7.2.2", "grid-code/ECP.11"]
 
 reading:
   - { source: "machowski-2020", section: "6", why: "Large-disturbance (transient) stability — why clearing time matters for synchronous plant" }

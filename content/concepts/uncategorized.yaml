@@ -635,4 +635,4 @@ concepts:
 
       Shannon's theorem tells us WHAT is possible, not HOW. Finding practical codes that approach capacity took 50+ years.
 
-      ![Shannon capacity curve](https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Channel_capacity_with_noise.svg/350px-Channel_capacity_with_noise.svg.png)
+      ![Channel capacity against bandwidth, showing the bandwidth-limited and power-limited regions](https://commons.wikimedia.org/wiki/Special:FilePath/Channel_Capacity_with_Power-_and_Bandwidth-Limited_Regimes.png)

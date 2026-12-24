@@ -11,6 +11,32 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.32.0] - 2026-12-24
+
+**Two more topics, a credits page, and fixes to older pages**
+
+### Added
+
+- Field guide topic **Planning standards and load flow**: SQSS, EirGrid and SONI planning and operating limits side by side, a voltage-limit ladder and three worked examples. Its independent check is not recorded yet.
+- Field guide topic **Power quality**: harmonics (G5/5, EirGrid), rapid voltage change and flicker (P28/2), unbalance, with the P28/2 envelopes drawn and three worked examples. Its independent check is not recorded yet.
+- **Credits** page, linked from the footer: publishers of every document the guide cites, software with licences, and the author and licence of each Wikimedia picture.
+- `npm run validate` now fails if a Wikimedia picture has no recorded credit, which also catches broken picture links. `npm run fetch:image-credits` looks up new ones.
+
+### Fixed
+
+- 18 pictures on the learning pages pointed at files that do not exist. 12 are replaced; 6 had no good match and are removed.
+- Second independent pass over GB and G99 statements: no number was wrong, 16 statements were made more precise. The long-dip percentages are now labelled as retained voltage, not depth; read as depth they would describe a much weaker test.
+- Clause register: DCC Article 14 is short-circuit requirements, not fault ride-through; HVDC Article 11 is frequency ranges; G5/5 Stage 3 is clause 10, not 9. Every entry now has a page number.
+- Older notes on G5, P28 and P29 updated to the current issues. P28/2 allows a 3% settled step in every category, not 6%.
+- All 193 power systems notes re-read, about 45 corrections. The ones that taught something wrong: a stabiliser raises excitation when the rotor speeds up (the note said the opposite); cables generate reactive power, they do not consume it; UK 11 kV and 33 kV networks are impedance earthed; Zone 2 must reach at least 120% of the line; LV X/R is 0.2 to 0.5; losses at 11 kV are about 1,300 times those at 400 kV, not 36 times; autotransformer line current is the direct-on-line current times tap squared; G99 underfrequency trips after 20 s at 47.5 Hz.
+- Distributed generation notes: about 50 corrections against EREC G99 Issue 2. The GB Type bands were wrong (Type D starts at 50 MW, not 10 MW), so were the G98 and G99 trip settings, and Volt-Watt control was called mandatory when it is not.
+- Fault level and grid strength checked by a separate reviewer: one worked example understated a condenser's first-instant fault infeed (500 MVA instead of about 740) and is corrected.
+- Electromagnetics: a 1 m dish at 10 GHz gives about 38 dBi, not 30.
+- Power electronics and control notes: Dyn11 leads by 30°, it does not lag; tracking a ramp without error needs two integrators; lead and lag compensators were described the wrong way round; a voltage sag depends on the impedance to the fault, not to the load.
+- 19 of 36 picture captions stated the wrong licence. All now name the author and the licence recorded on Wikimedia Commons.
+
+---
+
 ## [0.31.0] - 2026-12-24
 
 **Field guide: three new topics and a search that answers questions**

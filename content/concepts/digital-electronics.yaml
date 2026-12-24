@@ -235,7 +235,6 @@ concepts:
       ### Clock Tree
 
       The system clock feeds various subsystems through dividers:
-      ![Clock Tree Example](https://upload.wikimedia.org/wikipedia/commons/2/2e/Clock_tree_MCU.svg)
 
       ```plaintext
       Main Clock → CPU Clock

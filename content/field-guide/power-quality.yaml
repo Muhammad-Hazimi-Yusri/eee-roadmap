@@ -1,0 +1,359 @@
+id: power-quality
+title: "Power quality: harmonics, voltage steps, flicker & unbalance"
+kicker: "How much you may disturb the voltage your neighbours share"
+order: 9
+checked: "2026-12-24"
+
+asks:
+  - "Which G5/5 stage applies to my connection, and who does the study?"
+  - "Where does my harmonic limit come from, and why is it so small?"
+  - "My inverters emit very little. Can the plant still fail on harmonics?"
+  - "How far may the voltage dip when I energise the grid transformer?"
+  - "What voltage step is allowed if the whole plant trips?"
+  - "Which edition of G5 applies in Northern Ireland?"
+
+summary: >-
+  Every plant distorts or moves the voltage at the point it shares with others.
+  For harmonics you get a share of the room left below a system-wide level; for
+  steps, dips and flicker you work to set limits, and your study shows you stay
+  inside them.
+
+bigPicture: |
+  - **Harmonics.** Converters inject current at multiples of 50 Hz. Cables,
+    capacitors and filters also change the distortion already on the network.
+  - **Voltage steps and dips.** Switching, tripping or energising a transformer
+    moves the voltage. The weaker the grid, the bigger the move.
+  - **Flicker.** Small repeated changes that make lamps flicker. Measured as
+    $P_{st}$ (10 minutes) and $P_{lt}$ (usually 2 hours).
+  - **Unbalance.** Negative-sequence voltage as a share of positive-sequence.
+  - **Who sets the numbers.** GB: EREC G5/5 and P28/2, plus the Bilateral
+    Agreement. Ireland: limits EirGrid allocates to each user. NI: standards
+    named through SONI's licence.
+
+visuals: [voltage-step-envelope]
+
+keyIdeas:
+  - title: "Three levels, three jobs"
+    body: >-
+      The compatibility level is the reference for the whole system, with a small
+      chance of being exceeded. The planning level is what connections are judged
+      against. Your emission limit is your part of it. The gap can be nothing:
+      above 230 kV, G5/5 gives the 5th harmonic 2.0% planning and 3.0%
+      compatibility, but the 7th 2.0% for both.
+    refs:
+      - "erec-p28/4"
+      - { clause: "erec-g55/5", pin: "Tables 6 and 12" }
+  - title: "G5/5: connection voltage picks the stage"
+    body: >-
+      Stage 1 is for LV. Stage 2 is for connections above LV and below 33 kV, and
+      LV sources that fail Stage 1. Stage 3 is for 33 kV and above, and for
+      medium-voltage connections that fail Stage 2. Plant that emits nothing still
+      counts: a long cable or capacitor bank at 33 kV or above goes straight to
+      Stage 3.
+    refs:
+      - "erec-g55/6.1"
+      - "erec-g55/9.1"
+  - title: "Stage 3 gives you two limits, not one"
+    body: >-
+      The network operator issues a specification: network impedance, background,
+      an incremental limit and a total limit for each harmonic. The incremental
+      limit caps the voltage your own emission makes. The total limit also counts
+      how your cables and filters change the background. You must pass both. In
+      GB transmission the limits go in the Bilateral Agreement.
+    refs:
+      - "erec-g55/10.1"
+      - "erec-g55/10.5"
+      - { clause: "grid-code/ECC.6.1.5", pin: "item (a)" }
+  - title: "How your share is worked out in G5/5"
+    body: >-
+      Headroom is planning level less background, using the summation law, not
+      plain subtraction. The exponent is 1 below the 5th harmonic, 1.4 from the
+      5th to the 10th and 2 above. For the incremental limit the smallest
+      headroom counts, here or at a remote node. You get half of it at 132 kV and
+      below, and 10% to 66% above 132 kV, depending on your MVA.
+    refs:
+      - "erec-g55/6.3.3"
+      - { clause: "erec-g55/10.4", pin: "Table 23, Figure 16, PDF page 84" }
+  - title: "Ireland: raise by 20%, share out 30%"
+    body: >-
+      EirGrid measures the background, raises it by 20%, then allocates 30% of
+      the headroom left. The planning levels are IEC/TR 61000-3-6 values for
+      orders 2 to 40. Your allowance covers new distortion and amplified
+      background together. EirGrid's suggested first test simply adds the two. It
+      can overestimate, and you may justify another method.
+    refs:
+      - "eirgrid-harmonics-policy/allocation"
+      - "eirgrid-harmonics-policy/levels"
+      - { clause: "eirgrid-pq-req/4", pin: "4.3.3, PDF pages 21 to 23" }
+  - title: "Resonance, and why you get a locus"
+    body: >-
+      Cable capacitance and grid inductance resonate near
+      $h_r = \sqrt{S_k/Q_c}$, so 100 MVAr of cable on a 10,000 MVA busbar gives
+      about the 10th. G99 warns of the 8th to 11th for long cables. Fault level
+      moves, so the resonance moves. That is why the operator gives a region of
+      possible R and X, and you search it for the worst case.
+    refs:
+      - { clause: "erec-g55/9.1", pin: "equation 45 (LV form), PDF page 74" }
+      - { clause: "erec-g99/9.4.3", pin: "9.4.3.3, PDF page 103" }
+      - { clause: "erec-g55/10.1", pin: "10.2, PDF page 80" }
+      - { clause: "eirgrid-pq-req/4", pin: "4.3.2, PDF page 20" }
+  - title: "How often sets the dip; 3% sets the finish"
+    body: >-
+      P28/2 and the GB Grid Code allow a deeper dip for rarer events: 6% if
+      frequent, 10% up to four times a month, 12% once in three months. Each depth
+      lasts 100 ms, then the envelope tightens. Every category must settle within
+      3% of nominal from where it started. Ireland has one dip limit, 5%,
+      recovered in 3 s, and a 3% step.
+    refs:
+      - { clause: "erec-p28/5.3.2", pin: "Table 4, PDF page 26" }
+      - "erec-p28/5.4"
+      - { clause: "grid-code/ECC.6.1.7", pin: "Table ECC.6.1.7(a)" }
+      - { clause: "eirgrid-grid-code/CC.10.13.1", pin: "item (b)(ii), PDF page 158" }
+
+matrix:
+  caption: "Power quality limits at a glance (all users of the network named, unless stated)"
+  rows:
+    - param: "Harmonic rule"
+      cells:
+        GB:  { text: "EREC G5, defined as G5/5. Site limits in the Bilateral Agreement; planning levels where none are given. Offshore: set in the Bilateral Agreement", refs: ["grid-code/GD.G5", { clause: "grid-code/ECC.6.1.5", pin: "item (a)" }] }
+        G99: { text: "EREC G5 (Issue 5 in the Distribution Code list)", refs: ["erec-g99/9.4.3", "dcode/DGD-Annex1"] }
+        IE:  { text: "Limits EirGrid allocates to each user, set to meet IEC/TR 61000-3-6", ref: { clause: "eirgrid-grid-code/CC.10.13.1", pin: "item (a)" } }
+        NI:  { text: "The Grid Code names no edition; it points to the standards in SONI's licence. The September 2015 planning standard names G5/4-1", refs: ["soni-grid-code/CC5.5", "soni-grid-code/CC6.7", "soni-grid-code/Glossary.Licence-Standards", "soni-tssps/power-quality"] }
+    - param: "THD planning level"
+      cells:
+        GB:  { text: "3% above 66 kV", ref: { clause: "erec-g55/5", pin: "Table 1" } }
+        G99: { text: "4.5% above 0.4 kV to 25 kV; 3.7% to 66 kV; 3% above", ref: { clause: "erec-g55/5", pin: "Table 1" } }
+        IE:  { text: "3%", ref: "eirgrid-harmonics-policy/levels" }
+    - param: "Harmonic orders"
+      cells:
+        GB:  { text: "Up to the 100th (5 kHz); the network operator may stop at the 50th", ref: { clause: "erec-g55/5", pin: "5.1" } }
+        G99: { text: "Same", ref: { clause: "erec-g55/5", pin: "5.1" } }
+        IE:  { text: "2nd to 40th", ref: "eirgrid-harmonics-policy/levels" }
+    - param: "Share of headroom"
+      cells:
+        GB:  { text: "Above 132 kV: 10% to 66%, by MVA. At 132 kV and below: 50%", ref: { clause: "erec-g55/10.4", pin: "10.4.3, PDF pages 83 and 84" } }
+        G99: { text: "50% wherever Stage 3 applies", ref: { clause: "erec-g55/10.4", pin: "10.4.3.1" } }
+        IE:  { text: "30%, after raising the measured background by 20%", ref: "eirgrid-harmonics-policy/allocation" }
+    - param: "Voltage step, once settled"
+      cells:
+        GB:  { text: "3%", ref: { clause: "grid-code/ECC.6.1.7", pin: "item (f), PDF page 364" } }
+        G99: { text: "3%", refs: ["erec-p28/5.4", "dcode/DPC4.2.3"] }
+        IE:  { text: "3%, or another limit EirGrid allocates", refs: [{ clause: "eirgrid-grid-code/CC.10.13.1", pin: "item (b)(ii)" }, "eirgrid-pq-req/3"] }
+        NI:  { text: "September 2015 planning standard: as ER P28, or ±3% for switching rarer than P28 covers. Updated in 2023: ask SONI for the text in force", refs: ["soni-tssps/Table-6.2", "soni-tssps-review-2023/p4"] }
+    - param: "Short dip, such as transformer inrush"
+      cells:
+        GB:  { text: "Up to 4 events a month: 10% for 100 ms, 6% to 2 s. One event in 3 months: 12% for 100 ms, 10% to 2 s", ref: { clause: "grid-code/ECC.6.1.7", pin: "Table ECC.6.1.7(a), PDF page 362" } }
+        G99: { text: "Same, from P28/2", refs: ["erec-g99/9.3", "erec-p28/5.3.2"] }
+        IE:  { text: "5%, recovering within 3 s", ref: { clause: "eirgrid-grid-code/CC.10.13.1", pin: "item (b)(ii)" } }
+        NI:  { text: "P28/2 says limits lower than its once-in-3-months envelope apply in NI while G59/1/NI is applied. Ask SONI", ref: { clause: "erec-p28/5.4", pin: "footnote 15, PDF page 29" } }
+    - param: "Flicker planning level, Pst / Plt"
+      cells:
+        GB:  { text: "0.8 / 0.6 at 66 kV and above; 0.9 / 0.7 up to 33 kV", ref: { clause: "grid-code/ECC.6.1.7", pin: "flicker table, PDF page 365" } }
+        G99: { text: "Same, and 1.0 / 0.8 at LV", ref: { clause: "erec-p28/5.2", pin: "Table 2" } }
+        IE:  { text: "0.8 / 0.6 for the system. Your own limit is allocated, never below 0.35 / 0.25", ref: { clause: "eirgrid-pq-req/3", pin: "3.2; planning levels on PDF page 9" } }
+    - param: "Voltage unbalance"
+      cells:
+        GB:  { text: "Level the system should stay below and plant should withstand, as a weekly 95th percentile under planned outages. Above 150 kV: 1.5% in England and Wales, 2% in Scotland. At 150 kV and below: 2%", ref: { clause: "grid-code/ECC.6.1.5", pin: "item (b)" } }
+        G99: { text: "1.3% below 33 kV; 1% from 33 to 132 kV; 2% over any one minute", ref: "erec-g99/9.4.4" }
+        NI:  { text: "September 2015 planning standard: EREC P29 (not read for this page)", refs: ["soni-grid-code/CC5.5", "soni-tssps/power-quality"] }
+
+examples:
+  - id: plant-trip-step
+    title: "A solar farm trips: how big is the step?"
+    question: >-
+      A {P} MW solar farm at 33 kV is exporting {Q} MVAr when it trips in one
+      step, for a reason that is not a network fault. The minimum fault level is
+      {Sk} MVA. This might happen once a quarter. Is the step acceptable under
+      P28/2?
+    given:
+      - { name: P, tex: 'P', value: 40, unit: "MW", say: "Export lost" }
+      - { name: Q, tex: 'Q', value: 13, unit: "MVAr", say: "Reactive export lost" }
+      - { name: Sk, tex: 'S_k', value: 500, unit: "MVA", say: "Minimum fault level" }
+      - { name: k, tex: 'k', value: 4, say: "X/R at the connection" }
+      - { name: lim, tex: '\Delta V_{lim}', value: 3, unit: "%", say: "Limit between steady states" }
+    steps:
+      - { name: r, tex: 'r', expr: "1 / sqrt(1 + k^2)", digits: 4, say: "Resistive share of the grid impedance", expect: 0.24254 }
+      - { name: x, tex: 'x', expr: "k / sqrt(1 + k^2)", digits: 4, say: "Reactive share", expect: 0.97014 }
+      - { name: dV, tex: '\Delta V', expr: "100 * (P * r + Q * x) / Sk", unit: "%", digits: 1, say: "Step with both MW and MVAr lost (Equation 3)", expect: 4.4626 }
+      - { name: d0, tex: '\Delta V_0', expr: "100 * P * r / Sk", unit: "%", digits: 1, say: "Same trip at unity power factor", expect: 1.9403 }
+      - { name: dw, tex: '\Delta V_{max}', expr: "100 * sqrt(P^2 + Q^2) / Sk", unit: "%", digits: 1, say: "Equation 4, the worst-case shortcut", expect: 8.4119 }
+      - { name: qm, tex: 'Q_{max}', expr: "(lim / 100 * Sk - P * r) / x", unit: "MVAr", digits: 2, say: "Reactive export that puts the step at the limit", expect: 5.4616 }
+    answer: "No. The step is about {dV}%, over the {lim}% limit. At unity power factor it would be {d0}%."
+    takeaway: >-
+      Being rare does not help. The category sets how deep the voltage may dip in
+      the first 2 s, but every category must settle within {lim}%. Here reactive
+      power causes more of the step than active power. Holding reactive
+      export below {qm} MVAr fixes it. The shortcut gives {dw}%, so use Equation 3 when
+      you know X/R.
+    refs:
+      - { clause: "erec-p28/6.3.5", pin: "Equations 3 and 4" }
+      - "erec-p28/5.4"
+      - { clause: "erec-p28/5.3.2", pin: "Table 4" }
+      - "erec-g99/9.3"
+
+  - id: transformer-inrush
+    title: "Energising a grid transformer: which envelope?"
+    question: >-
+      A {St} MVA transformer is energised from a 132 kV busbar with a minimum
+      fault level of {Sk} MVA. Peak inrush is {m} times peak rated current. Does
+      the first dip fit P28/2, and would it fit in Ireland?
+    given:
+      - { name: St, tex: 'S', value: 60, unit: "MVA", say: "Transformer rating" }
+      - { name: Sk, tex: 'S_{sc}', value: 2200, unit: "MVA", say: "Minimum fault level" }
+      - { name: m, tex: 'm', value: 5, say: "Peak inrush over peak rated current (assumed)" }
+      - { name: k, tex: 'k', value: 0.6, digits: 1, say: "Peak to RMS conversion factor (assumed; P28/2 gives no value)" }
+      - { name: u, tex: 'u', value: 30, unit: "%", say: "Most that simplified modelling may underestimate" }
+    steps:
+      - { name: dV, tex: '\Delta V', expr: "100 * m * k * St / Sk", unit: "%", digits: 1, say: "Estimated first dip (Annex C)", expect: 8.1818 }
+      - { name: dh, tex: '\Delta V_{high}', expr: "dV / (1 - u / 100)", unit: "%", digits: 1, say: "Dip if the estimate is low by that much", expect: 11.688 }
+    answer: "The estimate is {dV}%. That is inside 10% (up to four events a month), but it could really be {dh}%, which only fits 12% (one event in three months). The same dip would fail Ireland's 5%."
+    takeaway: >-
+      Passing the first 100 ms is not enough. In the four-a-month category the dip
+      must be inside 6% from 100 ms and inside 3% from 2 s, and this formula says
+      nothing about recovery. So model it with electromagnetic transient software,
+      or plan point-on-wave switching or energising in stages.
+    refs:
+      - { clause: "erec-p28/6.4", pin: "Annex C, PDF page 80; 6.4.2.2, PDF page 54; point-on-wave switching, footnote 22, PDF page 38" }
+      - { clause: "erec-g99/9.3", pin: "9.3.4, staged energisation" }
+      - { clause: "erec-p28/5.3.2", pin: "Table 4, Figures 6 and 7" }
+      - { clause: "eirgrid-grid-code/CC.10.13.1", pin: "item (b)(ii)" }
+
+  - id: fifth-harmonic-stage-3
+    title: "Low emission, and still a fail"
+    question: >-
+      A {S} MVA wind farm connects at 400 kV. The 5th harmonic background is {bg}%
+      and no remote node is tighter. The farm's own emission makes {vi}%. Its
+      cables raise the network impedance at the 5th by a factor of {g}. Does it
+      pass G5/5 Stage 3?
+    given:
+      - { name: PL, tex: 'V_{PL}', value: 2, unit: "%", say: "Planning level, 5th harmonic, above 230 kV" }
+      - { name: bg, tex: 'V_{bg}', value: 1.2, unit: "%", digits: 1, say: "Measured background" }
+      - { name: a, tex: '\alpha', value: 1.4, digits: 1, say: "Summation exponent for the 5th" }
+      - { name: S, tex: 'S_i', value: 300, unit: "MVA", say: "Agreed capacity" }
+      - { name: b, tex: '\beta', value: 2000, unit: "MVA", say: "G5/5 constant at 400 kV" }
+      - { name: vi, tex: 'V_{inc}', value: 0.25, unit: "%", digits: 2, say: "Voltage from the farm's own emission" }
+      - { name: g, tex: 'g', value: 1.15, digits: 2, say: "Impedance after over before connection" }
+    steps:
+      - { name: H, tex: 'H', expr: "(PL^a - bg^a)^(1/a)", unit: "%", digits: 2, say: "Headroom by the summation law", expect: 1.2379 }
+      - { name: M, tex: 'M', expr: "2 * S / b", digits: 2, say: "Share, for S/β between 0.05 and 0.25", expect: 0.3 }
+      - { name: Li, tex: 'L_{inc}', expr: "M * H", unit: "%", digits: 2, say: "Incremental limit", expect: 0.3714 }
+      - { name: Lt, tex: 'L_{tot}', expr: "(bg^a + Li^a)^(1/a)", unit: "%", digits: 2, say: "Total limit", expect: 1.3617 }
+      - { name: Vt, tex: 'V_{tot}', expr: "(vi^a + (g * bg)^a)^(1/a)", unit: "%", digits: 2, say: "Emission plus amplified background", expect: 1.4690 }
+    answer: "No. Its emission of {vi}% is inside the {Li}% incremental limit, but the total of {Vt}% is over the {Lt}% total limit."
+    takeaway: >-
+      The cables fail it, not the inverters. Buying cleaner turbines would not
+      cure this; moving the resonance would. Plain subtraction would have given
+      0.8% headroom instead of {H}%, so check which formula was used.
+    refs:
+      - { clause: "erec-g55/10.4", pin: "equations 51 to 58, PDF pages 82 to 84" }
+      - { clause: "erec-g55/10.5", pin: "equations 62 and 69, PDF pages 85 and 88" }
+      - { clause: "erec-g55/5", pin: "Table 6" }
+      - { clause: "erec-g55/6.3.3", pin: "Table 16" }
+
+pitfalls:
+  - title: "Citing the wrong edition"
+    body: >-
+      The GB Grid Code means G5/5, though NESO's 2024 guidance notes for storage
+      and power park modules still say G5/4. For NI, the September 2015 planning
+      standard names G5/4-1. A June 2023 edition exists and was not read here.
+      Get the edition in writing with the limits.
+    refs:
+      - "grid-code/GD.G5"
+      - "gn-storage/PQ"
+      - "gn-ppm/PQ"
+      - "soni-tssps/power-quality"
+      - { doc: "soni-tssps", pin: "consultation page lists the June 2023 file" }
+  - title: "Using EirGrid's old harmonics policy"
+    body: >-
+      The 2015 power quality requirements still carry the 2013 policy in their
+      appendix: 25% kept back, the rest shared by MW. Issue 3 of August 2021
+      replaced that with the 20% and 30% rule. Issue 3 does not print a headroom
+      formula, so ask EirGrid how yours was calculated.
+    refs:
+      - "eirgrid-pq-req/appendix"
+      - "eirgrid-harmonics-policy/allocation"
+  - title: "One inrush study for every country"
+    body: >-
+      P28/2 assumes 0.5 pu remanent flux when you have no data. EirGrid asks for
+      at least 60% of nominal, simultaneous energisation of several transformers,
+      and a 5% limit. A study that passes in GB can fail in Ireland on inputs
+      alone.
+    refs:
+      - { clause: "erec-p28/6.4", pin: "6.4.1" }
+      - { clause: "eirgrid-pq-req/4", pin: "4.3.4, PDF pages 24 and 25" }
+      - { clause: "eirgrid-grid-code/CC.10.13.1", pin: "item (b)(ii)" }
+  - title: "Taking the network's step limits as yours"
+    body: >-
+      SQSS Table 6.5 allows steps of 6% or 12% after some events. Those are steps
+      the transmission system may cause at your interface. The limits on what your
+      plant causes are in ECC.6.1.7 (CC.6.1.7 for older GB users).
+    refs:
+      - "sqss/Table-6.5"
+      - "grid-code/ECC.6.1.7"
+  - title: "Two unbalance figures in one code"
+    body: >-
+      ECC.6.1.5(b) gives 1.5% above 150 kV in England and Wales. The test criteria
+      in OC5.5.4 still say 1% while citing the same clause. Agree with NESO which
+      figure you will be tested against.
+    refs:
+      - { clause: "grid-code/ECC.6.1.5", pin: "item (b)" }
+      - "grid-code/OC5.5.4-VQ"
+
+inStudies:
+  - title: "Harmonic study, GB Stage 3"
+    body: >-
+      Start from the operator's specification, not your own network model. Test
+      every plant configuration against the whole impedance locus. Report the
+      voltage from your emission, the total, your plant's harmonic impedance and
+      its source model at the connection point. If the background is already over
+      the planning level, ask whether a network-specific level was set. Ask for
+      four weeks of measurement before commissioning.
+    refs:
+      - { clause: "erec-g55/6.2", pin: "PDF page 34" }
+      - "erec-g55/10.1"
+      - "erec-g55/10.8"
+  - title: "Harmonic study, Ireland"
+    body: >-
+      EirGrid sends limits, background and loci 18 months before energisation.
+      Your report is due at least 12 months before. Cover orders 2 to 40 and every
+      switching state. Amplification caused by the shallow connection cable itself
+      is EirGrid's to fix. Monitoring then runs for three months.
+    refs:
+      - "eirgrid-pq-req/roles"
+      - "eirgrid-pq-req/4"
+      - "eirgrid-harmonics-policy/allocation"
+  - title: "Transformer energisation"
+    body: >-
+      Use the minimum fault level, the worst point on wave, remanent flux, and
+      inrush drawn by transformers already live nearby. In GB, start from both
+      statutory voltage limits and judge each phase, not the positive-sequence
+      voltage. Plot the result against the envelope for how often it will happen.
+    refs:
+      - { clause: "erec-p28/6.4", pin: "6.4.1 and 6.4.2" }
+      - { clause: "grid-code/ECC.6.1.7", pin: "item (b), PDF page 362" }
+      - "erec-p28/6.1.5"
+  - title: "Steps and flicker"
+    body: >-
+      Trip the whole plant at leading and lagging power factor. For flicker under
+      P28/2, a Pst up to 0.5 passes without a background measurement. Batteries
+      need extra care: fast swings from import to export make steps, and units
+      following frequency swing together. P28/2 recommends ramping.
+    refs:
+      - { clause: "eirgrid-pq-req/4", pin: "4.3.4, PDF page 25" }
+      - { clause: "erec-p28/6.3", pin: "Stage 2" }
+      - { clause: "erec-p28/8.7", pin: "8.9, PDF page 64" }
+
+reading: []
+
+concepts:
+  - harmonic-sources-and-spectra
+  - harmonic-penetration-study-method
+  - harmonic-effects-on-equipment
+  - resonance-with-capacitor-banks
+  - harmonics-and-thd
+  - flicker
+  - fault-level-definition
+  - x-r-ratio
+  - why-symmetrical-components
+
+related: [fault-level, grid-strength, reactive-voltage, models-compliance]
