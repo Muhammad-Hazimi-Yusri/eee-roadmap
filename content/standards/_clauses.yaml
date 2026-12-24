@@ -734,7 +734,7 @@ clauses:
     docId: eirgrid-grid-code
     clauseId: "Glossary (RfG / Non-RfG Generation Unit)"
     title: "RfG and Non-RfG Generation Unit (definitions)"
-    pageStart: 480
+    pageStart: 481
     projectTypes: [BESS, Synch, PPM]
     studyTypes:   []
     forms:        []
@@ -749,6 +749,16 @@ clauses:
     studyTypes:   [AVR]
     forms:        []
     summary: "For a PPM, the percentage change in voltage that moves reactive output across its whole range, from +0.33 to −0.33 Q/Pmax. For an interconnector, from maximum production to maximum absorption."
+
+  - ref: eirgrid-grid-code/Demarcation
+    docId: eirgrid-grid-code
+    clauseId: "Table 1: Demarcation of Requirements"
+    title: "What the margin markers mean"
+    pageStart: 2
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "A circle marks clauses for RfG units, a struck circle clauses for Non-RfG units; other symbols mark DCC and HVDC units. A clause with no marker applies to all relevant users."
 
   - ref: eirgrid-grid-code/PPM1
     docId: eirgrid-grid-code
@@ -779,6 +789,16 @@ clauses:
     studyTypes:   [FRT, FFCI]
     forms:        []
     summary: "All PPMs: active power back to 90% of available power or set-point, whichever is lower, within 500 ms of voltage reaching 90% of nominal (faults cleared within 140 ms), 1 s for longer faults; active power, scaled to retained voltage, has priority over reactive current, which must rise within 100 ms and settle within 300 ms. RfG PPMs only, curve (f) at the connection point: 0 pu to 150 ms, then linear to 0.85 pu at 2.9 s."
+
+  - ref: eirgrid-grid-code/PPM1.4.2-f
+    docId: eirgrid-grid-code
+    clauseId: "PPM1.4.2(f)"
+    title: "FRT curve — RfG PPMs"
+    pageStart: 385
+    projectTypes: [PPM]
+    studyTypes:   [FRT]
+    forms:        []
+    summary: "RfG PPMs, at the connection point: 0 pu to 150 ms, then linear to 0.85 pu at 2.9 s (Figure PPM1.4.2, PDF page 386)."
 
   - ref: eirgrid-grid-code/PPM1.5
     docId: eirgrid-grid-code
@@ -850,6 +870,16 @@ clauses:
     forms:        []
     summary: "A separate class, neither generator nor demand. CC.7.3 (generators), CC.7.4 (demand), CC.7.5 (interconnectors) and all of PPM1 do not apply. Grid Code testing is at the TSO's discretion; the EON/ION/FON process still applies (CC.15.25–15.29)."
 
+  - ref: eirgrid-grid-code/SCU1.3.2
+    docId: eirgrid-grid-code
+    clauseId: "SCU1.3.2"
+    title: "What else applies to synchronous condensers"
+    pageStart: 431
+    projectTypes: [SynCon]
+    studyTypes:   []
+    forms:        []
+    summary: "Lists the parts of the Grid Code that do and do not apply to a Synchronous Condenser Unit, PC.A8 (models) included."
+
   - ref: eirgrid-grid-code/SCU1.4.1
     docId: eirgrid-grid-code
     clauseId: SCU1.4.1
@@ -920,7 +950,7 @@ clauses:
     projectTypes: [BESS, Synch, PPM]
     studyTypes:   [FreqResp]
     forms:        []
-    summary: "RfG plant: 49–51 Hz unlimited; 47.5–49 and 51–51.5 Hz for 90 min; 51.5–52 Hz for 60 min; 47–47.5 Hz for 20 s. Non-RfG PPMs, including batteries, follow CC.S2.1.11.2. CC11.1.1 disapplies CC8.8 for distribution-connected users: see G99/NI."
+    summary: "Transmission-connected RfG plant: 49–51 Hz unlimited; 47.5–49 and 51–51.5 Hz for 90 min; 51.5–52 Hz for 60 min; 47–47.5 Hz for 20 s. Non-RfG PPMs, including batteries, follow CC.S2.1.11.2. Distribution-connected plant: see G99/NI (CC3.2, CC8.8.4.2)."
 
   - ref: soni-grid-code/CC8.8.7
     docId: soni-grid-code
@@ -946,11 +976,21 @@ clauses:
     docId: soni-grid-code
     clauseId: "Glossary (Non-RfG Generation Unit)"
     title: "Non-RfG Generation Unit (definition)"
-    pageStart: 48
+    pageStart: 49
     projectTypes: [BESS, Synch, PPM]
     studyTypes:   []
     forms:        []
-    summary: "Non-RfG means connected before 27 April 2019, contracted by 17 May 2018 with evidence accepted, or one of the exceptions. Energy storage other than pumped storage is an exception, so batteries are Non-RfG whatever their date (PDF page 49)."
+    summary: "Non-RfG means connected before 27 April 2019, contracted by 17 May 2018 with evidence accepted (PDF page 48), or one of the exceptions. Energy storage other than pumped storage is an exception, so batteries are Non-RfG whatever their date."
+
+  - ref: soni-grid-code/Demarcation
+    docId: soni-grid-code
+    clauseId: "Table 1: Demarcation of Requirements"
+    title: "What the margin markers mean"
+    pageStart: 2
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "Symbols mark clauses for RfG and Non-RfG Generation Units. A clause with no marker applies to all relevant users."
 
   - ref: soni-grid-code/CC16.2
     docId: soni-grid-code
@@ -1061,6 +1101,26 @@ clauses:
     studyTypes:   [FreqResp]
     forms:        []
     summary: "Non-RfG PPMs, including storage: 49.5–50.5 Hz continuous, 47.5–52 Hz for 60 min, 47–47.5 Hz for 20 s."
+
+  - ref: soni-grid-code/CC.S2.1.12.2
+    docId: soni-grid-code
+    clauseId: "CC.S2.1.12.2"
+    title: "Schedule 2 and energy storage"
+    pageStart: 215
+    projectTypes: [BESS]
+    studyTypes:   [FRT, FreqResp, AVR]
+    forms:        []
+    summary: "Unmarked clause: all requirements of Schedule 2 Part I apply to Energy Storage Power Stations over their full range of operation, not only while exporting. CC.S2.2.7.2 (PDF page 227) says the same for distribution connections."
+
+  - ref: soni-grid-code/CC.S2.1.1
+    docId: soni-grid-code
+    clauseId: "CC.S2.1.1"
+    title: "Who Schedule 2 Part I covers, and where"
+    pageStart: 198
+    projectTypes: [BESS, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "Power park modules connected to the transmission system, measured at the connection point. If Registered Capacity is above MEC, compliance is shown at the MEC (item e)."
 
   - ref: soni-grid-code/CC.S4.1.3.2
     docId: soni-grid-code
@@ -1291,3 +1351,1029 @@ clauses:
     studyTypes:   [FreqResp]
     forms:        []
     summary: "Storage-specific carve-outs and clarifications for frequency response — covers state-of-charge dependency and discharge-direction asymmetry."
+
+  # ─── Added with the fault-level topic ───
+
+  - ref: grid-code/PC.A.2.5.5.7
+    docId: grid-code
+    clauseId: PC.A.2.5.5.7
+    title: "Short-circuit contribution data — Power Park Modules"
+    pageStart: 143
+    projectTypes: [G99-D, BESS, PPM, HVDC, OFTO]
+    studyTypes:   [FaultLevel, Protection]
+    forms:        ["DRC Sch 14"]
+    summary: "For each Power Park Module and each type of unit: RMS positive, negative and zero sequence currents at the unit terminals and at the entry point, for solid three-phase, single-phase, phase-phase and two-phase-earth faults. If a crowbar or similar acts, data with and without it. A manufacturer's data and performance report can be referenced instead."
+
+  - ref: grid-code/PC.A.2.5.6
+    docId: grid-code
+    clauseId: PC.A.2.5.6
+    title: "Short-circuit data items and how to calculate them"
+    pageStart: 144
+    projectTypes: [G99-D, BESS, Synch, PPM, HVDC, OFTO, Demand]
+    studyTypes:   [FaultLevel, Protection]
+    forms:        ["DRC Sch 13", "DRC Sch 14"]
+    summary: "Lists the infeed data items: initial and transient RMS current, zero-sequence impedance, X/R, and for power park modules a trace at 10 ms steps from 0 to 140 ms. NESO assumes a 40 ms sub-transient time constant unless told otherwise. X/R must reflect the DC decay, with loads and shunts removed. Time step or fixed-point-in-time analysis may be used."
+
+  - ref: grid-code/PC.A.6.6
+    docId: grid-code
+    clauseId: PC.A.6.6
+    title: "Short-circuit analysis — extra network data"
+    pageStart: 187
+    projectTypes: [Synch, PPM, HVDC, OFTO, Demand]
+    studyTypes:   [FaultLevel]
+    forms:        []
+    summary: "Where the prospective current on transmission equipment is above 90% of its rating and NESO reasonably needs a more accurate calculation, users must supply circuit and transformer sequence data and lower-voltage infeeds on request."
+
+  - ref: grid-code/PC.A.8
+    docId: grid-code
+    clauseId: PC.A.8
+    title: "Network data NESO gives to users"
+    pageStart: 189
+    projectTypes: [G99-D, BESS, Synch, PPM, HVDC, OFTO, Demand]
+    studyTypes:   [FaultLevel, LoadFlow, Protection]
+    forms:        []
+    summary: "On request NESO provides a source equivalent at the connection point: initial and transient three-phase current, zero-sequence impedance, pre-fault voltage and X/R. The transient value applies from 120 ms; earlier values use a 40 ms time constant. A user can ask in writing for an equivalent for another system condition (PC.A.8.3(f))."
+
+  - ref: grid-code/ECC.6.2.1.2-e
+    docId: grid-code
+    clauseId: "ECC.6.2.1.2(e)"
+    title: "Connection circuit breaker — short-circuit duty"
+    pageStart: 367
+    projectTypes: [G99-D, BESS, Synch, PPM, HVDC, Demand]
+    studyTypes:   [FaultLevel, Protection]
+    forms:        []
+    summary: "Each connection to the GB transmission system must be controlled by a circuit breaker able to interrupt the maximum short-circuit current at the point of connection. The Electricity Ten Year Statement lists short-circuit currents and transmission breaker ratings. CC.6.2.1.2(e) says the same for GB Code Users."
+
+  - ref: sqss/A.2.6
+    docId: sqss
+    clauseId: A.2.6
+    title: "Substation layout — short-circuit limitation"
+    pageStart: 67
+    projectTypes: [Synch, PPM, HVDC, Demand]
+    studyTypes:   [FaultLevel]
+    forms:        []
+    summary: "Guidance on onshore substation layout: busbar sectioning may be needed so the system can be split, or reconnected through a current-limiting reactor, to keep short-circuit currents acceptable. No kA figure is given."
+
+  - ref: etys-appendix-d/method
+    docId: etys-appendix-d
+    clauseId: "Calculation method and peak data (pp. 2, 3, 6)"
+    title: "How NESO calculates peak fault levels"
+    pageStart: 3
+    projectTypes: [G99-D, BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [FaultLevel]
+    forms:        []
+    summary: "Each analysis starts from an AC load flow; the peak case follows ER G74 with all large power stations included. Machines are represented by sub-transient and transient reactances, wind farms usually as one lumped equivalent. Values are indicative; those at interface substations are not for specifying new switchgear."
+
+  - ref: etys-appendix-d/terminology
+    docId: etys-appendix-d
+    clauseId: "Short circuit terminology (pp. 4–5)"
+    title: "AC and DC parts, peak make, RMS break, peak break, X/R"
+    pageStart: 4
+    projectTypes: [G99-D, BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [FaultLevel, Protection]
+    forms:        []
+    summary: "Defines the making and breaking duties. The peak make is the first peak, about 10 ms after the fault. RMS break is the AC part at contact separation. NESO uses a 50 ms break time at all sites, full asymmetry, and X/R from the equivalent frequency method (IEC 60909-0 Method C)."
+
+  - ref: etys-appendix-d/minimum
+    docId: etys-appendix-d
+    clauseId: "Minimum demand data (p. 7)"
+    title: "How NESO builds the minimum case"
+    pageStart: 7
+    projectTypes: [G99-D, BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [FaultLevel, Protection, FRT]
+    forms:        []
+    summary: "Demand is at its yearly minimum and only the generators expected to run then are connected. All circuits stay in service, so NESO expects somewhat lower currents during summer outages."
+
+  - ref: etys-appendix-d/results
+    docId: etys-appendix-d
+    clauseId: "Fault level results (p. 8)"
+    title: "What the GB fault level tables cover"
+    pageStart: 8
+    projectTypes: [G99-D, BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [FaultLevel]
+    forms:        []
+    summary: "Tables for winter peak and summer minimum demand on the Holistic Transition scenario, for years between 2025/26 and 2033/34. Minimum demand values are given for 2025/26 only."
+
+  - ref: erec-g99/9.7
+    docId: erec-g99
+    clauseId: "9.7"
+    title: "Fault Contributions and Switchgear Considerations"
+    pageStart: 112
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS]
+    studyTypes:   [FaultLevel, Protection]
+    forms:        []
+    summary: "Calculations should count synchronous, asynchronous, motor and inverter infeeds, for make and break, over all credible running arrangements (9.7.4). A new module can raise X/R and so the DC part of the duty (9.7.5). Ways to deal with excess fault level, and margins, are in 9.7.7."
+
+  - ref: erec-g99/B.4.4
+    docId: erec-g99
+    clauseId: "Annex B.4.4"
+    title: "Simulation Studies — FRT and FFCI (Type B)"
+    pageStart: 371
+    projectTypes: [G99-B, BESS]
+    studyTypes:   [FRT, FFCI, FaultLevel]
+    forms:        []
+    summary: "Type B ride-through simulations use the minimum fault level at the connection point as notified by the DNO, with 50 MVA as the generic minimum. The DNO advises where the level is lower."
+
+  - ref: dcode/DPC6.5
+    docId: dcode
+    clauseId: DPC6.5
+    title: "Fault Level Considerations"
+    pageStart: 66
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Demand]
+    studyTypes:   [FaultLevel]
+    forms:        []
+    summary: "A user's equipment at the connection point should have a short-circuit rating not less than the design fault level of the DNO's system. The user and DNO exchange fault infeed and X/R where appropriate."
+
+  - ref: dcode/DDRC-5a
+    docId: dcode
+    clauseId: "DDRC Schedule 5a"
+    title: "Power station data — maximum fault current contribution"
+    pageStart: 168
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS]
+    studyTypes:   [FaultLevel]
+    forms:        ["DDRC Sch 5a"]
+    summary: "For a three-phase fault at the connection point: peak current at 10 ms, initial RMS current, RMS current at 100 ms, the time constant between them, and X/R. Not needed where full data is given for each module in Schedules 5b or 5c."
+
+  - ref: erec-p28/6.1.5
+    docId: erec-p28
+    clauseId: "6.1.5"
+    title: "Supply system impedance"
+    pageStart: 35
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Demand]
+    studyTypes:   [Flicker, FaultLevel]
+    forms:        []
+    summary: "Voltage fluctuation studies use the credible maximum supply impedance: without seasonal data, summer with minimum generating plant and credible planned outages. The initial symmetrical impedance is used for three-phase equipment. Long Term Development Statement fault levels are maximum values."
+
+  - ref: eirgrid-grid-code/CC.7.2.2.2
+    docId: eirgrid-grid-code
+    clauseId: CC.7.2.2.2
+    title: "Users' plant — short-circuit design"
+    pageStart: 97
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [FaultLevel]
+    forms:        []
+    summary: "Plant at the connection point is designed taking account of the CC.8.6 levels, and user breakers must make and interrupt fault currents safely. A higher rating may be needed, for example for a high DC component. The user decides what margin to add."
+
+  - ref: eirgrid-grid-code/CC.8.6
+    docId: eirgrid-grid-code
+    clauseId: CC.8.6
+    title: "Transmission system short-circuit levels"
+    pageStart: 145
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [FaultLevel]
+    forms:        []
+    summary: "The system is designed and operated to keep initial symmetrical short-circuit current below 50 kA at 400 kV, 40 kA at 220 kV, 25 kA at 110 kV generally, 31.5 kA at designated 110 kV locations, and 25 kA at 66 kV generally. The TSO tells users at designated locations and publishes the list every year."
+
+  - ref: eirgrid-grid-code/PC.A5.11
+    docId: eirgrid-grid-code
+    clauseId: PC.A5.11
+    title: "Short-circuit contribution — Controllable PPM"
+    pageStart: 67
+    projectTypes: [PPM]
+    studyTypes:   [FaultLevel]
+    forms:        []
+    summary: "The PPM gives its single-phase, phase-phase and three-phase short-circuit contribution at the connection point at maximum output, the same for one turbine, and signature plots for one turbine."
+
+  - ref: eirgrid-grid-code/PC.A9.9
+    docId: eirgrid-grid-code
+    clauseId: PC.A9.9
+    title: "Short-circuit contribution — energy storage"
+    pageStart: 82
+    projectTypes: [BESS]
+    studyTypes:   [FaultLevel]
+    forms:        []
+    summary: "An energy storage power station gives its single-phase, phase-phase and three-phase short-circuit contribution at the connection point at maximum output, the same for one storage unit, and signature plots for one unit."
+
+  - ref: eirgrid-grid-code/PC.A10.4
+    docId: eirgrid-grid-code
+    clauseId: PC.A10.4
+    title: "Synchronous condenser parameters"
+    pageStart: 85
+    projectTypes: [SynCon]
+    studyTypes:   [FaultLevel, FRT, AVR]
+    forms:        []
+    summary: "Data form for a synchronous condenser: synchronous, transient (saturated and unsaturated) and unsaturated sub-transient reactances, negative and zero sequence reactances, stator resistance and inertia. Time constants follow on the next page."
+
+  - ref: eirgrid-tssps/2.3.1
+    docId: eirgrid-tssps
+    clauseId: "2.3.1"
+    title: "Short circuit levels — planning limits"
+    pageStart: 8
+    projectTypes: [Synch, PPM, HVDC, Demand]
+    studyTypes:   [FaultLevel]
+    forms:        []
+    summary: "Planned make and break currents must not exceed 90% of equipment ratings. In most cases that means a maximum break level of 45 kA at 400 kV, 36 kA at 220 kV and 23.4 kA at 110 kV (28.35 kA at designated 110 kV locations), for three-phase or single-phase faults."
+
+  - ref: soni-grid-code/PC.A2.1.3
+    docId: soni-grid-code
+    clauseId: PC.A2.1.3
+    title: "Short-circuit infeed (standard planning data)"
+    pageStart: 84
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [FaultLevel]
+    forms:        []
+    summary: "Users connected to the transmission system, other than the DNO, give the maximum three-phase short-circuit infeed into the transmission system and the minimum zero-sequence impedance at the connection point. Appendix B has the matching clause for distribution connections (PC.B2.1.2)."
+
+  - ref: soni-grid-code/PC.A3.1.4
+    docId: soni-grid-code
+    clauseId: PC.A3.1.4
+    title: "Short-circuit infeed (detailed planning data)"
+    pageStart: 92
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [FaultLevel]
+    forms:        []
+    summary: "Maximum three-phase infeed including the user's generating units, the additional infeed from induction motors, and the minimum zero-sequence impedance, calculated in line with good industry practice."
+
+  - ref: soni-grid-code/CC6.2.2
+    docId: soni-grid-code
+    clauseId: CC6.2.2
+    title: "Users' plant — short-circuit rating"
+    pageStart: 131
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [FaultLevel]
+    forms:        []
+    summary: "The short-circuit rating and insulation level of a user's plant at the connection point must not be less than the connection agreement specifies."
+
+  - ref: soni-grid-code/CC.14.2
+    docId: soni-grid-code
+    clauseId: CC.14.2
+    title: "Short circuit — demand and distribution facilities"
+    pageStart: 164
+    projectTypes: [Demand]
+    studyTypes:   [FaultLevel]
+    forms:        []
+    summary: "Marked for DCC units. Demand and distribution facilities withstand 50 kA at 400 kV, 50 kA at 275 kV and 40 kA at 110 kV generally. The TSO gives them an estimate of minimum and maximum short-circuit current as a network equivalent."
+
+  - ref: tytfs-2022/5.3
+    docId: tytfs-2022
+    clauseId: "5.3"
+    title: "Short circuit current levels"
+    pageStart: 83
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [FaultLevel]
+    forms:        []
+    summary: "Design levels for users' plant (Table 5-1), the 10% planning margin in Ireland, stations near or above rating, and the minimum case. Busbar totals may exceed the current through one breaker. 2022 edition; a 2024 edition exists."
+
+  - ref: tytfs-2022/E.1
+    docId: tytfs-2022
+    clauseId: E.1
+    title: "Background: why maximum and minimum are both calculated"
+    pageStart: 239
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [FaultLevel, Protection, FRT]
+    forms:        []
+    summary: "Maximum levels are for specifying equipment. Minimum levels are for protection coordination, voltage-sensitive connections and fault ride-through design."
+
+  - ref: tytfs-2022/E.1.1
+    docId: tytfs-2022
+    clauseId: E.1.1
+    title: "The nature of short circuit currents and breaker duty"
+    pageStart: 240
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [FaultLevel, Protection]
+    forms:        []
+    summary: "Waveform with AC and DC parts, sub-transient, transient and steady-state stages with typical multiples of rated current, and the make and break duties (E.1.2). Breakers are typically rated for a make duty about 2.5 times the break duty."
+
+  - ref: tytfs-2022/E.2
+    docId: tytfs-2022
+    clauseId: E.2
+    title: "Short circuit current calculation methodology"
+    pageStart: 242
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [FaultLevel]
+    forms:        []
+    summary: "EREC G74 applied to all studies. Load gives 1 MVA of motor infeed per MW at X/R 2.76. Break time 50 ms, or 80 ms at 110 kV stations in Ireland. Winter peak includes all generators; summer night valley only those dispatched, with no maintenance outages."
+
+  - ref: tytfs-2022/E.3
+    docId: tytfs-2022
+    clauseId: E.3
+    title: "Short circuit currents in Ireland"
+    pageStart: 243
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [FaultLevel]
+    forms:        []
+    summary: "Method (saturated generator reactances, X/R by IEC 60909-0 Method B), equations for peak make, AC and DC parts and break current, then tables of initial and transient current and X/R by station."
+
+  - ref: tytfs-2022/E.4
+    docId: tytfs-2022
+    clauseId: E.4
+    title: "Short circuit currents in Northern Ireland"
+    pageStart: 284
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [FaultLevel]
+    forms:        []
+    summary: "Method (unsaturated generator reactances, X/R by IEC 60909-0 Method C), then tables of initial current, peak make, RMS break at 50 ms and equipment ratings by node. Single-phase levels are often higher than three-phase ones on meshed transmission networks."
+
+  # ─── Added with the models-compliance topic ───
+
+  - ref: grid-code/PC.A.5.3.2
+    docId: grid-code
+    clauseId: PC.A.5.3.2
+    title: "Synchronous plant data, excitation and governor models"
+    pageStart: 162
+    projectTypes: [G99-C, G99-D, Synch]
+    studyTypes:   [AVR, PSS, FreqResp]
+    forms:        ["DRC Sch 1"]
+    summary: "Machine, transformer, excitation and governor data. For units completed after 1 September 2022, or whose excitation or governor controls change after that date, control system models follow PC.A.9 as well as the Option 2 data items; older units may choose PC.A.9 models instead of block diagrams."
+
+  - ref: grid-code/PC.A.5.4.2
+    docId: grid-code
+    clauseId: PC.A.5.4.2
+    title: "Power Park Unit and Module data and models"
+    pageStart: 169
+    projectTypes: [G99-C, G99-D, BESS, PPM]
+    studyTypes:   [FRT, AVR, FreqResp, Harmonics]
+    forms:        ["DRC Sch 1"]
+    summary: "Unit model, converter, control, protection, harmonic and flicker data for Power Park Modules, storage units included. PC.A.9 models are required for modules completed after 1 September 2022 or whose controls change after that date (PDF pages 171-172); older modules may submit one complete model instead."
+
+  - ref: grid-code/PC.A.5.4.3.2
+    docId: grid-code
+    clauseId: PC.A.5.4.3.2
+    title: "DC converter and HVDC dynamic models"
+    pageStart: 174
+    projectTypes: [HVDC, OFTO]
+    studyTypes:   [EMT, SSO]
+    forms:        []
+    summary: "Data to represent DC converters and HVDC systems in dynamic studies. PC.A.9 models are required after a Completion Date or control system change later than 1 September 2022; older schemes may use simplified representations."
+
+  - ref: grid-code/PC.A.9.2
+    docId: grid-code
+    clauseId: PC.A.9.2
+    title: "Control system models: who provides RMS and EMT"
+    pageStart: 191
+    projectTypes: [G99-C, G99-D, BESS, Synch, PPM, HVDC]
+    studyTypes:   [EMT]
+    forms:        []
+    summary: "All Users provide balanced RMS models. EMT models come from owners of converter-connected plant that is directly connected to transmission, or embedded and part of a Large Power Station or HVDC system; doubly fed machines count, and synchronous excitation and governor controls may be included. Real-time models only if the Bilateral Agreement asks."
+
+  - ref: grid-code/PC.A.9.3
+    docId: grid-code
+    clauseId: PC.A.9.3
+    title: "Balanced RMS control system model"
+    pageStart: 191
+    projectTypes: [G99-C, G99-D, BESS, Synch, PPM, HVDC]
+    studyTypes:   [AVR, FRT, FreqResp]
+    forms:        []
+    summary: "Positive-sequence RMS model of active and reactive power against voltage and frequency at the connection point, from sub-transient through primary and secondary response. User-specific or standard WECC/IEEE/IEC model with a full parameter set, documented well enough for NESO to rebuild it."
+
+  - ref: grid-code/PC.A.9.4
+    docId: grid-code
+    clauseId: PC.A.9.4
+    title: "Electromagnetic transient (EMT) model"
+    pageStart: 192
+    projectTypes: [G99-D, BESS, PPM, HVDC]
+    studyTypes:   [EMT, SSO]
+    forms:        []
+    summary: "Three-phase EMT model with control and protection response, covering sub-cycle events up to 50 cycles, including switching, transformer saturation and energisation."
+
+  - ref: grid-code/PC.A.9.6
+    docId: grid-code
+    clauseId: PC.A.9.6
+    title: "Model confidentiality, sharing and submission dates"
+    pageStart: 192
+    projectTypes: [G99-C, G99-D, BESS, Synch, PPM, HVDC]
+    studyTypes:   [EMT]
+    forms:        ["Compliance Statement"]
+    summary: "RMS (PC.A.9.6.1.4) and EMT (PC.A.9.6.2.5) models are due at least 3 months before the requested ION date and at least 1 month before a LON, unless the Bilateral Agreement says otherwise. The User must state whether models may be shared with other Users or supply a shareable equivalent."
+
+  - ref: grid-code/PC.A.9.7
+    docId: grid-code
+    clauseId: PC.A.9.7
+    title: "Model validation and lifetime updates"
+    pageStart: 194
+    projectTypes: [G99-C, G99-D, BESS, Synch, PPM, HVDC]
+    studyTypes:   [AVR, FRT, FreqResp, Reactive]
+    forms:        []
+    summary: "Before commissioning, validate against type tests, factory tests or comparable sites; after compliance testing, against the test results. If NESO's monitoring shows the model is not representative, a revised model is due within 54 days of its notice. The model must also run in NESO's sample network, with units and collector aggregated (PC.A.9.7.7)."
+
+  - ref: grid-code/PC.A.9.8
+    docId: grid-code
+    clauseId: PC.A.9.8
+    title: "RMS model performance specification"
+    pageStart: 195
+    projectTypes: [G99-C, G99-D, BESS, Synch, PPM, HVDC]
+    studyTypes:   [AVR, FRT, FreqResp]
+    forms:        []
+    summary: "Software versions as NESO publishes. No encrypted code, black boxes or external DLLs. Initialises from the load flow without scripts, runs at a 0.01 s step and gives materially the same answer at 0.005 s; time constants below 0.01 s only if critical and agreed. Must hold over the plant's operating range, fault levels and X/R."
+
+  - ref: grid-code/PC.A.9.9
+    docId: grid-code
+    clauseId: PC.A.9.9
+    title: "EMT model performance specification"
+    pageStart: 196
+    projectTypes: [G99-D, BESS, PPM, HVDC]
+    studyTypes:   [EMT, SSO, FRT]
+    forms:        []
+    summary: "Encryption is allowed if the encrypted parts are documented. Site-specific protection, control down to switching level, adjustable settings, time steps usable down to 10 µs, start-up to set conditions within 4 s (6 s if agreed for complex models), multiple instances and snapshots."
+
+  - ref: grid-code/ECP.3
+    docId: grid-code
+    clauseId: ECP.3
+    title: "Who the European Compliance Processes apply to"
+    pageStart: 538
+    projectTypes: [G99-B, G99-C, G99-D, BESS, Synch, PPM, HVDC, OFTO, Demand]
+    studyTypes:   []
+    forms:        []
+    summary: "EU Generators and HVDC System Owners, except embedded plant without a Bilateral Agreement, plus network operators, large demand and grid-forming plant owners. GB Code Users follow the CP instead."
+
+  - ref: grid-code/ECP.6.2
+    docId: grid-code
+    clauseId: ECP.6.2
+    title: "Interim Operational Notification, Type B and C"
+    pageStart: 542
+    projectTypes: [G99-B, G99-C, BESS, Synch, PPM]
+    studyTypes:   []
+    forms:        ["ION", "Power Generating Module Document"]
+    summary: "At least 28 days before first synchronising, submit the module document: updated data, simulation models for Type C, ECP Appendix 3 studies, the test schedule and a compliance statement."
+
+  - ref: grid-code/ECP.6.3
+    docId: grid-code
+    clauseId: ECP.6.3
+    title: "Interim Operational Notification, Type D and HVDC"
+    pageStart: 546
+    projectTypes: [G99-D, BESS, Synch, PPM, HVDC]
+    studyTypes:   []
+    forms:        ["ION", "UDFS"]
+    summary: "At least 28 days before first synchronising, submit updated data, ECP Appendix 3 study results, the test schedule and an interim compliance statement. An ION can be renewed up to 24 months. A PPM is held to the lower of 20% of Maximum Capacity and 50 MW until its voltage control tests pass, and one of 100 MW or more to 70% until its LFSM-O tests pass."
+
+  - ref: grid-code/ECP.7
+    docId: grid-code
+    clauseId: ECP.7
+    title: "Final Operational Notification: tests and submissions"
+    pageStart: 551
+    projectTypes: [G99-B, G99-C, G99-D, BESS, Synch, PPM, HVDC]
+    studyTypes:   [Reactive, AVR, FreqResp, FRT]
+    forms:        ["FON", "Compliance Statement"]
+    summary: "Before a FON: reactive capability, voltage control and frequency response tests, plus fault ride-through tests for power stations of 100 MW or more made up of PPMs (waived if accepted manufacturer results exist), and evidence that the submitted controller models represent the plant."
+
+  - ref: grid-code/ECP.8
+    docId: grid-code
+    clauseId: ECP.8
+    title: "Compliance Repeat Plan"
+    pageStart: 555
+    projectTypes: [G99-B, G99-C, G99-D, BESS, Synch, PPM, HVDC]
+    studyTypes:   []
+    forms:        ["Compliance Statement"]
+    summary: "Compliance is confirmed again no later than five years after the FON, with a compliance statement and up-to-date planning data. Appendix 3 studies and test results are not required for it."
+
+  - ref: grid-code/ECP.A.3.1
+    docId: grid-code
+    clauseId: ECP.A.3.1
+    title: "Simulation studies: scope and report"
+    pageStart: 566
+    projectTypes: [G99-B, G99-C, G99-D, BESS, Synch, PPM, HVDC]
+    studyTypes:   [Reactive, AVR, FRT, FreqResp]
+    forms:        []
+    summary: "The studies EU Code Users submit unless NESO agrees otherwise: a report using plant-specific models and settings, plots with legible axes, run long enough to show compliance. An Equipment Certificate can relax them. Co-located plant must also be shown compliant with the other plant out of service."
+
+  - ref: grid-code/ECP.A.3.3
+    docId: grid-code
+    clauseId: ECP.A.3.3
+    title: "Simulation Study: reactive capability across the voltage range"
+    pageStart: 568
+    projectTypes: [G99-B, G99-C, G99-D, BESS, Synch, PPM, HVDC]
+    studyTypes:   [Reactive, LoadFlow]
+    forms:        []
+    summary: "Load-flow studies of reactive capability at Maximum Capacity and Minimum Stable Operating Level: 105% and 95% voltage for synchronous modules, points A, B, E and F of the capability figures for PPMs."
+
+  - ref: grid-code/ECP.A.3.7
+    docId: grid-code
+    clauseId: ECP.A.3.7
+    title: "Controller model verification and validation"
+    pageStart: 578
+    projectTypes: [G99-C, G99-D, BESS, Synch, PPM, HVDC]
+    studyTypes:   [AVR, PSS, FreqResp]
+    forms:        []
+    summary: "Studies that prove the submitted controller models: a frequency profile at 80% output, a 2% voltage-reference step at full output (plus a 10% open-circuit step for synchronous plant). After testing, repeat them at the test conditions and overlay the results on the measurements."
+
+  - ref: grid-code/ECP.A.5
+    docId: grid-code
+    clauseId: ECP.A.5
+    title: "Compliance testing of synchronous modules (ECP Appendix 5)"
+    pageStart: 592
+    projectTypes: [G99-B, G99-C, G99-D, Synch]
+    studyTypes:   [AVR, PSS, Reactive, FreqResp]
+    forms:        ["Compliance Test Report"]
+    summary: "The synchronous test programme: excitation open-circuit step and saturation curves before synchronising, then on-load excitation, limiters, reactive capability and governor response."
+
+  - ref: grid-code/CP.A.3.5
+    docId: grid-code
+    clauseId: CP.A.3.5
+    title: "Simulation study: FRT for GB Code Users"
+    pageStart: 528
+    projectTypes: [PPM, HVDC, OFTO]
+    studyTypes:   [FRT]
+    forms:        []
+    summary: "The legacy-plant version: solid 140 ms balanced and unbalanced faults on the nearest Supergrid-voltage point, then longer balanced dips, for non-synchronous units, DC converters, PPMs and OTSUA."
+
+  - ref: grid-code/OC5.5
+    docId: grid-code
+    clauseId: OC5.5
+    title: "Testing on NESO's instruction"
+    pageStart: 681
+    projectTypes: [G99-B, G99-C, G99-D, BESS, Synch, PPM, HVDC]
+    studyTypes:   []
+    forms:        []
+    summary: "NESO may instruct a test, normally no more than twice a year per BM Unit, where it has reasonable grounds from monitoring or a failure to agree on continued compliance. A User's own compliance tests are arranged through OC7.5."
+
+  - ref: gn-modelling/3
+    docId: gn-modelling
+    clauseId: "3, Table 1"
+    title: "Which users submit RMS and EMT models"
+    pageStart: 10
+    projectTypes: [G99-C, G99-D, BESS, Synch, PPM]
+    studyTypes:   [EMT]
+    forms:        []
+    summary: "RMS and EMT for directly connected and Large embedded plant, RMS only for Medium embedded, neither routinely for Small embedded with a BEGA. Synchronous generators are not normally held at ION for an EMT model but should supply one within 6 months of a request (note 1, PDF page 11)."
+
+  - ref: gn-modelling/4
+    docId: gn-modelling
+    clauseId: "4-5"
+    title: "Model platform, version and timing"
+    pageStart: 11
+    projectTypes: [G99-C, G99-D, BESS, Synch, PPM, HVDC]
+    studyTypes:   [EMT]
+    forms:        []
+    summary: "RMS models in DIgSILENT PowerFactory, EMT models in PSCAD, in the version NESO uses when the submission is due. In March 2024 that was PowerFactory 2023 and PSCAD 5; ask before building. Late models can delay the ION."
+
+  - ref: gn-modelling/6
+    docId: gn-modelling
+    clauseId: "6"
+    title: "What a model submission contains"
+    pageStart: 12
+    projectTypes: [G99-C, G99-D, BESS, Synch, PPM, HVDC]
+    studyTypes:   [EMT]
+    forms:        []
+    summary: "User guide, supporting documentation (block diagrams, parameter tables, operating range, control logic) and a performance and validation report, for each model."
+
+  - ref: gn-modelling/8
+    docId: gn-modelling
+    clauseId: "8"
+    title: "Quantities to plot at the connection point"
+    pageStart: 15
+    projectTypes: [G99-C, G99-D, BESS, Synch, PPM, HVDC]
+    studyTypes:   [EMT]
+    forms:        []
+    summary: "Active power, reactive power, voltage magnitude, voltage phase angle (RMS only) and measured frequency at the point of connection, plus plant-level variables by technology."
+
+  - ref: gn-modelling/9
+    docId: gn-modelling
+    clauseId: "9"
+    title: "Model performance and validation for ION"
+    pageStart: 16
+    projectTypes: [G99-C, G99-D, BESS, Synch, PPM, HVDC]
+    studyTypes:   [AVR, FRT, FreqResp]
+    forms:        []
+    summary: "RMS flat run of at least 50 s at a 10 ms step; EMT start-up within 4 s and a 20 s run at 10 µs. Controller studies from ECP Appendix 3, and unit FRT responses overlaid on type-test or factory-test measurements."
+
+  - ref: gn-modelling/10
+    docId: gn-modelling
+    clauseId: "10"
+    title: "Model validation for FON"
+    pageStart: 18
+    projectTypes: [G99-C, G99-D, BESS, Synch, PPM, HVDC]
+    studyTypes:   [AVR, FreqResp]
+    forms:        ["FON"]
+    summary: "Repeat the voltage and frequency studies with the updated model and overlay them on the accepted site tests and on the model submitted for ION. Submit the updated model and report within 3 months of completing the compliance tests."
+
+  - ref: gn-modelling/12
+    docId: gn-modelling
+    clauseId: "12-13"
+    title: "System strength and sample network"
+    pageStart: 19
+    projectTypes: [G99-C, G99-D, BESS, Synch, PPM]
+    studyTypes:   [FRT, EMT]
+    forms:        []
+    summary: "Validation-report studies use the minimum fault level NESO gives. The model is shown on a Thevenin source and overlaid on the same faults in the IEEE 9-bus network; HVDC links are excused the 9-bus test."
+
+  - ref: gn-modelling/14
+    docId: gn-modelling
+    clauseId: "14"
+    title: "Model accuracy requirements"
+    pageStart: 20
+    projectTypes: [G99-C, G99-D, BESS, Synch, PPM, HVDC]
+    studyTypes:   [AVR, FRT, FreqResp]
+    forms:        []
+    summary: "Model against measurement: within 3% before the event and in the settled period after it; in the transient, 95% of samples within a ±10% envelope around the model, and no oscillation that the real plant does not show."
+
+  - ref: erec-g99/18.2
+    docId: erec-g99
+    clauseId: "18.2"
+    title: "Type C: Power Generating Module Document before synchronising"
+    pageStart: 211
+    projectTypes: [G99-C, BESS]
+    studyTypes:   [FRT, FFCI, FreqResp, Reactive]
+    forms:        ["G99 PGMD"]
+    summary: "At least 28 days before first synchronising, Type C submits the module document: updated data, simulation models, Annex C.7 study results and the test schedule."
+
+  - ref: erec-g99/19.3
+    docId: erec-g99
+    clauseId: "19.3"
+    title: "Type D: Interim Operational Notification"
+    pageStart: 215
+    projectTypes: [G99-D, BESS]
+    studyTypes:   [FRT, FFCI, FreqResp]
+    forms:        ["ION", "G99 PGMD"]
+    summary: "At least 28 days before first synchronising, Type D submits its Annex C.7 study report and test schedule for a DNO ION, renewable up to 24 months. Large stations and those with a BEGA get the ION from the system operator instead."
+
+  - ref: eirgrid-grid-code/PC.6.6.1
+    docId: eirgrid-grid-code
+    clauseId: PC.6.6.1
+    title: "When committed project data is due"
+    pageStart: 37
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC]
+    studyTypes:   []
+    forms:        []
+    summary: "Planning Code appendix data is due as soon as practical and no later than the earlier of 18 months before the scheduled Operational Date and six months after signing the Connection Agreement, unless the CRU directs otherwise. PC.A8.5 applies this date to models."
+
+  - ref: eirgrid-grid-code/CC.15.2
+    docId: eirgrid-grid-code
+    clauseId: "CC.15.2-CC.15.7"
+    title: "Grid Code Tests and commissioning"
+    pageStart: 164
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC]
+    studyTypes:   []
+    forms:        []
+    summary: "All Users carry out the Grid Code Tests needed to confirm compliance before the Operational Date, and verify Planning Code data between the Connection Date and the Operational Date. Commissioning tests need at least 15 Business Days' notice, reconfirmed 3 Business Days before."
+
+  - ref: eirgrid-grid-code/OC.10.5
+    docId: eirgrid-grid-code
+    clauseId: "OC.10.5"
+    title: "Testing by the TSO"
+    pageStart: 286
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC]
+    studyTypes:   []
+    forms:        []
+    summary: "EirGrid may test from time to time that a User meets its Connection Conditions, registered characteristics and declarations, by dispatch instruction, by controlled frequency or voltage changes, or on site after three Business Days' notice."
+
+  - ref: eirgrid-scu-emt-spec/2.2
+    docId: eirgrid-scu-emt-spec
+    clauseId: "1.1, 2.2"
+    title: "Why and how EirGrid uses condenser EMT models"
+    pageStart: 5
+    projectTypes: [SynCon]
+    studyTypes:   [EMT, SSO]
+    forms:        []
+    summary: "EirGrid's reason for EMT models: inverter control interactions and sub-synchronous oscillations are not studied reliably in RMS tools. The study list and the note that harmonic emission needs a separate frequency-domain model are on PDF page 7."
+
+  - ref: eirgrid-scu-emt-spec/5
+    docId: eirgrid-scu-emt-spec
+    clauseId: "5"
+    title: "EMT model accuracy and aggregation"
+    pageStart: 11
+    projectTypes: [SynCon]
+    studyTypes:   [EMT, SSO]
+    forms:        []
+    summary: "Valid for control oscillations from 0.2 Hz to 2.5 kHz and stable for at least 100 s after an event. Real-code DLLs for control and protection; aggregation is not permitted (PDF page 13)."
+
+  - ref: eirgrid-scu-emt-spec/6
+    docId: eirgrid-scu-emt-spec
+    clauseId: "6"
+    title: "EMT software, packaging and time steps"
+    pageStart: 13
+    projectTypes: [SynCon]
+    studyTypes:   [EMT]
+    forms:        []
+    summary: "PSCAD version 5 or EMTP 4.5, or the version EirGrid specifies. Electrical parts open to inspection; control and protection may be black-boxed real code. Time steps from 10 to 50 µs, stable start in under 3 s (PDF page 16)."
+
+  - ref: eirgrid-scu-emt-spec/8.2
+    docId: eirgrid-scu-emt-spec
+    clauseId: "8.2-8.3"
+    title: "EMT model delivery and maintenance"
+    pageStart: 20
+    projectTypes: [SynCon]
+    studyTypes:   [EMT]
+    forms:        []
+    summary: "Preliminary model 12 months and final model 3 months before first energisation. After a material change on site, a full package, typically within 1 month; for a software change, within 90 Business Days of the request."
+
+  - ref: soni-grid-code/PC.D3
+    docId: soni-grid-code
+    clauseId: PC.D3
+    title: "Model capabilities (RMS and EMT)"
+    pageStart: 120
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC]
+    studyTypes:   [EMT, FRT]
+    forms:        []
+    summary: "All Users provide balanced RMS and three-phase EMT models; the EMT model covers sub-cycle events up to 50 cycles. PC.D3.1 lists sub-models for RfG generators, including protection and a short-circuit contribution estimate."
+
+  - ref: soni-grid-code/PC.D4
+    docId: soni-grid-code
+    clauseId: PC.D4
+    title: "Model documentation and source code"
+    pageStart: 122
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC]
+    studyTypes:   [EMT]
+    forms:        []
+    summary: "RMS and EMT models with a full description, inputs and outputs, Laplace diagrams or equivalent, and the control functions with manufacturer details and version. SONI can ask for source code of routines and the User must comply."
+
+  - ref: soni-grid-code/PC.D6
+    docId: soni-grid-code
+    clauseId: PC.D6
+    title: "Provision of models"
+    pageStart: 123
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC]
+    studyTypes:   []
+    forms:        []
+    summary: "Models are Standard Planning Data and in any case due at least six months before energisation. On request, and if SONI thinks it necessary, it supplies network data and a network model for compliance simulations."
+
+  - ref: soni-grid-code/PC.D7
+    docId: soni-grid-code
+    clauseId: PC.D7
+    title: "Model validation"
+    pageStart: 123
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC]
+    studyTypes:   [Reactive, AVR, FRT, FreqResp]
+    forms:        []
+    summary: "Type-test evidence before energisation where appropriate, then simulations compared with commissioning and acceptance tests. If SONI finds the model is not representative, a revised model is due within 30 Business Days of its notice, or as agreed. No hardware or software change without prior agreement."
+
+  - ref: soni-grid-code/PC.D8
+    docId: soni-grid-code
+    clauseId: PC.D8
+    title: "Model software and sample case"
+    pageStart: 124
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC]
+    studyTypes:   [EMT]
+    forms:        []
+    summary: "Software and versions as SONI specifies and publishes; updates for a new version in an agreed time. Every model comes with a sample case of the plant up to the connection point on an infinite bus through a suitable impedance."
+
+  - ref: soni-grid-code/CC10.1
+    docId: soni-grid-code
+    clauseId: "CC10.1"
+    title: "Readiness to connect (transmission)"
+    pageStart: 154
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC]
+    studyTypes:   []
+    forms:        []
+    summary: "Transmission-connected Users apply with updated planning data and a commissioning programme at least six weeks before the proposed connection date (CC10.1.4, PDF page 155). SONI approves test schedules in advance (CC10.1.8, PDF page 157)."
+
+  - ref: nc-rfg/Art.43
+    docId: nc-rfg
+    clauseId: "Article 43"
+    title: "RfG Article 43: common provisions on compliance simulation"
+    pageStart: 61
+    projectTypes: [G99-B, G99-C, G99-D, Synch, PPM]
+    studyTypes:   [FRT, FreqResp, Reactive]
+    forms:        []
+    summary: "The owner reports simulation results for each module and provides a validated simulation model. The system operator supplies technical data and a network model as needed, can accept alternative studies and can run its own."
+
+  - ref: nc-rfg/Art.51
+    docId: nc-rfg
+    clauseId: "Articles 51-56"
+    title: "RfG Articles 51 to 56: compliance simulations by type"
+    pageStart: 69
+    projectTypes: [G99-B, G99-C, G99-D, Synch, PPM]
+    studyTypes:   [FRT, FFCI, FreqResp, Reactive, PSS, POD]
+    forms:        []
+    summary: "Studies by type for synchronous modules (Arts 51-53) and PPMs (Arts 54-56). Type B: LFSM-O, fault ride-through and post-fault recovery, plus fast fault current for PPMs. Type C adds LFSM-U, FSM, island operation and reactive capability; Type D adds its own FRT study. An authorised certifier's equipment certificate can replace them."
+
+  # ─── Added with the grid-strength topic ───
+
+  - ref: grid-code/GD.Grid-Forming
+    docId: grid-code
+    clauseId: "GD (Grid Forming Capability, GBGF-I, GBGF-S)"
+    title: "Grid forming (definitions)"
+    pageStart: 44
+    projectTypes: [BESS, PPM, HVDC, Synch, SynCon]
+    studyTypes:   [EMT, SSO]
+    forms:        []
+    summary: "Grid forming plant supplies active power set by the difference between its internal voltage source and the grid voltage, and by the sine of the load angle. GBGF-I is the inverter version (storage, PPM, HVDC, reactive compensation), GBGF-S the synchronous one. Related terms are spread through the glossary: active phase jump power and active inertia power, starting in under 5 ms (PDF page 8), peak current rating and phase jump angle limit (page 70), phase jump angle withstand (page 71)."
+
+  - ref: grid-code/PC.A.5.8
+    docId: grid-code
+    clauseId: PC.A.5.8
+    title: "Grid forming data"
+    pageStart: 179
+    projectTypes: [BESS, PPM, HVDC]
+    studyTypes:   [EMT, SSO]
+    forms:        ["DRC Sch 20"]
+    summary: "Only for plant offering grid forming. Architecture and block diagrams (PDF page 180), a network frequency perturbation plot with Nichols chart, and Table PC.A.5.8.2 (pages 181–183): phase jump withstand 60° specified, phase jump limit 5° recommended, peak current rating, damping factor 0.2 to 5.0. Equation 2 gives the equivalent inertia constant He."
+
+  - ref: grid-code/ECP.A.3.9
+    docId: grid-code
+    clauseId: ECP.A.3.9
+    title: "Grid forming simulation studies"
+    pageStart: 580
+    projectTypes: [BESS, PPM, HVDC]
+    studyTypes:   [EMT, FRT, FFCI]
+    forms:        []
+    summary: "For inverter-based grid forming plant (GBGF-I) only; synchronous grid forming plant is excused. Final approval needs a three-phase time-domain study: frequency ramps at 1 and 2 Hz/s, phase jumps at the limit and the withstand angle, a 140 ms solid three-phase fault, islanding with a defined load, and damping."
+
+  - ref: grid-code/ECP.A.9.1
+    docId: grid-code
+    clauseId: ECP.A.9.1
+    title: "Grid forming compliance tests"
+    pageStart: 630
+    projectTypes: [BESS, PPM, HVDC]
+    studyTypes:   [EMT, FRT, FFCI]
+    forms:        []
+    summary: "Tests that mirror the ECP.A.3.9 studies. Where no test network with adjustable frequency exists, online monitoring and simulation are accepted. ECP.A.9.1.9.5 notes that the power from a phase shift depends on the local reactance, where the shift is applied, and any upstream impedance."
+
+  - ref: grid-code/ECC.6.3.2.3.4
+    docId: grid-code
+    clauseId: ECC.6.3.2.3.4
+    title: "Short circuit ratio of synchronous generating units"
+    pageStart: 379
+    projectTypes: [Synch]
+    studyTypes:   [Reactive]
+    forms:        []
+    summary: "A machine property, not a grid property. Onshore synchronous generating units below 1600 MVA: short circuit ratio at least 0.5. At 1600 MVA or above: at least 0.4."
+
+  - ref: grid-code/ECC.6.3.17.2
+    docId: grid-code
+    clauseId: ECC.6.3.17.2
+    title: "Interaction between HVDC systems and other plant"
+    pageStart: 421
+    projectTypes: [HVDC]
+    studyTypes:   [SSO, EMT]
+    forms:        []
+    summary: "When several HVDC converter stations or other users' plant are electrically close, NESO may specify an interaction study. The connecting HVDC owner carries it out; other users that NESO names contribute data and models."
+
+  - ref: gn-oscillation/2
+    docId: gn-oscillation
+    clauseId: "2"
+    title: "Which studies, for which connection, under which conditions"
+    pageStart: 5
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, PPM]
+    studyTypes:   [EMT, SSO]
+    forms:        []
+    summary: "Applies to all inverter-based plant, storage and co-located sites included; HVDC and DC-connected PPMs normally do SSTI and SSCI studies instead. Everything is run in EMT with the model submitted for compliance. Table 1 (PDF page 6) maps connection type to study. Minimum short-circuit level for all cases, plus maximum for grid forming plant."
+
+  - ref: gn-oscillation/3
+    docId: gn-oscillation
+    clauseId: "3"
+    title: "Simulation tests and acceptable response"
+    pageStart: 8
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, PPM]
+    studyTypes:   [EMT, SSO]
+    forms:        []
+    summary: "Step changes (3.1): ±5% voltage, ±30°, and ±3% with ±10°. Voltage injection (3.2.1): 1% at 1–100 Hz in steps of 1 Hz or less. Frequency scan (3.3): 1 Hz steps to 100 Hz, 10 Hz steps to 500 Hz, judged on a Nyquist plot. Eigenvalues (3.4): at least 10% damping ratio on every mode."
+
+  - ref: gn-grid-forming/general
+    docId: gn-grid-forming
+    clauseId: "General Compliance Process"
+    title: "Grid forming without a contract, and mode switching"
+    pageStart: 5
+    projectTypes: [BESS, PPM, HVDC]
+    studyTypes:   [EMT, SSO]
+    forms:        []
+    summary: "Plant with no commercial contract may be allowed to run in grid forming mode if it meets all the technical requirements. Plant that can do both modes must not switch between grid forming and grid following without NESO's approval (PDF page 6). Grid forming plant is also expected to show damping under the oscillation guidance."
+
+  - ref: gn-grid-forming/phase-jump
+    docId: gn-grid-forming
+    clauseId: "Active Phase Jump Power; Peak Current Rating"
+    title: "Phase jump response and peak current rating"
+    pageStart: 12
+    projectTypes: [BESS, PPM, HVDC]
+    studyTypes:   [EMT, FFCI]
+    forms:        []
+    summary: "Pass criteria for phase jumps: power moves opposite to the jump, starts within 5 ms, is well damped and returns. Peak current rating is set from the phase jump limit at maximum leading MVAr and minimum short-circuit level (PDF page 14). DRC Schedule 20 table: withstand at least 60°, limit 5° recommended but smaller or larger by agreement (page 26)."
+
+  - ref: gn-grid-forming/ffci
+    docId: gn-grid-forming
+    clauseId: "FRT and FFCI Requirement"
+    title: "Interim fast fault current rule for grid forming inverters"
+    pageStart: 14
+    projectTypes: [BESS, PPM, HVDC]
+    studyTypes:   [FRT, FFCI]
+    forms:        []
+    summary: "Until the Grid Code is modified, NESO applies an interim rule to GBGF-I plant: apparent current, not reactive current, of at least the peak current rating when the entry-point voltage is zero, starting within 5 ms (PDF pages 15 and 16)."
+
+  - ref: gn-grid-forming/models
+    docId: gn-grid-forming
+    clauseId: "Model Requirements"
+    title: "Models for grid forming studies"
+    pageStart: 17
+    projectTypes: [BESS, PPM, HVDC]
+    studyTypes:   [EMT]
+    forms:        []
+    summary: "Recommends running the grid forming simulations with the EMT model and explaining the current limiter in the model document. RMS and EMT models are both expected to be validated against frequency ramps and phase jumps (PDF page 18)."
+
+  - ref: gn-phase-jump/Equation-1
+    docId: gn-phase-jump
+    clauseId: "Equation 1"
+    title: "Active power from a phase angle jump"
+    pageStart: 1
+    projectTypes: [BESS, PPM, HVDC]
+    studyTypes:   [EMT]
+    forms:        []
+    summary: "In the linear region the plant's active power is the product of its internal voltage and the grid voltage at the point of connection, divided by the total reactance between them, times the sine of the angle difference. A negative grid jump therefore raises export. Above the phase jump limit the current limiter acts (PDF page 3)."
+
+  - ref: sqss/instability
+    docId: sqss
+    clauseId: "11 (System Instability; Unacceptable Sub-Synchronous Oscillations)"
+    title: "Instability and sub-synchronous oscillation (definitions)"
+    pageStart: 63
+    projectTypes: [Synch, PPM, HVDC]
+    studyTypes:   [SSO]
+    forms:        []
+    summary: "Poor damping means machine rotor swings still above 15% of the initial peak after 20 s (slowest time constant above 12 s). Sub-synchronous oscillations are unacceptable when a mode has negative or insufficient net damping (PDF page 65); the definition names PPM and HVDC converter controls as possible sources. Generation connections are planned to avoid both (2.9, PDF page 13)."
+
+  - ref: dcode/DDRC-5c-note2
+    docId: dcode
+    clauseId: "DDRC Schedule 5c (i), note 2"
+    title: "Short circuit ratio of a machine (note)"
+    pageStart: 177
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, Synch]
+    studyTypes:   [FaultLevel]
+    forms:        []
+    summary: "The short circuit ratio of a synchronous power generating module is the reciprocal of its saturated per-unit synchronous reactance, Xd(sat)."
+
+  - ref: erec-p28/6.3.5
+    docId: erec-p28
+    clauseId: "6.3.5"
+    title: "Simplified voltage change evaluation"
+    pageStart: 50
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, PPM, Demand]
+    studyTypes:   [Flicker, LoadFlow]
+    forms:        []
+    summary: "Voltage change for a change in load or output. Equation 3 uses source R and X; Equation 4 (PDF page 51) is the worst case, when the load angle matches the source angle: change in MVA divided by fault level in MVA."
+
+  - ref: eirgrid-grid-code/CC.7.5.4
+    docId: eirgrid-grid-code
+    clauseId: CC.7.5.4
+    title: "Interconnectors: oscillations and control interaction"
+    pageStart: 129
+    projectTypes: [HVDC]
+    studyTypes:   [SSO, EMT]
+    forms:        []
+    summary: "Interconnectors only. (e), marked for Non-HVDC Units (those from before the September 2018 cut-off), lets the TSO specify control interaction studies when converter stations or other plant are close. Unmarked items (f) to (k) cover torsional interaction studies, who does them, mitigation, and contributing to power oscillation damping."
+
+  - ref: eirgrid-grid-code/PPM1.6.3.5
+    docId: eirgrid-grid-code
+    clauseId: PPM1.6.3.5
+    title: "PPM stability during power oscillations"
+    pageStart: 416
+    projectTypes: [PPM]
+    studyTypes:   [Reactive, SSO]
+    forms:        []
+    summary: "RfG Controllable PPMs only (circle marker): keep steady-state stability during power oscillations at any point of the reactive power capability. No MW oscillation limit is given. Batteries are Non-RfG, so the marker leaves them out."
+
+  - ref: eirgrid-oss/8.1
+    docId: eirgrid-oss
+    clauseId: "8.1"
+    title: "Dynamic stability security criteria"
+    pageStart: 9
+    projectTypes: [Synch, SynCon, PPM, HVDC]
+    studyTypes:   [SSO]
+    forms:        []
+    summary: "How EirGrid judges the system in operation, not a plant requirement. Table 4: no pole slipping; voltage within limits; frequency within limits, with 100 mHz peak-to-peak oscillation and a damping ratio of at least 0.05."
+
+  - ref: eirgrid-scu-emt-spec/1.1
+    docId: eirgrid-scu-emt-spec
+    clauseId: "1.1"
+    title: "Why EirGrid wants EMT models"
+    pageStart: 5
+    projectTypes: [SynCon]
+    studyTypes:   [EMT, SSO]
+    forms:        []
+    summary: "Says harmful control interactions, oscillations and inverter stability cannot be studied accurately and reliably with RMS models, and mentions recent sub-synchronous oscillation incidents on the all-island system. The specification itself covers synchronous condensers only."
+
+  - ref: soni-grid-code/CC.S2.1.3.3
+    docId: soni-grid-code
+    clauseId: CC.S2.1.3.3
+    title: "PPM reactive capability and damping (transmission, RfG)"
+    pageStart: 202
+    projectTypes: [PPM]
+    studyTypes:   [Reactive, SSO]
+    forms:        []
+    summary: "Transmission-connected RfG PPMs (circle marker). Item (f), PDF page 204: able to contribute to damping of power oscillations, and voltage and reactive control must not make damping worse. CC.S2.1.3.4(i) adds steady-state stability during power oscillations."
+
+  - ref: soni-grid-code/CC.S2.2.5.3
+    docId: soni-grid-code
+    clauseId: CC.S2.2.5.3
+    title: "MW oscillation limit (distribution-connected PPMs)"
+    pageStart: 225
+    projectTypes: [BESS, PPM]
+    studyTypes:   [SSO]
+    forms:        []
+    summary: "Controllable and Dispatchable PPMs on the distribution system: a control loop keeps MW oscillation between 0.25 and 1.75 Hz below 1% of Registered Capacity, peak to peak. The same rule as CC.S2.1.7.3(c) for transmission. No RfG marker, so it covers batteries. Controllable means 5 MW or more, first connected from 1 April 2005."
+
+  - ref: soni-grid-code/PC.A3.4.5
+    docId: soni-grid-code
+    clauseId: "PC.A3.4.5 to PC.A3.4.10"
+    title: "HVDC control interaction and torsional studies"
+    pageStart: 101
+    projectTypes: [HVDC]
+    studyTypes:   [SSO, EMT]
+    forms:        []
+    summary: "HVDC Units only. The TSO may specify control interaction studies where converter stations or other plant are close. The connecting HVDC System carries them out; mitigation follows the Connection Agreement."
+
+  - ref: soni-grid-code/CC.S1.1.3.2
+    docId: soni-grid-code
+    clauseId: CC.S1.1.3.2
+    title: "Synchronous units: power factor and short circuit ratio"
+    pageStart: 183
+    projectTypes: [Synch]
+    studyTypes:   [Reactive]
+    forms:        []
+    summary: "For centrally dispatched units and CCGT installations: rated power factor 0.8 lagging and 0.95 leading, and a machine short circuit ratio of at least 0.5."
+
+  - ref: soni-oss/6.2
+    docId: soni-oss
+    clauseId: "6.2"
+    title: "Network stability limits"
+    pageStart: 11
+    projectTypes: [Synch, SynCon, PPM, HVDC]
+    studyTypes:   [SSO]
+    forms:        []
+    summary: "How SONI judges the system, not a plant requirement. Uses the 2021 IEEE classes: rotor angle, voltage and frequency stability are monitored and secured in operation; resonance and converter-driven stability are technical design principles. The glossary (PDF pages 14 and 15) sets the same 15% after 20 s damping test as the GB SQSS."

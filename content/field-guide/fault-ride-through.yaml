@@ -14,8 +14,8 @@ asks:
 summary: >-
   An FRT curve is a lower limit on voltage against time. While the voltage
   at the measurement point stays on or above it, the plant must stay
-  connected and stable; only below it may protection trip the plant. Fast
-  fault current rules say what current to push while the voltage is low.
+  connected and stable. GB adds a second test for longer dips. Fast fault
+  current rules say what current to push while the voltage is low.
 
 bigPicture: |
   - **Why it exists.** A transmission fault pulls voltage down over a wide
@@ -26,8 +26,8 @@ bigPicture: |
     and four times ($t_{clear}$, $t_{rec1}$, $t_{rec2}$, $t_{rec3}$). Each TSO
     picks values inside RfG's ranges.
   - **Which curve depends on what you have.** GB: technology, Type and
-    connection voltage. Ireland and NI: RfG or Non-RfG unit, and in NI also
-    transmission or distribution connection.
+    connection voltage. Ireland and NI: technology, RfG or Non-RfG unit, and in
+    NI also transmission or distribution connection.
   - **Two more duties around the dip.** PPMs supply fast fault current while
     voltage is low, and all plant restores active power quickly afterwards.
 
@@ -70,15 +70,17 @@ keyIdeas:
     body: >-
       RfG PPMs: 0 pu for 150 ms, ramp to 0.85 pu at 2.9 s. In NI that is for
       transmission connections; distribution-connected RfG PPMs of 5 MW or more
-      take 0.15 pu for 250 ms, same end point. Non-RfG PPMs, which include new
-      batteries, take 0.15 pu for 625 ms and 0.9 pu at 3 s.
+      take 0.15 pu for 250 ms, same end point. Non-RfG PPMs take 0.15 pu for
+      625 ms and 0.9 pu at 3 s. By definition that includes new batteries, though
+      in NI you should confirm it with SONI.
     refs:
-      - { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(f)" }
+      - "eirgrid-grid-code/PPM1.4.2-f"
       - "eirgrid-grid-code/PPM1.4.1"
       - "soni-grid-code/CC.S2.1.4"
       - "soni-grid-code/CC.S2.2.3.4"
       - "soni-grid-code/CC.S2.1.3.9"
       - "eirgrid-grid-code/Glossary.RfG"
+      - "soni-grid-code/CC.S2.1.12.2"
   - title: "Give the megawatts back"
     body: >-
       GB, Types B to D: 90% of pre-fault power within 0.5 s of voltage returning
@@ -95,12 +97,14 @@ keyIdeas:
     body: >-
       GB PPMs and NI RfG PPMs put reactive current first once voltage is below
       0.9 pu. Irish PPMs put active power first, scaled to the retained voltage,
-      with reactive current at least proportional to the dip. NI has no fast
-      fault current clause for Non-RfG PPMs, so none for batteries.
+      with reactive current at least proportional to the dip; that covers
+      batteries too. NI marks its clause for RfG units but applies the schedule
+      to storage as well, so ask SONI about a battery.
     refs:
       - { clause: "grid-code/ECC.6.3.16", pin: "ECC.6.3.16.1.3, .1.5" }
       - "soni-grid-code/CC.S2.1.4.5"
-      - { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(c)" }
+      - { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(a), (c)" }
+      - "soni-grid-code/CC.S2.1.12.2"
   - title: "Protection must not undo the curve"
     body: >-
       In GB, undervoltage protection is set to the widest range the plant can
@@ -117,13 +121,13 @@ matrix:
       cells:
         GB:  { text: "0.10 pu for 140 ms below 110 kV; 0 pu for 140 ms for Type D at 110 kV or above", ref: { clause: "grid-code/ECC.6.3.15", pin: "Tables ECC.6.3.15.5, .6" } }
         G99: { text: "Types B–D: same as the ECC for faults up to 140 ms. Type A: none unless agreed with the DNO", refs: ["erec-g99/12.3", "erec-g99/13.3", "erec-g99/11"] }
-        IE:  { text: "RfG: 0 pu for 150 ms. Non-RfG, incl. batteries: 0.15 pu for 625 ms", refs: ["eirgrid-grid-code/PPM1.4.2", "eirgrid-grid-code/PPM1.4.1"] }
-        NI:  { text: "RfG, transmission: 0 pu for 150 ms. RfG, distribution (5 MW+): 0.15 pu for 250 ms. Non-RfG, incl. batteries: 0.15 pu for 625 ms", refs: ["soni-grid-code/CC.S2.1.4", "soni-grid-code/CC.S2.2.3.4", "soni-grid-code/CC.S2.1.3.9"] }
+        IE:  { text: "RfG: 0 pu for 150 ms. Non-RfG, incl. batteries: 0.15 pu for 625 ms", refs: ["eirgrid-grid-code/PPM1.4.2-f", "eirgrid-grid-code/PPM1.4.1"] }
+        NI:  { text: "RfG, transmission: 0 pu for 150 ms. RfG, distribution (5 MW+): 0.15 pu for 250 ms. Non-RfG: 0.15 pu for 625 ms (batteries by marker, but see CC.S2.1.12.2)", refs: ["soni-grid-code/CC.S2.1.4", "soni-grid-code/CC.S2.2.3.4", "soni-grid-code/CC.S2.1.3.9", "soni-grid-code/CC.S2.1.12.2"] }
         RfG: { text: "Below 110 kV: Uret 0.05–0.15 pu. Type D at 110 kV or above: 0 pu. tclear 0.14–0.15 s, up to 0.25 s if protection needs it", refs: [{ clause: "nc-rfg/Art.14", pin: "Table 3.2" }, { clause: "nc-rfg/Art.16", pin: "Table 7.2" }] }
     - param: "Recovery point"
       cells:
         GB:  { text: "0.85 pu at 2.2 s", ref: "grid-code/ECC.6.3.15" }
-        IE:  { text: "RfG: 0.85 pu at 2.9 s. Non-RfG: 0.9 pu at 3 s", refs: ["eirgrid-grid-code/PPM1.4.2", "eirgrid-grid-code/PPM1.4.1"] }
+        IE:  { text: "RfG: 0.85 pu at 2.9 s. Non-RfG: 0.9 pu at 3 s", refs: ["eirgrid-grid-code/PPM1.4.2-f", "eirgrid-grid-code/PPM1.4.1"] }
         NI:  { text: "RfG: 0.85 pu at 2.9 s. Non-RfG: 0.9 pu at 3 s", refs: ["soni-grid-code/CC.S2.1.4", "soni-grid-code/CC.S2.1.3.9"] }
         RfG: { text: "Urec2 0.85 pu at trec3 1.5–3.0 s", ref: { clause: "nc-rfg/Art.14", pin: "Table 3.2" } }
     - param: "Dips longer than 140 ms"
@@ -133,7 +137,7 @@ matrix:
     - param: "Measured at"
       cells:
         GB:  { text: "Grid Entry Point or User System Entry Point; phase-to-phase, or phase-to-earth for unbalanced faults", ref: { clause: "grid-code/ECC.6.3.15", pin: "ECC.6.3.15.1.3" } }
-        IE:  { text: "RfG: connection point. Non-RfG: HV terminals of the grid transformer", refs: [{ clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(f)" }, "eirgrid-grid-code/PPM1.4.1"] }
+        IE:  { text: "RfG: connection point. Non-RfG: HV terminals of the grid transformer", refs: ["eirgrid-grid-code/PPM1.4.2-f", "eirgrid-grid-code/PPM1.4.1"] }
         NI:  { text: "Connection point (both)", refs: ["soni-grid-code/CC.S2.1.4", "soni-grid-code/CC.S2.1.3.9"] }
         RfG: { text: "Connection point", ref: { clause: "nc-rfg/Art.14", pin: "Figure 3" } }
     - param: "Synchronous generators"
@@ -170,14 +174,14 @@ pitfalls:
       side of the grid transformer, tests a different requirement. Irish non-RfG
       PPMs are measured at the transformer's HV terminals; RfG PPMs at the
       connection point.
-    refs: ["eirgrid-grid-code/PPM1.4.1", "eirgrid-grid-code/PPM1.4.2"]
+    refs: ["eirgrid-grid-code/PPM1.4.1", "eirgrid-grid-code/PPM1.4.2-f"]
   - title: "Picking the curve by age instead of status"
     body: >-
-      "New, so it must be RfG" is wrong for storage in Ireland and NI: a new
-      battery is Non-RfG. The reverse error matters too. The Non-RfG curve never
-      tests 0 pu, which a transmission-connected RfG wind farm must survive for
-      150 ms.
-    refs: ["eirgrid-grid-code/Glossary.RfG", "soni-grid-code/Glossary.RfG", "eirgrid-grid-code/PPM1.4.2", "soni-grid-code/CC.S2.1.4"]
+      "New, so it must be RfG" is wrong for storage: the Irish and NI definitions
+      make a new battery Non-RfG (SONI has a clause that muddies this, so ask).
+      The reverse error matters too. The Non-RfG curve never tests 0 pu, which a
+      transmission-connected RfG wind farm must survive for 150 ms.
+    refs: ["eirgrid-grid-code/Glossary.RfG", "soni-grid-code/Glossary.RfG", "soni-grid-code/CC.S2.1.12.2", "eirgrid-grid-code/PPM1.4.2-f", "soni-grid-code/CC.S2.1.4"]
   - title: "Carrying GB FFCI tuning into Ireland"
     body: >-
       Converter controls tuned for GB put reactive current first. EirGrid's
@@ -249,4 +253,4 @@ concepts:
   - grid-following-inverter
   - stability-study-methodology
 
-related: [inertia-syncons, reactive-voltage, landscape]
+related: [grid-strength, models-compliance, reactive-voltage, landscape]

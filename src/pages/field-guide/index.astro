@@ -21,7 +21,7 @@ const refs = (...ids: string[]): ClauseRef[] => ids.map(id => {
 });
 
 const contrasts = [
-  { what: 'What a new battery counts as', detail: 'Ireland and NI: a Non-RfG unit, so it takes the 0.15 pu, 625 ms ride-through curve. GB: sorted by Type like any other plant.',
+  { what: 'What a new battery counts as', detail: 'Ireland and NI: a Non-RfG unit by definition, so the 0.15 pu, 625 ms ride-through curve (in NI, confirm with SONI). GB: sorted by Type like any other plant.',
     refs: refs('eirgrid-grid-code/Glossary.RfG', 'soni-grid-code/Glossary.RfG', 'grid-code/GD.PGM-Types'), topic: 'landscape' },
   { what: 'Fast fault current priority', detail: 'GB PPMs and NI RfG PPMs put reactive current first. Irish PPMs put active power first.',
     refs: refs('grid-code/ECC.6.3.16', 'soni-grid-code/CC.S2.1.4.5', 'eirgrid-grid-code/PPM1.4.2'), topic: 'fault-ride-through' },
@@ -89,12 +89,15 @@ const STATUS_MARK = { checked: '✓', inferred: '~', memory: '?' } as const;
 
       <h2 class="fg-h2" id="ask">Someone asks…</h2>
       <label class="fg-search">
-        <span>Filter questions</span>
-        <input id="fg-ask-filter" type="search" placeholder="e.g. droop, SynCon, measured, Type C" autocomplete="off" />
+        <span>Search every statement, or pick a question below</span>
+        <input id="fg-search" type="search" placeholder="e.g. battery ride through NI, droop Ireland, slope" autocomplete="off"
+          data-src={internalHref('field-guide/search.json')} data-topic-base={internalHref('field-guide/')} />
       </label>
+      <p class="fg-empty" id="fg-search-status" role="status" hidden></p>
+      <ol class="fg-hits" id="fg-hits" hidden></ol>
       <ul class="fg-asklist" id="fg-ask-list">
         {asks.map(a => (
-          <li data-text={`${a.q} ${a.topic.title}`.toLowerCase()}>
+          <li>
             <a href={internalHref(`field-guide/${a.topic.id}`)}>
               <span class="fg-asklist__q">“{a.q}”</span>
               <span class="fg-asklist__t">→ {a.topic.title}</span>
@@ -102,7 +105,6 @@ const STATUS_MARK = { checked: '✓', inferred: '~', memory: '?' } as const;
           </li>
         ))}
       </ul>
-      <p class="fg-empty" id="fg-ask-empty" hidden>No question matches — try the topic cards below.</p>
 
       <h2 class="fg-h2" id="topics">Topics</h2>
       <div class="fg-bands">
@@ -195,19 +197,68 @@ const STATUS_MARK = { checked: '✓', inferred: '~', memory: '?' } as const;
 </Layout>
 
 <script>
-  const input = document.getElementById('fg-ask-filter') as HTMLInputElement | null;
-  const list = document.getElementById('fg-ask-list');
-  const empty = document.getElementById('fg-ask-empty');
-  input?.addEventListener('input', () => {
-    const q = input.value.trim().toLowerCase();
-    let shown = 0;
-    list?.querySelectorAll<HTMLLIElement>('li').forEach(li => {
-      const match = !q || (li.dataset.text ?? '').includes(q);
-      li.hidden = !match;
-      if (match) shown++;
-    });
-    if (empty) empty.hidden = shown > 0;
-  });
+  import { search, type SearchDoc } from '../../lib/field-guide/search';
+
+  const input = document.querySelector<HTMLInputElement>('#fg-search');
+  const list = document.getElementById('fg-hits');
+  const status = document.getElementById('fg-search-status');
+  const questions = document.getElementById('fg-ask-list');
+  const KIND: Record<string, string> = {
+    idea: 'Key idea', pitfall: 'Pitfall', study: 'In studies', matrix: 'Side by side',
+    example: 'Worked example', summary: 'Summary', 'big-picture': 'Big picture',
+  };
+  let docs: Promise<SearchDoc[]> | undefined;
+  const load = () => (docs ??= fetch(input?.dataset.src ?? '').then(r => {
+    if (!r.ok) throw new Error(String(r.status));
+    return r.json() as Promise<SearchDoc[]>;
+  }).catch(e => { docs = undefined; throw e; }));
+
+  const el = (tag: string, cls: string, text: string) => {
+    const n = document.createElement(tag);
+    n.className = cls;
+    n.textContent = text;
+    return n;
+  };
+
+  const run = async () => {
+    if (!input || !list || !status) return;
+    const q = input.value.trim();
+    const active = q.length > 1;
+    if (questions) questions.hidden = active;
+    list.hidden = !active;
+    status.hidden = !active;
+    if (!active) return;
+    let data: SearchDoc[];
+    try {
+      data = await load();
+    } catch {
+      status.textContent = 'Search data could not be loaded. The questions and topics below still work.';
+      if (questions) questions.hidden = false;
+      return;
+    }
+    if (input.value.trim() !== q) return; // a newer keystroke is already running
+    const hits = search(data, q);
+    list.replaceChildren(...hits.map(({ doc }) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = `${input.dataset.topicBase}${doc.topic}/#${doc.anchor}`;
+      a.append(
+        el('span', 'fg-hits__meta', `${doc.topicTitle} · ${KIND[doc.kind] ?? doc.kind}${doc.checked ? ' · checked ✓' : ''}`),
+        el('strong', '', doc.column ? `${doc.title}, ${doc.column}` : doc.title),
+        el('span', 'fg-hits__text', doc.text.length > 330 ? `${doc.text.slice(0, 320).replace(/\s\S*$/, '')}…` : doc.text),
+        el('span', 'fg-hits__cites', doc.cites.slice(0, 4).join(' · ')),
+      );
+      li.append(a);
+      return li;
+    }));
+    status.textContent = hits.length === 0 ? 'Nothing matches. Try fewer words, or the topics below.'
+      : hits[0].missing > 0 ? 'No statement matches every word. Closest:' : `${hits.length} best match${hits.length === 1 ? '' : 'es'}`;
+  };
+  input?.addEventListener('focus', () => { load().catch(() => undefined); }, { once: true });
+  input?.addEventListener('input', () => { void run(); });
+  // Keep a search in the address bar's reach: /field-guide/?q=battery+frt
+  const preset = new URLSearchParams(location.search).get('q');
+  if (input && preset) { input.value = preset; void run(); }
 </script>
 
 <style>
@@ -267,6 +318,43 @@ const STATUS_MARK = { checked: '✓', inferred: '~', memory: '?' } as const;
     border-radius: 4px;
     background: var(--color-bg);
     color: var(--color-text);
+  }
+
+  .fg-hits {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  /* Rows are created in the browser, so they carry no scoped attribute. */
+  .fg-hits :global(a) {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: var(--fg-card);
+    color: var(--color-text);
+    text-decoration: none;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .fg-hits :global(a:hover) {
+    border-color: var(--color-copper);
+  }
+
+  .fg-hits :global(.fg-hits__meta),
+  .fg-hits :global(.fg-hits__cites) {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--color-text-muted);
+  }
+
+  .fg-hits :global(.fg-hits__cites) {
+    color: var(--color-copper);
   }
 
   .fg-asklist {

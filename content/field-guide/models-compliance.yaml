@@ -1,0 +1,385 @@
+id: models-compliance
+title: "Dynamic models and compliance studies"
+kicker: "A model the operator can run, and proof that it matches the plant"
+order: 8
+checked: "2026-12-24"
+
+asks:
+  - "Do I need an EMT model, or is RMS enough?"
+  - "Can the model be encrypted or a black box?"
+  - "When is the model due, and can it hold up my ION?"
+  - "Which simulation studies does NESO expect, and at what fault level?"
+  - "What starts EirGrid's 90 Business Day clock?"
+  - "How closely must the model match the site tests?"
+
+summary: >-
+  Compliance is a chain: a model of the plant at the connection point, studies
+  run on that model, tests on site, then proof that the two agree. GB writes
+  down the study list and test programme; Ireland and Northern Ireland fix
+  what the model must do and agree tests case by case.
+
+bigPicture: |
+  - **The operator reuses your model.** It goes into the system model and is
+    run for years, so it must start cleanly, run beside other plant and stay
+    true after every settings change.
+  - **RMS or EMT.** RMS follows the 50 Hz phasors. EMT follows the waveform.
+    Each hides things the other shows.
+  - **Dates hang on the notices.** EON lets you energise, ION lets you
+    synchronise for a limited time, FON closes compliance. Models and studies
+    come before the ION; the match with tests comes before the FON.
+  - **Check which plant a rule covers.** GB splits EU Code from older GB Code
+    plant. In Ireland the generator notices cover RfG units, and batteries are
+    Non-RfG.
+
+visuals: [model-swimlane]
+
+keyIdeas:
+  - title: "RMS and EMT show different things"
+    body: >-
+      RMS models give balanced, positive-sequence behaviour: power recovery,
+      voltage control, frequency response. They cannot show a faulted phase, a
+      switching event or a saturating transformer. EMT models can. GB and NI
+      want the EMT model to cover sub-cycle events up to 50 cycles; EirGrid
+      says up to 500 cycles, which is 10 s.
+    refs:
+      - { clause: "grid-code/PC.A.9.3", pin: "PC.A.9.3.1-.2" }
+      - { clause: "grid-code/PC.A.9.4", pin: "PC.A.9.4.1" }
+      - { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.2" }
+      - "soni-grid-code/PC.D3"
+  - title: "Who owes an EMT model"
+    body: >-
+      GB: owners of converter-connected plant that is directly connected, or
+      embedded as a Large Power Station; synchronous plant may be asked. NI:
+      every User in PC.D2.1, alongside RMS. Ireland: PC.A8.3 asks for both, but
+      PC.A8.2 says EMT "where specified", so confirm the scope. EirGrid has a
+      separate EMT specification for synchronous condensers.
+    refs:
+      - { clause: "grid-code/PC.A.9.2", pin: "PC.A.9.2.2" }
+      - { clause: "gn-modelling/3", pin: "Table 1, note 1" }
+      - { clause: "soni-grid-code/PC.D4", pin: "PC.D4" }
+      - { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.2, PC.A8.3" }
+      - "eirgrid-scu-emt-spec/2.2"
+  - title: "GB's detailed rules start from 1 September 2022"
+    body: >-
+      The PC.A.9 model rules apply to plant with a Completion Date after
+      1 September 2022, and to older plant once its control system changes after
+      that date. This is stated separately for excitation, governors, Power Park
+      Modules and HVDC. Owners of older plant may choose PC.A.9 models instead
+      of block diagrams.
+    refs:
+      - { clause: "grid-code/PC.A.5.3.2", pin: "(c), (d)" }
+      - { clause: "grid-code/PC.A.5.4.2", pin: "(b), (g)" }
+      - { clause: "grid-code/PC.A.5.4.3.2", pin: "(b)" }
+  - title: "What goes in the package"
+    body: >-
+      GB: the model, a user guide, block diagrams, parameter tables, control
+      logic, operating range, and a performance and validation report. Protection
+      and selectable modes belong inside the model. Ireland and NI: a full
+      description, Laplace diagrams or equivalent, and a sample case with the
+      plant on an infinite bus through an impedance.
+    refs:
+      - "gn-modelling/6"
+      - { clause: "grid-code/PC.A.9", pin: "PC.A.9.1.3" }
+      - { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.3, PC.A8.8" }
+      - "soni-grid-code/PC.D4"
+      - "soni-grid-code/PC.D8"
+  - title: "Black boxes: the answer depends on model and country"
+    body: >-
+      GB RMS: encrypted code and external DLLs are refused. GB EMT: encryption is
+      allowed if you document what the hidden parts do. EirGrid and SONI can ask
+      for source code of routines. EirGrid's condenser EMT specification accepts
+      black-boxed control code, but electrical parts must be open.
+    refs:
+      - { clause: "grid-code/PC.A.9.8", pin: "PC.A.9.8.2.2" }
+      - { clause: "grid-code/PC.A.9.9", pin: "PC.A.9.9.2" }
+      - { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.3" }
+      - "soni-grid-code/PC.D4"
+      - { clause: "eirgrid-scu-emt-spec/6", pin: "SYNC_USA_8, _9" }
+  - title: "Time steps are written down"
+    body: >-
+      GB RMS models run at a 10 ms step and give materially the same answer at
+      5 ms; time constants under 10 ms need NESO's agreement. GB EMT models work
+      at steps down to 10 µs and start within 4 s, or 6 s if agreed. EirGrid's
+      condenser EMT models run from 10 to 50 µs and settle in under 3 s.
+    refs:
+      - { clause: "grid-code/PC.A.9.8", pin: "PC.A.9.8.5" }
+      - { clause: "grid-code/PC.A.9.9", pin: "PC.A.9.9.3(vii), (x)" }
+      - { clause: "eirgrid-scu-emt-spec/6", pin: "SYNC_USA_16, _17" }
+  - title: "Three resubmission clocks, three triggers"
+    body: >-
+      GB: 54 days from NESO telling you its monitoring shows the model is wrong.
+      Ireland: 90 Business Days from the end of the Grid Code compliance tests, if
+      tests or other evidence show the model is not valid. NI: 30 Business Days
+      from SONI's notice, or as agreed. All three also say as soon as reasonably
+      practicable, so these are limits, not targets.
+    refs:
+      - { clause: "grid-code/PC.A.9.7", pin: "PC.A.9.7.5" }
+      - { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.6" }
+      - "soni-grid-code/PC.D7"
+
+matrix:
+  caption: "Models, studies and tests at a glance"
+  rows:
+    - param: "RMS model"
+      cells:
+        GB:  { text: "All Users; NESO does not routinely ask small embedded plant with a BEGA", refs: [{ clause: "grid-code/PC.A.9.2", pin: "PC.A.9.2.1" }, "gn-modelling/3"] }
+        G99: { text: "Type C and D: simulation models · Type B: modelling information", ref: { clause: "erec-g99/6.3.8", pin: "6.3.8.3-.4" } }
+        IE:  { text: "All Users connected or applying to connect to transmission", ref: { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.1-.2" } }
+        NI:  { text: "Transmission-connected generators and condensers; CDGUs and Controllable PPMs on distribution too", ref: { clause: "soni-grid-code/PC.D2", pin: "PC.D2.1" } }
+        RfG: { text: "Type C and D, when the system operator or TSO asks", ref: { clause: "nc-rfg/Art.15", pin: "15(6)(c)" } }
+    - param: "EMT model"
+      cells:
+        GB:  { text: "Converter-connected plant, directly connected or Large embedded. Synchronous: within 6 months of a request, unless the agreement needs it for ION (guidance)", refs: [{ clause: "grid-code/PC.A.9.2", pin: "PC.A.9.2.2" }, { clause: "gn-modelling/3", pin: "note 1" }] }
+        IE:  { text: "Obliged in PC.A8.3, \"where specified\" in PC.A8.2: confirm with EirGrid", ref: { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.2-.3" } }
+        NI:  { text: "All Users in PC.D2.1", ref: "soni-grid-code/PC.D3" }
+        RfG: { text: "The request can be for steady-state and 50 Hz dynamic, or EMT", ref: { clause: "nc-rfg/Art.15", pin: "15(6)(c)(i)" } }
+    - param: "Software"
+      cells:
+        GB:  { text: "PowerFactory for RMS, PSCAD for EMT, in NESO's version at the time", ref: "gn-modelling/4" }
+        IE:  { text: "As EirGrid publishes; condensers: PSCAD 5 or EMTP 4.5 unless EirGrid names another version", refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.8" }, "eirgrid-scu-emt-spec/6"] }
+        NI:  { text: "As SONI specifies and publishes", ref: "soni-grid-code/PC.D8" }
+        RfG: { text: "The request states the format", ref: { clause: "nc-rfg/Art.15", pin: "15(6)(c)(iii)" } }
+    - param: "Encrypted or black-box"
+      cells:
+        GB:  { text: "RMS no · EMT yes, if documented", refs: [{ clause: "grid-code/PC.A.9.8", pin: "PC.A.9.8.2.2" }, { clause: "grid-code/PC.A.9.9", pin: "PC.A.9.9.2" }] }
+        G99: { text: "Accepted if not tied to a software version and the maker assures it", ref: { clause: "erec-g99/6.3.8", pin: "6.3.8.4" } }
+        IE:  { text: "EirGrid may ask for source code of routines", ref: { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.3" } }
+        NI:  { text: "SONI may ask for source code of routines", ref: "soni-grid-code/PC.D4" }
+    - param: "Model due"
+      cells:
+        GB:  { text: "3 months before the requested ION date; 1 month before a LON; the Bilateral Agreement can change both", ref: { clause: "grid-code/PC.A.9.6", pin: "PC.A.9.6.1.4, .2.5" } }
+        G99: { text: "Type C: in the module document, 28 days before first synchronising", ref: { clause: "erec-g99/18.2", pin: "18.2.2-18.2.3" } }
+        IE:  { text: "By the earlier of 18 months before the scheduled Operational Date and 6 months after signing the Connection Agreement. Condenser EMT: preliminary 12 months, final 3 months before first energisation", refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.5" }, "eirgrid-grid-code/PC.6.6.1", "eirgrid-scu-emt-spec/8.2"] }
+        NI:  { text: "At least 6 months before energisation", ref: "soni-grid-code/PC.D6" }
+    - param: "Compliance studies"
+      cells:
+        GB:  { text: "ECP.A.3 for EU Code plant with a Bilateral Agreement, by type and technology: reactive capability, voltage control, FRT, LFSM-O and LFSM-U, controller models. Older plant: CP.A.3", refs: ["grid-code/ECP.3", "grid-code/ECP.A.3.1", "grid-code/ECP.A.3.3", "grid-code/ECP.A.3.5", "grid-code/ECP.A.3.7", "grid-code/CP.A.3.5"] }
+        G99: { text: "Annex C.7 for Type C and D; Annex B.4 for Type B", refs: [{ clause: "erec-g99/6.3.8", pin: "6.3.8.2" }, "erec-g99/C.7"] }
+        IE:  { text: "Simulate so the outputs can be compared with the compliance tests, which are agreed with EirGrid", ref: { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.6" } }
+        NI:  { text: "Simulate after commissioning and compare with the tests; SONI can supply a network model", refs: ["soni-grid-code/PC.D7", "soni-grid-code/PC.D6"] }
+        RfG: { text: "Lists by type: B has LFSM-O, FRT and post-fault recovery, with fast fault current for PPMs; C and D add more. The model must be validated", refs: ["nc-rfg/Art.51", { clause: "nc-rfg/Art.43", pin: "43(3)" }] }
+    - param: "Tests on site"
+      cells:
+        GB:  { text: "ECP.A.5 synchronous, ECP.A.6 PPM; FRT tests for PPM stations of 100 MW or more unless accepted maker's results exist", refs: ["grid-code/ECP.A.5", "grid-code/ECP.A.6", { clause: "grid-code/ECP.7", pin: "ECP.7.2.2(d)" }] }
+        IE:  { text: "Grid Code Tests before the Operational Date; 15 Business Days' notice of commissioning tests", refs: [{ clause: "eirgrid-grid-code/CC.15.2", pin: "CC.15.2, CC.15.3" }] }
+        NI:  { text: "Transmission: commissioning programme 6 weeks ahead, test schedule approved by SONI", ref: { clause: "soni-grid-code/CC10.1", pin: "CC10.1.4, CC10.1.8" } }
+    - param: "ION limits"
+      cells:
+        GB:  { text: "Type D and HVDC: renewable to 24 months. A Type D PPM stays within both 50 MW and 20% of capacity (or one unit, if larger) until its voltage control tests pass", ref: { clause: "grid-code/ECP.6.3", pin: "ECP.6.3.6.1, ECP.6.3.6.3(b)" } }
+        G99: { text: "Type D: renewable to 24 months", ref: { clause: "erec-g99/19.3", pin: "19.3.8.1" } }
+        IE:  { text: "RfG units and condensers: up to 24 months unless derogated", refs: [{ clause: "eirgrid-grid-code/CC.15.10", pin: "CC.15.10.2" }, { clause: "eirgrid-grid-code/CC.15.25", pin: "CC.15.28" }] }
+        NI:  { text: "Generators and condensers: up to 24 months", refs: [{ clause: "soni-grid-code/CC16.2", pin: "CC16.2.2" }, "soni-grid-code/CC19"] }
+    - param: "Fixing a model that is wrong"
+      cells:
+        GB:  { text: "54 days from NESO's notice after monitoring; guidance: updated model within 3 months of completing the tests", refs: [{ clause: "grid-code/PC.A.9.7", pin: "PC.A.9.7.5" }, { clause: "gn-modelling/10", pin: "10.2" }] }
+        IE:  { text: "90 Business Days from the end of the compliance tests", ref: { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.6" } }
+        NI:  { text: "30 Business Days from SONI's notice, or as agreed", ref: "soni-grid-code/PC.D7" }
+    - param: "New software version"
+      cells:
+        IE:  { text: "90 Business Days from EirGrid's request", ref: { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.8" } }
+        NI:  { text: "In a time agreed with SONI", ref: "soni-grid-code/PC.D8" }
+    - param: "After the FON"
+      cells:
+        GB:  { text: "New model with any control change; compliance confirmed again within 5 years; NESO can instruct a test on reasonable grounds", refs: [{ clause: "grid-code/PC.A.9.7", pin: "PC.A.9.7.6" }, { clause: "grid-code/ECP.8", pin: "ECP.8.2" }, { clause: "grid-code/OC5.5", pin: "OC5.5.1.1" }] }
+        IE:  { text: "Report changes that affect the model and resubmit it; EirGrid can test from time to time", refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.7" }, { clause: "eirgrid-grid-code/OC.10.5", pin: "OC.10.5.5" }] }
+        NI:  { text: "No hardware or software change without SONI's agreement; send the updated model", ref: { clause: "soni-grid-code/PC.D7", pin: "PC.D7, PDF page 124" } }
+
+examples:
+  - id: infinite-bus-impedance
+    title: "Infinite-bus impedance from fault level and X/R"
+    question: >-
+      A {S} MVA PPM connects at {U} kV. The operator gives a minimum fault level
+      of {Sk} MVA with X/R = {XR}. What R and X, in per unit on the plant base, go
+      between the infinite bus and the connection point?
+    given:
+      - { name: S,  tex: "S_b", value: 100, unit: "MVA", say: "Plant base" }
+      - { name: U,  tex: "U_n", value: 110, unit: "kV",  say: "Nominal voltage" }
+      - { name: Sk, tex: "S_k", value: 800, unit: "MVA", say: "Minimum fault level, plant not included" }
+      - { name: XR, tex: "\\rho", value: 10, say: "X/R ratio" }
+    steps:
+      - { name: Z,  tex: "Z", expr: "S / Sk", unit: "pu", digits: 4, say: "Impedance magnitude on the plant base", expect: 0.125 }
+      - { name: R,  tex: "R", expr: "Z / sqrt(1 + XR^2)", unit: "pu", digits: 5, say: "Resistance", expect: 0.012438 }
+      - { name: X,  tex: "X", expr: "R * XR", unit: "pu", digits: 4, say: "Reactance", expect: 0.12438 }
+      - { name: Zb, tex: "Z_b", expr: "U^2 / S", unit: "ohm", digits: 1, say: "Base impedance, to enter the source in ohms", expect: 121 }
+      - { name: Xo, tex: "X_\\Omega", expr: "X * Zb", unit: "ohm", digits: 2, say: "Reactance in ohms", expect: 15.05 }
+      - { name: SCR, tex: "\\mathrm{SCR}", expr: "Sk / S", digits: 1, say: "Short-circuit ratio at the connection point", expect: 8 }
+    answer: "R = {R} pu and X = {X} pu on {S} MVA, or {Xo} ohm of reactance at {U} kV. The short-circuit ratio is {SCR}."
+    takeaway: >-
+      Take the plant's own fault contribution out first, or the source is too
+      stiff. Repeat with the maximum fault level: weak and strong networks stress
+      different parts of the control. EirGrid and SONI both want this plant,
+      impedance and infinite-bus arrangement as the sample case.
+    refs:
+      - { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.8" }
+      - "soni-grid-code/PC.D8"
+      - { clause: "grid-code/PC.A.9.8", pin: "PC.A.9.8.3.3" }
+  - id: retained-voltage-fault
+    title: "Setting a fault that leaves 10% voltage"
+    question: >-
+      A {S} MW Type D PPM connects at {U} kV, below 110 kV, so ECP.A.3.5 asks for a
+      140 ms three-phase fault that leaves {Upc}% voltage at the Grid Entry Point.
+      The minimum fault level is {Sk} MVA. What fault impedance gives that, with the
+      same X/R as the network?
+    given:
+      - { name: S,   tex: "S_b", value: 60, unit: "MVA", say: "Base, taking 60 MW as 60 MVA" }
+      - { name: U,   tex: "U_n", value: 66, unit: "kV", say: "Nominal voltage" }
+      - { name: Sk,  tex: "S_k", value: 600, unit: "MVA", say: "Minimum fault level" }
+      - { name: Upc, tex: "u_{\\%}", value: 10, unit: "%", say: "Retained voltage" }
+    steps:
+      - { name: Zg, tex: "Z_g", expr: "S / Sk", unit: "pu", digits: 3, say: "Network impedance", expect: 0.1 }
+      - { name: u,  tex: "u", expr: "Upc / 100", unit: "pu", digits: 2, say: "Retained voltage in per unit", expect: 0.1 }
+      - { name: Zf, tex: "Z_f", expr: "Zg * u / (1 - u)", unit: "pu", digits: 5, say: "Fault impedance, from the voltage divider", expect: 0.011111 }
+      - { name: Zo, tex: "Z_{f,\\Omega}", expr: "Zf * U^2 / S", unit: "ohm", digits: 3, say: "In ohms", expect: 0.80667 }
+    answer: "About {Zo} ohm per phase to earth ({Zf} pu)."
+    takeaway: >-
+      The divider ignores the plant's own current, which lifts the voltage a
+      little. Read the retained voltage off the plot and adjust until it is 10%.
+      At 110 kV and above a Type D PPM is studied at 0%, so the fault is solid.
+    refs:
+      - { clause: "grid-code/ECP.A.3.5", pin: "ECP.A.3.5.1(i), Table A.3.5.1" }
+  - id: active-power-recovery
+    title: "Does the active power come back in time?"
+    question: >-
+      A PPM in Ireland has a set-point of {Pset} MW and {Pav} MW available. The fault
+      starts at {t0} s and clears at {tc} s. Voltage reaches 90% of nominal at {tv} s.
+      The plot reads {P1} MW at {t1} s and {P2} MW at {t2} s. Does it meet the limit?
+    given:
+      - { name: Pset, tex: "P_{set}", value: 80, unit: "MW", say: "Active power set-point" }
+      - { name: Pav,  tex: "P_{av}", value: 95, unit: "MW", say: "Available active power" }
+      - { name: t0,   tex: "t_0", value: 1.0, unit: "s", digits: 2, say: "Fault applied" }
+      - { name: tc,   tex: "t_c", value: 1.12, unit: "s", digits: 2, say: "Fault cleared" }
+      - { name: tv,   tex: "t_v", value: 1.18, unit: "s", digits: 2, say: "Voltage back to 90%" }
+      - { name: t1,   tex: "t_1", value: 1.6, unit: "s", digits: 2, say: "First sample" }
+      - { name: P1,   tex: "P_1", value: 60, unit: "MW", say: "Power at the first sample" }
+      - { name: t2,   tex: "t_2", value: 1.65, unit: "s", digits: 2, say: "Second sample" }
+      - { name: P2,   tex: "P_2", value: 75, unit: "MW", say: "Power at the second sample" }
+    steps:
+      - { name: tf,   tex: "t_{fault}", expr: "tc - t0", unit: "s", digits: 2, say: "Fault duration: at or under 0.14 s, so the limit is 0.5 s", expect: 0.12 }
+      - { name: Preq, tex: "P_{req}", expr: "0.9 * min(Pset, Pav)", unit: "MW", digits: 1, say: "90% of the lesser of set-point and available power", expect: 72 }
+      - { name: tr,   tex: "t_r", expr: "t1 + (Preq - P1) / (P2 - P1) * (t2 - t1)", unit: "s", digits: 2, say: "Time the plot crosses that level", expect: 1.64 }
+      - { name: dt,   tex: "\\Delta t", expr: "tr - tv", unit: "s", digits: 2, say: "Recovery time from the voltage reaching 90%", expect: 0.46 }
+      - { name: m,    tex: "m", expr: "0.5 - dt", unit: "s", digits: 2, say: "Margin to the 0.5 s limit", expect: 0.04 }
+      - { name: dw,   tex: "\\Delta t_{wrong}", expr: "tr - tc", unit: "s", digits: 2, say: "The same plot if you wrongly count from fault clearance", expect: 0.52 }
+    answer: "Yes: {dt} s against 0.5 s, a margin of {m} s."
+    takeaway: >-
+      Start the clock when voltage reaches 90%, not at fault clearance. Counted from
+      clearance the same plot reads {dw} s and looks like a failure. GB uses the same
+      0.5 s and 90% voltage, but against pre-fault output. NI starts when voltage is
+      back in the normal range.
+    refs:
+      - { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(b)" }
+      - { clause: "grid-code/ECC.6.3.15.8", pin: "ECC.6.3.15.8(vii)" }
+      - "soni-grid-code/CC.S2.1.4.6"
+
+pitfalls:
+  - title: "Reading 28 days as the model deadline"
+    body: >-
+      In GB the ION submission, with the study results, is due 28 days before you
+      first synchronise. The models themselves are due 3 months before the ION date
+      you ask for. NESO warns that late models can delay the ION.
+    refs:
+      - { clause: "grid-code/ECP.6.3", pin: "ECP.6.3.2, ECP.6.3.3.1(d)" }
+      - { clause: "grid-code/ECP.6.2", pin: "ECP.6.2.2" }
+      - { clause: "grid-code/PC.A.9.6", pin: "PC.A.9.6.1.4" }
+      - { clause: "gn-modelling/4", pin: "section 5" }
+  - title: "Studying a stiff network"
+    body: >-
+      GB voltage control and FRT studies use the minimum fault level, and the
+      balanced and unbalanced 140 ms faults are run at full active power and maximum
+      leading reactive power. Under G99, Type C and D use the minimum the DNO gives;
+      50 MVA is the generic figure.
+    refs:
+      - { clause: "grid-code/ECP.A.3.4", pin: "ECP.A.3.4.2" }
+      - { clause: "grid-code/ECP.A.3.5", pin: "ECP.A.3.5.1(ii)" }
+      - { clause: "erec-g99/C.7", pin: "C.7.5.3" }
+  - title: "Putting the fault in the wrong place"
+    body: >-
+      EU Code plant is studied with a set retained voltage at its own Grid or User
+      System Entry Point. Older non-synchronous plant under CP.A.3.5 is studied with a
+      solid fault on the nearest Supergrid-voltage point. Longer dips go on the Supergrid
+      in both.
+    refs:
+      - { clause: "grid-code/ECP.A.3.5", pin: "ECP.A.3.5.1(i)-(iv)" }
+      - { clause: "grid-code/CP.A.3.5", pin: "CP.A.3.5.1" }
+  - title: "Aggregating a model that must stay detailed"
+    body: >-
+      GB asks for units and collector lumped into one equivalent, and EirGrid wants
+      a single lumped, scalable model. EirGrid's condenser EMT specification says the
+      opposite: aggregation is not permitted. That EMT model is also not meant for
+      harmonic emission; EirGrid asks for a separate frequency-domain model.
+    refs:
+      - { clause: "grid-code/PC.A.9.7", pin: "PC.A.9.7.7" }
+      - { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.2.1" }
+      - { clause: "eirgrid-scu-emt-spec/5", pin: "SYNC_ACU_18" }
+      - { clause: "eirgrid-scu-emt-spec/2.2", pin: "2.2, footnote 2" }
+  - title: "Assuming EON, ION and FON cover every plant in Ireland"
+    body: >-
+      EirGrid's generator notices are marked for RfG units, with a matching set for
+      synchronous condensers. A battery is Non-RfG, so that text does not cover it.
+      All Users still carry out Grid Code Tests before the Operational Date. Ask
+      EirGrid which process it will use.
+    refs:
+      - { clause: "eirgrid-grid-code/CC.15.10", pin: "CC.15.9-CC.15.12" }
+      - "eirgrid-grid-code/CC.15.25"
+      - { clause: "eirgrid-grid-code/CC.15.2", pin: "CC.15.2" }
+      - "eirgrid-grid-code/Glossary.RfG"
+
+inStudies:
+  - title: "Start with the infinite bus, then a small network"
+    body: >-
+      Prove the model on a source behind R and X at minimum and maximum fault level.
+      Then repeat the same faults in a multi-node network and overlay the plots. NESO
+      suggests the IEEE 9-bus system, except for HVDC links. Get fault levels from the
+      operator: GB gives them on request, and SONI can supply a network model.
+    refs:
+      - { clause: "gn-modelling/12", pin: "sections 12-13" }
+      - { clause: "grid-code/ECC.6.3.15.8", pin: "ECC.6.3.15.8(ii)-(iv)" }
+      - "soni-grid-code/PC.D6"
+  - title: "Run the full GB FRT case list"
+    body: >-
+      For a Power Park Module: 140 ms three-phase, phase-phase, two-phase-earth and
+      single-phase-earth faults, then dips to 30%, 50%, 80% and 85% at full power and
+      zero reactive power. Repeat for likely outages. At 100 MW and above, repeat with
+      half the units connected.
+    refs:
+      - { clause: "grid-code/ECP.A.3.5", pin: "ECP.A.3.5.1, .3, .4" }
+  - title: "Plot what the reviewer checks"
+    body: >-
+      Show active power, reactive power, voltage and measured frequency at the
+      connection point, plus voltage angle for RMS. Use legible axes, show the state
+      before the event, and run on until the response settles. Put a flat run first:
+      NESO asks for at least 50 s at a 10 ms step for RMS.
+    refs:
+      - "gn-modelling/8"
+      - { clause: "grid-code/ECP.A.3.1", pin: "ECP.A.3.1.2" }
+      - { clause: "gn-modelling/9", pin: "9.1.1" }
+  - title: "Overlay the model on the test"
+    body: >-
+      Rerun the study at the actual test conditions and plot it on the measurement.
+      NESO's guidance looks for 3% agreement before the event and once settled, 95% of
+      transient samples within 10% of the model, and no oscillation the plant does not
+      have.
+    refs:
+      - { clause: "grid-code/ECP.A.3.7", pin: "ECP.A.3.7.5, .6" }
+      - "gn-modelling/14"
+
+reading:
+  - { source: "ieee-stability-2021", why: "Which stability problems need EMT: converter-driven stability as its own class" }
+  - { source: "cigre-gb16", why: "Modelling converter-rich networks in RMS and EMT" }
+  - { source: "machowski-2020", section: "11.2", why: "Excitation system models" }
+  - { source: "machowski-2020", section: "11.3", why: "Turbine and governor models" }
+  - { source: "kundur-1994", section: "8", why: "Excitation systems and how they are modelled" }
+  - { source: "cigre-tb885", why: "Specifying and assessing synchronous condensers" }
+
+concepts:
+  - stability-study-methodology
+  - per-unit-method
+  - per-unit-conversion
+  - fault-level-definition
+  - thevenin-and-norton
+  - inverter-based-resources-ibr
+  - grid-following-inverter
+  - ieee-421-5-excitation-models
+  - power-system-stabilizer
+
+related: [grid-strength, fault-ride-through, reactive-voltage, frequency-response, landscape]

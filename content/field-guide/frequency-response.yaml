@@ -80,7 +80,9 @@ keyIdeas:
     body: >-
       A fast proportional governor with droop settable 2–20%, adjustable deadband
       edges, and curtailed running at 50–100% of available output to hold
-      reserve. RfG PPMs follow CC8.8.7 instead: 2–12%, default 4%.
+      reserve. Transmission-connected RfG PPMs follow CC8.8.7 instead: 2–12%,
+      default 4%. Distribution-connected plant is sent to G99/NI, which we have
+      not read.
     refs: ["soni-grid-code/CC.S2.1.7.2", "soni-grid-code/CC8.8.7"]
   - title: "Ride through the frequency range first"
     body: >-
@@ -95,7 +97,7 @@ keyIdeas:
       - "soni-grid-code/CC.S2.1.11.2"
 
 matrix:
-  caption: "Frequency response settings"
+  caption: "Frequency response settings. NI entries for RfG plant are for transmission connections; distribution plant is sent to G99/NI"
   rows:
     - param: "LFSM-O threshold"
       cells:
@@ -149,7 +151,7 @@ examples:
   - id: two-modes-one-frequency
     title: "Same plant, same frequency, two different answers"
     question: >-
-      A {P} MW wind farm in Ireland has a {s}% droop. Frequency rises to {f} Hz.
+      A {P} MW RfG wind farm in Ireland has a {s}% droop. Frequency rises to {f} Hz.
       How far does output fall (a) on the Resource Following Mode curve with the
       upper deadband edge at {fc} Hz, and (b) in LFSM-O?
     given:
@@ -255,4 +257,4 @@ concepts:
   - grid-forming-inverter
   - inverter-based-resources-ibr
 
-related: [inertia-syncons, landscape, reactive-voltage]
+related: [inertia-syncons, models-compliance, landscape]

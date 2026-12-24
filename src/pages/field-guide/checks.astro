@@ -9,6 +9,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { internalHref } from '../../utils/url';
 import { shortDocLabel } from '../../lib/field-guide/links';
+import { plainText as plain } from '../../lib/field-guide/text';
 import guideJson from '../../data/field-guide/guide.json';
 import type { Claim, Guide } from '../../lib/field-guide/types';
 import '../../styles/field-guide.css';
@@ -20,7 +21,6 @@ const KIND: Record<Claim['kind'], string> = {
   study: 'In studies', matrix: 'Side by side', example: 'Worked example',
 };
 const MARK = { checked: '✓', stale: '↻', unchecked: '–' } as const;
-const plain = (s: string) => s.replace(/\*\*(.+?)\*\*/g, '$1').replace(/`(.+?)`/g, '$1').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
 const count = (list: Claim[], s: Claim['status']) => list.filter(c => c.status === s).length;
 const topicOf = (c: Claim) => c.id.split('/')[0];
 ---

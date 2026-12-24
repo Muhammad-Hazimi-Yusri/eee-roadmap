@@ -131,7 +131,7 @@ export default function FrtExplorer() {
         </div>
 
         <div style={{ flex: '1 1 220px', display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <strong style={{ fontSize: '0.72rem' }}>Test dip (black line)</strong>
+          <strong style={{ fontSize: '0.72rem' }}>Test dip (thin line)</strong>
           <Slider label="Retained voltage" value={dip.retained} min={0} max={0.9} step={0.01}
             onChange={v => set('retained', v)} fmt={v => `${v.toFixed(2)} pu`} />
           <Slider label="Fault clearance" value={dip.duration} min={0.05} max={0.8} step={0.01}
@@ -162,7 +162,7 @@ export default function FrtExplorer() {
             Solid: RfG-era converter plant. Dashed: Non-RfG. Dotted: synchronous. Each curve is a lower
             limit: above it the plant must stay on. GB Type C/D plant has a second test for balanced
             dips over 140 ms. Those fine-dotted lines plot depth against duration, so compare them with
-            the round marker, not the black trace. If either test says &quot;must ride through&quot;, it must.
+            the round marker, not the thin trace. If either test says &quot;must ride through&quot;, it must.
             Real assessments use the TSO&apos;s pre- and post-fault conditions, not a free-hand dip.
           </p>
         </div>

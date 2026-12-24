@@ -45,10 +45,10 @@ keyIdeas:
       - "grid-code/ECC.6.3.8"
   - title: "Know the base and the point"
     body: >-
-      GB Type B PPMs: 0.95 pf lagging to leading at Maximum Capacity. Ireland
-      and NI, onshore PPMs: ±0.33 Q/Pmax at Registered Capacity and the same
-      MVAr down to 12% of it, at the connection point. Batteries there hold
-      that MVAr from full export through zero to full import.
+      GB Type B PPMs: 0.95 pf lagging to leading at Maximum Capacity.
+      Transmission-connected onshore PPMs in Ireland and NI: ±0.33 Q/Pmax at
+      Registered Capacity and the same MVAr down to 12% of it, at the connection
+      point. Batteries there hold that MVAr from full export to full import.
     refs:
       - { clause: "grid-code/ECC.6.3.2", pin: "ECC.6.3.2.2.1" }
       - { clause: "eirgrid-grid-code/PPM1.6.3", pin: "PPM1.6.3.1(a), (c)" }
@@ -111,18 +111,18 @@ matrix:
         GB:  { text: "Type B: 0.95 pf lag to lead. Type C/D: Figure ECC.6.3.2.4(a) above 33 kV, (b) at or below", refs: ["grid-code/ECC.6.3.2", "grid-code/ECC.6.3.2.4"] }
         G99: { text: "Type B: 12.5. Type C/D: 13.5 (summary in Annex D.4)", refs: ["erec-g99/12.5", "erec-g99/13.5"] }
         IE:  { text: "±0.33 Q/Pmax at 100% of Registered Capacity", ref: "eirgrid-grid-code/PPM1.6.3" }
-        NI:  { text: "±0.33 Q/Registered Capacity (points A, B)", ref: "soni-grid-code/CC.S2.1.3.2" }
+        NI:  { text: "Transmission-connected: ±0.33 Q/Registered Capacity (points A, B)", ref: "soni-grid-code/CC.S2.1.3.2" }
         RfG: { text: "Envelope up to 0.66 wide in Q/Pmax (GB, and IE and NI)", ref: { clause: "nc-rfg/Art.21", pin: "Table 9" } }
     - param: "Q at low output (PPM)"
       cells:
         GB:  { text: "Type C/D: Figure ECC.6.3.2.4(c)", ref: "grid-code/ECC.6.3.2.4" }
         IE:  { text: "Same MVAr down to 12% of RC, then a smaller range with no stated value. Batteries: same MVAr from full export to full import", ref: "eirgrid-grid-code/PPM1.6.3" }
-        NI:  { text: "±0.33 down to 12% of RC (C, D); E and F proposed by the Generator. Storage: ±0.33 from full export to full import", ref: "soni-grid-code/CC.S2.1.3.2" }
+        NI:  { text: "Transmission-connected, in voltage or Q control: ±0.33 down to 12% of RC; E and F proposed by the Generator. Storage: ±0.33 from full export to full import", ref: "soni-grid-code/CC.S2.1.3.2" }
     - param: "Base for Q/P"
       cells:
         GB:  { text: "Maximum Capacity", ref: "grid-code/ECC.6.3.2" }
         IE:  { text: "Registered Capacity", ref: "eirgrid-grid-code/PPM1.6.3" }
-        NI:  { text: "Registered Capacity", ref: "soni-grid-code/CC.S2.1.3.2" }
+        NI:  { text: "Registered Capacity, or MEC if that is lower", refs: ["soni-grid-code/CC.S2.1.3.2", { clause: "soni-grid-code/CC.S2.1.1", pin: "item (e)" }] }
         RfG: { text: "Maximum capacity (Pmax)", ref: "nc-rfg/Art.21" }
     - param: "Measured at"
       cells:
@@ -193,11 +193,11 @@ examples:
 pitfalls:
   - title: "MEC is not Registered Capacity"
     body: >-
-      Irish PPM capability is defined on Registered Capacity at the connection
-      point. If a site's export cap (MEC) is below RC, a template built on MEC
-      under-sizes the MVAr requirement. Check which base your connection
-      agreement uses before signing off a capability study.
-    refs: ["eirgrid-grid-code/PPM1.6.3"]
+      EirGrid defines PPM reactive capability on Registered Capacity, so a study
+      built on a lower export cap (MEC) under-sizes the MVAr. SONI goes the other
+      way: where Registered Capacity is above MEC, a transmission-connected PPM
+      shows compliance at the MEC. Check the base in the connection agreement.
+    refs: ["eirgrid-grid-code/PPM1.6.3", { clause: "soni-grid-code/CC.S2.1.1", pin: "item (e)" }]
   - title: "Slope definitions differ"
     body: >-
       GB: the voltage change for 1 pu of reactive capability. EirGrid, for a
@@ -259,4 +259,4 @@ concepts:
   - power-system-stabilizer
   - ieee-421-5-excitation-models
 
-related: [inertia-syncons, fault-ride-through, landscape]
+related: [grid-strength, inertia-syncons, fault-ride-through, landscape]

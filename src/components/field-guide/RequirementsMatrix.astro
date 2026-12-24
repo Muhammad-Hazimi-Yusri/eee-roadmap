@@ -4,6 +4,7 @@
 // rather than implying "no requirement".
 import type { Column, MatrixRow } from '../../lib/field-guide/types';
 import RefList from './RefList.astro';
+import { slug } from '../../../scripts/field-guide-claims.mjs';
 
 interface Props {
   caption: string;
@@ -31,7 +32,7 @@ const used = columns.filter(c => rows.some(r => r.cells[c.id]));
     </thead>
     <tbody>
       {rows.map(row => (
-        <tr>
+        <tr id={`row-${slug(row.param)}`}>
           <th scope="row" class="fg-matrix__param">{row.param}</th>
           {used.map(c => {
             const cell = row.cells[c.id];

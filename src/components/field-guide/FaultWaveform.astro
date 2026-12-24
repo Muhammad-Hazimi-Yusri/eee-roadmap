@@ -1,0 +1,200 @@
+---
+// Fault current at a busbar, with its named parts, drawn from the same
+// equations the topic cites (AC part with a 40 ms time constant, DC part set by
+// X/R, full offset at t = 0). Shape only: invented busbar, X/R = 14, transient
+// current 85% of initial. Below it: how hard each kind of plant pushes.
+const XR = 14;
+const I2 = 1;        // initial (sub-transient) RMS current, normalised
+const I1 = 0.85;     // transient RMS current
+const T_END = 112;   // ms shown
+const T_BREAK = 50;  // ms, NESO's uniform break time
+
+const W = 320;
+const H = 214;
+const x0 = 14;
+const x1 = 312;
+const yTop = 24;
+const yBot = 186;
+const iMax = 2.55;
+const iMin = -1.15;
+
+const ac = (t: number) => Math.SQRT2 * (I1 + (I2 - I1) * Math.exp(-t / 40));
+const dc = (t: number) => Math.SQRT2 * I2 * Math.exp((-2 * Math.PI * 50 * t) / 1000 / XR);
+const total = (t: number) => dc(t) - ac(t) * Math.cos((2 * Math.PI * 50 * t) / 1000);
+
+const x = (t: number) => x0 + (t / T_END) * (x1 - x0);
+const y = (i: number) => yBot - ((i - iMin) / (iMax - iMin)) * (yBot - yTop);
+const path = (f: (t: number) => number, step = 0.5) => {
+  const pts: string[] = [];
+  for (let t = 0; t <= T_END; t += step) pts.push(`${x(t).toFixed(1)},${y(f(t)).toFixed(1)}`);
+  return `M${pts.join(' L')}`;
+};
+const T_AC = 90;     // where the AC arrow sits (a crest, so it touches the wave)
+
+const marks = [
+  { n: 1, cx: x(0) + 9, cy: y(0) + 17 },
+  { n: 2, cx: x(10), cy: y(total(10)) - 11 },
+  { n: 3, cx: x(30), cy: y(dc(30)) + 16 },
+  { n: 4, cx: x(T_AC) + 13, cy: y(dc(T_AC) + ac(T_AC) / 2) },
+  { n: 5, cx: x(T_BREAK), cy: y(total(T_BREAK)) - 11 },
+];
+
+const parts = [
+  { name: 'Fault starts', text: 'Studies assume the worst moment, with full offset.' },
+  { name: 'Peak make', text: 'First peak, about 10 ms in. Breakers must close onto it and busbars must withstand it.' },
+  { name: 'DC offset', text: 'Dies away. The higher the X/R, the longer it lasts.' },
+  { name: 'AC part', text: 'Shrinks more slowly. Its RMS value when the contacts part is the RMS break.' },
+  { name: 'Peak break', text: 'AC crest plus the DC still left as the contacts part. NESO uses 50 ms.' },
+];
+
+// Multiples of rated current. Machine ranges: 2022 forecast statement, E.1.1.
+// Converter: the most the GB code requires outside grid-forming mode (ECC.6.3.16.1.5).
+const SCALE = 10;
+const feeds = [
+  { name: 'Synchronous machine, first 0.1 s', from: 5, to: 10, label: '5 to 10 ×', kind: 'machine' },
+  { name: 'Synchronous machine, 0.1 to 1 s', from: 2, to: 6, label: '2 to 6 ×', kind: 'machine' },
+  { name: 'Converter plant, GB code requirement', from: 0, to: 1, label: 'up to 1 ×', kind: 'converter' },
+];
+---
+
+<div class="fl">
+  <div class="fl__top">
+    <svg viewBox={`0 0 ${W} ${H}`} class="fg-svg fl__svg" role="img" aria-labelledby="fl-title">
+      <title id="fl-title">Fault current against time: an offset AC wave with its first peak at about 10 ms, a DC offset that dies away, and a second marked peak at 50 ms when the breaker contacts part</title>
+      <line x1={x0} y1={y(0)} x2={x1} y2={y(0)} stroke="var(--color-text-muted)" />
+      <line x1={x(T_BREAK)} y1={y(total(T_BREAK))} x2={x(T_BREAK)} y2={yBot + 6} stroke="var(--color-text)" stroke-dasharray="3 3" />
+      <line x1={x(10)} y1={y(total(10))} x2={x(10)} y2={yBot + 6} stroke="var(--color-text-muted)" stroke-dasharray="1 3" />
+      <path d={path(t => dc(t) + ac(t), 2)} fill="none" stroke="var(--color-text-muted)" stroke-dasharray="1 3" />
+      <path d={path(dc, 2)} fill="none" stroke="var(--fg-bad)" stroke-width="2" stroke-dasharray="6 4" />
+      <path d={path(total)} fill="none" stroke="var(--color-copper)" stroke-width="2.4" stroke-linejoin="round" />
+      <g stroke="var(--color-text)" stroke-width="1.4" fill="none">
+        <line x1={x(T_AC)} y1={y(dc(T_AC))} x2={x(T_AC)} y2={y(total(T_AC))} />
+        <path d={`M${x(T_AC) - 3.5},${y(total(T_AC)) + 5} L${x(T_AC)},${y(total(T_AC))} L${x(T_AC) + 3.5},${y(total(T_AC)) + 5}`} />
+        <path d={`M${x(T_AC) - 3.5},${y(dc(T_AC)) - 5} L${x(T_AC)},${y(dc(T_AC))} L${x(T_AC) + 3.5},${y(dc(T_AC)) - 5}`} />
+      </g>
+      {marks.map(m => (
+        <g>
+          <circle cx={m.cx} cy={m.cy} r="8.5" fill="var(--color-bg)" stroke="var(--color-text)" />
+          <text x={m.cx} y={m.cy + 4.4} text-anchor="middle" font-size="12.5" font-weight="700">{m.n}</text>
+        </g>
+      ))}
+      <text x={x(10)} y={H - 6} text-anchor="middle" font-size="12.5">10</text>
+      <text x={x(T_BREAK)} y={H - 6} text-anchor="middle" font-size="12.5">50 ms</text>
+      <text x={x1} y={H - 6} text-anchor="end" font-size="12.5" class="fg-svg__muted">time</text>
+    </svg>
+    <ol class="fl__parts">
+      {parts.map(p => <li><strong>{p.name}.</strong> {p.text}</li>)}
+    </ol>
+  </div>
+
+  <p class="fl__head">Who pushes how hard (multiples of rated current)</p>
+  <ul class="fl__feeds">
+    {feeds.map(f => (
+      <li>
+        <span class="fl__name">{f.name}</span>
+        <span class="fl__track">
+          <span class={`fl__bar fl__bar--${f.kind}`} style={`left:${(f.from / SCALE) * 100}%;width:${((f.to - f.from) / SCALE) * 100}%`}></span>
+        </span>
+        <span class="fl__label">{f.label}</span>
+      </li>
+    ))}
+  </ul>
+  <p class="fl__note">
+    Curve: shape only, for an invented busbar. Bars: typical ranges for synchronous generators, and the most the GB code
+    requires of Type B to D power park modules outside grid-forming mode. Use the manufacturer's data in a study.
+  </p>
+</div>
+
+<style>
+  .fl {
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+
+  .fl__top {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+    gap: 0.75rem 1.25rem;
+    align-items: center;
+  }
+
+  .fl__svg {
+    max-width: 30rem;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: var(--color-bg);
+  }
+
+  .fl__parts {
+    margin: 0;
+    padding-left: 1.4rem;
+    list-style: decimal;
+  }
+
+  .fl__parts li + li {
+    margin-top: 0.35rem;
+  }
+
+  .fl__parts li::marker {
+    font-family: var(--font-mono);
+    font-weight: 700;
+  }
+
+  .fl__head {
+    margin: 1rem 0 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+
+  .fl__feeds {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .fl__feeds li {
+    display: grid;
+    grid-template-columns: 1fr 5.2rem;
+    gap: 0.1rem 0.6rem;
+    align-items: center;
+  }
+
+  .fl__feeds li + li {
+    margin-top: 0.45rem;
+  }
+
+  .fl__name {
+    grid-column: 1 / -1;
+  }
+
+  .fl__track {
+    position: relative;
+    height: 0.8rem;
+    background: var(--color-bg-grid);
+    border-radius: 3px;
+  }
+
+  .fl__bar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 3px;
+  }
+
+  .fl__bar--machine { background: var(--color-copper); }
+
+  .fl__bar--converter { background: var(--color-text-muted); }
+
+  .fl__label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .fl__note {
+    margin: 0.7rem 0 0;
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+  }
+</style>

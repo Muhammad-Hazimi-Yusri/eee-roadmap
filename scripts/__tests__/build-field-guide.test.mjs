@@ -2,8 +2,12 @@
 // and broken references must be reported rather than silently dropped.
 
 import { describe, it, expect } from 'vitest';
+import { readdirSync } from 'fs';
+import { join, dirname } from 'path';
+import { fileURLToPath } from 'url';
 import { loadInputs, buildFieldGuide, VISUALS } from '../build-field-guide.mjs';
 
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const FIXED_TIME = { generatedAt: '2026-10-24T00:00:00.000Z' };
 
 function withTopic(inputs, patch) {
@@ -19,10 +23,11 @@ describe('build-field-guide on the real content', () => {
     expect(errors).toEqual([]);
   });
 
-  it('emits the five topics in order', () => {
-    expect(guide.topics.map(t => t.id)).toEqual([
-      'landscape', 'inertia-syncons', 'fault-ride-through', 'reactive-voltage', 'frequency-response',
-    ]);
+  it('emits every topic file, in order, with no two sharing a place', () => {
+    const files = readdirSync(join(ROOT, 'content', 'field-guide')).filter(f => /^[a-z].*\.yaml$/.test(f)).map(f => f.replace('.yaml', ''));
+    expect(guide.topics.map(t => t.id).sort()).toEqual(files.sort());
+    const orders = guide.topics.map(t => t.order);
+    expect(orders).toEqual([...new Set(orders)].sort((a, b) => a - b));
   });
 
   it('every topic has a visual, key ideas, a matrix and at least one reading', () => {

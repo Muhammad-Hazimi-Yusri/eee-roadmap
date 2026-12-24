@@ -11,6 +11,19 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.31.0] - 2026-12-24
+
+**Field guide: three new topics and a search that answers questions**
+
+### Added
+
+- **Search every statement** from the field guide hub, with the trade's own synonyms (BESS, storage and ESPS; FRT and ride through) and Ireland kept apart from Northern Ireland. A search can be linked: `/field-guide/?q=battery+ride+through+NI`.
+- **Fault level & short-circuit studies**, **Grid strength, converter stability & grid forming**, and **Dynamic models and compliance studies**: each with a diagram, a side-by-side table, worked examples and references. Their independent checks are not recorded yet, and the pages say so.
+- 6 documents and 102 clause entries, including the SQSS, the ETYS fault level narrative and both Irish and NI operating security standards.
+- `scripts/merge-field-guide-draft.mjs`, which adds a drafted topic without overwriting existing references.
+
+---
+
 ## [0.30.0] - 2026-12-24
 
 **Field guide checked against the current codes, line by line**

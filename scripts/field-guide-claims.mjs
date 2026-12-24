@@ -20,25 +20,26 @@ export function claimHash(text, refs = []) {
   return createHash('sha256').update(`${squash(text)}\n${cites}`).digest('hex').slice(0, 10);
 }
 
-const slug = s => squash(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48);
+export const slug = s => squash(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48);
 
 /** Flatten resolved topics into claims. Ids use titles, not positions, so reordering is safe. */
 export function listClaims(topics) {
   const out = [];
-  const add = (id, kind, text, refs) => out.push({ id, kind, text: squash(text), refs, hash: claimHash(text, refs) });
+  // anchor: the element id on the topic page, so search results and checks can link to it.
+  const add = (id, kind, text, refs, anchor) => out.push({ id, kind, anchor, text: squash(text), refs, hash: claimHash(text, refs) });
   for (const t of topics) {
-    add(`${t.id}/summary`, 'summary', t.summary, []);
-    add(`${t.id}/big-picture`, 'big-picture', t.bigPicture, []);
+    add(`${t.id}/summary`, 'summary', t.summary, [], 'main-content');
+    add(`${t.id}/big-picture`, 'big-picture', t.bigPicture, [], 'picture');
     for (const [key, items] of [['idea', t.keyIdeas], ['pitfall', t.pitfalls], ['study', t.inStudies]]) {
-      for (const it of items) add(`${t.id}/${key}/${slug(it.title)}`, key, `${it.title}. ${it.body}`, it.refs);
+      for (const it of items) add(`${t.id}/${key}/${slug(it.title)}`, key, `${it.title}. ${it.body}`, it.refs, `${key}-${slug(it.title)}`);
     }
     for (const row of t.matrix?.rows ?? []) {
       for (const [col, cell] of Object.entries(row.cells)) {
-        add(`${t.id}/matrix/${slug(row.param)}/${col}`, 'matrix', `${row.param} [${col}]: ${cell.text}`, cell.refs);
+        add(`${t.id}/matrix/${slug(row.param)}/${col}`, 'matrix', `${row.param} [${col}]: ${cell.text}`, cell.refs, `row-${slug(row.param)}`);
       }
     }
     for (const ex of t.examples ?? []) {
-      add(`${t.id}/example/${ex.id}`, 'example', `${ex.title}. ${ex.question}`, ex.refs);
+      add(`${t.id}/example/${ex.id}`, 'example', `${ex.title}. ${ex.question}`, ex.refs, `example-${ex.id}`);
     }
   }
   return out;

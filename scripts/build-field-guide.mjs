@@ -23,7 +23,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 
 import { join, dirname, basename } from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import YAML from 'yaml';
-import { listClaims, applyChecks } from './field-guide-claims.mjs';
+import { listClaims, applyChecks, slug } from './field-guide-claims.mjs';
 import { evaluateExample } from './field-guide-examples.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -46,6 +46,9 @@ export const VISUALS = new Set([
   'frt-explorer', 'ffci-sketch',
   'voltage-slope',
   'droop-explorer', 'frequency-timeline',
+  'grid-strength-matrix',
+  'model-swimlane',
+  'fault-waveform',
 ]);
 
 const REQUIRED_TOPIC_FIELDS = ['id', 'title', 'order', 'checked', 'summary', 'bigPicture'];
@@ -201,8 +204,9 @@ export function buildFieldGuide(inputs, { generatedAt = new Date().toISOString()
       if (!topicIds.has(r)) errors.push(`${where}: unknown related topic "${r}"`);
     }
 
+    const ANCHOR = { keyIdeas: 'idea', pitfalls: 'pitfall', inStudies: 'study' };
     const block = (items, key) => (items ?? []).map((it, i) => ({
-      title: it.title, body: it.body ?? '',
+      anchor: `${ANCHOR[key]}-${slug(it.title)}`, title: it.title, body: it.body ?? '',
       refs: resolveList(it.refs, `${where} ${key}[${i}]`),
     }));
 
@@ -271,8 +275,8 @@ export function buildFieldGuide(inputs, { generatedAt = new Date().toISOString()
   // Independent checks: attach status to each statement and a tally per topic.
   const { joined, problems } = applyChecks(listClaims(out), checks);
   errors.push(...problems.map(p => `field-guide/_checks: ${p}`));
-  const claims = joined.map(({ id, kind, text, status, check, refs }) => ({
-    id, kind, text, status, refs, date: check?.date ?? '', spot: check?.spot ?? '',
+  const claims = joined.map(({ id, kind, anchor, text, status, check, refs }) => ({
+    id, kind, anchor, text, status, refs, date: check?.date ?? '', spot: check?.spot ?? '',
     evidence: (check?.evidence ?? []).map(e => {
       const doc = docById.get(e.doc);
       if (!doc) { errors.push(`field-guide/_checks: "${id}" cites unknown document "${e.doc}"`); return null; }

@@ -70,23 +70,27 @@ keyIdeas:
       the number.
     refs:
       - { clause: "grid-code/CC.6.3.2", pin: "legacy CC example" }
-      - "eirgrid-grid-code/Glossary.RfG"
-      - "soni-grid-code/Glossary.RfG"
-  - title: "In Ireland and NI, a new battery is Non-RfG"
+      - "eirgrid-grid-code/Demarcation"
+      - "soni-grid-code/Demarcation"
+  - title: "In Ireland and NI, a new battery is a Non-RfG unit"
     body: >-
-      Both codes leave energy storage, other than pumped storage, out of the
-      RfG unit definition whatever its date. As marked, a new battery takes the
-      Non-RfG ride-through curve and frequency bands. "Non-RfG" does not mean
-      "old". The connection agreement can still ask for more.
+      Both codes leave energy storage, other than pumped storage, out of the RfG
+      unit definition whatever its date, so by the markers it takes the Non-RfG
+      ride-through curve and frequency bands. SONI's code adds a complication: an
+      unmarked clause applies "all requirements" of the PPM schedule to storage.
+      In NI, ask SONI in writing which curve applies, and study the harder one
+      until they answer.
     refs:
       - "eirgrid-grid-code/Glossary.RfG"
       - "soni-grid-code/Glossary.RfG"
+      - "soni-grid-code/CC.S2.1.12.2"
   - title: "Compliance is staged"
     body: >-
       Energisation (EON) lets you energise plant; Interim (ION) lets you
       synchronise, export and test; Final (FON) follows when the evidence is
-      complete. GB, Ireland and NI all use the same three labels, and
-      synchronous condensers go through them too.
+      complete. GB, Ireland and NI share the labels, for synchronous condensers
+      too. EirGrid marks its generator version for RfG units only, so ask how it
+      treats a battery.
     refs:
       - "grid-code/GD.EON-ION-FON"
       - "eirgrid-grid-code/CC.15.10"
@@ -178,7 +182,7 @@ pitfalls:
     refs:
       - { clause: "grid-code/ECC.6.3.15", pin: "ECC.6.3.15.1" }
       - "eirgrid-grid-code/PPM1.4.1"
-      - { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(f)" }
+      - "eirgrid-grid-code/PPM1.4.2-f"
       - "eirgrid-grid-code/PPM1.6.3"
   - title: "RfG is being replaced"
     body: >-
@@ -210,4 +214,4 @@ concepts:
   - transmission-voltages
   - balancing-mechanism
 
-related: [fault-ride-through, reactive-voltage, frequency-response, inertia-syncons]
+related: [models-compliance, fault-ride-through, reactive-voltage, frequency-response, inertia-syncons]

@@ -55,6 +55,7 @@ export interface SourceRef {
 export type ResolvedRef = ClauseRef | SourceRef;
 
 export interface Block {
+  anchor: string;
   title: string;
   body: string;
   refs: ResolvedRef[];
@@ -102,6 +103,8 @@ export interface Evidence {
 export interface Claim {
   id: string;
   kind: 'summary' | 'big-picture' | 'idea' | 'pitfall' | 'study' | 'matrix' | 'example';
+  /** Element id on the topic page. */
+  anchor: string;
   text: string;
   status: CheckStatus;
   refs: ResolvedRef[];

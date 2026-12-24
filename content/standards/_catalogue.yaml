@@ -120,7 +120,7 @@ documents:
     title: Grid Forming Best Practice Guide
     publisher: NESO
     version: "Issue 4"
-    date: "2025-09-16"
+    date: "2026-05-13"
     pdfUrl: "https://www.neso.energy/document/289921/download"
     landingUrl: "https://www.neso.energy/industry-information/codes/grid-code-gc"
     license: link-only
@@ -128,7 +128,7 @@ documents:
     studyTypes: [FRT, EMT, SSO, FFCI, BlackStart]
     jurisdiction: GB
     sizeMb: 3
-    pages: 100
+    pages: 61
     summary: "GBGF best practice — informs ECC.6.3.19 compliance for inverter-based resources providing grid-forming services."
 
   - id: gn-colocation
@@ -158,7 +158,7 @@ documents:
     studyTypes: [EMT, SSO]
     jurisdiction: GB
     sizeMb: 3
-    pages: 120
+    pages: 31
     summary: "Modelling requirements under GC0141 — RMS and EMT model submission, encrypted 3rd-party model workflow."
 
   - id: gn-phase-jump
@@ -173,7 +173,7 @@ documents:
     studyTypes: [EMT, SSO]
     jurisdiction: GB
     sizeMb: 1
-    pages: 40
+    pages: 5
     summary: "Phase angle jump performance specification for grid-forming inverter-based resources (GBGF-I)."
 
   - id: gn-oscillation
@@ -188,7 +188,7 @@ documents:
     studyTypes: [EMT, SSO]
     jurisdiction: GB
     sizeMb: 2
-    pages: 60
+    pages: 18
     summary: "Methodology for assessing low-frequency oscillation risk from inverter-based resources."
 
   - id: gn-lfsm
@@ -786,3 +786,97 @@ documents:
     sizeMb: 30
     pages: 3000
     summary: "Australian National Electricity Rules — S5.2 Generator Performance Standards. Multi-tier AAS/MAS/NAS access standards."
+
+  # ─── Added with the fault-level topic ───
+
+  - id: etys-appendix-d
+    title: "ETYS Appendix D — Fault level narrative"
+    publisher: NESO
+    version: "ETYS 2025"
+    date: "2026-06-30"
+    pdfUrl: "https://www.neso.energy/document/383966/download"
+    landingUrl: "https://www.neso.energy/publications/electricity-ten-year-statement-etys/etys-documents-and-appendices"
+    license: link-only
+    projectTypes: [G99-D, BESS, Synch, SynCon, PPM, HVDC, OFTO, Demand]
+    studyTypes: [FaultLevel, Protection]
+    jurisdiction: GB
+    sizeMb: 1
+    pages: 9
+    summary: "NESO's explanation of the fault level tables in the Electricity Ten Year Statement: terms, assumptions and how the peak and minimum cases are built. The tables themselves are separate spreadsheets on the landing page."
+
+  - id: tytfs-2022
+    title: "All-Island Ten-Year Transmission Forecast Statement 2022"
+    publisher: EirGrid
+    version: "2022 (superseded)"
+    date: "2023-10-12"
+    pdfUrl: "https://cms.eirgrid.ie/sites/default/files/publications/All%20Island%20Ten%20Year%20Transmission%20Statement-2022.pdf"
+    landingUrl: "https://cms.eirgrid.ie/all-island-ten-year-transmission-forecast-statement-2024"
+    license: link-only
+    projectTypes: [G99-D, BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes: [LoadFlow, FaultLevel, Protection]
+    jurisdiction: IE
+    sizeMb: 11
+    pages: 336
+    summary: "Joint EirGrid/SONI statement for Ireland and Northern Ireland. Appendix E gives the short-circuit method, equations and station results. A 2024 edition exists: use that for values. This 2022 edition is cited here for the method."
+
+  - id: sqss
+    title: "National Electricity Transmission System Security and Quality of Supply Standard (SQSS)"
+    publisher: NESO
+    version: "Version 2.14"
+    date: "2026-10-16"
+    pdfUrl: "https://www.neso.energy/document/388871/download"
+    landingUrl: "https://www.neso.energy/industry-information/codes/security-and-quality-supply-standard-sqss/sqss-code-documents"
+    license: link-only
+    projectTypes: [Synch, PPM, HVDC, OFTO, Demand]
+    studyTypes: [LoadFlow, FaultLevel]
+    jurisdiction: GB
+    sizeMb: 1.2
+    pages: 111
+    summary: "The GB transmission planning and operating standard. It sets security criteria and voltage limits; it gives no kA limit for short-circuit current."
+
+  - id: eirgrid-tssps
+    title: "EirGrid Transmission System Security and Planning Standards"
+    publisher: EirGrid
+    version: "May 2016"
+    date: "2016-05-25"
+    pdfUrl: "https://cms.eirgrid.ie/sites/default/files/publications/EirGrid-Transmission-System-Security-and-Planning-Standards-TSSPS-Final-May-2016-APPROVED.pdf"
+    landingUrl: "https://cms.eirgrid.ie/eirgrid-transmission-system-security-and-planning-standards-final-may-2016"
+    license: link-only
+    projectTypes: [Synch, PPM, HVDC, Demand]
+    studyTypes: [LoadFlow, FaultLevel]
+    jurisdiction: IE
+    sizeMb: 0.7
+    pages: 16
+    summary: "The planning standard for Ireland's 400, 220 and 110 kV system, including the 90% short-circuit planning margin (section 2.3.1)."
+
+  # ─── Added with the grid-strength topic ───
+
+  - id: eirgrid-oss
+    title: "EirGrid Operating Security Standards"
+    publisher: EirGrid
+    version: "Version 3.0"
+    date: "2025-04-07"
+    pdfUrl: "https://cms.eirgrid.ie/sites/default/files/publications/Operating-Security-Standards-Version-3.0-April-2025.pdf"
+    landingUrl: "https://cms.eirgrid.ie/eirgrid-operating-security-standards"
+    license: link-only
+    projectTypes: [Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes: [LoadFlow, SSO]
+    jurisdiction: IE
+    sizeMb: 0.2
+    pages: 13
+    summary: "The standard EirGrid operates the Irish transmission system to: contingencies, current and voltage limits, and dynamic stability criteria (section 8)."
+
+  - id: soni-oss
+    title: "SONI Operating Security Standards"
+    publisher: SONI
+    version: "Version 2"
+    date: "2026-03-01"
+    pdfUrl: "https://cms.soni.ltd.uk/sites/default/files/publications/SONI%20Operating%20Security%20Standards%20v2.pdf"
+    landingUrl: "https://www.soni.ltd.uk/"
+    license: link-only
+    projectTypes: [Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes: [LoadFlow, SSO]
+    jurisdiction: NI
+    sizeMb: 0.5
+    pages: 16
+    summary: "The standard SONI operates the Northern Ireland transmission system to. Section 6 lists the stability categories in line with the 2021 IEEE definitions, including converter-driven and resonance stability."

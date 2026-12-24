@@ -11,7 +11,7 @@ interface Props {
 }
 
 const { ex } = Astro.props;
-const tex = (s: string) => katex.renderToString(s, { throwOnError: true });
+const tex = (s: string, display = false) => katex.renderToString(display ? `\\displaystyle ${s}` : s, { throwOnError: true });
 ---
 
 <article class="fg-card fg-ex" id={`example-${ex.id}`}>
@@ -26,7 +26,7 @@ const tex = (s: string) => katex.renderToString(s, { throwOnError: true });
     {ex.steps.map(s => (
       <li>
         {s.say && <p>{s.say}</p>}
-        <div class="fg-ex__math" tabindex="0" role="group" aria-label="Calculation" set:html={tex(s.tex)} />
+        <div class="fg-ex__math" tabindex="0" role="group" aria-label="Calculation" set:html={tex(s.tex, true)} />
       </li>
     ))}
   </ol>
@@ -62,6 +62,7 @@ const tex = (s: string) => katex.renderToString(s, { throwOnError: true });
   }
 
   .fg-ex__steps {
+    list-style: decimal;
     margin: 0.6rem 0;
     padding-left: 1.4rem;
     font-size: 0.88rem;

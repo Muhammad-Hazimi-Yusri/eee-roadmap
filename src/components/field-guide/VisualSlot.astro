@@ -13,6 +13,9 @@ import Lifecycle from './Lifecycle.astro';
 import FrequencyTimeline from './FrequencyTimeline.astro';
 import FfciSketch from './FfciSketch.astro';
 import SynconAnatomy from './SynconAnatomy.astro';
+import FaultWaveform from './FaultWaveform.astro';
+import ModelSwimlane from './ModelSwimlane.astro';
+import GridStrengthMatrix from './GridStrengthMatrix.astro';
 
 interface Props {
   kind: string;
@@ -33,6 +36,9 @@ const CAPTIONS: Record<string, string> = {
   'voltage-slope': 'Slope (droop) voltage control and reactive sharing.',
   'droop-explorer': 'Droop in MW: thresholds, slopes and the deadband rule.',
   'frequency-timeline': 'What acts when after a sudden loss.',
+  'fault-waveform': 'Fault current over time, and how hard each kind of plant pushes.',
+  'model-swimlane': 'Which model, study or test is due when, from design to operation.',
+  'grid-strength-matrix': 'Grid following and grid forming, on a strong and a weak grid.',
 };
 ---
 
@@ -49,5 +55,8 @@ const CAPTIONS: Record<string, string> = {
   {kind === 'frequency-timeline' && <FrequencyTimeline />}
   {kind === 'ffci-sketch' && <FfciSketch />}
   {kind === 'syncon-anatomy' && <SynconAnatomy />}
+  {kind === 'fault-waveform' && <FaultWaveform />}
+  {kind === 'model-swimlane' && <ModelSwimlane />}
+  {kind === 'grid-strength-matrix' && <GridStrengthMatrix />}
   <figcaption>{CAPTIONS[kind] ?? ''}</figcaption>
 </figure>
