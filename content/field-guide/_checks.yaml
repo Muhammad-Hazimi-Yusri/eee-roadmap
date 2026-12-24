@@ -87,22 +87,6 @@ checks:
         clause: Table 2 and note
         page: 5
         note: Modules connected at 110 kV or higher are automatically Type D.
-  landscape/idea/transmission-vs-distribution-in-gb:
-    hash: 34c09daee3
-    date: 2026-12-24
-    evidence:
-      - doc: grid-code
-        clause: GD Large Power Station
-        page: 51
-        note: 100 MW NGET area, 30 MW SPT, 10 MW SHETL, directly connected or embedded.
-      - doc: grid-code
-        clause: ECC.3.3.1, ECC.3.3.2
-        page: 352
-        note: DNO must ensure Embedded Medium stations without a Bilateral Agreement meet the listed ECC clauses.
-      - doc: erec-g99
-        clause: 2 (scope), 13.3
-        page: 21
-        note: G99 repeats the Large thresholds; 50 MW and up in England and Wales follows 6.4.4 and 13.8.
   landscape/idea/legacy-vs-rfg-plant:
     hash: c35fb95d48
     date: 2026-12-24
@@ -4683,26 +4667,6 @@ checks:
         clause: PC.D4, PC.D8
         page: 122
         note: Same content; sample case on page 124.
-  models-compliance/idea/black-boxes-the-answer-depends-on-model-and-coun:
-    hash: "0957327732"
-    date: 2026-12-24
-    evidence:
-      - doc: grid-code
-        clause: PC.A.9.8.2.2
-        page: 195
-        note: Black boxes, encrypted code and external DLLs not acceptable for RMS.
-      - doc: grid-code
-        clause: PC.A.9.9.2
-        page: 197
-        note: EMT may be encrypted if encrypted elements are documented.
-      - doc: eirgrid-scu-emt-spec
-        clause: SYNC_USA_8, SYNC_USA_9
-        page: 14
-        note: DLL control code accepted; electrical components open (page 15).
-      - doc: eirgrid-grid-code
-        clause: PC.A8.3
-        page: 75
-        note: TSO may request source code of routines; SONI PC.D4 matches.
   models-compliance/idea/time-steps-are-written-down:
     hash: 09c20bb15a
     date: 2026-12-24
@@ -5127,18 +5091,6 @@ checks:
         clause: Article 15(6)(c)(iii)
         page: 34
         note: Request includes the format in which models are provided.
-  models-compliance/matrix/encrypted-or-black-box/GB:
-    hash: 5701512a57
-    date: 2026-12-24
-    evidence:
-      - doc: grid-code
-        clause: PC.A.9.8.2.2
-        page: 195
-        note: "RMS: not acceptable."
-      - doc: grid-code
-        clause: PC.A.9.9.2
-        page: 197
-        note: "EMT: allowed with documentation."
   models-compliance/matrix/encrypted-or-black-box/G99:
     hash: bbfd0be041
     date: 2026-12-24
@@ -5147,22 +5099,6 @@ checks:
         clause: 6.3.8.4(a), (b)
         page: 68
         note: Not version-specific or upgrades assured; manufacturer assures performance.
-  models-compliance/matrix/encrypted-or-black-box/IE:
-    hash: 253d32680d
-    date: 2026-12-24
-    evidence:
-      - doc: eirgrid-grid-code
-        clause: PC.A8.3
-        page: 75
-        note: May request source code of one or more routines.
-  models-compliance/matrix/encrypted-or-black-box/NI:
-    hash: d9238b1062
-    date: 2026-12-24
-    evidence:
-      - doc: soni-grid-code
-        clause: PC.D4
-        page: 122
-        note: May request source code of one or more routines.
   models-compliance/matrix/model-due/GB:
     hash: 95e482d9b9
     date: 2026-12-24
@@ -5555,42 +5491,6 @@ checks:
         clause: PC.D8
         page: 124
         note: Without undue delay, in a timeframe agreed with SONI.
-  models-compliance/matrix/after-the-fon/GB:
-    hash: 64c3c37b05
-    date: 2026-12-24
-    evidence:
-      - doc: grid-code
-        clause: PC.A.9.7.6
-        page: 195
-        note: Updated models after control hardware or software change.
-      - doc: grid-code
-        clause: ECP.8.2
-        page: 555
-        note: Compliance confirmed no later than five years after FON.
-      - doc: grid-code
-        clause: OC5.5.1.1
-        page: 681
-        note: Test instruction needs reasonable grounds; normally at most twice a year.
-  models-compliance/matrix/after-the-fon/IE:
-    hash: e9abdea53c
-    date: 2026-12-24
-    evidence:
-      - doc: eirgrid-grid-code
-        clause: PC.A8.7
-        page: 78
-        note: Inform TSO of material changes and resubmit.
-      - doc: eirgrid-grid-code
-        clause: OC.10.5.5
-        page: 286
-        note: TSO may test from time to time.
-  models-compliance/matrix/after-the-fon/NI:
-    hash: 77e3be5b25
-    date: 2026-12-24
-    evidence:
-      - doc: soni-grid-code
-        clause: PC.D7
-        page: 124
-        note: No modification without prior agreement; updated models required.
   models-compliance/example/infinite-bus-impedance:
     hash: 692206655c
     date: 2026-12-24
@@ -5771,22 +5671,6 @@ checks:
         clause: 4.3.2
         page: 20
         note: Check every point on and inside the locus.
-  power-quality/idea/how-often-sets-the-dip-3-sets-the-finish:
-    hash: dc2fbb5fab
-    date: 2026-12-24
-    evidence:
-      - doc: erec-p28
-        clause: Table 4, Figures 5-7
-        page: 26
-        note: 6, 10 and 12 percent for 100 ms; 3 percent steady state; read from images.
-      - doc: grid-code
-        clause: Table ECC.6.1.7(a)
-        page: 362
-        note: GB Grid Code repeats the same limits.
-      - doc: eirgrid-grid-code
-        clause: CC.10.13.1(b)(ii)
-        page: 158
-        note: Depression 5 percent recovering in 3 s; step 3 percent.
   power-quality/pitfall/under-the-planning-level-is-not-a-pass:
     hash: 6490dce709
     date: 2026-12-24
@@ -5863,18 +5747,6 @@ checks:
         clause: ECC.6.1.7
         page: 361
         note: Limits on voltage changes at the Point of Common Coupling.
-  power-quality/pitfall/two-unbalance-figures-in-one-code:
-    hash: b40d1f728a
-    date: 2026-12-24
-    evidence:
-      - doc: grid-code
-        clause: ECC.6.1.5(b)
-        page: 360
-        note: "England and Wales above 150 kV: below 1.5 percent."
-      - doc: grid-code
-        clause: OC5.5.4
-        page: 683
-        note: "Test criterion: England and Wales below 1 percent, citing the same clause."
   power-quality/study/harmonic-study-gb-stage-3:
     hash: a2c00fa1ec
     date: 2026-12-24
@@ -6071,18 +5943,6 @@ checks:
         clause: DPC4.2.3.3
         page: 56
         note: General limit of 3 percent, citing P28 Issue 2.
-  power-quality/matrix/voltage-step-once-settled/IE:
-    hash: 1840d42ef0
-    date: 2026-12-24
-    evidence:
-      - doc: eirgrid-grid-code
-        clause: CC.10.13.1(b)(ii)
-        page: 158
-        note: 3 percent, or alternative limit allocated by TSO.
-      - doc: eirgrid-pq-req
-        clause: 3.1, Table 3
-        page: 14
-        note: Typical 3 percent; tighter values possible.
   power-quality/matrix/voltage-step-once-settled/NI:
     hash: 56d46db150
     date: 2026-12-24
@@ -6159,38 +6019,6 @@ checks:
         clause: "3.2"
         page: 14
         note: Case-by-case limits, at least 0.35 and 0.25.
-  power-quality/matrix/voltage-unbalance/GB:
-    hash: 303416e6db
-    date: 2026-12-24
-    evidence:
-      - doc: grid-code
-        clause: ECC.6.1.5(b)
-        page: 360
-        note: Weekly 95 percentile under Planned Outage; 1.5 and 2 percent as stated.
-      - doc: grid-code
-        clause: ECC.6.1.6
-        page: 361
-        note: Short peaks to 2 percent above 150 kV only by prior agreement.
-  power-quality/matrix/voltage-unbalance/G99:
-    hash: 2235fbe46c
-    date: 2026-12-24
-    evidence:
-      - doc: erec-g99
-        clause: 9.4.4.2
-        page: 103
-        note: 1.3, 1 and 2 percent over one minute.
-  power-quality/matrix/voltage-unbalance/NI:
-    hash: e560f25dd2
-    date: 2026-12-24
-    evidence:
-      - doc: soni-tssps
-        clause: "Definition: unacceptable power quality"
-        page: 45
-        note: Names P29.
-      - doc: soni-grid-code
-        clause: CC5.6
-        page: 130
-        note: Unbalance follows Licence Standards.
   power-quality/example/plant-trip-step:
     hash: e15c2ef507
     date: 2026-12-24
@@ -6467,26 +6295,6 @@ checks:
         clause: Table 3
         page: 9
         note: 360 to 420 kV operating.
-  planning-standards/pitfall/treating-every-double-outage-as-n-2:
-    hash: 1180bd67aa
-    date: 2026-12-24
-    evidence:
-      - doc: sqss
-        clause: 2.10.2, 2.10.3; Supergrid
-        page: 13
-        note: Double circuit on the supergrid (above 200 kV, page 63), or any part in NGET or SHET system.
-      - doc: eirgrid-tssps
-        clause: Table 1, 2.4
-        page: 8
-        note: "Double circuit is less probable: no voltage collapse or cascading only; redispatch between N-1-1 outages (page 10)."
-      - doc: tytfs-2022
-        clause: 6.3.1
-        page: 101
-        note: N-1 and double circuit studies; opportunity set once overloads are detected.
-      - doc: eirgrid-oss
-        clause: 4.2, Table 1
-        page: 5
-        note: Exceptional contingencies listed only with an occurrence increasing factor.
   planning-standards/pitfall/assuming-everyone-means-the-same-by-firm:
     hash: 7f795ee85c
     date: 2026-12-24
@@ -6671,22 +6479,6 @@ checks:
         clause: C.2
         page: 53
         note: 70, 80 and 90% wind unless backed by statistics.
-  planning-standards/matrix/both-circuits-of-one-tower-line-trip/GB:
-    hash: 6be0ac1444
-    date: 2026-12-24
-    evidence:
-      - doc: sqss
-        clause: 2.10.2, 2.10.3
-        page: 13
-        note: Supergrid (above 200 kV), or any voltage touching NGET or SHET.
-      - doc: sqss
-        clause: 4.6.3, 4.6.4
-        page: 23
-        note: Same two items for the main system.
-      - doc: sqss
-        clause: 3.10.3, 3.10.4
-        page: 18
-        note: Demand list has single circuits and units only.
   planning-standards/matrix/both-circuits-of-one-tower-line-trip/IE:
     hash: 1a289c2524
     date: 2026-12-24
@@ -6703,18 +6495,6 @@ checks:
         clause: 6.3.1
         page: 101
         note: Double circuit trips included; overloads set the result.
-  planning-standards/matrix/both-circuits-of-one-tower-line-trip/NI:
-    hash: a414f4f8e0
-    date: 2026-12-24
-    evidence:
-      - doc: soni-tssps
-        clause: 2.9.2
-        page: 10
-        note: Double circuit on the 275 kV network, generation connections.
-      - doc: soni-tssps
-        clause: 4.6.2, 4.9.2
-        page: 18
-        note: Same for the main system.
   planning-standards/matrix/trip-during-a-planned-outage-n-1-1/GB:
     hash: 2a29ed40b5
     date: 2026-12-24
@@ -6775,18 +6555,6 @@ checks:
         clause: 5.2, 5.3
         page: 21
         note: Re-dispatch acceptable where economically viable.
-  planning-standards/matrix/infeed-one-event-may-disconnect/GB:
-    hash: 082089a2ab
-    date: 2026-12-24
-    evidence:
-      - doc: sqss
-        clause: 2.6.1, 2.6.3 to 2.6.6
-        page: 11
-        note: None for a circuit; infrequent risk for the rest.
-      - doc: sqss
-        clause: Infrequent Infeed Loss Risk
-        page: 55
-        note: 1,800 MW, a planning criterion here.
   planning-standards/matrix/infeed-one-event-may-disconnect/G99:
     hash: 95769eafbe
     date: 2026-12-24
@@ -6943,22 +6711,6 @@ checks:
         clause: DPC4.2.3.3
         page: 56
         note: General limit 3%, in accordance with P28 Issue 2.
-  planning-standards/matrix/voltage-step/IE:
-    hash: 1764a31243
-    date: 2026-12-24
-    evidence:
-      - doc: eirgrid-tssps
-        clause: 2.3.8
-        page: 10
-        note: 10% for outages; 3.0% for reactive switching with all lines in service.
-      - doc: eirgrid-grid-code
-        clause: CC.10.13.1(b)(ii)
-        page: 158
-        note: User step change limit 3%.
-      - doc: eirgrid-pq-req
-        clause: 3.1, 3.3
-        page: 14
-        note: Applies at the minimum short-circuit power given.
   planning-standards/matrix/voltage-step/NI:
     hash: f63dc14f7f
     date: 2026-12-24

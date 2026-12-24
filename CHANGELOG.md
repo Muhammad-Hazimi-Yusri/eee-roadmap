@@ -11,6 +11,23 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.36.0] - 2026-12-24
+
+**Six questions the guide could not answer**
+
+### Added
+
+- Firmware or controller changes, before and after the final certificate: who to tell and what to resubmit in GB, G99, Ireland and NI. No code read is written for a change before the final certificate, and the guide says so.
+- Encrypted models: the EirGrid and SONI codes are silent, and what they ask for instead.
+- Voltage unbalance: a 1% target for the Irish transmission system, and which of 1% and 2% applies at 132 kV in GB.
+- Daily switching in Ireland: the 3% step does not change with how often, up to ten an hour.
+- Whether 132 kV is transmission: yes in Scotland and offshore, normally not in England and Wales.
+- 28 clause entries.
+
+### Changed
+
+- Losing a tower line in GB: the network must hold, but a plant fed by that line may be cut off, up to 1,800 MW. Two rows used to read as a contradiction.
+
 ## [0.35.3] - 2026-12-24
 
 ### Fixed

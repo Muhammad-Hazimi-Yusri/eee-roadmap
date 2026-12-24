@@ -100,15 +100,16 @@ keyIdeas:
   - title: "How often sets the dip; 3% sets the finish"
     body: >-
       P28/2 and the GB Grid Code allow a deeper dip for rarer events: 6% if
-      frequent, 10% up to four times a month, 12% once in three months. Each depth
-      lasts 100 ms, then the envelope tightens. Every category must settle within
-      3% of nominal from where it started. Ireland has one dip limit, 5%,
-      recovered in 3 s, and a 3% step.
+      frequent, 10% up to four times a month, 12% once in three months. Each
+      lasts 100 ms, then tightens to a 3% finish. Ireland has one set, however
+      rare the event, up to ten an hour: a 5% dip recovered in 3 s and a 3%
+      step.
     refs:
       - { clause: "erec-p28/5.3.2", pin: "Table 4, PDF page 26" }
       - "erec-p28/5.4"
       - { clause: "grid-code/ECC.6.1.7", pin: "Table ECC.6.1.7(a)" }
       - { clause: "eirgrid-grid-code/CC.10.13.1", pin: "item (b)(ii), PDF page 158" }
+      - { clause: "eirgrid-pq-req/3", pin: "3.1, PDF page 14" }
 
 matrix:
   caption: "Power quality limits at a glance (all users of the network named, unless stated)"
@@ -138,7 +139,7 @@ matrix:
       cells:
         GB:  { text: "3%", ref: { clause: "grid-code/ECC.6.1.7", pin: "item (f), PDF page 364" } }
         G99: { text: "3%", refs: ["erec-p28/5.4", "dcode/DPC4.2.3"] }
-        IE:  { text: "3%, or another limit EirGrid allocates", refs: [{ clause: "eirgrid-grid-code/CC.10.13.1", pin: "item (b)(ii)" }, "eirgrid-pq-req/3"] }
+        IE:  { text: "3%, or another limit EirGrid allocates, at the minimum fault level it states. The same for one switch a day or ten an hour. Above ten an hour, the flicker limits apply", refs: [{ clause: "eirgrid-grid-code/CC.10.13.1", pin: "item (b)(ii)" }, { clause: "eirgrid-pq-req/3", pin: "3.1, 3.3" }] }
         NI:  { text: "September 2015 planning standard: as ER P28, or ±3% for switching rarer than P28 covers. Updated in 2023: ask SONI for the text in force", refs: ["soni-tssps/Table-6.2", "soni-tssps-review-2023/p4"] }
     - param: "Short dip, such as transformer inrush"
       cells:
@@ -153,9 +154,10 @@ matrix:
         IE:  { text: "0.8 / 0.6 for the system. Your own limit is allocated, never below 0.35 / 0.25", ref: { clause: "eirgrid-pq-req/3", pin: "3.2; planning levels on PDF page 9" } }
     - param: "Voltage unbalance"
       cells:
-        GB:  { text: "Level the system should stay below and plant should withstand, as a weekly 95th percentile under planned outages. Above 150 kV: 1.5% in England and Wales, 2% in Scotland. At 150 kV and below: 2%", ref: { clause: "grid-code/ECC.6.1.5", pin: "item (b)" } }
-        G99: { text: "1.3% below 33 kV; 1% from 33 to 132 kV; 2% over any one minute", ref: "erec-g99/9.4.4" }
-        NI:  { text: "September 2015 planning standard: EREC P29 (not read for this page)", refs: ["soni-grid-code/CC5.5", "soni-tssps/power-quality"] }
+        GB:  { text: "Transmission connections, 132 kV included. A level the system stays below and plant withstands: weekly 95th percentile, under planned outages. At 150 kV and below: 2%. Above: 1.5% in England and Wales, 2% in Scotland. Offshore: in the Bilateral Agreement", refs: [{ clause: "grid-code/ECC.6.1.5", pin: "item (b)" }] }
+        G99: { text: "Plant over 50 kW on a DNO network, embedded Large stations too, at the point of common coupling. 33 to 132 kV: 1%. Below 33 kV: 1.3%. Over any one minute: 2%", refs: [{ clause: "erec-g99/9.4.4", pin: "9.4.4.2, 9.4.4.3" }, { clause: "erec-g99/6.1.6", pin: "6.1.6.5" }] }
+        IE:  { text: "A target for the transmission system, 110 kV included: generally no more than 1% negative sequence in normal operation. No limit for one user's plant found: ask EirGrid", ref: { clause: "eirgrid-grid-code/CC.8.4", pin: "PDF page 145" } }
+        NI:  { text: "No figure in the code, which points to SONI's licence standards. September 2015 planning standard: EREC P29 (not read for this page)", refs: ["soni-grid-code/CC5.5", "soni-tssps/power-quality"] }
 
 examples:
   - id: plant-trip-step
@@ -301,13 +303,18 @@ pitfalls:
     refs:
       - "sqss/Table-6.5"
       - "grid-code/ECC.6.1.7"
-  - title: "Two unbalance figures in one code"
+  - title: "Unbalance at 132 kV in GB: 1% or 2%?"
     body: >-
-      ECC.6.1.5(b) gives 1.5% above 150 kV in England and Wales. The test criteria
-      in OC5.5.4 still say 1% while citing the same clause. Agree with NESO which
-      figure you will be tested against.
+      Ask whose network you connect to. Transmission: the Grid Code's 2%. A
+      DNO's: G99's 1%, for embedded Large stations too. NESO checks those
+      against the Grid Code, but the DNO still applies the rest of G99. For
+      England and Wales, NESO's test criteria in OC5.5.4 still say 1% at every
+      voltage, so agree the figure with NESO.
     refs:
       - { clause: "grid-code/ECC.6.1.5", pin: "item (b)" }
+      - { clause: "erec-g99/9.4.4", pin: "9.4.4.2" }
+      - { clause: "erec-g99/6.1.6", pin: "6.1.6.5" }
+      - { clause: "erec-g99/19.5", pin: "19.5.1" }
       - "grid-code/OC5.5.4-VQ"
 
 inStudies:
@@ -353,6 +360,33 @@ inStudies:
       - { clause: "eirgrid-pq-req/4", pin: "4.3.4, PDF page 25" }
       - { clause: "erec-p28/6.3", pin: "Stage 2" }
       - { clause: "erec-p28/8.7", pin: "8.9, PDF page 64" }
+  - title: "Unbalance: the figure is the network's, not yours"
+    body: >-
+      No document read here prints an allowance for one plant: ask for the
+      background level and how much you may add. GB embedded Medium stations
+      without a Bilateral Agreement get the Grid Code level through the DNO. In
+      Ireland, generating units and condensers must stay on through unbalanced
+      load to IEC 60034-1, a rotating-machine standard: ask EirGrid about
+      inverters.
+    refs:
+      - { clause: "grid-code/ECC.3.3", pin: "ECC.3.3.2" }
+      - { clause: "eirgrid-grid-code/CC.8.4", pin: "PDF page 145" }
+      - "eirgrid-grid-code/CC.7.3.1.1-i"
+      - { clause: "eirgrid-grid-code/SCU1.4.1", pin: "item (b)" }
+      - { clause: "eirgrid-grid-code/PPM1.3.2", pin: "does not excuse PPMs from CC.7.3.1.1(i)" }
+  - title: "Daily capacitor or transformer switching in Ireland"
+    body: >-
+      Once or twice a day is far below ten an hour, so the ordinary limits
+      apply: 3% for the capacitor step, 5% for the transformer dip. Use the
+      minimum fault level EirGrid states. Check resonance with the bank in and
+      out. The 3.0% in EirGrid's planning standard and the 10% in its operating
+      standard are for its own network.
+    refs:
+      - { clause: "eirgrid-pq-req/3", pin: "3.1, 3.3" }
+      - { clause: "eirgrid-grid-code/CC.10.13.1", pin: "item (b)(ii)" }
+      - { clause: "eirgrid-pq-req/4", pin: "4.3.4, PDF page 25" }
+      - "eirgrid-tssps/2.3.8"
+      - { clause: "eirgrid-oss/7", pin: "PDF page 9" }
 
 reading: []
 

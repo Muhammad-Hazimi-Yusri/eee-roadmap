@@ -86,14 +86,16 @@ keyIdeas:
       - "soni-grid-code/PC.D8"
   - title: "Black boxes: the answer depends on model and country"
     body: >-
-      GB RMS: encrypted code and external DLLs are refused. GB EMT: encryption is
-      allowed if you document what the hidden parts do. EirGrid and SONI can ask
-      for source code of routines. EirGrid's condenser EMT specification accepts
-      black-boxed control code, but electrical parts must be open.
+      GB RMS: encrypted code and external DLLs are refused. GB EMT: encryption
+      is allowed if you document the hidden parts. The EirGrid and SONI codes
+      never mention it. They ask for enough to rebuild the model, and source
+      code of routines on request, so a sealed file alone falls short. EirGrid's
+      condenser EMT specification accepts black-boxed control code, with
+      electrical parts open.
     refs:
       - { clause: "grid-code/PC.A.9.8", pin: "PC.A.9.8.2.2" }
       - { clause: "grid-code/PC.A.9.9", pin: "PC.A.9.9.2" }
-      - { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.3" }
+      - { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.3, PDF page 75" }
       - "soni-grid-code/PC.D4"
       - { clause: "eirgrid-scu-emt-spec/6", pin: "SYNC_USA_8, _9" }
   - title: "Time steps are written down"
@@ -117,6 +119,18 @@ keyIdeas:
       - { clause: "grid-code/PC.A.9.7", pin: "PC.A.9.7.5" }
       - { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.6" }
       - "soni-grid-code/PC.D7"
+  - title: "A firmware update is a change to the plant"
+    body: >-
+      Firmware can change ride-through, voltage control or trips, so tell the
+      network company before it is loaded. The triggers differ. GB: a change
+      that affects control or operation. Ireland: one that may materially affect
+      the model. NI: any hardware or software change, and only with SONI's
+      agreement. What to redo is agreed case by case.
+    refs:
+      - { clause: "grid-code/PC.A.9.7", pin: "PC.A.9.7.6, PDF page 195" }
+      - { clause: "grid-code/PC.A.1.2", pin: "(b)" }
+      - { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.7, PDF page 78" }
+      - { clause: "soni-grid-code/PC.D7", pin: "PDF page 124" }
   - title: "Three gates, three packs of paper"
     body: >-
       EON is mostly site paperwork: protection settings, safety rules, drawings,
@@ -176,10 +190,10 @@ matrix:
         RfG: { text: "The request states the format", ref: { clause: "nc-rfg/Art.15", pin: "15(6)(c)(iii)" } }
     - param: "Encrypted or black-box"
       cells:
-        GB:  { text: "RMS no · EMT yes, if documented", refs: [{ clause: "grid-code/PC.A.9.8", pin: "PC.A.9.8.2.2" }, { clause: "grid-code/PC.A.9.9", pin: "PC.A.9.9.2" }] }
+        GB:  { text: "RMS: no, except as an extra copy for comparison or for sharing with other Users. EMT: yes, if every hidden part is documented", refs: [{ clause: "grid-code/PC.A.9.8", pin: "PC.A.9.8.2.2" }, { clause: "grid-code/PC.A.9.6", pin: "PC.A.9.6.1.3" }, { clause: "grid-code/PC.A.9.9", pin: "PC.A.9.9.2" }] }
         G99: { text: "Accepted if not tied to a software version and the maker assures it", ref: { clause: "erec-g99/6.3.8", pin: "6.3.8.4" } }
-        IE:  { text: "EirGrid may ask for source code of routines", ref: { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.3" } }
-        NI:  { text: "SONI may ask for source code of routines", ref: "soni-grid-code/PC.D4" }
+        IE:  { text: "The code is silent. It asks for a full description, Laplace diagrams or similar, enough to rebuild the model, and source code of routines on request. A model revised after tests comes with source code. Condenser EMT: black-boxed control code yes, electrical parts open", refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.3, PC.A8.6, PDF pages 75 and 78" }, { clause: "eirgrid-scu-emt-spec/6", pin: "SYNC_USA_8, _9" }] }
+        NI:  { text: "The code is silent. It asks for what Ireland does, source code of routines on request included, plus every level of control described, with maker, version and manual", ref: { clause: "soni-grid-code/PC.D4", pin: "PDF page 122" } }
     - param: "Model due"
       cells:
         GB:  { text: "3 months before the requested ION date; 1 month before a LON; the Bilateral Agreement can change both", ref: { clause: "grid-code/PC.A.9.6", pin: "PC.A.9.6.1.4, .2.5" } }
@@ -231,11 +245,26 @@ matrix:
       cells:
         IE:  { text: "90 Business Days from EirGrid's request", ref: { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.8" } }
         NI:  { text: "In a time agreed with SONI", ref: "soni-grid-code/PC.D8" }
+    - param: "Firmware or control change, before the FON"
+      cells:
+        GB:  { text: "No clause is written for this stage. Tell NESO in writing first. Update the models if control or operation changes. The FON pack must match the changed plant: data, model evidence, tests. Agree which ECP.A.3 studies and tests to repeat", refs: [{ clause: "grid-code/PC.A.1.2", pin: "(b), PDF page 133" }, { clause: "grid-code/PC.A.9.7", pin: "PC.A.9.7.6" }, { clause: "grid-code/ECP.7", pin: "ECP.7.3.1" }] }
+        G99: { text: "Firmware is not named, but notice is due before replacing a part that affects performance or protection: treat it the same. The DNO can ask for tests again. Types B to D: the FON needs updated data, model evidence, tests. Protection settings, once commissioned: only by written agreement", refs: [{ clause: "erec-g99/20.3", pin: "20.3.1-20.3.4" }, "erec-g99/20.1", "erec-g99/Definitions.Modification", { clause: "erec-g99/17.4", pin: "17.4.1" }, { clause: "erec-g99/18.4", pin: "18.4.1" }, { clause: "erec-g99/19.5", pin: "19.5.4.1" }, { clause: "erec-g99/10.1", pin: "10.1.4(e), 10.1.5" }] }
+        IE:  { text: "All transmission Users, batteries too: report a change that may materially affect the model; resubmit parameters or model in the time EirGrid agrees. Tests to find new values after a material change are Commissioning Tests: 15 Business Days' notice. Which tests: not stated, so ask", refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.7" }, "eirgrid-grid-code/Glossary.Commissioning-Test", { clause: "eirgrid-grid-code/CC.15.2", pin: "CC.15.3" }] }
+        NI:  { text: "Transmission plant, and centrally dispatched units (batteries included) and controllable PPMs on distribution: no hardware or software change without SONI's prior agreement. Send updated models, documents and data. Which tests: not stated, so agree them with SONI, or with the joint panel for distribution plant", refs: [{ clause: "soni-grid-code/PC.D7", pin: "PDF page 124" }, { clause: "soni-grid-code/PC.D2", pin: "PC.D2.1" }, "soni-grid-code/Glossary.Commissioning-Test", "soni-grid-code/Glossary.Test-Panel"] }
+        RfG: { text: "Tell the system operator before a planned change to technical capability that may affect compliance. It can ask for tests and simulations again", refs: [{ clause: "nc-rfg/Art.40", pin: "40(2)" }, { clause: "nc-rfg/Art.41", pin: "41(2)" }] }
+    - param: "Firmware or control change, after the FON"
+      cells:
+        GB:  { text: "Types B to D, HVDC: a Modification, or a change NESO expects to alter performance materially, brings a limited notification (LON). Models 1 month before it. 28 days before resynchronising: data, relevant studies, test schedule, interim Compliance Statement. Then tests and a new FON. Older plant: CP.9, same steps", refs: [{ clause: "grid-code/ECP.9", pin: "ECP.9.5.1, .5.6, ECP.9.6, ECP.9.10" }, { clause: "grid-code/GD.Modification", pin: "with Material Effect, PDF page 55" }, { clause: "grid-code/PC.A.9.6", pin: "PC.A.9.6.1.4, .2.5" }, "grid-code/CP.9"] }
+        G99: { text: "Type D: LON from the DNO, similar pack 28 days before resynchronising. Types A to C: no LON; give notice first, agree if the change is significant, reconfirm compliance for the part affected. The DNO can ask for tests. Large stations: NESO's process", refs: [{ clause: "erec-g99/19.6", pin: "19.6.4.1, 19.6.4.6, 19.6.5" }, { clause: "erec-g99/20.3", pin: "20.3.1-20.3.4" }, { clause: "erec-g99/6.1.6", pin: "6.1.6.5" }] }
+        IE:  { text: "As before the FON. RfG units also tell EirGrid immediately of a significant Modification that affects performance, and apply for a LON if that will last over 3 months. EirGrid can test. Condenser EMT model: full package, typically within 1 month of the change", refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.7" }, "eirgrid-grid-code/CC.15.11", { clause: "eirgrid-grid-code/OC.10.5", pin: "OC.10.5.5" }, { clause: "eirgrid-scu-emt-spec/8.2", pin: "SYNC_MAI_6" }] }
+        NI:  { text: "SONI's prior agreement, as before the FON. RfG units: notice before changing technical capability. All generators: tell SONI immediately of a significant modification that affects performance; LON if it will last over 3 months", refs: [{ clause: "soni-grid-code/PC.D7", pin: "PDF page 124" }, "soni-grid-code/CC1.4", "soni-grid-code/CC16.3", { clause: "soni-grid-code/CC16-distribution", pin: "CC16.3, CC16.4, PDF page 169" }] }
+        RfG: { text: "Type D: tell the system operator immediately of a significant modification that affects performance; LON if it will last over 3 months, for up to 12 months", ref: { clause: "nc-rfg/Art.37", pin: "37(1)-(3)" } }
     - param: "After the FON"
       cells:
-        GB:  { text: "New model with any control change; compliance confirmed again within 5 years; NESO can instruct a test on reasonable grounds", refs: [{ clause: "grid-code/PC.A.9.7", pin: "PC.A.9.7.6" }, { clause: "grid-code/ECP.8", pin: "ECP.8.2" }, { clause: "grid-code/OC5.5", pin: "OC5.5.1.1" }] }
-        IE:  { text: "Report changes that affect the model and resubmit it; EirGrid can test from time to time", refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.7" }, { clause: "eirgrid-grid-code/OC.10.5", pin: "OC.10.5.5" }] }
-        NI:  { text: "No hardware or software change without SONI's agreement; send the updated model", ref: { clause: "soni-grid-code/PC.D7", pin: "PC.D7, PDF page 124" } }
+        GB:  { text: "Models stay true to the plant for life. Compliance confirmed again within 5 years, without repeating studies or tests. NESO can instruct a test on reasonable grounds", refs: [{ clause: "grid-code/PC.A.9.7", pin: "PC.A.9.7.6" }, { clause: "grid-code/ECP.8", pin: "ECP.8.2" }, { clause: "grid-code/OC5.5", pin: "OC5.5.1.1" }] }
+        G99: { text: "The DNO can ask for tests and simulations, to a repeat plan or after a failure or change. Interface protection tested at intervals agreed with the DNO", ref: { clause: "erec-g99/20.1", pin: "20.1.1, 20.1.4" } }
+        IE:  { text: "Models stay true to the plant for life. EirGrid can test from time to time", refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.7" }, { clause: "eirgrid-grid-code/OC.10.5", pin: "OC.10.5.5" }] }
+        NI:  { text: "Models stay true to the plant for life. SONI checks them by monitoring", ref: { clause: "soni-grid-code/PC.D7", pin: "PDF page 123" } }
 
 examples:
   - id: infinite-bus-impedance
@@ -377,6 +406,18 @@ pitfalls:
       - "eirgrid-grid-code/CC.15.25"
       - { clause: "eirgrid-grid-code/CC.15.2", pin: "CC.15.2" }
       - "eirgrid-grid-code/Glossary.RfG"
+  - title: "New firmware between the ION and the FON"
+    body: >-
+      In GB the limited notification starts only after the FON, so no clause is
+      written for a change at this stage. The final pack must still fit the
+      plant as it now is: data, model evidence and test results. Tests run on
+      the old firmware may not count. Before loading it, ask NESO or the DNO in
+      writing what to repeat.
+    refs:
+      - { clause: "grid-code/ECP.9", pin: "ECP.9.5.1" }
+      - { clause: "grid-code/ECP.7", pin: "ECP.7.3.1" }
+      - { clause: "erec-g99/19.6", pin: "19.6.4.1" }
+      - { clause: "erec-g99/19.5", pin: "19.5.4.1" }
 
 inStudies:
   - title: "Start with the infinite bus, then a small network"
@@ -460,6 +501,31 @@ inStudies:
       - { clause: "eirgrid-scu-emt-spec/6", pin: "SYNC_USA_1 to _3" }
       - { doc: "eirgrid-modelling-page" }
       - { doc: "soni-modelling-page" }
+  - title: "Firmware change: what to put in the request"
+    body: >-
+      Ask the supplier which functions change: ride-through and current control,
+      voltage control, frequency response, protection, reactive limits. Run the
+      old and new models through the same cases and overlay the plots. Offer to
+      repeat only the studies and tests for what moved. Log firmware and model
+      versions together: EirGrid's condenser EMT specification asks for that
+      mapping.
+    refs:
+      - { clause: "grid-code/ECP.9", pin: "ECP.9.5.5, ECP.9.5.6(c), (d), PDF page 559" }
+      - { clause: "erec-g99/20.3", pin: "20.3.4" }
+      - { clause: "eirgrid-scu-emt-spec/7", pin: "PDF page 18" }
+  - title: "You only have an encrypted RMS model"
+    body: >-
+      NESO takes RMS models in PowerFactory and refuses encrypted ones. EirGrid
+      and SONI name no package in their codes and say nothing about encryption:
+      ask each in writing. Offer full documents and a sample case. If the maker
+      will not give you the code, both can take the model from the maker direct,
+      under their confidentiality agreement.
+    refs:
+      - "gn-modelling/4"
+      - { clause: "grid-code/PC.A.9.8", pin: "PC.A.9.8.2.2" }
+      - { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.3, PC.A8.4" }
+      - "soni-grid-code/PC.D4"
+      - "soni-grid-code/PC.D5"
 
 reading:
   - { source: "ieee-stability-2021", why: "Which stability problems need EMT: converter-driven stability as its own class" }

@@ -568,7 +568,7 @@ clauses:
     title: "Voltage waveform quality: harmonics and phase unbalance"
     pageStart: 360
     projectTypes: [G99-D, BESS, PPM, HVDC, Demand]
-    studyTypes:   [Harmonics]
+    studyTypes:   [Harmonics, Unbalance]
     forms:        ["G5/5 Stage 3"]
     summary: "(a) Harmonics: G5/5 compatibility and planning levels, with any site limits in the Bilateral Agreement. (b) Phase unbalance: weekly 95th percentile below 1.5% above 150 kV in England and Wales; below 2% in Scotland and at 150 kV and below."
 
@@ -2244,7 +2244,7 @@ clauses:
     projectTypes: [SynCon]
     studyTypes:   [EMT]
     forms:        []
-    summary: "Preliminary model 12 months and final model 3 months before first energisation. After a material change on site, a full package, typically within 1 month; for a software change, within 90 Business Days of the request."
+    summary: "Preliminary model 12 months and final model 3 months before first energisation. After a material change on site, a full package, typically within 1 month; when EirGrid changes its own simulation software, within 90 Business Days of the request."
 
   - ref: soni-grid-code/PC.D3
     docId: soni-grid-code
@@ -2335,6 +2335,36 @@ clauses:
     studyTypes:   [FreqResp]
     forms:        []
     summary: "FSM: output changes with frequency to help it back to target. LFSM-O: output falls once frequency is above a certain value. LFSM-U: output rises once it is below a certain value."
+
+  - ref: nc-rfg/Art.37
+    docId: nc-rfg
+    clauseId: "Article 37"
+    title: "RfG Article 37: limited operational notification, Type D"
+    pageStart: 56
+    projectTypes: [G99-D, Synch, PPM]
+    studyTypes:   []
+    forms:        ["LON"]
+    summary: "An owner with a FON informs the system operator immediately of a temporary significant modification or loss of capability that affects performance, or of a failure that breaks compliance, and applies for a LON if it will last more than three months. A LON lasts up to 12 months."
+
+  - ref: nc-rfg/Art.40
+    docId: nc-rfg
+    clauseId: "Article 40"
+    title: "RfG Article 40: the owner's duties for compliance"
+    pageStart: 59
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, Synch, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "The owner keeps each module compliant for life, and tells the system operator of a planned change to technical capability that may affect compliance before starting it."
+
+  - ref: nc-rfg/Art.41
+    docId: nc-rfg
+    clauseId: "Article 41"
+    title: "RfG Article 41: the system operator's checks"
+    pageStart: 59
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, Synch, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "The system operator assesses compliance for the life of the plant. It can ask for tests and simulations to a repeat plan, or after a failure, modification or replacement that may affect compliance (PDF page 60)."
 
   # ─── Added with the grid-strength topic ───
 
@@ -2547,6 +2577,16 @@ clauses:
     studyTypes:   [EMT, SSO]
     forms:        []
     summary: "Says harmful control interactions, oscillations and inverter stability cannot be studied accurately and reliably with RMS models, and mentions recent sub-synchronous oscillation incidents on the all-island system. The specification itself covers synchronous condensers only."
+
+  - ref: eirgrid-scu-emt-spec/7
+    docId: eirgrid-scu-emt-spec
+    clauseId: "7"
+    title: "EMT model documents for condensers"
+    pageStart: 17
+    projectTypes: [SynCon]
+    studyTypes:   [EMT]
+    forms:        []
+    summary: "The user guide gives the model's version history and change log, and maps the plant's firmware version to the model version (PDF page 18). It also lists what the model leaves out."
 
   - ref: soni-grid-code/CC.S2.1.3.3
     docId: soni-grid-code
@@ -3212,6 +3252,56 @@ clauses:
     forms:        []
     summary: "Nuclear and carbon-capture stations 0.85, wind, wave and tidal 0.70, pumped storage 0.5, importing interconnectors 1.0. Remaining plant is scaled by one factor so that generation meets demand (E.5). Batteries are not named."
 
+  - ref: sqss/MITS
+    docId: sqss
+    clauseId: "11 (Main Interconnected Transmission System)"
+    title: "Main interconnected transmission system (definition)"
+    pageStart: 57
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "All onshore 400 kV and 275 kV transmission and, in Scotland only, the 132 kV transmission that runs in parallel with it. Generation circuits, transformers down to lower voltages and radial offshore links are left out."
+
+  - ref: sqss/offshore-transmission-system
+    docId: sqss
+    clauseId: "11 (Offshore Transmission System)"
+    title: "Offshore transmission system (definition)"
+    pageStart: 59
+    projectTypes: [OFTO, PPM]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "Mainly lines of 132 kV or more, owned or operated by an offshore licensee, that carry power to or from an offshore power station."
+
+  - ref: sqss/generation-circuit
+    docId: sqss
+    clauseId: "11 (Generation Circuit)"
+    title: "Generation circuit (definition)"
+    pageStart: 54
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "The only electrical connection between generating units and the main interconnected system: a radial circuit whose loss disconnects them."
+
+  - ref: sqss/loss-of-supply-capacity
+    docId: sqss
+    clauseId: "11 (Loss of Supply Capacity)"
+    title: "Loss of supply capacity (definition)"
+    pageStart: 57
+    projectTypes: [BESS, Synch, PPM, Demand]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "A reduction in what a grid supply point or offshore supply point can deliver. It is about demand. Generation cut off is counted separately, as loss of power infeed."
+
+  - ref: sqss/2.12
+    docId: sqss
+    clauseId: "2.12–2.13"
+    title: "Generation connections during a local outage"
+    pageStart: 14
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   [LoadFlow]
+    forms:        []
+    summary: "With a local system outage, the connection is planned so that the operating criteria can be met. Operational measures may be used instead of new capacity where they are enough and economic."
+
   - ref: grid-code/PC.6
     docId: grid-code
     clauseId: PC.6
@@ -3764,6 +3854,76 @@ clauses:
     forms:        []
     summary: "The older-plant version of ECC.6.1.2.1.2, with the same bands and times: 49–51 Hz continuous; 47.5–49 and 51–51.5 Hz for at least 90 min; 51.5–52 Hz for at least 15 min; 47–47.5 Hz for at least 20 s."
 
+  - ref: grid-code/ECP.9
+    docId: grid-code
+    clauseId: ECP.9
+    title: "Limited Operational Notification: faults and changes after the FON"
+    pageStart: 556
+    projectTypes: [G99-B, G99-C, G99-D, BESS, Synch, PPM, HVDC, Demand]
+    studyTypes:   [FRT, FreqResp, Reactive]
+    forms:        ["LON", "Compliance Statement"]
+    summary: "Applies after a FON. NESO issues a LON when it is told of a Modification, or of a change in plant or settings it reasonably expects to alter performance materially (ECP.9.5.1, PDF page 558). It can bar resynchronising until it has the relevant data, protection details, studies, test schedule and interim Compliance Statement (page 559), due 28 days ahead (page 560). Type D and HVDC: up to 12 months, longer by agreement after a Modification."
+
+  - ref: grid-code/CP.9
+    docId: grid-code
+    clauseId: CP.9
+    title: "Limited Operational Notification for older plant"
+    pageStart: 514
+    projectTypes: [Synch, PPM, HVDC]
+    studyTypes:   [FRT, FreqResp, Reactive]
+    forms:        ["LON", "Compliance Statement"]
+    summary: "The same steps as ECP.9 for plant under the older Connection Conditions: LON after a Modification or a material change in settings (PDF page 515), the same pack with CP.A.3 studies, and 28 days' notice before resynchronising (page 516). Up to 12 months, longer by agreement after a Modification."
+
+  - ref: grid-code/PC.A.1.2
+    docId: grid-code
+    clauseId: PC.A.1.2
+    title: "Telling NESO when planning data changes"
+    pageStart: 133
+    projectTypes: [G99-D, BESS, Synch, PPM, HVDC, Demand]
+    studyTypes:   []
+    forms:        []
+    summary: "Any change, or expected change, in registered planning data is notified to NESO in writing without delay, with the date it takes effect. Model changes follow the same rule (PC.A.9.6.1.4, PC.A.9.6.2.5)."
+
+  - ref: grid-code/GD.Modification
+    docId: grid-code
+    clauseId: "GD (Modification)"
+    title: "Modification (definition)"
+    pageStart: 58
+    projectTypes: [G99-B, G99-C, G99-D, BESS, Synch, PPM, HVDC, Demand]
+    studyTypes:   []
+    forms:        []
+    summary: "Any actual or proposed alteration to plant, or to how it is operated, that has or may have a Material Effect at the connection site. Material Effect (PDF page 55) means works or changed operation costing a party more than £10,000."
+
+  - ref: grid-code/ECC.3.3
+    docId: grid-code
+    clauseId: ECC.3.3
+    title: "Embedded Medium stations without a Bilateral Agreement"
+    pageStart: 352
+    projectTypes: [G99-D, BESS, Synch, PPM, HVDC]
+    studyTypes:   []
+    forms:        []
+    summary: "The DNO must make sure these stations meet a listed set of ECC clauses, among them ECC.6.1.5(b) on voltage unbalance."
+
+  - ref: grid-code/GD.Transmission-Interface-Circuit
+    docId: grid-code
+    clauseId: "GD (Transmission Interface Circuit)"
+    title: "Where transmission meets distribution, by area"
+    pageStart: 94
+    projectTypes: [BESS, Synch, PPM, Demand]
+    studyTypes:   []
+    forms:        []
+    summary: "In NGET's area, a transmission circuit from above 132 kV down to 132 kV or below. In the two Scottish areas, from 132 kV or above down to below 132 kV. So the boundary sits above 132 kV in England and Wales and below it in Scotland."
+
+  - ref: grid-code/GD.Onshore-Transmission-System
+    docId: grid-code
+    clauseId: "GD (Onshore Transmission System)"
+    title: "Onshore Transmission System (definition)"
+    pageStart: 67
+    projectTypes: [BESS, Synch, PPM, Demand]
+    studyTypes:   []
+    forms:        []
+    summary: "High voltage lines owned or operated by onshore transmission licensees, or operated by NESO, and used for transmission. The definition turns on the owner and gives no voltage."
+
   - ref: erec-g99/Definitions.Interface-Protection
     docId: erec-g99
     clauseId: "Definitions (Interface Protection)"
@@ -3993,6 +4153,46 @@ clauses:
     studyTypes:   []
     forms:        ["G99 Form C2-1"]
     summary: "Line-by-line compliance form for Types C and D. Each line shows its submission stage: application, energisation, initial submission (C) or ION (D), and final submission (key on PDF page 390). Part 1 is for synchronous plant (page 392), Part 2 for Power Park Modules (page 398)."
+
+  - ref: erec-g99/6.1.6
+    docId: erec-g99
+    clauseId: "6.1.6"
+    title: "Who checks what when NESO is involved"
+    pageStart: 61
+    projectTypes: [G99-B, G99-C, G99-D, BESS]
+    studyTypes:   []
+    forms:        []
+    summary: "Embedded Large stations: NESO confirms Grid Code compliance, which in general replaces G99 sections 12, 13, 17, 18 and parts of 19. The DNO still enforces the rest of G99. Stations with a BEGA show G99 compliance to the DNO and any extra Grid Code items to NESO."
+
+  - ref: erec-g99/19.6
+    docId: erec-g99
+    clauseId: "19.6"
+    title: "Type D: Limited Operational Notification"
+    pageStart: 221
+    projectTypes: [G99-D, BESS]
+    studyTypes:   [FRT, FreqResp, Reactive]
+    forms:        ["LON", "G99 Form C2-1"]
+    summary: "After the FON, the DNO issues a LON when told of a Modification or of a settings change it expects to alter performance materially (PDF page 222). It can bar resynchronising until it has data, protection details, relevant Annex C.7 studies, a test schedule and an interim Compliance Declaration, due 28 days ahead (page 223). Up to 12 months, longer by agreement."
+
+  - ref: erec-g99/20.1
+    docId: erec-g99
+    clauseId: "20.1"
+    title: "Repeat tests at the DNO's request"
+    pageStart: 225
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS]
+    studyTypes:   [Protection]
+    forms:        []
+    summary: "The DNO can ask for compliance tests and simulations to a repeat plan, or after a failure, Modification or replacement that may affect compliance. Interface protection is tested at intervals agreed with the DNO."
+
+  - ref: erec-g99/Definitions.Modification
+    docId: erec-g99
+    clauseId: "3 (Modification)"
+    title: "Modification (definition)"
+    pageStart: 32
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS]
+    studyTypes:   []
+    forms:        []
+    summary: "Any actual or proposed alteration by a generator to a power generating module or to how it is operated. Unlike the Grid Code definition, it has no cost or effect threshold."
 
   - ref: dcode/DPC4.4.4
     docId: dcode
@@ -4274,6 +4474,46 @@ clauses:
     forms:        []
     summary: "Non-RfG units: 49.5–50.5 Hz continuous, 47.5–52 Hz for 60 min, 47–47.5 Hz for 20 s. RfG units: 49–51 Hz unlimited, 47.5–49 and 51–51.5 Hz for 90 min, 51.5–52 Hz for 60 min, 47–47.5 Hz for 20 s (table on PDF page 106). Both: 1 Hz/s over a rolling 500 ms."
 
+  - ref: eirgrid-grid-code/CC.8.4
+    docId: eirgrid-grid-code
+    clauseId: CC.8.4
+    title: "Voltage unbalance on the transmission system"
+    pageStart: 145
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [Unbalance]
+    forms:        []
+    summary: "The negative phase-sequence part of the transmission voltage will generally not exceed 1% in normal operation. It is one of the performance targets EirGrid endeavours to keep at the connection point (CC.8.1, PDF page 144), not a limit on one user's plant."
+
+  - ref: eirgrid-grid-code/CC.7.3.1.1-i
+    docId: eirgrid-grid-code
+    clauseId: "CC.7.3.1.1(i)"
+    title: "Generation units: staying on through unbalanced load"
+    pageStart: 103
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   [Unbalance]
+    forms:        []
+    summary: "Each generation unit stays synchronised during a negative phase-sequence load unbalance in accordance with IEC 60034-1. No RfG marker. The list of clauses PPMs are excused from in PPM1.3.2 does not include this one."
+
+  - ref: eirgrid-grid-code/CC.15.11
+    docId: eirgrid-grid-code
+    clauseId: "CC.15.11–CC.15.12"
+    title: "Changes after the FON, and the limited notification"
+    pageStart: 169
+    projectTypes: [Synch, PPM]
+    studyTypes:   []
+    forms:        ["LON"]
+    summary: "Marked for RfG units. A generator with a FON tells EirGrid immediately of a temporary significant Modification or loss of capability that affects performance, or of a failure that breaks compliance. If it will last more than three months it applies for a LON, valid for up to 12 months, during which the FON is suspended for those items."
+
+  - ref: eirgrid-grid-code/Glossary.Commissioning-Test
+    docId: eirgrid-grid-code
+    clauseId: "Glossary (Commissioning Test)"
+    title: "Commissioning Test (definition)"
+    pageStart: 458
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   []
+    forms:        []
+    summary: "Covers testing before connection or reconnection, and testing to find the new values of a plant's parameters after a material alteration or modification. So the notice period in CC.15.3 reaches later changes too."
+
   - ref: soni-grid-code/CC6.4
     docId: soni-grid-code
     clauseId: "CC6.4.1–CC6.4.3"
@@ -4483,3 +4723,43 @@ clauses:
     studyTypes:   [FreqResp]
     forms:        []
     summary: "No marker. At 50.2 Hz and above, every CDGU and Controllable PPM must have cut output, automatically or manually, by 2–5% of output per 0.1 Hz of deviation from target frequency, without waiting for SONI."
+
+  - ref: soni-grid-code/CC1.4
+    docId: soni-grid-code
+    clauseId: CC1.4
+    title: "Telling SONI before a change to the plant"
+    pageStart: 127
+    projectTypes: [Synch, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "Marked for RfG units. The User tells SONI of any planned change to technical capability that may affect compliance, before starting it."
+
+  - ref: soni-grid-code/CC16.3
+    docId: soni-grid-code
+    clauseId: "CC16.3–CC16.4 (transmission)"
+    title: "Changes after the FON, and the limited notification"
+    pageStart: 175
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   []
+    forms:        ["LON"]
+    summary: "A generator with a FON tells SONI immediately of a temporary significant modification or loss of capability that affects performance, or of a failure that breaks compliance. If it will last more than three months it applies for a LON, valid for up to 12 months. No RfG marker. The distribution version is on PDF page 169."
+
+  - ref: soni-grid-code/PC.D5
+    docId: soni-grid-code
+    clauseId: PC.D5
+    title: "Model confidentiality"
+    pageStart: 122
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC]
+    studyTypes:   [EMT]
+    forms:        []
+    summary: "If the User cannot provide the model, SONI will take it from the manufacturer, provided the manufacturer signs SONI's standard confidentiality agreement."
+
+  - ref: soni-grid-code/Glossary.Commissioning-Test
+    docId: soni-grid-code
+    clauseId: "Glossary (Commissioning/Acceptance Test)"
+    title: "Commissioning/Acceptance Test (definition)"
+    pageStart: 21
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC]
+    studyTypes:   []
+    forms:        []
+    summary: "Covers testing before connection or reconnection, and testing to find the new values of a plant's parameters after a material alteration or modification."

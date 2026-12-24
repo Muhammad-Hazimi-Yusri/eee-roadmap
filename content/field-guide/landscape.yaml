@@ -54,13 +54,16 @@ keyIdeas:
       - "ie-rfg-banding/Table"
   - title: "Transmission vs distribution in GB"
     body: >-
-      Transmission-connected plant answers to the ECC. So does embedded Large
-      plant: 100 MW and up in England and Wales, 30 MW in the south of
-      Scotland, 10 MW in the north. Embedded Medium stations must meet the
-      main ECC clauses through the DNO. Other distribution-connected plant
-      answers to G99, whose Sections 12 (Type B) and 13 (Types C and D)
-      closely follow the ECC.
+      At 132 kV, ask whose network it is: transmission in Scotland and offshore,
+      normally the DNO's in England and Wales. The ECC covers
+      transmission-connected and embedded Large plant: from 100 MW in England
+      and Wales, 30 MW in the south of Scotland, 10 MW in the north. Embedded
+      Medium stations meet its main clauses through the DNO. The rest follows
+      G99, whose Sections 12 and 13 track the ECC.
     refs:
+      - { clause: "grid-code/GD.Transmission-Interface-Circuit", pin: "PDF page 94" }
+      - { clause: "sqss/MITS", pin: "PDF page 57" }
+      - { clause: "sqss/offshore-transmission-system", pin: "PDF page 59" }
       - { clause: "erec-g99/13.3", pin: "same curves as ECC.6.3.15, to 140 ms" }
       - { clause: "erec-g99/12.3", pin: "Type B" }
       - "grid-code/GD.Large"
@@ -131,6 +134,10 @@ keyIdeas:
 matrix:
   caption: "Where to look first, per rulebook"
   rows:
+    - param: "Is 132 kV transmission?"
+      cells:
+        GB:  { text: "Scotland and offshore: yes. England and Wales: normally no, it is the DNO's. The owner decides, so check who owns the busbar", refs: [{ clause: "grid-code/GD.Transmission-Interface-Circuit", pin: "PDF page 94" }, "sqss/MITS", "sqss/offshore-transmission-system", "grid-code/GD.Onshore-Transmission-System"] }
+        G99: { text: "Applies at 132 kV where the DNO owns the network", refs: [{ clause: "erec-g99/8.2", pin: "8.2.4" }] }
     - param: "Main generator rulebook"
       cells:
         GB:  { text: "Grid Code: ECC (RfG plant), CC (legacy)", ref: "grid-code" }
