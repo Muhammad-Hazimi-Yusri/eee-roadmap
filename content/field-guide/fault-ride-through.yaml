@@ -189,6 +189,87 @@ matrix:
         IE:  { text: "0 pu to 150 ms, 0.5 pu to 450 ms, 0.9 pu after", ref: "eirgrid-grid-code/SCU1.4.1" }
         NI:  { text: "Same", ref: "soni-grid-code/CC.S4.1.8.1" }
 
+examples:
+  - id: floor-one-second-in
+    title: "One second in: must I still be connected?"
+    question: >-
+      A fault clears in time, but recovery is slow: {t} s after it began, the
+      voltage at the measurement point is only {V} pu. Must the plant still be
+      on? Take a wind farm on GB's 110 kV and above curve, an Irish RfG wind
+      farm, and an Irish battery.
+    given:
+      - { name: t, tex: 't', value: 1.0, unit: "s", digits: 1, say: "Time since the fault began" }
+      - { name: V, tex: 'V', value: 0.30, unit: "pu", digits: 2, say: "Voltage now" }
+    steps:
+      - { name: gb, tex: 'U_{GB}', expr: "0.85 * (t - 0.14) / (2.2 - 0.14)", unit: "pu", digits: 3, say: "GB: 0 pu at 0.14 s, ramp to 0.85 pu at 2.2 s", expect: 0.3549 }
+      - { name: ie, tex: 'U_{IE}', expr: "0.85 * (t - 0.15) / (2.9 - 0.15)", unit: "pu", digits: 3, say: "Irish RfG PPM: 0 pu at 0.15 s, ramp to 0.85 pu at 2.9 s", expect: 0.2627 }
+      - { name: bs, tex: 'U_{BESS}', expr: "0.15 + (0.9 - 0.15) * (t - 0.625) / (3 - 0.625)", unit: "pu", digits: 3, say: "Irish battery (Non-RfG): 0.15 pu at 0.625 s, ramp to 0.9 pu at 3 s", expect: 0.2684 }
+    answer: "At {t} s the floor is {gb} pu in GB, {ie} pu for the Irish wind farm and {bs} pu for the Irish battery. At {V} pu the GB plant may disconnect. Both Irish plants must stay on."
+    takeaway: >-
+      An undervoltage trip that fits the GB curve can be too fast for Ireland.
+      Time runs from the start of the fault, not from when it clears. "May
+      disconnect" is not "should": the GB code still wants undervoltage
+      protection set as wide as the plant can stand.
+    refs:
+      - { clause: "grid-code/ECC.6.3.15", pin: "Table ECC.6.3.15.6" }
+      - { clause: "grid-code/ECC.6.3.15.8", pin: "item (vi)" }
+      - "eirgrid-grid-code/PPM1.4.2-f"
+      - "eirgrid-grid-code/PPM1.4.1"
+
+  - id: current-split-two-codes
+    title: "One dip, two codes: where does the current go?"
+    question: >-
+      A plant is at full MW when voltage drops to {V} pu. Its inverters can give
+      {Im} pu of current. How much is active and how much reactive under the GB
+      rule, and under the Irish one? All currents are on the plant's current at
+      full MW and 0.95 power factor.
+    given:
+      - { name: V, tex: 'V', value: 0.5, unit: "pu", digits: 1, say: "Voltage left, at the connection point" }
+      - { name: Im, tex: 'I_{max}', value: 1.1, unit: "pu", digits: 1, say: "Inverter current limit" }
+      - { name: I0, tex: 'I_{P0}', value: 0.95, unit: "pu", digits: 2, say: "Active current before the dip, at 1.0 pu voltage" }
+      - { name: Qg, tex: 'I_{Q,GB}', value: 1.0, unit: "pu", digits: 1, say: "Reactive current GB asks for at this voltage" }
+    steps:
+      - { name: Pg, tex: 'I_{P,GB}', expr: "sqrt(Im^2 - Qg^2)", unit: "pu", digits: 2, say: "GB: reactive first, active gets what is left", expect: 0.4583 }
+      - { name: mg, tex: 'm_{GB}', expr: "100 * V * Pg / I0", unit: "%", digits: 0, say: "GB: MW during the dip, as a share of MW before it", expect: 24.12 }
+      - { name: pe, tex: 'P_{IE}', expr: "V * I0", unit: "pu", digits: 3, say: "Ireland: active power in proportion to the voltage left", expect: 0.475 }
+      - { name: Pe, tex: 'I_{P,IE}', expr: "pe / V", unit: "pu", digits: 2, say: "The active current that needs: no lower than before", expect: 0.95 }
+      - { name: Qe, tex: 'I_{Q,IE}', expr: "sqrt(Im^2 - Pe^2)", unit: "pu", digits: 2, say: "Ireland: reactive gets what is left", expect: 0.5545 }
+      - { name: me, tex: 'm_{IE}', expr: "100 * pe / I0", unit: "%", digits: 0, say: "Ireland: MW during the dip, as a share of MW before it", expect: 50 }
+    answer: "GB: {Qg} pu reactive, {Pg} pu active, and {mg}% of the MW. Ireland: {Pe} pu active, up to {Qe} pu reactive, and {me}% of the MW."
+    takeaway: >-
+      The same inverter needs opposite priority settings, so a model tuned for GB
+      cannot be reused in Ireland as it is. The Irish code wants reactive current
+      at least in proportion to the dip but prints no gain: ask EirGrid which one
+      to use.
+    refs:
+      - { clause: "grid-code/ECC.6.3.16", pin: "Figure ECC.6.3.16(a); ECC.6.3.16.1.5, .1.7" }
+      - { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(a), (c)" }
+
+  - id: voltage-at-the-inverter
+    title: "The code says 0.15 pu. What does the inverter see?"
+    question: >-
+      An Irish battery must ride through {V} pu at the HV terminals of its grid
+      transformer. There is {X} pu of reactance between that point and the
+      inverters. What is the voltage at the inverters while they give {Ip} pu
+      active and {Iq} pu reactive current? Resistance is ignored.
+    given:
+      - { name: V, tex: 'V', value: 0.15, unit: "pu", digits: 2, say: "Voltage at the grid transformer's HV terminals" }
+      - { name: X, tex: 'X', value: 0.2, unit: "pu", digits: 2, say: "Grid transformer, cables and unit transformers together" }
+      - { name: Ip, tex: 'I_P', value: 0.95, unit: "pu", digits: 2, say: "Active current, in phase with V" }
+      - { name: Iq, tex: 'I_Q', value: 0.55, unit: "pu", digits: 2, say: "Reactive current into the grid" }
+    steps:
+      - { name: a, tex: 'V_{a}', expr: "V + X * Iq", unit: "pu", digits: 3, say: "Part in line with V: reactive current lifts it", expect: 0.26 }
+      - { name: b, tex: 'V_{b}', expr: "X * Ip", unit: "pu", digits: 3, say: "Part at a right angle: from active current", expect: 0.19 }
+      - { name: Vt, tex: 'V_t', expr: "sqrt(a^2 + b^2)", unit: "pu", digits: 2, say: "Voltage at the inverters", expect: 0.3220 }
+    answer: "The inverters see about {Vt} pu, not {V} pu. Before their current builds up, they see {V} pu."
+    takeaway: >-
+      Holding the inverter terminals at {V} pu tests something harder than the
+      code asks. Undervoltage trips inside the inverter are a different matter:
+      check them against the lower figure, because the current takes time to rise.
+    refs:
+      - "eirgrid-grid-code/PPM1.4.1"
+      - { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(c), rise time" }
+
 pitfalls:
   - title: "Testing at the wrong point"
     body: >-

@@ -105,7 +105,7 @@ matrix:
     - param: "Where the rules live"
       cells:
         GB: { text: "Glossary definition; no section of its own", ref: "grid-code/GD.Synchronous-Compensation" }
-        G99: { text: "Nowhere: G99's technical rules do not in general apply to synchronous compensators or flywheels. The DNO advises case by case, for example on reverse power protection or fault current", refs: [{ clause: "erec-g99/7.1.7", pin: "PDF page 73" }] }
+        G99: { text: "Nowhere: G99's technical rules do not in general apply to synchronous compensators or synchronous flywheels. If one can feed energy for more than about 20 s, the DNO advises case by case, for example on reverse power protection or fault current", refs: [{ clause: "erec-g99/7.1.7", pin: "PDF page 73" }] }
         IE: { text: "SCU1, its own section; CC.7.3–7.5 and PPM1 do not apply", ref: "eirgrid-grid-code/SCU1" }
         NI: { text: "CC Schedule 4 Part I, on top of CC5 to CC8 (RoCoF CC5.3.3(iii), protection CC6.4), and CC19 (EON, ION, FON)", refs: ["soni-grid-code/CC.S4.1.3.2", "soni-grid-code/CC5.3.3", "soni-grid-code/CC19"] }
     - param: "Fault ride through"
@@ -167,6 +167,29 @@ examples:
       - { name: n, tex: 'n', expr: "ceil(gap / Es)", unit: "", digits: 0, say: "Machines like this one, rounded up: seven would leave 0.502 Hz/s", expect: 8 }
     answer: "RoCoF falls from {r0} to {r1} Hz/s. Holding {lim} Hz/s needs {gap} MW·s more: {n} machines like this one."
     takeaway: "One condenser barely moves system RoCoF. Its local value is usually fault level and voltage support."
+    refs: [{ source: "machowski-2020", section: "17.2.1.2" }]
+
+  - id: condenser-power-while-falling
+    title: "How many MW does a condenser give while frequency falls?"
+    question: >-
+      Frequency falls at a steady {r} Hz/s from 50 Hz. How much power does a {S}
+      MVA condenser with H = {H} s feed into the grid, and how much of its stored
+      energy has gone by {f} Hz? Losses are ignored.
+    given:
+      - { name: S, tex: 'S', value: 100, unit: "MVA" }
+      - { name: H, tex: 'H', value: 7, unit: "s", say: "On the machine's own MVA, flywheel included" }
+      - { name: r, tex: 'r', value: 1, unit: "Hz/s", say: "Rate of fall" }
+      - { name: f, tex: 'f', value: 49, unit: "Hz" }
+    steps:
+      - { name: P, tex: 'P', expr: "2 * H * S * r / 50", unit: "MW", digits: 0, say: "Power, near 50 Hz", expect: 28 }
+      - { name: E, tex: 'E', expr: "H * S", unit: "MW·s", digits: 0, say: "Stored at 50 Hz", expect: 700 }
+      - { name: dE, tex: '\Delta E', expr: "E * (1 - (f / 50)^2)", unit: "MW·s", digits: 1, say: "Given up on the way down: energy follows speed squared", expect: 27.72 }
+      - { name: k, tex: 'k', expr: "100 * dE / E", unit: "%", digits: 0, say: "Share of what was stored", expect: 3.96 }
+    answer: "About {P} MW for as long as frequency keeps falling at {r} Hz/s. By {f} Hz it has given {dE} MW·s, only {k}% of its stored energy."
+    takeaway: >-
+      The power comes from the change in frequency, not from the low frequency.
+      Once the fall stops, so does the power, and as frequency recovers the
+      machine takes the energy back. Something else has to replace the lost MW.
     refs: [{ source: "machowski-2020", section: "17.2.1.2" }]
 
 pitfalls:

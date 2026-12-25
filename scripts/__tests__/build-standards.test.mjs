@@ -15,7 +15,7 @@ const PUBLIC    = join(ROOT, 'public', 'data', 'standards.json');
 describe('build-standards.mjs output', () => {
   beforeAll(() => {
     execSync('node scripts/build-standards.mjs', { cwd: ROOT, stdio: 'pipe' });
-  });
+  }, 60_000); // starts a separate node process, which takes over 10 s on a busy computer
 
   it('writes both index and public payload', () => {
     expect(existsSync(INDEX)).toBe(true);

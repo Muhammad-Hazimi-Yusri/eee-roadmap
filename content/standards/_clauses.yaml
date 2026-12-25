@@ -4074,6 +4074,16 @@ clauses:
     forms:        ["G99 Form A2-1", "G99 Form A2-2", "G99 Form A2-3"]
     summary: "Plant that is not fully type tested needs a Compliance Verification Report before commissioning begins (16.2.4, PDF page 203): Form A2-1 for plant without an inverter up to 50 kW, A2-2 above that, A2-3 for inverters."
 
+  - ref: erec-g99/16.3
+    docId: erec-g99
+    clauseId: "16.3"
+    title: "Type A: witnessed commissioning tests"
+    pageStart: 204
+    projectTypes: [G99-A]
+    studyTypes:   []
+    forms:        []
+    summary: "If commissioning tests are to be witnessed, agree their scope with the DNO early. The scope, date and time go to the DNO at least 15 days before the proposed commissioning date (16.3.2)."
+
   - ref: erec-g99/16.4
     docId: erec-g99
     clauseId: "16.4"

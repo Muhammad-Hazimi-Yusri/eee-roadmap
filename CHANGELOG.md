@@ -11,6 +11,19 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.37.0] - 2026-12-25
+
+### Added
+
+- Fault ride-through: three worked examples. How low the voltage may still be one second in (GB, an Irish wind farm, an Irish battery), how the GB and Irish rules split inverter current, and what the inverter sees when the code's voltage is set at the connection point.
+- Synchronous condensers: how many MW one gives while frequency falls.
+
+### Fixed
+
+- G99 site tests: Type C and D synchronous plant also has the falling-frequency output test, and witnessed Type A tests need 15 days' notice, not 28.
+- G99's exemption covers synchronous flywheels, not every flywheel.
+- A test that starts the standards build no longer times out on a busy computer.
+
 ## [0.36.1] - 2026-12-24
 
 ### Added
