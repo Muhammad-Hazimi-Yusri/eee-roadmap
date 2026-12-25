@@ -194,6 +194,8 @@ export function search(docs: SearchDoc[], query: string, limit = 12): Hit[] {
     }
     // Statements that answer directly rank above headline text.
     if (doc.kind === 'matrix' || doc.kind === 'idea') score += 0.5;
+    // A sheet repeats a topic's number for one plant, so the topic goes first unless the plant is named.
+    if (doc.kind === 'plant') score *= 0.85;
     // "No answer here" is worth saying, after the statements that have one.
     if (doc.kind === 'gap') score -= 0.5;
     // Matching most of the question matters more than matching one word of it well.
@@ -202,7 +204,15 @@ export function search(docs: SearchDoc[], query: string, limit = 12): Hit[] {
   hits.sort((a, b) => b.score - a.score || a.missing - b.missing || a.doc.text.length - b.doc.text.length);
   // Drop the tail, but never leave one weak match standing alone as if it were the answer.
   const best = hits[0]?.score ?? 0;
-  return hits.filter((h, i) => h.score >= (i < 4 ? 0.35 : 0.6) * best).slice(0, limit);
+  // The same line on several plant sheets counts once: the best placed one.
+  const lines = new Set<string>();
+  const once = hits.filter(({ doc }) => {
+    if (doc.kind !== 'plant') return true;
+    if (lines.has(doc.anchor)) return false;
+    lines.add(doc.anchor);
+    return true;
+  });
+  return once.filter((h, i) => h.score >= (i < 4 ? 0.35 : 0.6) * best).slice(0, limit);
 }
 
 /** Words in the query, as typed, that no statement on the site contains, so the page can say so. */

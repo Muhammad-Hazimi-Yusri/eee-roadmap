@@ -82,7 +82,7 @@ clauses:
     projectTypes: [BESS, Synch, PPM]
     studyTypes:   []
     forms:        []
-    summary: "Large means Registered Capacity of at least 100 MW in NGET's area, 30 MW in SPT's and 10 MW in SHETL's or offshore, whether directly connected or embedded."
+    summary: "Judged on the station's Registered Capacity and transmission area. NGET's area: Large from 100 MW, Medium 50 to under 100 MW (PDF page 57), Small under 50 MW (PDF page 85). SPT's: Large from 30 MW, otherwise Small. SHETL's and offshore: Large from 10 MW, otherwise Small. Embedded plant counts by the transmission system its network normally connects to. Any size can hold Type A to D modules."
 
   - ref: grid-code/GD.Storage-PPM
     docId: grid-code
@@ -3924,6 +3924,66 @@ clauses:
     forms:        []
     summary: "High voltage lines owned or operated by onshore transmission licensees, or operated by NESO, and used for transmission. The definition turns on the owner and gives no voltage."
 
+  - ref: grid-code/GD.Maximum-Capacity
+    docId: grid-code
+    clauseId: "Maximum Capacity or Pmax"
+    title: "Maximum Capacity of a module (definition)"
+    pageStart: 56
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "The most MW a power generating module can supply continuously to the system, less the demand needed only to run it. For storage: the most it can export continuously."
+
+  - ref: grid-code/GD.Registered-Capacity
+    docId: grid-code
+    clauseId: "Registered Capacity"
+    title: "Registered Capacity (definition)"
+    pageStart: 78
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "For a power station: the most MW its modules can deliver together at the entry point, as declared, less what they use to produce it. Older units and modules have a Registered Capacity too; power generating modules have a Maximum Capacity."
+
+  - ref: grid-code/GD.Synchronous-PGM
+    docId: grid-code
+    clauseId: "Synchronous Power-Generating Module"
+    title: "Synchronous Power Generating Module (definition)"
+    pageStart: 89
+    projectTypes: [Synch]
+    studyTypes:   []
+    forms:        []
+    summary: "A set of installations that cannot be divided and that generates in synchronism with the network. It may hold one or more synchronous generating or storage units."
+
+  - ref: grid-code/GD.PPM
+    docId: grid-code
+    clauseId: "Onshore Power Park Module"
+    title: "Onshore Power Park Module (definition)"
+    pageStart: 66
+    projectTypes: [BESS, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "Non-synchronous generating units on an intermittent source or behind converters, or non-synchronous storage units, joined by a system with a single electrical point of connection."
+
+  - ref: grid-code/GD.BEGA
+    docId: grid-code
+    clauseId: "Bilateral Embedded Generation Agreement (BEGA)"
+    title: "BEGA (definition)"
+    pageStart: 13
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "Spells out the abbreviation and sends the reader to the CUSC for the meaning."
+
+  - ref: grid-code/GD.Supergrid
+    docId: grid-code
+    clauseId: "Supergrid Voltage"
+    title: "Supergrid Voltage (definition)"
+    pageStart: 88
+    projectTypes: [BESS, Synch, PPM, HVDC]
+    studyTypes:   []
+    forms:        []
+    summary: "Any voltage above 200 kV."
+
   - ref: erec-g99/Definitions.Interface-Protection
     docId: erec-g99
     clauseId: "Definitions (Interface Protection)"
@@ -4273,6 +4333,46 @@ clauses:
     studyTypes:   [AVR, Reactive, FreqResp]
     forms:        []
     summary: "Site tests for Type C/D PPMs: reactive capability (C.9.3), voltage control steps (C.9.4) and frequency response (C.9.5). The DNO may agree fewer tests where a maker's data and performance report covers them (C.9.1.2). Fault ride through is not among them."
+
+  - ref: erec-g99/4-examples
+    docId: erec-g99
+    clauseId: "4 (Figures 4.2 to 4.6)"
+    title: "Worked examples: what counts as one module"
+    pageStart: 40
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Synch, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "Three 400 kW synchronous sets are three Type A modules; 1.2 MW of inverter and asynchronous units is one Type B PPM (PDF page 40). 25 × 3 MW asynchronous units: one 75 MW Type D PPM (page 42). Three 4 MW gas engines: three Type B modules; the wind, solar and own-inverter storage beside them: one 2.5 MW PPM (page 43)."
+
+  - ref: erec-g99/6.1.3
+    docId: erec-g99
+    clauseId: "6.1.3"
+    title: "Power Park Modules: which capacity decides"
+    pageStart: 47
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "Requirements follow the Registered Capacity of each PPM. A site that reaches the Grid Code threshold for Large (10 MW in the north of Scotland, 30 MW in the south, 100 MW in England and Wales) also follows relevant Grid Code parts; in England and Wales, from 50 MW, 6.4.4 and 13.8."
+
+  - ref: erec-g99/6.1.4
+    docId: erec-g99
+    clauseId: "6.1.4"
+    title: "Synchronous modules: which capacity decides"
+    pageStart: 48
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, Synch]
+    studyTypes:   []
+    forms:        []
+    summary: "Requirements follow the Registered Capacity of each synchronous module, also when there are several or when one is added. Table 6.1 (PDF pages 49 and 50) shows cases for added plant, storage included."
+
+  - ref: erec-g99/Definitions.Registered-Capacity
+    docId: erec-g99
+    clauseId: "3 (Registered Capacity)"
+    title: "Registered Capacity, Pmax (definition)"
+    pageStart: 33
+    projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Synch, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "Normal maximum MW of a unit, a module or a whole facility, as declared, net of its own use and with the required reactive power. For a PPM, the lower of the inverter rating and the source rating."
 
   - ref: dcode/DPC4.4.4
     docId: dcode
@@ -4923,3 +5023,273 @@ clauses:
     studyTypes:   [FRT]
     forms:        []
     summary: "Marked for RfG units: distribution-connected units with a Registered Capacity of 5 MW or more. Stay connected through 0.05 pu to 150 ms, 0.7 pu to 450 ms and 0.9 pu after (figure on PDF page 196)."
+
+  - ref: soni-grid-code/Glossary.Registered-Capacity
+    docId: soni-grid-code
+    clauseId: "Registered Capacity"
+    title: "Registered Capacity (definition)"
+    pageStart: 57
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "The normal full-load MW of a generating unit at the connection point. For a PPM, the total of its units at its connection point."
+
+  - ref: soni-grid-code/Glossary.MEC
+    docId: soni-grid-code
+    clauseId: "Maximum Export Capacity"
+    title: "Maximum Export Capacity, MEC (definition)"
+    pageStart: 44
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "A value given in the Connection Agreement."
+
+  - ref: soni-grid-code/Glossary.CDGU
+    docId: soni-grid-code
+    clauseId: "Central Dispatch; CDGU"
+    title: "Central dispatch and who is under it (definitions)"
+    pageStart: 20
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "All dispatchable PPMs, and other power stations above 10 MW, are centrally dispatched; smaller stations can agree to be (PDF page 21). The CDGU definition names energy storage stations as dispatchable PPMs."
+
+  - ref: soni-grid-code/SDC2.4.2.13
+    docId: soni-grid-code
+    clauseId: "SDC2.4.2.13"
+    title: "Synchronising only on instruction"
+    pageStart: 437
+    projectTypes: [BESS, Synch, PPM, SynCon]
+    studyTypes:   []
+    forms:        []
+    summary: "No marker. Centrally dispatched units and synchronous condensers synchronise or desynchronise only on SONI's dispatch instruction, or automatically through special protection schemes or low-frequency relays."
+
+  - ref: eirgrid-grid-code/Glossary.ESPS
+    docId: eirgrid-grid-code
+    clauseId: "Glossary (Energy Storage Power Station, Energy Storage Unit)"
+    title: "What counts as a battery plant (definitions)"
+    pageStart: 467
+    projectTypes: [BESS, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "An Energy Storage Power Station is one or more storage units that change MW on a remote signal from the TSO. A storage unit is a Generation Unit that generates and consumes as, or as part of, a power park module. So a battery is a PPM, and its owner a Generator."
+
+  - ref: eirgrid-grid-code/Glossary.Rise-Time
+    docId: eirgrid-grid-code
+    clauseId: "Glossary (Rise Time, Settling Time)"
+    title: "Rise time and settling time of reactive current (definitions)"
+    pageStart: 489
+    projectTypes: [BESS, PPM]
+    studyTypes:   [FRT]
+    forms:        []
+    summary: "Both are counted from the start of the fault. Rise time: until reactive current reaches 90% of its steady-state value. Settling time: until it stays within 10% of it (PDF page 490)."
+
+  - ref: eirgrid-grid-code/CC.8.3
+    docId: eirgrid-grid-code
+    clauseId: "CC.8.3"
+    title: "Transmission system voltages, normal and disturbed"
+    pageStart: 144
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [Reactive]
+    forms:        []
+    summary: "Normal: 370–410, 210–240, 105–120 and 63–69 kV at 400, 220, 110 and 66 kV. During disturbances or after faults: 350–420, 200–245, 99–123 and 60–72 kV (CC.8.3.2, on PDF pages 144 and 145). PPM reactive capability must hold over the disturbed ranges."
+
+  - ref: eirgrid-grid-code/PPM1.5.3.15
+    docId: eirgrid-grid-code
+    clauseId: "PPM1.5.3.15"
+    title: "When EirGrid sends the frequency response settings"
+    pageStart: 402
+    projectTypes: [BESS, PPM]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "No marker. EirGrid specifies two response curves (PPMs other than storage) or five modes (storage, PDF page 403) at least 120 Business Days before the scheduled Operational Date. The plant switches within a minute of the signal. Later changes: two weeks' notice, confirmed within two weeks."
+
+  - ref: eirgrid-grid-code/PPM1.5.4
+    docId: eirgrid-grid-code
+    clauseId: "PPM1.5.4"
+    title: "Ramp rates"
+    pageStart: 403
+    projectTypes: [BESS, PPM]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "Three ramp rates in order of priority. Set-point ramp settable from 1% to 100% of Registered Capacity a minute; storage also has a capacity-limited ramp (PDF pages 404 and 405). EirGrid specifies the settings at least 120 Business Days before the scheduled Operational Date (PPM1.5.4.3, PDF page 405)."
+
+  - ref: eirgrid-grid-code/PC.A10
+    docId: eirgrid-grid-code
+    clauseId: "PC.A10"
+    title: "Data for synchronous condensers"
+    pageStart: 82
+    projectTypes: [SynCon]
+    studyTypes:   [FaultLevel, AVR]
+    forms:        []
+    summary: "What a condenser application supplies: stored energy in MWs, MVAr range, losses and start-up MVA (PDF page 83), rating and curves (84), reactances and inertia constant (85), time constants and excitation data (86 and 87). Items marked with a star must come from the applicant; the TSO may estimate the rest at the applicant's risk."
+
+  - ref: eirgrid-grid-code/SCU1.4.2
+    docId: eirgrid-grid-code
+    clauseId: "SCU1.4.2"
+    title: "Condenser: resynchronising after a disconnection"
+    pageStart: 435
+    projectTypes: [SynCon]
+    studyTypes:   []
+    forms:        []
+    summary: "After it disconnects from the transmission system, the condenser must be able to resynchronise within a time agreed with the TSO. No figure is printed. SCU1.4.4 has it synchronise at any frequency from 47 to 52 Hz."
+
+  - ref: eirgrid-grid-code/Glossary.Registered-Capacity
+    docId: eirgrid-grid-code
+    clauseId: "Registered Capacity"
+    title: "Registered Capacity (definition)"
+    pageStart: 487
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "The most MW, in whole MW, a unit can deliver at the connection point on a sustained basis, stated at 10 °C, 70% relative humidity and 1013 hPa."
+
+  - ref: eirgrid-grid-code/Glossary.MEC
+    docId: eirgrid-grid-code
+    clauseId: "Maximum Export Capacity"
+    title: "Maximum Export Capacity, MEC (definition)"
+    pageStart: 477
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "A value given in the Connection Agreement. Separate from Registered Capacity."
+
+  - ref: eirgrid-grid-code/Glossary.CDGU
+    docId: eirgrid-grid-code
+    clauseId: "Central Dispatch; CDGU"
+    title: "Central dispatch and who is under it (definitions)"
+    pageStart: 457
+    projectTypes: [BESS, Synch, PPM, SynCon]
+    studyTypes:   []
+    forms:        []
+    summary: "Dispatchable PPMs, energy storage stations included, and synchronous condensers are centrally dispatched. Other units: from 10 MW; from 5 MW to under 10 MW only if EirGrid requires it or the owner chooses it."
+
+  - ref: eirgrid-grid-code/OC.4.3.4
+    docId: eirgrid-grid-code
+    clauseId: "OC.4.3.4"
+    title: "Governors on generation units"
+    pageStart: 204
+    projectTypes: [Synch]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "Units run under governor control at all times unless EirGrid specifies otherwise; a deadband is at most ±15 mHz and agreed with EirGrid (no marker, PDF pages 204 and 205). RfG units: LFSM-O from 50.2 Hz, LFSM-U from 49.5 Hz, and FSM, each with droop 2–12%, default 4%; deadband and insensitivity together at most ±15 mHz (PDF pages 205 to 208)."
+
+  - ref: eirgrid-grid-code/SDC2.4.2.13
+    docId: eirgrid-grid-code
+    clauseId: "SDC2.4.2.13"
+    title: "Synchronising only on instruction"
+    pageStart: 360
+    projectTypes: [BESS, Synch, PPM, SynCon]
+    studyTypes:   []
+    forms:        []
+    summary: "No marker. Centrally dispatched units and synchronous condensers synchronise or desynchronise only on EirGrid's dispatch instruction, or automatically through special protection schemes or low-frequency relays."
+
+  - ref: soni-grid-code/CC.S2.2.3.3
+    docId: soni-grid-code
+    clauseId: "CC.S2.2.3.3"
+    title: "FRT, Non-RfG PPMs on distribution"
+    pageStart: 219
+    projectTypes: [BESS, PPM]
+    studyTypes:   [FRT]
+    forms:        []
+    summary: "Struck-circle marker. PPMs first connected to the distribution system from 1 April 2005: 15% voltage for 625 ms, then a line to 90% at 3 s. 90% of steady MW back within 500 ms, or 1 s if the fault lasted over 140 ms. Overvoltage: 110–115% for 10 s, 115–120% for 2 s (PDF page 220)."
+
+  - ref: soni-grid-code/CC5.4.1
+    docId: soni-grid-code
+    clauseId: "CC5.4.1"
+    title: "Normal voltage range on the transmission system"
+    pageStart: 129
+    projectTypes: [BESS, PPM, Synch, SynCon, HVDC, Demand]
+    studyTypes:   [Reactive, LoadFlow]
+    forms:        []
+    summary: "Voltage normally stays within ±10% of nominal, or as otherwise agreed. Schedules 2 and 4 use this range for the MVAr that plant must be able to give."
+
+  - ref: soni-grid-code/PC7.1
+    docId: soni-grid-code
+    clauseId: "PC7.1"
+    title: "What goes with a connection application"
+    pageStart: 80
+    projectTypes: [BESS, PPM, Synch, SynCon, HVDC, Demand]
+    studyTypes:   []
+    forms:        []
+    summary: "Standard application form, a description of the plant, Standard Planning Data (Part 1 of Appendix A for transmission, Appendix B for distribution) and the date wanted. The DNO and Controllable PPMs below 10 MW are outside this clause."
+
+  - ref: soni-grid-code/PC7.2.3
+    docId: soni-grid-code
+    clauseId: "PC7.2.3"
+    title: "Detailed Planning Data after accepting the offer"
+    pageStart: 81
+    projectTypes: [BESS, PPM, Synch, SynCon, HVDC, Demand]
+    studyTypes:   []
+    forms:        []
+    summary: "Detailed Planning Data (Part 2 of Appendix A or B) is due within 28 days of accepting SONI's offer, or a longer time SONI agrees."
+
+  - ref: soni-grid-code/CC.S2.1.12.1
+    docId: soni-grid-code
+    clauseId: "CC.S2.1.12.1"
+    title: "Output diagram for wind farms and other PPMs"
+    pageStart: 215
+    projectTypes: [PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "With the application, a wind farm gives a diagram of wind speed and direction against MW, in rose format; other PPMs give the equivalent for their resource. A wind farm is monitored against it before the FON. CC.S2.2.7.1 (PDF page 227) asks distribution wind farms for the same under CC11."
+
+  - ref: soni-grid-code/CC.S4.1.1
+    docId: soni-grid-code
+    clauseId: "CC.S4.1.1"
+    title: "Who Schedule 4 covers, and what it sits on"
+    pageStart: 242
+    projectTypes: [SynCon]
+    studyTypes:   []
+    forms:        []
+    summary: "Synchronous condensers connected to the transmission system. Schedule 4 adds to CC6 and wins if the two conflict. Compliance with CC5 to CC8 is shown as well. SONI gives its site-specific requirements during the application."
+
+  - ref: soni-grid-code/CC.S4.1.3.4
+    docId: soni-grid-code
+    clauseId: "CC.S4.1.3.4"
+    title: "SCU: minimum connected impedance"
+    pageStart: 246
+    projectTypes: [SynCon]
+    studyTypes:   [FaultLevel]
+    forms:        []
+    summary: "The Connection Agreement gives a minimum impedance for the whole condenser as one unit. SONI sets it from fault level and stability needs. No figure is printed."
+
+  - ref: soni-grid-code/CC.S4.1.4.2
+    docId: soni-grid-code
+    clauseId: "CC.S4.1.4.2"
+    title: "SCU: voltage and MVAr control modes"
+    pageStart: 247
+    projectTypes: [SynCon]
+    studyTypes:   [AVR, Reactive]
+    forms:        []
+    summary: "Fast acting control, switchable between voltage and MVAr at the connection point. Outside the agreed band, MVAr control falls back to voltage control. If voltage cannot be held within statutory limits, the unit shuts down at once. No slope or speed is printed. CC.S4.1.4.5 lets the Connection Agreement ask it to stay synchronised through dips to 5% retained voltage."
+
+  - ref: soni-grid-code/CC6.4.12
+    docId: soni-grid-code
+    clauseId: "CC6.4.12 to CC6.4.15"
+    title: "Protection and control management, synchronous condensers"
+    pageStart: 135
+    projectTypes: [SynCon]
+    studyTypes:   [Protection]
+    forms:        []
+    summary: "Control and protection schemes and settings are agreed with SONI, and changes agreed first. Priority: protection, then inertia. The unit must be able to disconnect by itself on loss of angular stability, on criteria agreed with SONI (CC6.4.13, PDF page 137). Transformer neutral earthing to SONI's specification (CC6.4.15)."
+
+  - ref: soni-grid-code/PC.A2.4
+    docId: soni-grid-code
+    clauseId: "PC.A2.4"
+    title: "Synchronous condenser data, standard"
+    pageStart: 90
+    projectTypes: [SynCon]
+    studyTypes:   [FaultLevel]
+    forms:        []
+    summary: "Due with the application: connection point, MVA and kV, MVAr range, auxiliary demand, inertia constant in MWs/MVA, short circuit ratio, direct axis transient reactance and sub-transient time constant, transformer MVA, reactance and tap range."
+
+  - ref: soni-grid-code/PC.A3.5
+    docId: soni-grid-code
+    clauseId: "PC.A3.5"
+    title: "Synchronous condenser data, detailed"
+    pageStart: 102
+    projectTypes: [SynCon]
+    studyTypes:   [FaultLevel, AVR]
+    forms:        []
+    summary: "Auxiliary load, all machine reactances and time constants, inertia constant and open circuit saturation curve, transformer data at each tap, and excitation control including its limiters (PDF pages 102 to 104)."

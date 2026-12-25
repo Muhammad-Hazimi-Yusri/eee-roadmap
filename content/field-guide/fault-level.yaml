@@ -97,14 +97,13 @@ keyIdeas:
   - title: "Machines push hard, converters are capped"
     body: >-
       A synchronous generator typically gives 5 to 10 times rated current in the
-      first 0.1 s, then 2 to 6 times until about 1 s. In GB, a Type B, C or D
-      power park module outside grid-forming mode need not exceed 1.0 pu of its
-      rating during a fault. Real converters differ, so use the manufacturer's
-      data. Small is not zero: G99 says calculations should include inverter
-      infeed.
+      first 0.1 s, then 2 to 6 times until about 1 s. A GB power park module
+      (Types B to D, not grid forming) need not exceed 1.0 pu. The base is its
+      MVA at full MW and 0.95 power factor, so 1.05 × its MW. Use the maker's
+      figures. Small is not zero: G99 wants inverter infeed counted.
     refs:
       - { clause: "tytfs-2022/E.1.1", pin: "PDF page 241" }
-      - { clause: "grid-code/ECC.6.3.16", pin: "ECC.6.3.16.1.1, .1.5, .1.7" }
+      - { clause: "grid-code/ECC.6.3.16", pin: "ECC.6.3.16.1.1, .1.5, .1.7, PDF page 417" }
       - { clause: "erec-g99/9.7", pin: "9.7.4" }
   - title: "A synchronous condenser lifts both numbers"
     body: >-
@@ -147,9 +146,9 @@ matrix:
     - param: "Fault level for ride-through studies"
       cells:
         GB:  { text: "Type B to D and HVDC: the minimum at the Supergrid HV connection point, or as agreed. NESO gives pre- and post-fault MVA on request", refs: [ { clause: "grid-code/ECP.A.3.5", pin: "ECP.A.3.5.1" }, { clause: "grid-code/ECC.6.3.15", pin: "ECC.6.3.15.8(ii), (iv)" } ] }
-        G99: { text: "Type B to D: the minimum the DNO notifies. 50 MVA is the generic minimum", refs: [ "erec-g99/B.4.4", { clause: "erec-g99/C.7", pin: "C.7.5.3, PDF page 439" } ] }
+        G99: { text: "Types B to D: study at the minimum the DNO notifies. Until it has, assume 50 MVA, G99's generic minimum; the DNO tells you if yours is lower. Where necessary, it gives site values before and after the fault on reasonable request", refs: [{ clause: "erec-g99/B.4.4", pin: "PDF page 371" }, { clause: "erec-g99/C.7", pin: "C.7.5.3, PDF page 439" }, { clause: "erec-g99/12.3", pin: "12.3.1.7(c), PDF page 153" }, { clause: "erec-g99/13.3", pin: "13.3.1.11(c), PDF page 176" }] }
         IE:  { text: "RfG PPMs: the TSO sets pre- and post-fault minimum MVA case by case, where the PPM asks", ref: { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(f), PDF page 386" } }
-        NI:  { text: "RfG PPMs: the TSO sets pre- and post-fault minimum MVA and publishes them; it may give generic values", ref: { clause: "soni-grid-code/CC.S2.1.4", pin: "CC.S2.1.4.3 and .4, PDF page 208" } }
+        NI:  { text: "RfG PPMs. Published: how SONI works out the minimum before and after the fault, in its Transmission Forecast Statement. On request: the MVA at your connection point, or generic values instead. Batteries are Non-RfG, so ask SONI", refs: [{ clause: "soni-grid-code/CC.S2.1.4", pin: "CC.S2.1.4.3 and .4, PDF page 208 (transmission)" }, { clause: "soni-grid-code/CC.S2.2.3.4", pin: "CC.S2.2.3.10, .11, PDF page 222 (distribution)" }] }
         RfG: { text: "Type B to D: the TSO publishes how the pre- and post-fault minimum is calculated; the operator gives site values on request, or generic ones", refs: [ { clause: "nc-rfg/Art.14", pin: "14(3)(a)(iv), (v)" }, { clause: "nc-rfg/Art.16", pin: "16(3)(a)(ii) and (b), Type D" } ] }
     - param: "Published tables"
       cells:

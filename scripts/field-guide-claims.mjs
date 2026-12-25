@@ -23,7 +23,7 @@ export function claimHash(text, refs = []) {
 export const slug = s => squash(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48);
 
 /** Flatten resolved topics into claims. Ids use titles, not positions, so reordering is safe. */
-export function listClaims(topics) {
+export function listClaims(topics, plants = []) {
   const out = [];
   // anchor: the element id on the topic page, so search results and checks can link to it.
   const add = (id, kind, text, refs, anchor) => out.push({ id, kind, anchor, text: squash(text), refs, hash: claimHash(text, refs) });
@@ -43,6 +43,14 @@ export function listClaims(topics) {
       const text = `${ex.title}. ${ex.question} Answer: ${ex.answer}`;
       const working = JSON.stringify([ex.given, ex.steps, ex.takeaway]);
       out.push({ id: `${t.id}/example/${ex.id}`, kind: 'example', anchor: `example-${ex.id}`, text: squash(text), refs: ex.refs, hash: claimHash(`${text}\n${working}`, ex.refs) });
+    }
+  }
+  for (const p of plants) {
+    for (const [kind, rows] of [['counts', p.countsAs], ['number', p.numbers], ['owe', p.owe], ['ask', p.ask]]) {
+      for (const r of rows) {
+        const extra = [r.when && `When: ${r.when}`, r.where && `Measured at: ${r.where}`].filter(Boolean).join('. ');
+        add(`plants/${p.id}/${kind}/${slug(r.label)}`, 'plant', `${p.title}. ${r.label}: ${r.text}${extra ? ` (${extra})` : ''}`, r.refs, r.anchor);
+      }
     }
   }
   return out;
@@ -80,7 +88,7 @@ async function main() {
   if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
   const args = process.argv.slice(2);
   const only = args.find(a => !a.startsWith('--'));
-  const { joined, problems } = applyChecks(listClaims(guide.topics), inputs.checks);
+  const { joined, problems } = applyChecks(listClaims(guide.topics, guide.plants), inputs.checks);
   const claims = only ? joined.filter(c => c.id.startsWith(`${only}/`)) : joined;
   if (args.includes('--json')) {
     console.log(JSON.stringify(claims.map(c => ({

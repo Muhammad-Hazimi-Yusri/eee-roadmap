@@ -113,8 +113,10 @@ export default function DroopExplorer() {
                 fmt={v => `${v}%`} hint="Settable 2–12%, default 4%. GB is drawn at 10%, the weakest it allows (2–10%)." />
               <p style={{ fontSize: '0.64rem', color: 'var(--color-text-muted)', lineHeight: 1.5, margin: 0 }}>
                 GB: LFSM-O above 50.4 Hz (all Types), LFSM-U below 49.5 Hz (Type C/D). IE and NI, RfG units
-                only: 50.2 Hz and 49.5 Hz; their lines coincide at the same droop. NI also makes every PPM of 5 MW or more cut output from 50.2 Hz. Batteries are Non-RfG there
-                and follow TSO-set modes. LFSM-U needs headroom: a plant at full output cannot add more.
+                only: 50.2 Hz and 49.5 Hz; their lines coincide at the same droop. NI also makes every PPM of 5 MW or more cut output from 50.2 Hz. Batteries are Non-RfG
+                there, so these lines are not theirs. Ireland: a battery runs in one of five response modes that EirGrid
+                picks. NI: a battery of 5 MW or more runs its droop governor (settable 2 to 20%) all the time, unless
+                SONI relieves it. LFSM-U needs headroom: a plant at full output cannot add more.
               </p>
             </>
           ) : (

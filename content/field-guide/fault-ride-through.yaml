@@ -132,7 +132,7 @@ matrix:
         RfG: { text: "Below 110 kV: Uret 0.05–0.15 pu. Type D at 110 kV or above: 0 pu. tclear 0.14–0.15 s, up to 0.25 s if protection needs it", refs: [{ clause: "nc-rfg/Art.14", pin: "Table 3.2" }, { clause: "nc-rfg/Art.16", pin: "Table 7.2" }] }
     - param: "Recovery point"
       cells:
-        GB:  { text: "0.85 pu at 2.2 s", ref: "grid-code/ECC.6.3.15" }
+        GB:  { text: "PPMs, Types B to D: 0.85 pu at 2.2 s, then 0.9 pu from 3 min. The last step is drawn in the figures but not printed in the tables beside them", refs: [{ clause: "grid-code/ECC.6.3.15", pin: "Figures and Tables ECC.6.3.15.5 and .6, PDF pages 407 and 408" }] }
         G99: { text: "PPMs, Types B–D: 0.85 pu at 2.2 s, then 0.9 pu from 3 min", refs: [{ clause: "erec-g99/12.3", pin: "Table 12.2, Figure 12.6, PDF pages 152 and 153" }, { clause: "erec-g99/13.3", pin: "Tables 13.5 and 13.6, Figures 13.10 and 13.11, PDF pages 174 and 175" }] }
         IE:  { text: "RfG: 0.85 pu at 2.9 s. Non-RfG: 0.9 pu at 3 s", refs: ["eirgrid-grid-code/PPM1.4.2-f", "eirgrid-grid-code/PPM1.4.1"] }
         NI:  { text: "RfG: 0.85 pu at 2.9 s. Non-RfG: 0.9 pu at 3 s", refs: ["soni-grid-code/CC.S2.1.4", "soni-grid-code/CC.S2.1.3.9"] }
@@ -159,10 +159,10 @@ matrix:
         RfG: { text: "At 110 kV or above: Uret 0 pu, tclear 0.14–0.15 s (up to 0.25 s)", ref: { clause: "nc-rfg/Art.16", pin: "Table 7.1" } }
     - param: "Active power recovery"
       cells:
-        GB:  { text: "Of pre-fault power, 90% within 0.5 s (dips to 140 ms, Types B–D) or 1 s (longer, C/D) of voltage reaching 0.9 pu; synchronous C/D count the 1 s from 1.0 pu", refs: ["grid-code/ECC.6.3.15.8", "grid-code/ECC.6.3.15.9"] }
+        GB:  { text: "Dips up to 140 ms, Types B to D: 90% of pre-fault power within 0.5 s of voltage reaching 0.9 pu. Only Supergrid dips longer than 140 ms, Types C and D, get 1 s; synchronous plant counts that 1 s from 1.0 pu", refs: [{ clause: "grid-code/ECC.6.3.15.8", pin: "item (vii), PDF page 410" }, { clause: "grid-code/ECC.6.3.15.9", pin: "PDF pages 411 to 413" }] }
         G99: { text: "Types B–D: 90% of pre-fault power within 0.5 s of voltage reaching 0.9 pu, for faults up to 140 ms. No figure for longer ones", refs: [{ clause: "erec-g99/12.3", pin: "12.3.1.7(e), PDF page 153" }, { clause: "erec-g99/13.3", pin: "13.3.1, 13.3.1.11(e), PDF pages 171 and 176" }] }
-        IE:  { text: "90% within 500 ms (faults up to 140 ms) or 1 s, counted from voltage reaching 90%", ref: { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(b)" } }
-        NI:  { text: "90% within 500 ms (faults up to 140 ms) or 1 s, counted from voltage back in the normal range", ref: "soni-grid-code/CC.S2.1.4.6" }
+        IE:  { text: "PPMs, batteries included. Fault cleared within 140 ms: 90% within 500 ms. Only a longer fault gets 1 s. The 90% is of available power or set-point, whichever is lower; the clock starts when voltage reaches 90%", refs: [{ clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(b), PDF page 384" }] }
+        NI:  { text: "PPMs. Fault cleared within 140 ms: 90% of steady-state power within 500 ms. Only a longer fault gets 1 s. The clock starts when voltage is back in the normal range", refs: [{ clause: "soni-grid-code/CC.S2.1.4.6", pin: "RfG, PDF page 209" }, { clause: "soni-grid-code/CC.S2.1.3.9", pin: "item (c), Non-RfG, PDF page 206" }] }
     - param: "Current priority during the dip"
       cells:
         GB:  { text: "Reactive (not in grid forming mode)", ref: { clause: "grid-code/ECC.6.3.16", pin: "ECC.6.3.16.1.5" } }
@@ -179,7 +179,7 @@ matrix:
     - param: "Fast fault current: how much"
       cells:
         GB:  { text: "PPMs, up to 1.0 pu. The base is the module's current at full MW and 0.95 pf, so 1.05 × MW in MVA; a unit's base is lower if other plant supplies some MVAr. A maker's 1.1 pu may be on another base", refs: [{ clause: "grid-code/ECC.6.3.16", pin: "ECC.6.3.16.1.7, PDF page 417" }] }
-        G99: { text: "Types B–D: same base and same 1.0 pu ceiling", ref: { clause: "erec-g99/13.6", pin: "13.6.2(d), PDF page 185" } }
+        G99: { text: "PPMs, Types B to D: up to 1.0 pu. The base is the current at full MW and 0.95 pf, at 1.0 pu voltage, so 1.05 × MW in MVA: 10.53 MVA for 10 MW", refs: [{ clause: "erec-g99/13.6", pin: "13.6.2(d), PDF page 185" }] }
         IE:  { text: "At least in proportion to the voltage dip, within the plant's rating", ref: { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(c)" } }
         NI:  { text: "RfG PPMs: within the plant's capability", ref: "soni-grid-code/CC.S2.1.4.5" }
     - param: "Synchronous condensers"
@@ -187,7 +187,7 @@ matrix:
         GB:  { text: "No curve for them. The Grid Code's curves are written for power generating modules (Types B–D), HVDC and offshore transmission plant, and it defines condensers separately. Agree the requirement with NESO", refs: [{ clause: "grid-code/ECC.6.3.15", pin: "ECC.6.3.15.1.1, .1.2" }, "grid-code/GD.Synchronous-Compensation"] }
         G99: { text: "None: G99's technical rules do not in general apply to synchronous compensators. The DNO says if a site needs anything special", refs: [{ clause: "erec-g99/7.1.7", pin: "PDF page 73" }] }
         IE:  { text: "0 pu to 150 ms, 0.5 pu to 450 ms, 0.9 pu after", ref: "eirgrid-grid-code/SCU1.4.1" }
-        NI:  { text: "Same", ref: "soni-grid-code/CC.S4.1.8.1" }
+        NI:  { text: "0 pu to 150 ms, 0.5 pu to 450 ms, 0.9 pu after", refs: [{ clause: "soni-grid-code/CC.S4.1.8.1", pin: "PDF page 249" }] }
 
 examples:
   - id: floor-one-second-in
@@ -219,10 +219,10 @@ examples:
   - id: current-split-two-codes
     title: "One dip, two codes: where does the current go?"
     question: >-
-      A plant is at full MW when voltage drops to {V} pu. Its inverters can give
-      {Im} pu of current. How much is active and how much reactive under the GB
-      rule, and under the Irish one? All currents are on the plant's current at
-      full MW and 0.95 power factor.
+      A plant (in GB, not in grid forming mode) is at full MW when voltage drops
+      to {V} pu. Its inverters can give {Im} pu of current. How much is active and
+      how much reactive under the GB rule, and under the Irish one? All currents
+      are on the plant's current at full MW and 0.95 power factor.
     given:
       - { name: V, tex: 'V', value: 0.5, unit: "pu", digits: 1, say: "Voltage left, at the connection point" }
       - { name: Im, tex: 'I_{max}', value: 1.1, unit: "pu", digits: 1, say: "Inverter current limit" }
@@ -237,8 +237,8 @@ examples:
       - { name: me, tex: 'm_{IE}', expr: "100 * pe / I0", unit: "%", digits: 0, say: "Ireland: MW during the dip, as a share of MW before it", expect: 50 }
     answer: "GB: {Qg} pu reactive, {Pg} pu active, and {mg}% of the MW. Ireland: {Pe} pu active, up to {Qe} pu reactive, and {me}% of the MW."
     takeaway: >-
-      The same inverter needs opposite priority settings, so a model tuned for GB
-      cannot be reused in Ireland as it is. The Irish code wants reactive current
+      The same grid-following inverter needs opposite priority settings, so a
+      model tuned for GB cannot be reused in Ireland as it is. The Irish code wants reactive current
       at least in proportion to the dip but prints no gain: ask EirGrid which one
       to use.
     refs:
@@ -261,11 +261,13 @@ examples:
       - { name: a, tex: 'V_{a}', expr: "V + X * Iq", unit: "pu", digits: 3, say: "Part in line with V: reactive current lifts it", expect: 0.26 }
       - { name: b, tex: 'V_{b}', expr: "X * Ip", unit: "pu", digits: 3, say: "Part at a right angle: from active current", expect: 0.19 }
       - { name: Vt, tex: 'V_t', expr: "sqrt(a^2 + b^2)", unit: "pu", digits: 2, say: "Voltage at the inverters", expect: 0.3220 }
-    answer: "The inverters see about {Vt} pu, not {V} pu. Before their current builds up, they see {V} pu."
+      - { name: V0, tex: 'V_{t0}', expr: "sqrt(V^2 + b^2)", unit: "pu", digits: 2, say: "Before the reactive current has risen: active current only", expect: 0.2421 }
+    answer: "The inverters see about {Vt} pu, not {V} pu. Before the reactive current has risen they see about {V0} pu, and with no current at all {V} pu."
     takeaway: >-
       Holding the inverter terminals at {V} pu tests something harder than the
       code asks. Undervoltage trips inside the inverter are a different matter:
-      check them against the lower figure, because the current takes time to rise.
+      check them against the lowest figure. Reactive current may take 100 ms to
+      rise, and an inverter that blocks its current sees {V} pu.
     refs:
       - "eirgrid-grid-code/PPM1.4.1"
       - { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(c), rise time" }
@@ -316,6 +318,18 @@ pitfalls:
     refs:
       - { clause: "nc-rfg/Art.14", pin: "14(3)(a)(iv)–(v)" }
       - { clause: "soni-grid-code/CC.S2.1.4", pin: "CC.S2.1.4.3" }
+  - title: "One recovery time, two limits"
+    body: >-
+      A supplier's "800 ms after a 150 ms fault" passes, because longer faults
+      get 1 s. For a 140 ms fault the limit is 500 ms, so the same plant fails.
+      That holds for GB Types C and D and for Irish and NI PPMs. Ask for both
+      times, the MW reached, and the voltage that starts the clock.
+    refs:
+      - { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(b), PDF page 384" }
+      - "soni-grid-code/CC.S2.1.4.6"
+      - { clause: "soni-grid-code/CC.S2.1.3.9", pin: "item (c), PDF page 206" }
+      - { clause: "grid-code/ECC.6.3.15.8", pin: "item (vii), PDF page 410" }
+      - { clause: "grid-code/ECC.6.3.15.9", pin: "PDF pages 411 to 413" }
 
 inStudies:
   - title: "The FRT study"

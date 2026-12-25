@@ -164,7 +164,7 @@ matrix:
       cells:
         GB:  { text: "Onshore: the most generation one event may cut off; no promise that yours stays on. One transmission circuit: none. A generation circuit (your only link), a busbar section, both circuits of a tower line, or a trip during an outage: 1,800 MW. Offshore: other limits, in Section 7", refs: ["sqss/2.6", "sqss/generation-circuit", "sqss/infeed-loss-risk"] }
         G99: { text: "Outside EREC P2. A firm connection exports in full with any one distribution circuit out; firm or not is agreed with the DNO", refs: ["dcode/revision-41", { clause: "erec-g99/9.2", pin: "9.2.3, 9.2.4" }] }
-        IE:  { text: "Busbar fault: the largest infeed unit on the system. Coupler or section breaker fault: twice that", ref: "eirgrid-tssps/4.2" }
+        IE:  { text: "Busbar fault: no more than the largest single infeed unit on the system. Coupler or section breaker fault: twice that. The standard prints no MW and does not say whether a new project counts as that unit: ask EirGrid for its figure", refs: [{ clause: "eirgrid-tssps/4.2", pin: "item ii, PDF page 15" }] }
         NI:  { text: "2015 edition: main system circuit, none. Generation circuit or busbar section, 500 MW. Tower line or trip during an outage, 650 MW", refs: [{ clause: "soni-tssps/2.6", pin: "confirm with SONI" }, "soni-tssps/largest-infeed"] }
     - param: "Demand one trip may interrupt, from an intact system"
       cells:

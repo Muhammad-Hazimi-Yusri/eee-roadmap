@@ -103,8 +103,8 @@ export interface Evidence {
 /** One checkable statement and the outcome of its independent check. */
 export interface Claim {
   id: string;
-  kind: 'summary' | 'big-picture' | 'idea' | 'pitfall' | 'study' | 'matrix' | 'example';
-  /** Element id on the topic page. */
+  kind: 'summary' | 'big-picture' | 'idea' | 'pitfall' | 'study' | 'matrix' | 'example' | 'plant';
+  /** Element id on the topic page or plant sheet. */
   anchor: string;
   text: string;
   status: CheckStatus;
@@ -135,6 +135,30 @@ export interface Topic {
   related: string[];
 }
 
+export interface PlantRow {
+  anchor: string;
+  label: string;
+  text: string;
+  /** The point where the number is measured. */
+  where: string;
+  when: string;
+  refs: ResolvedRef[];
+  see: { topic: string; title: string; anchor: string } | null;
+}
+
+/** Everything about one common plant on one page. */
+export interface PlantSheet {
+  id: string;
+  title: string;
+  column: ColumnId;
+  applies: string;
+  notFor: string;
+  countsAs: PlantRow[];
+  numbers: PlantRow[];
+  owe: PlantRow[];
+  ask: PlantRow[];
+}
+
 export interface Source {
   id: string;
   kind: string;
@@ -157,6 +181,7 @@ export interface Guide {
   rulebooks: { id: string; version: string; date: string }[];
   claims: Claim[];
   topics: Topic[];
+  plants: PlantSheet[];
   cited: (ClauseRef & { topics: string[] })[];
   sources: Source[];
 }

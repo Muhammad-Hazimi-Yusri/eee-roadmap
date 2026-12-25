@@ -143,19 +143,11 @@ matrix:
         GB:
           text: "Types B to D and HVDC: minimum at the Supergrid HV connection point, or as agreed with NESO"
           ref: { clause: "grid-code/ECP.A.3.5", pin: "ECP.A.3.5.1, PDF pages 570 and 571" }
-        G99:
-          text: "Types B to D: generic values from the DNO; site values on reasonable request where necessary"
-          refs:
-            - { clause: "erec-g99/12.3", pin: "12.3.1.7(c), PDF page 153" }
-            - { clause: "erec-g99/13.3", pin: "13.3.1.11(c), PDF page 176" }
+        G99: { text: "Types B to D: study at the minimum the DNO notifies. Until it has, assume 50 MVA, G99's generic minimum; the DNO tells you if yours is lower. Where necessary, it gives site values before and after the fault on reasonable request", refs: [{ clause: "erec-g99/B.4.4", pin: "PDF page 371" }, { clause: "erec-g99/C.7", pin: "C.7.5.3, PDF page 439" }, { clause: "erec-g99/12.3", pin: "12.3.1.7(c), PDF page 153" }, { clause: "erec-g99/13.3", pin: "13.3.1.11(c), PDF page 176" }] }
         IE:
           text: "RfG PPMs: minimum short-circuit capacity before and after the fault, set by the TSO case by case"
           ref: { clause: "eirgrid-grid-code/PPM1.4.2", pin: "(f), PDF page 386" }
-        NI:
-          text: "RfG PPMs: minimum before and after the fault, set by the TSO; site values on request"
-          refs:
-            - { clause: "soni-grid-code/CC.S2.1.4", pin: "CC.S2.1.4.3, .4, PDF page 208 (transmission)" }
-            - { clause: "soni-grid-code/CC.S2.2.3.4", pin: "CC.S2.2.3.10, .11, PDF page 222 (distribution)" }
+        NI:  { text: "RfG PPMs. Published: how SONI works out the minimum before and after the fault, in its Transmission Forecast Statement. On request: the MVA at your connection point, or generic values instead. Batteries are Non-RfG, so ask SONI", refs: [{ clause: "soni-grid-code/CC.S2.1.4", pin: "CC.S2.1.4.3, .4, PDF page 208 (transmission)" }, { clause: "soni-grid-code/CC.S2.2.3.4", pin: "CC.S2.2.3.10, .11, PDF page 222 (distribution)" }] }
         RfG:
           text: "Type B and above: TSO publishes how the minimum is calculated; site values on request"
           refs:
@@ -188,12 +180,8 @@ matrix:
           refs:
             - "grid-code/ECC.6.3.17.2"
             - "gn-oscillation/2"
-        IE:
-          text: "Interconnectors: TSO may specify one when other plant is electrically close. The clause is marked for links connected or contracted by 15 September 2018, so ask about a newer one"
-          ref: { clause: "eirgrid-grid-code/CC.7.5.4", pin: "(e), (g) to (i)" }
-        NI:
-          text: "HVDC Systems: TSO may specify one when other plant is electrically close"
-          ref: "soni-grid-code/PC.A3.4.5"
+        IE:  { text: "Interconnectors only: EirGrid may specify one when other plant is electrically close; that item is marked for links from before the September 2018 cut-off. Wind, solar, batteries, synchronous plant: the code asks for none. EirGrid studies the system with your models, so ask what it wants", refs: [{ clause: "eirgrid-grid-code/CC.7.5.4", pin: "(e), (g) to (i), PDF pages 129 and 130" }, { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.1, PDF page 74" }] }
+        NI:  { text: "HVDC Systems only: SONI may specify one when other plant is electrically close. Wind, solar, batteries, synchronous plant: the code sets limits and damping duties but asks for no such study. Ask SONI if it wants one", refs: [{ clause: "soni-grid-code/PC.A3.4.5", pin: "PDF page 101" }, { clause: "soni-grid-code/CC.S2.1.7.3", pin: "(c), PDF page 212" }] }
     - param: "Damping test for the whole system (the operator's, not the plant's)"
       cells:
         GB:
@@ -211,9 +199,7 @@ matrix:
           text: "Converter plant that is transmission-connected, or an embedded Large Power Station: required"
           ref: { clause: "grid-code/PC.A.9", pin: "PC.A.9.2.2" }
         G99: { text: "Not mentioned. Type C/D: a simulation model in the software the DNO or NESO uses. Embedded Large stations follow the Grid Code, so converter plant there needs one", refs: [{ clause: "erec-g99/6.3.8", pin: "6.3.8.4" }, { clause: "erec-g99/6.1.6", pin: "6.1.6.5" }, { clause: "grid-code/PC.A.9.2", pin: "PC.A.9.2.2" }] }
-        IE:
-          text: "Users connected or connecting to the transmission system: RMS and EMT models"
-          ref: { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.1 to A8.3" }
+        IE:  { text: "Every User connected or applying to connect to transmission: plan on one, beside the RMS model. PC.A8.3 asks for both. PC.A8.2 says EMT \"where specified\", but EirGrid's July 2025 condenser specification reads PC.A8 as all Users. Ask which EMT specification covers your plant", refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.2, PC.A8.3, PDF pages 74 and 75" }, "eirgrid-scu-emt-spec/1.1"] }
         NI:
           text: "RMS and EMT models from the Users listed in PC.D2.1, including distribution-connected Controllable PPMs"
           ref: { clause: "soni-grid-code/PC.D2", pin: "PC.D2.1, PC.D3, PC.D4, PDF pages 119 to 122" }

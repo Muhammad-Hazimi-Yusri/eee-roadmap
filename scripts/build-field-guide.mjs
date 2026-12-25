@@ -9,6 +9,7 @@
  *   - source refs  → content/field-guide/_sources.yaml (books, CIGRE, IEEE)
  *   - examples     → computed by scripts/field-guide-examples.mjs
  *   - checks       → content/field-guide/_checks.yaml, joined by wording hash
+ *   - plants       → content/field-guide/_plants.yaml, one sheet per common plant
  *   - concepts     → content/concepts/*.yaml, plus every roadmap topic that
  *                    teaches the concept (from content/tracks/*.yaml)
  *
@@ -88,7 +89,10 @@ export function loadInputs(root = DEFAULT_ROOT) {
   const checksPath = join(guideDir, '_checks.yaml');
   const checks = existsSync(checksPath) ? loadYaml(checksPath)?.checks ?? {} : {};
 
-  return { topics, sources, catalogue, clauses, concepts, tracks, checks };
+  const plantsPath = join(guideDir, '_plants.yaml');
+  const plants = existsSync(plantsPath) ? loadYaml(plantsPath)?.plants ?? [] : [];
+
+  return { topics, sources, catalogue, clauses, concepts, tracks, checks, plants };
 }
 
 function docHref(doc, page) {
@@ -112,7 +116,7 @@ function sourceLabel(src, section) {
  * Errors are human-readable strings; an empty list means the guide is sound.
  */
 export function buildFieldGuide(inputs, { generatedAt = new Date().toISOString() } = {}) {
-  const { topics, sources, catalogue, clauses, concepts, tracks, checks = {} } = inputs;
+  const { topics, sources, catalogue, clauses, concepts, tracks, checks = {}, plants = [] } = inputs;
   const errors = [];
   const docById = new Map(catalogue.map(d => [d.id, d]));
   const clauseByRef = new Map(clauses.map(c => [c.ref, c]));
@@ -264,6 +268,37 @@ export function buildFieldGuide(inputs, { generatedAt = new Date().toISOString()
 
   out.sort((a, b) => a.order - b.order);
 
+  // Plant sheets: the numbers, duties and open questions for one common plant on one page.
+  const seeTarget = (see, where) => {
+    if (!see) return null;
+    const cut = see.indexOf('/');
+    const [topicId, name] = [see.slice(0, cut), see.slice(cut + 1)];
+    const t = out.find(x => x.id === topicId);
+    const anchor = t && (t.matrix?.rows.some(r => r.param === name) ? `row-${slug(name)}`
+      : [...t.keyIdeas, ...t.pitfalls, ...t.inStudies].find(b => b.title === name)?.anchor
+        ?? (t.examples.find(e => e.title === name) && `example-${t.examples.find(e => e.title === name).id}`));
+    if (!anchor) { errors.push(`${where}: "see" points at "${see}", which is not on the site`); return null; }
+    return { topic: topicId, title: name, anchor };
+  };
+  const sheets = plants.map((p, i) => {
+    const where = `field-guide/_plants.yaml ${p.id ?? `[${i}]`}`;
+    for (const f of ['id', 'title', 'column', 'applies', 'counts_as', 'numbers', 'owe', 'ask']) {
+      if (!p[f] || p[f].length === 0) errors.push(`${where}: missing "${f}"`);
+    }
+    if (p.column && !JURISDICTIONS.some(j => j.id === p.column)) errors.push(`${where}: unknown column "${p.column}"`);
+    const group = (items, kind) => (items ?? []).map(it => {
+      const at = `${where} ${kind} "${it.label ?? '?'}"`;
+      if (!it.label || !it.text) errors.push(`${at}: needs a label and text`);
+      const refs = resolveList(it.refs, at);
+      if (!refs.length) errors.push(`${at}: needs at least one reference`);
+      return { anchor: `${kind}-${slug(it.label)}`, label: it.label ?? '', text: it.text ?? '', where: it.where ?? '', when: it.when ?? '', refs, see: seeTarget(it.see, at) };
+    });
+    return {
+      id: p.id, title: p.title, column: p.column, applies: p.applies, notFor: p.not_for ?? '',
+      countsAs: group(p.counts_as, 'counts'), numbers: group(p.numbers, 'number'), owe: group(p.owe, 'owe'), ask: group(p.ask, 'ask'),
+    };
+  });
+
   // Every clause and document the guide cites, for the "sources used" index.
   const cited = new Map();
   const collect = (refs, topicId) => {
@@ -278,9 +313,10 @@ export function buildFieldGuide(inputs, { generatedAt = new Date().toISOString()
     for (const b of [...t.keyIdeas, ...t.pitfalls, ...t.inStudies, ...t.examples]) collect(b.refs, t.id);
     for (const row of t.matrix?.rows ?? []) for (const cell of Object.values(row.cells)) collect(cell.refs, t.id);
   }
+  for (const p of sheets) for (const r of [...p.countsAs, ...p.numbers, ...p.owe, ...p.ask]) collect(r.refs, `plants/${p.id}`);
 
   // Independent checks: attach status to each statement and a tally per topic.
-  const { joined, problems } = applyChecks(listClaims(out), checks);
+  const { joined, problems } = applyChecks(listClaims(out, sheets), checks);
   errors.push(...problems.map(p => `field-guide/_checks: ${p}`));
   const claims = joined.map(({ id, kind, anchor, text, status, check, refs }) => ({
     id, kind, anchor, text, status, refs, date: check?.date ?? '', spot: check?.spot ?? '',
@@ -304,6 +340,7 @@ export function buildFieldGuide(inputs, { generatedAt = new Date().toISOString()
     claims,
     jurisdictions: JURISDICTIONS,
     topics: out,
+    plants: sheets,
     cited: [...cited.values()].sort((a, b) => a.ref.localeCompare(b.ref)),
     sources: Object.entries(sources).map(([id, s]) => ({
       id, kind: s.kind, authors: s.authors, title: s.title, edition: s.edition ?? '',
@@ -327,7 +364,7 @@ function main() {
   if (!existsSync(outDir)) mkdirSync(outDir, { recursive: true });
   const outPath = join(outDir, 'guide.json');
   writeFileSync(outPath, JSON.stringify(guide, null, 2), 'utf-8');
-  console.log(`  ✅ ${guide.topics.length} topics, ${guide._meta.citedCount} cited clauses/documents, ${guide.sources.length} sources`);
+  console.log(`  ✅ ${guide.topics.length} topics, ${guide.plants.length} plant sheets, ${guide._meta.citedCount} cited clauses/documents, ${guide.sources.length} sources`);
   console.log(`  → ${outPath}\n`);
   console.log('✨ Field guide built\n');
 }

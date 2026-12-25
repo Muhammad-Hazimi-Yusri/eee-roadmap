@@ -11,6 +11,24 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.38.0] - 2026-12-25
+
+### Added
+
+- "Place your plant": country, technology, MW and kV give the Type, the station size and the rulebook, each with its clause. A 30 MW wind farm on a DNO network in the north of Scotland now lands on the Grid Code, not G99.
+- The rulebook map says that Type goes by module and station size by the whole site, what RfG status changes for a new wind or solar farm, and what Registered Capacity, MEC, BEGA, BELLA and LEEMPS mean.
+- A row on staying on through overvoltage.
+- 19 clause entries from this change and 7 for the plant sheets to come.
+
+### Changed
+
+- 29 statements that could be read two ways, or that disagreed with another page, now say one thing. Among them: the 60 minute stay-on time and when it restarts, breaker-fail totals in GB, 1 s of power recovery only after faults over 140 ms, and Ireland's 30% of harmonic headroom, which is for one user.
+- The droop chart no longer says that NI batteries follow TSO-set modes.
+
+### Fixed
+
+- Worked example on the voltage at the inverter: before the reactive current rises, the inverter sees 0.24 pu, not 0.15.
+
 ## [0.37.2] - 2026-12-25
 
 ### Fixed

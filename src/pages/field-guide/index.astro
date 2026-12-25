@@ -7,6 +7,7 @@ import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import RefList from '../../components/field-guide/RefList.astro';
+import PlantPicker from '../../components/field-guide/PlantPicker.astro';
 import { internalHref } from '../../utils/url';
 import guideJson from '../../data/field-guide/guide.json';
 import type { Guide, ClauseRef } from '../../lib/field-guide/types';
@@ -106,6 +107,10 @@ const STATUS_MARK = { checked: '✓', inferred: '~', memory: '?' } as const;
         ))}
       </ul>
 
+      <h2 class="fg-h2" id="plant">Place your plant</h2>
+      <p class="fg-muted">What it counts as decides which numbers apply. {guide.plants.length > 0 && <a href={internalHref('field-guide/plants')}>All {guide.plants.length} one-page plant sheets →</a>}</p>
+      <PlantPicker />
+
       <h2 class="fg-h2" id="topics">Topics</h2>
       <div class="fg-bands">
         {BANDS.map(b => (
@@ -184,7 +189,7 @@ const STATUS_MARK = { checked: '✓', inferred: '~', memory: '?' } as const;
                   <a href={c.href} target="_blank" rel="noopener noreferrer">{c.kind === 'clause' ? c.label : c.title}</a>
                   {c.kind === 'clause' && <span> — {c.title}</span>}
                   {c.page > 0 && <span class="fg-muted"> · p.{c.page}</span>}
-                  <span class="fg-muted"> · used in {c.topics.map(id => guide.topics.find(t => t.id === id)?.title).join(', ')}</span>
+                  <span class="fg-muted"> · used in {c.topics.map(id => guide.topics.find(t => t.id === id)?.title ?? guide.plants.find(p => `plants/${p.id}` === id)?.title).join(', ')}</span>
                 </li>
               ))}
             </ul>
@@ -206,7 +211,7 @@ const STATUS_MARK = { checked: '✓', inferred: '~', memory: '?' } as const;
   const KIND: Record<string, string> = {
     gap: 'no answer here yet',
     idea: 'Key idea', pitfall: 'Pitfall', study: 'In studies', matrix: 'Side by side',
-    example: 'Worked example', summary: 'Summary', 'big-picture': 'Big picture',
+    example: 'Worked example', plant: 'Plant sheet', summary: 'Summary', 'big-picture': 'Big picture',
   };
   let docs: Promise<SearchDoc[]> | undefined;
   const load = () => (docs ??= fetch(input?.dataset.src ?? '').then(r => {

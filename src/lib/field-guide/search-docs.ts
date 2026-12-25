@@ -8,7 +8,19 @@ import { slug } from '../../../scripts/field-guide-claims.mjs';
 export function searchDocs(guide: Guide): SearchDoc[] {
   const title = new Map(guide.topics.map(t => [t.id, t.title]));
 
+  const rows = new Map(guide.plants.flatMap(p => [...p.countsAs, ...p.numbers, ...p.owe, ...p.ask].map(r => [`${p.id}/${r.anchor}`, { p, r }] as const)));
+  const cite = (r: Claim['refs'][number]) => (r.kind === 'source' ? r.label : `${shortDocLabel(r.doc.id, r.doc.publisher)} ${r.label}`);
   const toDoc = (c: Claim): SearchDoc => {
+    const hit = c.kind === 'plant' ? rows.get(`${c.id.split('/')[1]}/${c.anchor}`) : undefined;
+    if (hit) {
+      const { p, r } = hit;
+      return {
+        id: c.id, topic: `plants/${p.id}`, topicTitle: p.title, kind: 'plant', column: p.column, title: r.label,
+        text: plainText([r.when, r.text, r.where && `Measured at: ${r.where}`].filter(Boolean).join('. ')),
+        anchor: r.anchor, checked: c.status === 'checked', cites: c.refs.map(cite),
+        ...(p.column === 'G99' && { also: 'gb dno distribution' }),
+      };
+    }
     const topic = c.id.split('/')[0];
     const matrix = c.kind === 'matrix' ? c.text.match(/^(.*?) \[(\w+)\]: ([\s\S]*)$/) : null;
     const split = c.text.indexOf('. ');
@@ -22,7 +34,7 @@ export function searchDocs(guide: Guide): SearchDoc[] {
       checked: c.status === 'checked',
       // G99 is a GB rulebook: a question about "England" or "the DNO" should reach it.
       ...(matrix?.[2] === 'G99' && { also: 'gb dno distribution' }),
-      cites: c.refs.map(r => (r.kind === 'source' ? r.label : `${shortDocLabel(r.doc.id, r.doc.publisher)} ${r.label}`)),
+      cites: c.refs.map(cite),
     };
   };
 

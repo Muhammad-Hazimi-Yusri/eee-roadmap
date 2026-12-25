@@ -74,15 +74,16 @@ keyIdeas:
     refs:
       - "erec-g55/6.3.3"
       - { clause: "erec-g55/10.4", pin: "Table 23, Figure 16, PDF page 84" }
-  - title: "Ireland: raise by 20%, share out 30%"
+  - title: "Ireland: raise by 20%, then 30% is yours"
     body: >-
-      EirGrid measures the background, raises it by 20%, then allocates 30% of
-      the headroom left. The planning levels are IEC/TR 61000-3-6 values for
-      orders 2 to 40. Your allowance covers new distortion and amplified
-      background together. EirGrid's suggested first test simply adds the two. It
-      can overestimate, and you may justify another method.
+      EirGrid measures the background, raises it by 20%, then gives your
+      connection 30% of the headroom left. That 30% is yours alone, not a pot
+      for all applicants. It covers your new distortion and the background you
+      amplify. Planning levels are IEC/TR 61000-3-6 values, orders 2 to 40.
+      EirGrid's first test simply adds the two parts; you may justify another
+      method.
     refs:
-      - "eirgrid-harmonics-policy/allocation"
+      - { clause: "eirgrid-harmonics-policy/allocation", pin: "step (iii) and the illustration, PDF page 3" }
       - "eirgrid-harmonics-policy/levels"
       - { clause: "eirgrid-pq-req/4", pin: "4.3.3, PDF pages 21 to 23" }
   - title: "Resonance, and why you get a locus"
@@ -122,7 +123,7 @@ matrix:
         NI:  { text: "The Grid Code names no edition; it points to the standards in SONI's licence. The September 2015 planning standard names G5/4-1", refs: ["soni-grid-code/CC5.5", "soni-grid-code/CC6.7", "soni-grid-code/Glossary.Licence-Standards", "soni-tssps/power-quality"] }
     - param: "THD planning level"
       cells:
-        GB:  { text: "3% above 66 kV", ref: { clause: "erec-g55/5", pin: "Table 1" } }
+        GB:  { text: "3% above 66 kV; 3.7% above 25 kV and up to 66 kV, which includes 33 kV", refs: [{ clause: "erec-g55/5", pin: "Table 1, PDF page 21" }] }
         G99: { text: "4.5% above 0.4 kV to 25 kV; 3.7% to 66 kV; 3% above", ref: { clause: "erec-g55/5", pin: "Table 1" } }
         IE:  { text: "3%", ref: "eirgrid-harmonics-policy/levels" }
         NI:  { text: "No figure from SONI. Its September 2015 standard points to G5/4-1, not read for this page. G5/5, written for UK networks, has 3% above 66 kV. Ask SONI which issue applies", refs: ["soni-tssps/power-quality", "soni-grid-code/CC5.5", { clause: "erec-g55/5", pin: "Table 1, PDF page 21" }] }
@@ -136,7 +137,7 @@ matrix:
       cells:
         GB:  { text: "Above 132 kV: 10% to 66%, by MVA. At 132 kV and below: 50%", ref: { clause: "erec-g55/10.4", pin: "10.4.3, PDF pages 83 and 84" } }
         G99: { text: "50% wherever Stage 3 applies", ref: { clause: "erec-g55/10.4", pin: "10.4.3.1" } }
-        IE:  { text: "30%, after raising the measured background by 20%", ref: "eirgrid-harmonics-policy/allocation" }
+        IE:  { text: "30% for your connection alone, not shared between applicants, after raising the measured background by 20%", refs: [{ clause: "eirgrid-harmonics-policy/allocation", pin: "steps (ii), (iii), PDF page 3" }] }
         NI:  { text: "Not stated by SONI. For users' loads on transmission, it notifies the criteria during the connection application. G5/5's shares (GB column) count only if SONI works to that issue: ask", refs: [{ clause: "soni-grid-code/CC6.7", pin: "PDF page 138" }, "soni-tssps/power-quality"] }
     - param: "Voltage step, once settled"
       cells:
@@ -152,10 +153,10 @@ matrix:
         NI:  { text: "P28/2 says limits lower than its once-in-3-months envelope apply in NI while G59/1/NI is applied. Ask SONI", ref: { clause: "erec-p28/5.4", pin: "footnote 15, PDF page 29" } }
     - param: "Flicker planning level, Pst / Plt"
       cells:
-        GB:  { text: "0.8 / 0.6 at 66 kV and above; 0.9 / 0.7 up to 33 kV", ref: { clause: "grid-code/ECC.6.1.7", pin: "flicker table, PDF page 365" } }
-        G99: { text: "Same, and 1.0 / 0.8 at LV", ref: { clause: "erec-p28/5.2", pin: "Table 2" } }
-        IE:  { text: "0.8 / 0.6 for the system. Your own limit is allocated, never below 0.35 / 0.25", ref: { clause: "eirgrid-pq-req/3", pin: "3.2; planning levels on PDF page 9" } }
-        NI:  { text: "P28/2, for UK networks: 0.8 / 0.6 at 66 to 400 kV, 0.9 / 0.7 at 3.3 to 33 kV, 1.0 / 0.8 at LV. SONI's 2015 standard names P28 without an issue number: confirm with SONI", refs: [{ clause: "erec-p28/5.2", pin: "Table 2, PDF page 24" }, "soni-tssps/power-quality"] }
+        GB:  { text: "For everyone on the network together: 0.8 / 0.6 at 66 kV and above, 0.9 / 0.7 up to 33 kV. Your plant alone: a Pst up to 0.5 passes without a background check", refs: [{ clause: "grid-code/ECC.6.1.7", pin: "flicker table, PDF page 365" }, { clause: "erec-p28/6.3", pin: "Stage 2, PDF page 40" }] }
+        G99: { text: "For everyone on the network together: 0.8 / 0.6 at 66 kV and above, 0.9 / 0.7 at 3.3 to 33 kV, 1.0 / 0.8 at LV. Your plant alone: a Pst up to 0.5 passes without a background check", refs: [{ clause: "erec-p28/5.2", pin: "Table 2, PDF page 24" }, { clause: "erec-p28/6.3", pin: "Stage 2, PDF page 40" }] }
+        IE:  { text: "For everyone on the network together: 0.8 / 0.6. Your plant alone: EirGrid works out a limit case by case, and never gives you less than 0.35 / 0.25", refs: [{ clause: "eirgrid-pq-req/3", pin: "3.2, PDF pages 9 and 14" }] }
+        NI:  { text: "P28/2, for everyone together: 0.8 / 0.6 at 66 to 400 kV, 0.9 / 0.7 at 3.3 to 33 kV, 1.0 / 0.8 at LV. Your plant alone: a Pst up to 0.5 passes. SONI's 2015 standard names P28 without an issue number: confirm", refs: [{ clause: "erec-p28/5.2", pin: "Table 2, PDF page 24" }, { clause: "erec-p28/6.3", pin: "Stage 2, PDF page 40" }, "soni-tssps/power-quality"] }
     - param: "Voltage unbalance"
       cells:
         GB:  { text: "Transmission connections, 132 kV included. A level the system stays below and plant withstands: weekly 95th percentile, under planned outages. At 150 kV and below: 2%. Above: 1.5% in England and Wales, 2% in Scotland. Offshore: in the Bilateral Agreement", refs: [{ clause: "grid-code/ECC.6.1.5", pin: "item (b)" }] }

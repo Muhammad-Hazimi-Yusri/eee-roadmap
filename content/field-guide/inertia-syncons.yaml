@@ -110,8 +110,10 @@ matrix:
         NI: { text: "CC Schedule 4 Part I, on top of CC5 to CC8 (RoCoF CC5.3.3(iii), protection CC6.4), and CC19 (EON, ION, FON)", refs: ["soni-grid-code/CC.S4.1.3.2", "soni-grid-code/CC5.3.3", "soni-grid-code/CC19"] }
     - param: "Fault ride through"
       cells:
+        GB:  { text: "No curve is written for them. The Grid Code's curves cover power generating modules (Types B to D), HVDC and offshore transmission plant, and it defines condensers separately. Agree the requirement with NESO and have it written into the agreement", refs: [{ clause: "grid-code/ECC.6.3.15", pin: "ECC.6.3.15.1.1, .1.2, PDF page 405" }, "grid-code/GD.Synchronous-Compensation"] }
+        G99: { text: "None: G99's technical rules do not in general apply to synchronous compensators. The DNO says if a site needs anything special", refs: [{ clause: "erec-g99/7.1.7", pin: "PDF page 73" }] }
         IE: { text: "0 pu to 150 ms → 0.5 pu to 450 ms → 0.9 pu", ref: { clause: "eirgrid-grid-code/SCU1.4.1", pin: "Figure SCU1.4.1" } }
-        NI: { text: "Same curve", ref: "soni-grid-code/CC.S4.1.8.1" }
+        NI:  { text: "0 pu to 150 ms, 0.5 pu to 450 ms, then 0.9 pu, at the connection point", refs: [{ clause: "soni-grid-code/CC.S4.1.8.1", pin: "PDF page 249" }] }
     - param: "Reactive range"
       cells:
         IE: { text: "+0.8 × MVA (lagging) to −0.4 × MVA (leading)", ref: "eirgrid-grid-code/SCU1.4.6" }

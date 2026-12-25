@@ -9,7 +9,8 @@ import { READER, UNSEEN } from './search-questions';
 const file = new URL('../../../data/field-guide/guide.json', import.meta.url);
 
 describe.skipIf(!existsSync(file))('search on the real guide', () => {
-  const docs = searchDocs(JSON.parse(readFileSync(file, 'utf8')) as Guide);
+  const guide = JSON.parse(readFileSync(file, 'utf8')) as Guide;
+  const docs = searchDocs(guide);
   const rank = ([q, ...want]: [string, ...string[]]) => {
     const patterns = want.map(w => new RegExp(`^${w}`));
     return search(docs, q).findIndex(h => patterns.some(p => p.test(h.doc.id))) + 1;
@@ -18,7 +19,9 @@ describe.skipIf(!existsSync(file))('search on the real guide', () => {
 
   it('every pattern still points at a statement that exists', () => {
     const ids = docs.map(d => d.id);
-    const dead = [...READER, ...UNSEEN].flatMap(([, ...want]) => want).filter(w => !ids.some(id => new RegExp(`^${w}`).test(id)));
+    const dead = [...READER, ...UNSEEN].flatMap(([, ...want]) => want)
+      .filter(w => guide.plants.length > 0 || !w.startsWith('plants/'))
+      .filter(w => !ids.some(id => new RegExp(`^${w}`).test(id)));
     expect(dead).toEqual([]);
   });
 

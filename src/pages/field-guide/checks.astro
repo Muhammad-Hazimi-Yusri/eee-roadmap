@@ -18,7 +18,7 @@ const guide = guideJson as unknown as Guide;
 const shortlist = guide.claims.filter(c => c.spot);
 const KIND: Record<Claim['kind'], string> = {
   summary: 'Summary', 'big-picture': 'Big picture', idea: 'Key idea', pitfall: 'Pitfall',
-  study: 'In studies', matrix: 'Side by side', example: 'Worked example',
+  study: 'In studies', matrix: 'Side by side', example: 'Worked example', plant: 'Plant sheet',
 };
 const MARK = { checked: '✓', reasoned: '≈', stale: '↻', unchecked: '–' } as const;
 const SAID = { checked: 'checked against a page', reasoned: 'agreed from theory or arithmetic, no page opened', stale: 'reworded since the check', unchecked: 'not checked' } as const;
@@ -31,6 +31,10 @@ const where = (e: Evidence) => {
 };
 const count = (list: Claim[], s: Claim['status']) => list.filter(c => c.status === s).length;
 const topicOf = (c: Claim) => c.id.split('/')[0];
+const groups = [
+  ...guide.topics.map(t => ({ id: t.id, title: t.title, open: 'Open the topic' })),
+  ...(guide.plants.length ? [{ id: 'plants', title: 'Plant sheets', open: 'Open the plant sheets' }] : []),
+];
 ---
 
 <Layout title="Checks — Field guide" description="Every statement in the field guide, whether it was independently checked, and the page that supports it.">
@@ -80,7 +84,7 @@ const topicOf = (c: Claim) => c.id.split('/')[0];
       )}
 
       <h2 class="fg-h2" id="all">Every statement</h2>
-      {guide.topics.map(t => {
+      {groups.map(t => {
         const list = guide.claims.filter(c => topicOf(c) === t.id);
         return (
           <details class="ck-topic" id={t.id}>
@@ -105,7 +109,7 @@ const topicOf = (c: Claim) => c.id.split('/')[0];
                 </li>
               ))}
             </ul>
-            <p><a href={internalHref(`field-guide/${t.id}`)}>Open the topic →</a></p>
+            <p><a href={internalHref(`field-guide/${t.id}`)}>{t.open} →</a></p>
           </details>
         );
       })}

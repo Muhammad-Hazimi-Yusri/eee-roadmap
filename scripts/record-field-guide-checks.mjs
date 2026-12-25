@@ -57,7 +57,7 @@ function main() {
   const read = n => ({ claims: json(join(folder, `${n}-claims.json`)), results: json(join(folder, `${n}-result.json`)) });
   const groups = names.map(g => g.split(',').map(read));
   const previous = existsSync(OUT) ? YAML.parse(readFileSync(OUT, 'utf-8'))?.checks ?? {} : {};
-  const claims = listClaims(guide.topics);
+  const claims = listClaims(guide.topics, guide.plants);
   const { checks, open } = recordChecks(claims, groups, previous, new Date().toISOString().slice(0, 10));
   const header = '# Independent checks of field-guide statements, written by scripts/record-field-guide-checks.mjs.\n'
     + '# `hash` is the wording and citations that were checked: edit a statement and its tick goes.\n'

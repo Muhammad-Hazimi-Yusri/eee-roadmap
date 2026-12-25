@@ -132,12 +132,18 @@ matrix:
         IE:  { text: "110 kV: 99–123 kV. 220 kV: RfG 198–245 kV, Non-RfG and batteries 200–245 kV. 400 kV: RfG 360–420 kV, Non-RfG and batteries 350–420 kV. RfG: without time limit", ref: { clause: "eirgrid-grid-code/PPM1.6.1", pin: "PDF pages 405 and 406" } }
         NI:  { text: "Transmission. RfG PPMs: 110 kV 0.9–1.1 pu, 275 kV 0.9–1.09 pu (1.1 for 15 min), 400 kV 0.9–1.05 pu. Non-RfG PPMs, incl. batteries: 0.9–1.1 pu, then to 1.15 pu for 10 s and 1.2 pu for 2 s", refs: ["soni-grid-code/CC.S2.1.3.5", { clause: "soni-grid-code/CC.S2.1.3.9", pin: "item (f), PDF page 206" }] }
         RfG: { text: "Type D. GB: 0.90–1.10 pu to 300 kV; above, 0.90–1.05 pu and to 1.10 pu for 15 min. Ireland and NI: 0.90–1.118 pu to 300 kV; above, 0.90–1.05 pu", ref: { clause: "nc-rfg/Art.16", pin: "16(2)(a), Tables 6.1 and 6.2, PDF pages 36 and 37" } }
+    - param: "Staying on through overvoltage"
+      cells:
+        GB:  { text: "Not a printed curve. Normal range: up to 1.10 pu from 110 to 300 kV; above 300 kV, 1.05 pu, or 1.10 pu for 15 min. Temporary overvoltage limits are in the Bilateral Agreement. Scottish PPMs must trip above 1.20 pu (1.15 at 275 kV) after 1 s", refs: [{ clause: "grid-code/ECC.6.1.4.1", pin: "PDF page 358" }, { clause: "grid-code/ECC.6.3.16", pin: "ECC.6.3.16.1.6, PDF page 417" }, { clause: "grid-code/ECC.6.3.15.10", pin: "item (vi), PDF page 414" }] }
+        G99: { text: "Staying on to 1.10 pu of declared voltage: mandatory for Type D, recommended for the rest. Above that, HV protection trips: 10% high for 1.0 s and, for Types A to C at sites up to 50 MW, 13% high for 0.5 s", refs: [{ clause: "erec-g99/13.4", pin: "13.4.1" }, { clause: "erec-g99/10.6.7", pin: "Table 10.1" }] }
+        IE:  { text: "No duty printed above the normal range, which ends at 123 kV (1.118 pu), 245 kV (1.114 pu) and 420 kV (1.05 pu). High-voltage ride-through is listed among possible model checks, so ask EirGrid", refs: [{ clause: "eirgrid-grid-code/PPM1.6.1", pin: "PDF pages 405 and 406" }, { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.6, PDF page 77" }] }
+        NI:  { text: "Transmission. Non-RfG PPMs, batteries included: 1.10 to 1.15 pu for 10 s, 1.15 to 1.20 pu for 2 s. RfG PPMs: nothing above the normal range, which ends at 1.10 pu (110 kV), 1.09 pu (275 kV; 1.10 for 15 min) and 1.05 pu (400 kV)", refs: [{ clause: "soni-grid-code/CC.S2.1.3.9", pin: "item (f), PDF page 206" }, { clause: "soni-grid-code/CC.S2.1.3.5", pin: "PDF page 204" }] }
     - param: "Base for Q/P"
       cells:
         GB:  { text: "Maximum Capacity", ref: "grid-code/ECC.6.3.2" }
         G99: { text: "Registered Capacity, every Type. Below full output, Type C/D PPM limits shrink in proportion to the plant in service", refs: [{ clause: "erec-g99/11", pin: "11.1.5" }, { clause: "erec-g99/12.5", pin: "12.5.1" }, { clause: "erec-g99/13.5", pin: "13.5.1, 13.5.4 to 13.5.6" }] }
         IE:  { text: "Registered Capacity", ref: "eirgrid-grid-code/PPM1.6.3" }
-        NI:  { text: "Registered Capacity. If that is above MEC, compliance is shown at the MEC: confirm the base with SONI", refs: ["soni-grid-code/CC.S2.1.3.2", { clause: "soni-grid-code/CC.S2.1.1", pin: "item (e)" }] }
+        NI:  { text: "Registered Capacity. If that is above MEC, compliance is shown at the MEC. The code does not say whether the MVAr then shrink: size for ±0.33 × Registered Capacity until SONI confirms otherwise in writing", refs: [{ clause: "soni-grid-code/CC.S2.1.3.2", pin: "and CC.S2.1.3.3, PDF pages 200 to 203" }, { clause: "soni-grid-code/CC.S2.1.1", pin: "item (e), PDF pages 198 and 199" }] }
         RfG: { text: "Maximum capacity (Pmax)", ref: "nc-rfg/Art.21" }
     - param: "Measured at"
       cells:
@@ -219,11 +225,15 @@ examples:
 pitfalls:
   - title: "MEC is not Registered Capacity"
     body: >-
-      EirGrid defines PPM reactive capability on Registered Capacity, so a study
-      built on a lower export cap (MEC) under-sizes the MVAr. SONI goes the other
-      way: where Registered Capacity is above MEC, a transmission-connected PPM
-      shows compliance at the MEC. Check the base in the connection agreement.
-    refs: ["eirgrid-grid-code/PPM1.6.3", { clause: "soni-grid-code/CC.S2.1.1", pin: "item (e)" }]
+      MEC (Maximum Export Capacity) is what the agreement lets you export.
+      EirGrid and SONI both size PPM reactive capability on Registered Capacity,
+      so a study built on a lower MEC gives too few MVAr. SONI adds that such a
+      PPM shows compliance at the MEC, but not whether the MVAr shrink. Ask SONI
+      in writing; until then size for Registered Capacity.
+    refs:
+      - "eirgrid-grid-code/PPM1.6.3"
+      - { clause: "soni-grid-code/CC.S2.1.3.2", pin: "and CC.S2.1.3.3, PDF pages 200 to 203" }
+      - { clause: "soni-grid-code/CC.S2.1.1", pin: "item (e), PDF pages 198 and 199" }
   - title: "Slope definitions differ"
     body: >-
       GB: the voltage change for 1 pu of reactive capability. EirGrid, for a

@@ -100,6 +100,18 @@ describe('build-field-guide error reporting', () => {
     expect(errors.filter(e => /empty cell/.test(e))).toHaveLength(2);
   });
 
+  it('builds a plant sheet, and refuses rows without a reference or with a dead link', () => {
+    const row = { label: 'Ride-through', text: '0.15 pu for 625 ms', refs: ['eirgrid-grid-code/PPM1.4.1'], see: 'fault-ride-through/Deepest dip to ride through' };
+    const sheet = { id: 'p', title: 'Battery, Ireland', column: 'IE', applies: 'A battery.', counts_as: [row], numbers: [row], owe: [row], ask: [row] };
+    const good = buildFieldGuide({ ...inputs, checks: {}, plants: [sheet] }, FIXED_TIME);
+    expect(good.errors).toEqual([]);
+    expect(good.guide.plants[0].numbers[0].see).toEqual({ topic: 'fault-ride-through', title: 'Deepest dip to ride through', anchor: 'row-deepest-dip-to-ride-through' });
+    expect(good.guide.claims.map(c => c.id)).toContain('plants/p/number/ride-through');
+    const bad = { ...sheet, numbers: [{ ...row, refs: [] }], ask: [{ ...row, see: 'fault-ride-through/No such row' }] };
+    const { errors } = buildFieldGuide({ ...inputs, checks: {}, plants: [bad] }, FIXED_TIME);
+    expect(errors.join('\n')).toMatch(/needs at least one reference[\s\S]*not on the site/);
+  });
+
   it('reports an unknown concept, visual, related topic and matrix column', () => {
     const bad = withTopic(inputs, {
       concepts: ['no-such-concept'],

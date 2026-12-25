@@ -164,6 +164,7 @@ export default function FrtExplorer() {
             limit: above it the plant must stay on. GB Type C/D plant has a second test for balanced
             dips over 140 ms. Those fine-dotted lines plot retained voltage against duration, so compare them with
             the round marker, not the thin trace. If either test says &quot;must ride through&quot;, it must.
+            GB power park curves step up once more, from 0.85 to 0.9 pu, at 3 minutes: off this chart.
             Real assessments use the TSO&apos;s pre- and post-fault conditions, not a free-hand dip.
           </p>
         </div>

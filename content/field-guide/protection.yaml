@@ -74,13 +74,15 @@ keyIdeas:
       - "soni-grid-code/CC.S2.1.12.2"
   - title: "When the first line fails (GB transmission)"
     body: >-
-      If main protection fails, the generator's back-up must clear faults on its
-      HV connections within 300 ms, even at minimum infeed. If a breaker fails to
-      open, breaker-fail protection trips its neighbours so the current stops
-      within a further 200 ms. That second rule covers connections above 132 kV,
-      and 132 kV in Scotland and offshore.
+      If main protection fails, the generator's back-up clears faults on its HV
+      connections within 300 ms, even at minimum infeed. Separately, if a
+      breaker fails to open, its neighbours stop the current within 200 ms of
+      when it should have cleared. With 80 to 120 ms clearance that is 280 to
+      320 ms from the fault, not 500 ms. This rule covers above 132 kV, and 132
+      kV in Scotland and offshore.
     refs:
-      - { clause: "grid-code/ECC.6.2.2.2.2", pin: "(b), (c), PDF pages 368 and 369" }
+      - { clause: "grid-code/ECC.6.2.2.2.2", pin: "(a), (b), (c), PDF pages 368 and 369; the totals are our sum" }
+      - { clause: "grid-code/GD.Fast-Fault-Current", pin: "Fault Current Interruption Time, PDF page 36" }
   - title: "Why G99 waits 2.5 s on undervoltage"
     body: >-
       The delay is squeezed from both sides. On the power park curve below 110 kV
@@ -142,10 +144,10 @@ matrix:
         NI:  { text: "Generators and PPMs provide it, and it must discriminate with the grid's. No time given", refs: [ { clause: "soni-grid-code/CC.S1.1.6", pin: "CC.S1.1.6.3" }, { clause: "soni-grid-code/CC.S2.1.8", pin: "CC.S2.1.8.3" } ] }
     - param: "Breaker fails to open"
       cells:
-        GB:  { text: "Current stopped within a further 200 ms. Above 132 kV, and at 132 kV in Scotland and offshore", ref: { clause: "grid-code/ECC.6.2.2.2.2", pin: "(c), PDF page 369" } }
-        G99: { text: "Distribution Code: back-up from other breakers is normally needed on HV; the DNO says if not", ref: { clause: "dcode/DPC4.4.4", pin: "(c)" } }
-        IE:  { text: "EirGrid provides it, where feasible, on connection-point breakers in new stations", ref: "eirgrid-grid-code/CC.10.8" }
-        NI:  { text: "Users other than the DNO normally provide back-up; SONI says if not", ref: { clause: "soni-grid-code/CC6.4", pin: "CC6.4.3(b), PDF page 132" } }
+        GB:  { text: "Current stopped within 200 ms after the breaker should have cleared it. With the shortest agreed clearance times, from the start of the fault: 280 ms (above 300 kV), 300 ms (above 132 kV to 300 kV), 320 ms (132 kV, only Scotland and offshore)", refs: [{ clause: "grid-code/ECC.6.2.2.2.2", pin: "(a), (c), PDF pages 368 and 369; the totals are our sum" }, { clause: "grid-code/GD.Fast-Fault-Current", pin: "Fault Current Interruption Time, PDF page 36" }] }
+        G99: { text: "No time given. Distribution Code: back-up from other breakers is normally needed on HV; the DNO says if not", refs: [{ clause: "dcode/DPC4.4.4", pin: "(c), PDF pages 59 and 60" }] }
+        IE:  { text: "No time given. EirGrid provides the protection, where feasible, on connection-point breakers in new stations", refs: [{ clause: "eirgrid-grid-code/CC.10.8", pin: "PDF page 148" }, { clause: "eirgrid-grid-code/SCU1.6.8", pin: "condensers" }] }
+        NI:  { text: "No time given. Users other than the DNO normally provide back-up; SONI says if not. On transmission, the Connection Agreement may ask for breaker-fail protection", refs: [{ clause: "soni-grid-code/CC6.4", pin: "CC6.4.3(b), PDF page 132" }, { clause: "soni-grid-code/CC.S2.1.8", pin: "CC.S2.1.8.4, PDF page 213" }] }
     - param: "Voltage trip settings"
       cells:
         GB:  { text: "Types B to D: undervoltage set as wide as possible unless narrower is agreed. In Scotland, PPMs must trip: below 80% for more than 2.5 s, above 120% (115% at 275 kV) for more than 1 s", refs: [ { clause: "grid-code/ECC.6.3.15.8", pin: "item (vi), PDF page 410" }, { clause: "grid-code/ECC.6.3.15.10", pin: "item (vi), PDF page 414" } ] }
@@ -157,8 +159,8 @@ matrix:
       cells:
         GB:  { text: "Outside 47 to 52 Hz the owner decides whether to disconnect. In Scotland, PPMs must trip once above 52 Hz or below 47 Hz for more than 2 s", refs: [ { clause: "grid-code/ECC.6.3.13", pin: "ECC.6.3.13.1" }, { clause: "grid-code/ECC.6.3.15.10", pin: "item (vi), PDF page 414" } ] }
         G99: { text: "Long-term parallel running, all Types: 47.5 Hz for 20 s, 47.0 Hz for 0.5 s, 52.0 Hz for 0.5 s", ref: { clause: "erec-g99/10.6.7", pin: "Table 10.1" } }
-        IE:  { text: "Generators: underfrequency protection is mandatory, and EirGrid may require overfrequency too. No setting given. Batteries that cannot switch to generating: able to disconnect their demand after more than 1 minute below 49.5 Hz, if EirGrid directs", refs: [{ clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.1(c), CC.10.9.2(b)" }, "eirgrid-grid-code/OC.5.5.8"] }
-        NI:  { text: "Non-RfG PPMs of 5 MW or more, batteries included: a high-frequency trip settable from 51 to 52 Hz. Batteries that cannot switch to generating: the same 49.5 Hz rule as Ireland", refs: [{ clause: "soni-grid-code/CC.S2.1.7.2", pin: "item (a)" }, "soni-grid-code/CC.S2.1.11.4", "soni-grid-code/CC.S2.2.5.4"] }
+        IE:  { text: "Generators: underfrequency protection is mandatory, and EirGrid may require overfrequency too. No setting given. Batteries that cannot switch to generating must be able to disconnect their demand automatically after more than 1 minute below 49.5 Hz; EirGrid directs when it is used", refs: [{ clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.1(c), CC.10.9.2(b)" }, "eirgrid-grid-code/OC.5.5.8"] }
+        NI:  { text: "Non-RfG PPMs of 5 MW or more, batteries included: a high-frequency trip settable from 51 to 52 Hz. Batteries that cannot switch to generating must be able to disconnect their demand automatically after more than 1 minute below 49.5 Hz; SONI directs when it is used", refs: [{ clause: "soni-grid-code/CC.S2.1.7.2", pin: "item (a)" }, "soni-grid-code/CC.S2.1.11.4", "soni-grid-code/CC.S2.2.5.4"] }
     - param: "Loss of mains"
       cells:
         GB:  { text: "No setting in the ECC. A RoCoF relay that trips between 47 and 52 Hz needs NESO's agreement", ref: "grid-code/ECC.6.3.12" }
@@ -176,9 +178,9 @@ matrix:
     - param: "Reconnecting by itself"
       cells:
         GB:  { text: "Plant with a CUSC contract that follows the Balancing Codes: only on NESO's instruction", ref: "grid-code/ECC.6.2.2.11" }
-        G99: { text: "After voltage and frequency have been in range for at least 20 s. Types B to D need authorisation first", ref: { clause: "erec-g99/10.3", pin: "10.3.3, 10.3.4, PDF page 117" } }
-        IE:  { text: "RfG generators and all synchronous condensers: not allowed unless EirGrid says so", ref: "eirgrid-grid-code/OC.9.5.5" }
-        NI:  { text: "RfG units: only with prior authorisation, on SONI's conditions", ref: "soni-grid-code/OC7.8" }
+        G99: { text: "Types B to D: the DNO authorises the automatic system once, before it is installed. After each trip, every Type waits for 20 s of healthy voltage and frequency. Type D without that authorisation: ask the DNO (NESO, if you have a CUSC contract) before synchronising", refs: [{ clause: "erec-g99/10.3", pin: "10.3.3 to 10.3.5, PDF page 117" }] }
+        IE:  { text: "RfG generators and all synchronous condensers: not allowed after a grid trip unless EirGrid says so. Batteries are Non-RfG, but centrally dispatched: they synchronise again only on EirGrid's dispatch instruction", refs: [{ clause: "eirgrid-grid-code/OC.9.5.5", pin: "PDF page 280" }, { clause: "eirgrid-grid-code/SDC2.4.2.13", pin: "item (a), PDF page 360" }, "eirgrid-grid-code/Glossary.CDGU"] }
+        NI:  { text: "RfG units: only with prior authorisation, on SONI's conditions. Batteries are Non-RfG, but a centrally dispatched one synchronises again only on SONI's dispatch instruction", refs: [{ clause: "soni-grid-code/OC7.8", pin: "PDF page 338" }, { clause: "soni-grid-code/SDC2.4.2.13", pin: "item (a), PDF page 437" }, "soni-grid-code/Glossary.CDGU"] }
         RfG: { text: "Type B up: needs the operator's authorisation", ref: { clause: "nc-rfg/Art.14", pin: "14(4)" } }
     - param: "HV neutral earthing"
       cells:
