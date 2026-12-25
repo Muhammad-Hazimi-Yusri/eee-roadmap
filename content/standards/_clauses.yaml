@@ -62,7 +62,7 @@ clauses:
     projectTypes: [G99-D, BESS, Synch, PPM, HVDC]
     studyTypes:   []
     forms:        ["EON", "ION", "FON"]
-    summary: "EON lets directly connected plant be energised; ION confirms compliance apart from listed Unresolved Issues and allows synchronising; FON confirms full compliance. Embedded Large plant gets these from NESO too. Type A plant uses an Installation Document instead."
+    summary: "EON lets plant connected directly to transmission be energised; ION confirms compliance apart from listed Unresolved Issues and allows synchronising (PDF page 49); FON confirms full compliance, or an agreed derogation (page 38). Embedded Large plant gets its ION and FON from NESO too. Type A plant uses an Installation Document instead."
 
   - ref: grid-code/GD.EU-Code-User
     docId: grid-code
@@ -124,7 +124,7 @@ clauses:
     projectTypes: [G99-B, G99-C, G99-D, BESS, Synch, PPM]
     studyTypes:   [FreqResp]
     forms:        []
-    summary: "49–51 Hz continuous; 47.5–49 and 51–51.5 Hz for at least 90 min; 51.5–52 Hz for at least 15 min; 47–47.5 Hz for at least 20 s. No disconnection by frequency or speed relays between 47.5 and 51.5 Hz (ECC.6.1.2.1.3)."
+    summary: "49–51 Hz continuous. At least 90 min at 47.5–49 and 51–51.5 Hz, 15 min at 51.5–52 Hz and 20 s at 47–47.5 Hz. HVDC systems longer: 90 min 30 s, 20 min and 60 s for those bands (ECC.6.1.2.2, PDF page 357). No disconnection by frequency or speed relays from 47.5 to 51.5 Hz."
 
   - ref: grid-code/ECC.6.3.7.1
     docId: grid-code
@@ -1336,7 +1336,7 @@ clauses:
     projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Synch, PPM]
     studyTypes:   [FreqResp]
     forms:        []
-    summary: "The base layer: frequency ranges, RoCoF withstand (13(1)(b)) and LFSM-O (13(2)). Higher types inherit it apart from 13(2)(b) (types C and D), 13(6) (C and D) and 13(7) (D)."
+    summary: "The base layer: frequency ranges, RoCoF withstand (13(1)(b)) and LFSM-O (13(2)). Higher types inherit it, minus some items: 13(2)(b), automatic disconnection in place of LFSM-O, is for Type A only; 13(6) drops away for Types C and D, and 13(7) for Type D."
 
   - ref: nc-rfg/Art.14
     docId: nc-rfg
@@ -2324,7 +2324,7 @@ clauses:
     projectTypes: [G99-B, G99-C, G99-D, Synch, PPM]
     studyTypes:   [FRT, FFCI, FreqResp, Reactive, PSS, POD]
     forms:        []
-    summary: "Studies by type for synchronous modules (Arts 51-53) and PPMs (Arts 54-56). Type B: LFSM-O, fault ride-through and post-fault recovery, plus fast fault current for PPMs. Type C adds LFSM-U, FSM, island operation and reactive capability; Type D adds its own FRT study. An authorised certifier's equipment certificate can replace them."
+    summary: "Studies by type for synchronous modules (Arts 51-53) and PPMs (Arts 54-56). Type B: LFSM-O, fault ride-through, post-fault recovery, plus fast fault current for PPMs. Type C adds LFSM-U, FSM, island operation and reactive capability; PPMs also synthetic inertia and damping. Type D: own fault ride-through, plus damping for synchronous. Equipment certificates can replace studies."
 
   - ref: nc-rfg/Art.2-modes
     docId: nc-rfg
@@ -2626,7 +2626,7 @@ clauses:
     projectTypes: [Synch]
     studyTypes:   [Reactive]
     forms:        []
-    summary: "For centrally dispatched units and CCGT installations: rated power factor 0.8 lagging and 0.95 leading, and a machine short circuit ratio of at least 0.5."
+    summary: "Non-RfG marker: centrally dispatched units and CCGT installations have a rated power factor of 0.8 lagging and 0.95 leading, and a machine short circuit ratio of at least 0.5. RfG units on transmission follow the reactive capability in CC.S1.1.3.3 instead."
 
   - ref: soni-oss/6.2
     docId: soni-oss
@@ -3862,7 +3862,7 @@ clauses:
     projectTypes: [G99-B, G99-C, G99-D, BESS, Synch, PPM, HVDC, Demand]
     studyTypes:   [FRT, FreqResp, Reactive]
     forms:        ["LON", "Compliance Statement"]
-    summary: "Applies after a FON. NESO issues a LON when it is told of a Modification, or of a change in plant or settings it reasonably expects to alter performance materially (ECP.9.5.1, PDF page 558). It can bar resynchronising until it has the relevant data, protection details, studies, test schedule and interim Compliance Statement (page 559), due 28 days ahead (page 560). Type D and HVDC: up to 12 months, longer by agreement after a Modification."
+    summary: "After a FON, NESO issues a LON for a non-compliance not fixed in 28 days plus up to 56 of investigation, a Modification, or a material change (PDF page 558). After a change it can bar resynchronising until data, studies and test schedule are in, 28 days ahead. Type D and HVDC: 12 months, extendable."
 
   - ref: grid-code/CP.9
     docId: grid-code
@@ -3872,7 +3872,7 @@ clauses:
     projectTypes: [Synch, PPM, HVDC]
     studyTypes:   [FRT, FreqResp, Reactive]
     forms:        ["LON", "Compliance Statement"]
-    summary: "The same steps as ECP.9 for plant under the older Connection Conditions: LON after a Modification or a material change in settings (PDF page 515), the same pack with CP.A.3 studies, and 28 days' notice before resynchronising (page 516). Up to 12 months, longer by agreement after a Modification."
+    summary: "As ECP.9, for older plant. LON for a non-compliance not fixed in 28 days plus up to 56 of investigation, a Modification, or a material change in settings (PDF page 515). After a change: data, CP.A.3 studies and test schedule 28 days before resynchronising (page 516). Up to 12 months, sometimes longer."
 
   - ref: grid-code/PC.A.1.2
     docId: grid-code
@@ -4252,7 +4252,7 @@ clauses:
     projectTypes: [G99-D, BESS]
     studyTypes:   [FRT, FreqResp, Reactive]
     forms:        ["LON", "G99 Form C2-1"]
-    summary: "After the FON, the DNO issues a LON when told of a Modification or of a settings change it expects to alter performance materially (PDF page 222). It can bar resynchronising until it has data, protection details, relevant Annex C.7 studies, a test schedule and an interim Compliance Declaration, due 28 days ahead (page 223). Up to 12 months, longer by agreement."
+    summary: "After the FON, the generator tells the DNO at once if the plant may not comply. If unresolved after 28 days, up to 56 days of investigation follow, then a LON. A Modification or material settings change also needs one, with data, studies and tests due 28 days before resynchronising. Normally up to 12 months."
 
   - ref: erec-g99/20.1
     docId: erec-g99
@@ -4532,7 +4532,7 @@ clauses:
     projectTypes: [HVDC]
     studyTypes:   [Protection]
     forms:        []
-    summary: "Interconnectors must have over and undervoltage protection among others (CC.10.12.1). Settings are agreed with EirGrid, and undervoltage is set to the widest range the station can stand (CC.10.12.4, PDF page 155)."
+    summary: "Interconnectors must have over and undervoltage protection among others (CC.10.12.1). For HVDC Units, schemes and settings are agreed with EirGrid, and undervoltage is set as wide as the converter station can stand unless EirGrid specifies narrower settings (CC.10.12.4, PDF page 155)."
 
   - ref: eirgrid-grid-code/CC.7.2.5.3
     docId: eirgrid-grid-code
@@ -4762,7 +4762,7 @@ clauses:
     projectTypes: [G99-A, G99-B, G99-C, G99-D, Synch, PPM]
     studyTypes:   [Protection, LoM]
     forms:        []
-    summary: "RfG marker. From 27 April 2019 the NI Distribution Code must make distribution-connected generation follow G98/NI, G99/NI and the PPM Setting Schedule."
+    summary: "RfG marker. From 27 April 2019 the NI Distribution Code must make Independent Generating Plant on the distribution system follow G98/NI, G99/NI and the PPM Setting Schedule. That term covers stations that are neither centrally dispatched nor Controllable PPMs (PDF page 39); those larger plants come under CC11."
 
   - ref: soni-grid-code/CC.S1.1.6
     docId: soni-grid-code
@@ -4822,7 +4822,7 @@ clauses:
     projectTypes: [BESS, Synch, PPM]
     studyTypes:   []
     forms:        []
-    summary: "Dispatchable units and Controllable PPMs on the distribution system meet CC7 and CC8. While under construction they send SONI updated Planning Code data and a proposed connection date as soon as reasonably practicable (PDF page 159)."
+    summary: "Dispatchable units and Controllable PPMs on the distribution system meet CC7 and CC8, except CC8.8 (frequency ranges and response), which CC11.1.1 says applies only to the DNO. While under construction they send SONI updated Planning Code data and a proposed connection date as soon as reasonably practicable (PDF page 159)."
 
   - ref: soni-grid-code/CC16-distribution
     docId: soni-grid-code
@@ -5082,7 +5082,7 @@ clauses:
     projectTypes: [BESS, Synch, PPM, SynCon]
     studyTypes:   []
     forms:        []
-    summary: "No marker. Centrally dispatched units and synchronous condensers synchronise or desynchronise only on SONI's dispatch instruction, or automatically through special protection schemes or low-frequency relays."
+    summary: "No marker. Centrally dispatched units and synchronous condensers synchronise or desynchronise only on SONI's dispatch instruction, or automatically through special protection schemes or low-frequency relays. They may also desynchronise to avoid imminent risk of injury or material damage, and must then tell SONI as soon as possible."
 
   - ref: eirgrid-grid-code/Glossary.ESPS
     docId: eirgrid-grid-code
@@ -5202,7 +5202,7 @@ clauses:
     projectTypes: [BESS, Synch, PPM, SynCon]
     studyTypes:   []
     forms:        []
-    summary: "No marker. Centrally dispatched units and synchronous condensers synchronise or desynchronise only on EirGrid's dispatch instruction, or automatically through special protection schemes or low-frequency relays."
+    summary: "No marker. Centrally dispatched units and synchronous condensers synchronise or desynchronise only on EirGrid's dispatch instruction, or automatically through special protection schemes or low-frequency relays. They may also desynchronise without prior agreement to avoid an imminent risk of injury or material damage to property."
 
   - ref: soni-grid-code/CC.S2.2.3.3
     docId: soni-grid-code
@@ -5342,7 +5342,7 @@ clauses:
     projectTypes: [BESS]
     studyTypes:   []
     forms:        []
-    summary: "NESO's summary of ECC.6.3.2 for storage, with a sample test schedule. The reactive tests are to be done both exporting and importing, at 85% or more of Registered Capacity."
+    summary: "NESO's summary of ECC.6.3.2 for storage, with a sample test schedule. The reactive tests are to be done both exporting and importing. They start only with output at 85% or more of capacity, then repeat at 50%, 20% and, where it applies, below 20% (PDF page 18)."
 
   - ref: grid-code/ECC.6.3.3
     docId: grid-code

@@ -11,6 +11,17 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.40.4] - 2026-12-25
+
+### Fixed
+
+- Clause cards, the short summaries behind each reference: 477 read by a second reviewer against their page, 14 corrected.
+  - RfG Article 13: automatic disconnection in place of LFSM-O is for Type A only. The card had allowed it for Type B.
+  - Limited notifications (ECP.9, CP.9, G99 19.6): a fault not solved in 28 days plus up to 56 days of investigation also brings one.
+  - ECC.6.1.2: HVDC systems must stay on for longer than generators.
+  - SONI: the 0.8 lagging and 0.95 leading power factor is for Non-RfG units; CC8.8 is left out for units on distribution; G98/NI and G99/NI are for independent generating plant.
+  - EirGrid and SONI: a unit may also desynchronise without an instruction to avoid imminent danger.
+
 ## [0.40.3] - 2026-12-25
 
 ### Fixed
