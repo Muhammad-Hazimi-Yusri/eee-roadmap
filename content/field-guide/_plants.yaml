@@ -268,9 +268,11 @@ plants:
             pin: 10.2.1(a)
         see: protection/Main clearance time
       - label: Trips on a DNO network
-        text: "Embedded Large: start from G99 Table 10.1, stay consistent with the Grid Code, agree settings with the
-          DNO and NESO. NESO must agree any RoCoF relay; above 100 MW, any loss-of-mains protection"
+        text: "Embedded Large: start from G99 Table 10.1, keep to the Grid Code, agree settings with DNO and NESO. No
+          RoCoF relay from 50 MW. Above 100 MW, loss-of-mains protection needs NESO's consent"
         refs:
+          - clause: erec-g99/10.6.2
+            pin: PDF page 123
           - clause: erec-g99/10.6.7
             pin: Table 10.1, PDF page 125
           - clause: erec-g99/10.3
@@ -562,9 +564,11 @@ plants:
             pin: 10.2.1(a)
         see: protection/Main clearance time
       - label: Trips on a DNO network
-        text: "Embedded Large: start from G99 Table 10.1, stay consistent with the Grid Code, agree settings with the
-          DNO and NESO. NESO must agree any RoCoF relay; above 100 MW, any loss-of-mains protection"
+        text: "Embedded Large: start from G99 Table 10.1, keep to the Grid Code, agree settings with DNO and NESO. No
+          RoCoF relay from 50 MW. Above 100 MW, loss-of-mains protection needs NESO's consent"
         refs:
+          - clause: erec-g99/10.6.2
+            pin: PDF page 123
           - clause: erec-g99/10.6.7
             pin: Table 10.1, PDF page 125
           - clause: erec-g99/10.3
@@ -1600,10 +1604,11 @@ plants:
         refs:
           - eirgrid-grid-code/Glossary.RfG
       - label: Rulebook
-        text: PPM1, the power park module section, for transmission-connected plant of any MW. Non-RfG (struck-circle)
-          and unmarked clauses apply, unless the text leaves out ESPSs (storage). RfG (plain-circle) clauses
-          do not
+        text: PPM1, plus the sections PPM1.3.2 lists (CC, PC and others) and OC.5, at any MW on transmission. Non-RfG
+          (struck-circle) and unmarked clauses apply, unless they leave out ESPSs (storage)
         refs:
+          - clause: eirgrid-grid-code/OC.5.5.8
+            pin: PDF page 236
           - eirgrid-grid-code/PPM1.3.1
           - eirgrid-grid-code/Demarcation
           - eirgrid-grid-code/Glossary.ESPS

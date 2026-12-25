@@ -11,6 +11,21 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.40.2] - 2026-12-25
+
+### Fixed
+
+- Loss of mains, GB: no RoCoF relay at a site of 50 MW or more. The Grid Code sheets had said NESO must agree one.
+- Loss of mains, Northern Ireland: new wind and solar farms of 5 MW or more must be able to run as an island if SONI asks. The row gave only the rule for batteries, which must shut down.
+- Batteries that cannot reverse, Ireland and Northern Ireland: the automatic low-frequency disconnection must be there. Only putting it in use waits for the operator's direction.
+- GB batteries that cannot reach export within 20 s of 49.2 Hz must cut import to zero at once.
+- Northern Ireland: the FSM starting delay is 0 s for RfG plant, and longer needs evidence to SONI. The wide-range governor is for PPMs of 5 MW or more.
+- Embedded Large stations under G99 follow the Grid Code for the energising notice too.
+
+### Changed
+
+- The lines reworded for the test reader have been read by another reviewer, who also redid the GB battery example.
+
 ## [0.40.1] - 2026-12-25
 
 ### Changed
