@@ -254,8 +254,8 @@ const STATUS_MARK = { checked: '✓', inferred: '~', memory: '?' } as const;
     }));
     const unknown = unknownWords(data, q).map(w => `“${w}”`).join(', ');
     status.textContent = hits.length === 0 ? 'Nothing matches: this guide may not cover it. Try fewer words, or the topics below.'
-      : unknown ? `Nothing in this guide mentions ${unknown}. Closest:`
-      : hits[0].missing > 0 ? 'No statement matches every word. Closest:' : `${hits.length} best match${hits.length === 1 ? '' : 'es'}`;
+      : unknown ? `No statement uses ${unknown}. Matches for the rest of your search:`
+      : hits[0].missing > 0 ? 'No statement matches every word. Closest first:' : `${hits.length} best match${hits.length === 1 ? '' : 'es'}`;
   };
   input?.addEventListener('focus', () => { load().catch(() => undefined); }, { once: true });
   input?.addEventListener('input', () => { void run(); });

@@ -29,7 +29,7 @@ const SYNONYMS: string[][] = [
   ['ni', 'soni'],
   ['gb', 'neso', 'britain', 'england', 'wales', 'scotland'],
   ['rocof', 'rate of change of frequency'],
-  ['q', 'reactive', 'mvar'],
+  ['q', 'reactive', 'mvar', 'power factor', 'pf'],
   ['scr', 'short-circuit ratio', 'short circuit ratio'],
   ['fault level', 'short-circuit level', 'short circuit level', 'short-circuit'],
   ['emt', 'electromagnetic transient'],
@@ -38,24 +38,43 @@ const SYNONYMS: string[][] = [
   ['harmonics', 'harmonic', 'g5'],
   ['flicker', 'voltage step', 'p28', 'rapid voltage change'],
   ['lom', 'loss of mains', 'loss-of-mains', 'islanding'],
+  ['nvd', 'neutral voltage displacement', 'neutral displacement', 'residual voltage'],
+  ['sso', 'ssci', 'ssti', 'sub-synchronous', 'subsynchronous', 'oscillation', 'oscillations', 'control interaction', 'control-interaction'],
+  ['auto-reclose', 'autoreclose', 'auto-reclosing', 'reclose', 'reclosing', 'reconnect', 'reconnects', 'reconnecting', 'reconnection'],
+  ['breaker fail', 'breaker-fail', 'breaker fails', 'breaker failure', 'cbf'],
+  ['fsm', 'frequency sensitive mode', 'frequency sensitive'],
+  ['lfsm-o', 'lfsm', 'overfrequency', 'over-frequency', 'high frequency'],
+  ['synchronous', 'synchronous generator', 'gas engine', 'gas engines', 'gas turbine', 'steam turbine', 'diesel', 'chp', 'alternator'],
+  ['mec', 'maximum export capacity', 'export capacity', 'export limit', 'export cap'],
+  ['large', 'medium', 'small'],
   ['repower', 'repowering', 'repowered', 'modification', 'modified', 'modernisation', 'refurbishment', 'replacement', 'upgrade'],
   ['charging', 'charge', 'importing', 'import'],
   ['evidence', 'proof', 'paperwork', 'documents', 'checklist'],
   ['software', 'pscad', 'powerfactory', 'emtp', 'pss/e', 'psse', 'digsilent'],
   ['encrypted', 'black-box', 'black box', 'source code'],
   ['firmware', 'software version', 'software change', 'control change', 'controller change'],
-  ['undervoltage', 'overvoltage', 'under-voltage', 'over-voltage', 'voltage trip'],
+  ['undervoltage', 'under-voltage', 'voltage trip'],
+  ['overvoltage', 'over-voltage', 'voltage trip', 'tov'],
+  ['automatic', 'automatically', 'by itself'],
   ['double circuit', 'double-circuit', 'two circuits', 'both circuits', 'tower line'],
   ['weak', 'weak grid', 'grid strength'],
   ['n-1', 'sqss', 'tssps', 'security standard'],
 ];
 
 const STOP = new Set(['a', 'an', 'the', 'is', 'are', 'do', 'does', 'my', 'i', 'in', 'on', 'at', 'to', 'for', 'of',
-  'and', 'or', 'what', 'whats', 'which', 'how', 'much', 'many', 'when', 'where', 'it', 'be', 'have', 'has', 'with', 'must', 'need', 'if',
-  'ok', 'okay', 'fine', 'can', 'could', 'should', 'there', 'we', 'our', 'you', 'your']);
+  'and', 'or', 'what', 'whats', 'which', 'who', 'how', 'much', 'many', 'when', 'where', 'it', 'be', 'have', 'has', 'with', 'must', 'need', 'if',
+  'ok', 'okay', 'fine', 'can', 'could', 'should', 'may', 'there', 'we', 'our', 'us', 'you', 'your', 'they', 'this', 'that', 'by', 'from', 'after', 'vs', 'versus',
+  'want', 'wants', 'ask', 'asks', 'say', 'says', 'tell', 'get', 'give', 'gives', 'allowed', 'wait']);
+// "How long" asks for a duration. It is not a question about long dips.
+const ASKING = /\bhow (?:long|deep|fast|quick|quickly|often|big|large|high|low|soon|far|weak|strong)\b/g;
 
 // "Northern Ireland" becomes "ni" before anything else, or a search for Ireland
 // would return the wrong rulebook.
+/** Drop common endings, so "allocation" finds "allocated". Terms match by their start. */
+const stem = (w: string) => {
+  const m = w.length > 5 && w.match(/^([a-z-]{5,}?)(?:ically|ations?|ating|ated|ates?|ions?|ings?|ally|ed|es|(?<!s)s)$/);
+  return m ? m[1] : w;
+};
 const norm = (s: string) => s.toLowerCase().replace(/northern ireland/g, 'ni').replace(/[’']/g, '')
   .replace(/[^a-z0-9.%+\-/]+/g, ' ').trim();
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
@@ -85,9 +104,9 @@ function valueScore(text: string, v: Value): number {
   return best;
 }
 
-/** Split a query into groups of alternatives; a statement should match every group. */
+/** Split a query into groups of alternatives; the best statement matches every group. */
 export function parseQuery(query: string): string[][] {
-  let rest = ` ${norm(query)} `;
+  let rest = ` ${norm(query).replace(ASKING, ' ')} `;
   const groups: string[][] = [];
   for (const g of SYNONYMS) {
     const hit = [...g].sort((a, b) => b.length - a.length).find(t => rest.includes(` ${t} `));
@@ -96,60 +115,100 @@ export function parseQuery(query: string): string[][] {
       for (const t of g) rest = rest.split(` ${t} `).join('  ');
     }
   }
-  // Longer words match by their start, so dropping a plural "s" finds both forms.
-  for (const w of rest.split(/\s+/)) if (w && !STOP.has(w)) groups.push([w.length > 4 && /[^s]s$/.test(w) ? w.slice(0, -1) : w]);
+  for (const w of rest.split(/\s+/)) if (w && !STOP.has(w)) groups.push([stem(w)]);
   return groups;
 }
 
 export interface Hit { doc: SearchDoc; score: number; missing: number }
 
+// A frequency or a per-unit voltage in the question says what the question is about, so a
+// statement without one is probably about something else. MW and kV only describe the plant.
+const TELLING = new Set(['hz', 'hz/s', 'pu']);
+
+/** The columns a question names. A cell for another country answers another question. */
+function columnsNamed(groups: string[][]): Set<string> {
+  const has = (w: string) => groups.some(g => g.includes(w));
+  const named = new Set<string>();
+  if (has('ireland')) named.add('IE');
+  if (has('ni')) named.add('NI');
+  if (has('gb')) named.add('GB').add('G99');
+  if (has('g99') || has('dno')) named.add('G99').add('GB');
+  if (named.size) named.add('RfG').add('');
+  return named;
+}
+
+interface Ready { doc: SearchDoc; title: string; body: string; topic: string; printed: string }
+const prepared = new WeakMap<SearchDoc[], Ready[]>();
+/** The statements ready for matching, worked out once: a search runs on every keystroke. */
+function ready(docs: SearchDoc[]): Ready[] {
+  let r = prepared.get(docs);
+  if (!r) {
+    r = docs.map(doc => ({
+      doc,
+      title: norm(`${doc.title} ${doc.column} ${doc.also ?? ''} `),
+      body: norm(`${doc.text} ${doc.cites.join(' ')}`),
+      topic: norm(doc.topicTitle),
+      printed: `${doc.title} ${doc.text}`.toLowerCase(),
+    }));
+    prepared.set(docs, r);
+  }
+  return r;
+}
+
 export function search(docs: SearchDoc[], query: string, limit = 12): Hit[] {
   const { values, rest } = splitValues(query);
-  const texts = docs.map(doc => ({
-    doc,
-    title: norm(`${doc.title} ${doc.column} ${doc.also ?? ''} `),
-    body: norm(`${doc.text} ${doc.cites.join(' ')} ${doc.topicTitle}`),
-    printed: `${doc.title} ${doc.text}`.toLowerCase(),
-  }));
+  const parsed = parseQuery(rest);
+  const columns = columnsNamed(parsed);
+  const texts = ready(docs).filter(t => !columns.size || columns.has(t.doc.column));
   // A rare word says more about the question than a common one, so it weighs more:
   // 1 for a word in every statement, 2 for a word in only one.
-  const groups = parseQuery(rest).map(g => {
+  const groups = parsed.map(g => {
     const words = g.map(matcher);
-    const found = texts.filter(t => words.some(r => r.test(t.title) || r.test(t.body))).length;
-    const weight = docs.length > 1 && found > 0 ? 2 - Math.log(found) / Math.log(docs.length) : 1;
+    const found = texts.filter(t => words.some(r => r.test(t.title) || r.test(t.body) || r.test(t.topic))).length;
+    const weight = texts.length > 1 && found > 0 ? 2 - Math.log(found) / Math.log(texts.length) : 1;
     return { words, found, weight };
   });
   // A word nothing mentions cannot choose between statements. The page names it instead.
   const unknown = groups.filter(g => g.found === 0).length;
   const known = groups.filter(g => g.found > 0);
+  const telling = values.filter(v => TELLING.has(v.unit));
+  const whole = known.reduce((a, g) => a + g.weight, 0) + 1.5 * telling.length;
+
   const hits: Hit[] = [];
-  for (const { doc, title, body, printed } of texts) {
+  for (const { doc, title, body, topic, printed } of texts) {
     let score = 0;
+    let covered = 0;
     let missing = unknown;
     for (const { words, weight } of known) {
-      if (words.some(r => r.test(title))) score += 3 * weight;
-      else if (words.some(r => r.test(body))) score += weight;
+      if (words.some(r => r.test(title))) { score += 3 * weight; covered += weight; }
+      else if (words.some(r => r.test(body))) { score += weight; covered += weight; }
+      else if (words.some(r => r.test(topic))) { score += 0.5 * weight; covered += 0.5 * weight; }
       else missing++;
     }
-    const byValue = values.map(v => valueScore(printed, v));
+    const byValue = values.map(v => ({ v, s: valueScore(printed, v) }));
     // On its own, sharing a unit is no answer: "61 Hz" must not list every frequency.
-    if (score === 0 && !byValue.some(s => s >= 1)) continue;
-    score += byValue.reduce((a, b) => a + b, 0);
+    if (score === 0 && !byValue.some(b => b.s >= 1)) continue;
+    for (const { v, s } of byValue) {
+      score += TELLING.has(v.unit) ? 2 * s : s;
+      if (TELLING.has(v.unit) && s > 0) covered += 1.5 * Math.min(1, s);
+    }
     // Statements that answer directly rank above headline text.
     if (doc.kind === 'matrix' || doc.kind === 'idea') score += 0.5;
     // "No answer here" is worth saying, after the statements that have one.
     if (doc.kind === 'gap') score -= 0.5;
-    hits.push({ doc, score, missing });
+    // Matching most of the question matters more than matching one word of it well.
+    hits.push({ doc, score: score * (whole ? 0.25 + 0.75 * (covered / whole) : 1), missing });
   }
-  hits.sort((a, b) => a.missing - b.missing || b.score - a.score || a.doc.text.length - b.doc.text.length);
-  const fewest = hits[0]?.missing ?? 0;
-  return hits.filter(h => h.missing === fewest).slice(0, limit);
+  hits.sort((a, b) => b.score - a.score || a.missing - b.missing || a.doc.text.length - b.doc.text.length);
+  // Drop the tail, but never leave one weak match standing alone as if it were the answer.
+  const best = hits[0]?.score ?? 0;
+  return hits.filter((h, i) => h.score >= (i < 4 ? 0.35 : 0.6) * best).slice(0, limit);
 }
 
-/** Words in the query that no statement on the site contains, so the page can say so. */
+/** Words in the query, as typed, that no statement on the site contains, so the page can say so. */
 export function unknownWords(docs: SearchDoc[], query: string): string[] {
-  const all = docs.map(d => norm(`${d.title} ${d.column} ${d.text} ${d.cites.join(' ')} ${d.topicTitle}`));
+  const typed = norm(splitValues(query).rest).split(' ');
   return parseQuery(splitValues(query).rest)
-    .filter(g => !g.map(matcher).some(r => all.some(s => r.test(s))))
-    .map(g => g[0]);
+    .filter(g => !g.map(matcher).some(r => ready(docs).some(d => r.test(d.title) || r.test(d.body) || r.test(d.topic))))
+    .map(g => typed.find(w => stem(w) === g[0] || g.includes(w)) ?? g[0]);
 }

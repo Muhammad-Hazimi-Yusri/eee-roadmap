@@ -11,6 +11,19 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.37.2] - 2026-12-25
+
+### Fixed
+
+- Search no longer drops good answers because of one weak word. "Battery 49.2 Hz Northern Ireland how long" used to return a single result about voltage dips; it now returns the stay-on times.
+- Search knows more trade words (NVD, SSO, FSM, auto-reclose, breaker fail, gas engine, power factor, MEC) and word endings.
+- A search that names a country no longer shows table cells for another one.
+- When a word is not on the site, the message names the word and says that the results are for the rest of the search.
+
+### Added
+
+- A test that scores the search on 71 real questions: an answer must be in the top three for at least 85% of the reader's searches and 90% of an unseen set.
+
 ## [0.37.1] - 2026-12-25
 
 ### Fixed
