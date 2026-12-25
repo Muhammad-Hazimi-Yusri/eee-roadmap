@@ -14,6 +14,26 @@ checks:
         clause: Demarcation of Requirements
         page: 2
         note: Which clauses apply depends on the unit's status.
+  landscape/big-picture:
+    hash: 6013aaa057
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: ECC.6.3.7.1.1, 6.3.7.2.1, 6.3.7.2.3, 6.3.7.3.1
+        page: 389
+        note: "LFSM-O: each module. LFSM-U and FSM: Types C and D. Low-frequency rule for each storage module."
+      - doc: grid-code
+        clause: ECC.6.3.15.1 to .6
+        page: 405
+        note: Ride-through covers Types B to D; retained voltage 0 pu only for Type D at 110 kV or above.
+      - doc: eirgrid-grid-code
+        clause: Demarcation, Table 1
+        page: 2
+        note: Unmarked clauses apply to all relevant users; circle and struck circle mark RfG and Non-RfG units.
+      - doc: soni-grid-code
+        clause: Demarcation, Table 1
+        page: 2
+        note: Same scheme. No Type A to D letters anywhere in the text.
   landscape/idea/rfg-is-a-menu-with-ceilings:
     hash: 6951593ff4
     date: 2026-12-25
@@ -732,6 +752,26 @@ checks:
         clause: Non-RfG Generation Unit (c), (d)
         page: 48
         note: Connected before 27 April 2019, or bought by 17 May 2018, evidence by 11 November 2018 (page 49).
+  landscape/matrix/what-rfg-status-changes-for-wind-and-solar/IE:
+    hash: d43c507acf
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.4.2(f), Figure PPM1.4.2
+        page: 386
+        note: RfG marker. 0% voltage for 150 ms, measured at the Connection Point.
+      - doc: eirgrid-grid-code
+        clause: PPM1.5.1(g), Table PPM1.5.1(e)
+        page: 389
+        note: RfG marker. 90 min in three bands, 60 min at 51.5 to 52 Hz.
+      - doc: eirgrid-grid-code
+        clause: PPM1.5.3.11 to .13, PPM1.6.3.5
+        page: 398
+        note: RfG markers. Droop 2 to 12% in all three modes; stability in power oscillations is on page 416.
+      - doc: eirgrid-grid-code
+        clause: CC.15.10, OC.9.5.5
+        page: 280
+        note: RfG markers. EON, ION, FON (page 167); no reconnection or automatic system unless the TSO specifies otherwise.
   landscape/matrix/old-plant-that-is-repowered/GB:
     hash: a763b35202
     date: 2026-12-25
@@ -1289,6 +1329,14 @@ checks:
         clause: CC.S4.1.3.2(f)
         page: 245
         note: Table matches, including 15 minutes at 275 kV.
+  inertia-syncons/matrix/frequency-range-and-stay-on-times/IE:
+    hash: 01e9bf3723
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: SCU1.4.1(d)(i), Table SCU1.4.1
+        page: 433
+        note: "Read from the page image: all six bands and times match, for Synchronous Condenser Units."
   inertia-syncons/matrix/frequency-range-and-stay-on-times/NI:
     hash: 76d4bd452c
     date: 2026-12-25
@@ -1823,6 +1871,26 @@ checks:
         clause: Figure PPM1.4.1
         page: 383
         note: "Non-RfG: 15% to 625 ms."
+  fault-ride-through/matrix/deepest-dip-to-ride-through/NI:
+    hash: 0fb35186bb
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC.S2.1.4
+        page: 207
+        note: "RfG marker, transmission: 0 pu to 0.15 s, then a ramp to 0.85 pu at 2.9 s."
+      - doc: soni-grid-code
+        clause: CC.S2.2.3.4
+        page: 221
+        note: "RfG marker, distribution, 5 MW or more: 0.15 pu to 0.25 s."
+      - doc: soni-grid-code
+        clause: CC.S2.1.3.9, CC.S2.2.3.3
+        page: 205
+        note: "Non-RfG marker: 15% for 625 ms, PPMs first connected from 1 April 2005; earlier ones are exempt."
+      - doc: soni-grid-code
+        clause: CC3.1(a), CC.S2.1.12.2, CC.S2.2.7.2
+        page: 127
+        note: On distribution only CDGUs and 5 MW-plus PPMs are bound; both parts extend all requirements to storage.
   fault-ride-through/matrix/deepest-dip-to-ride-through/RfG:
     hash: dcf0d122db
     date: 2026-12-25
@@ -2176,18 +2244,6 @@ checks:
         clause: Article 20(2)(b)
         page: 43
         note: System operator has the right, not the duty, to specify fast fault current.
-  fault-ride-through/matrix/fast-fault-current-timing/GB:
-    hash: 5405e7e8f7
-    date: 2026-12-25
-    evidence:
-      - doc: grid-code
-        clause: ECC.6.3.16.1.4, Figure ECC.16.3.16(b)
-        page: 416
-        note: Pre-fault current plus 65% of the change by 60 ms; full value by 120 ms.
-      - doc: erec-g99
-        clause: Figures 13.17(a), (b)
-        page: 184
-        note: Same 60 ms and 120 ms points.
   fault-ride-through/matrix/fast-fault-current-timing/IE:
     hash: c53472f9fe
     date: 2026-12-25
@@ -2260,6 +2316,22 @@ checks:
         clause: ECC.6.3.15.10(i)
         page: 413
         note: Below 5% of Rated MW; storage excluded from the relief; ECC.6.3.15.9 only.
+  fault-ride-through/matrix/very-low-output/G99:
+    hash: 1047844f1d
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: 12.3.4(a)
+        page: 154
+        note: "PPMs: section 12.3 does not apply while operating below 5% of Registered Capacity."
+      - doc: erec-g99
+        clause: 13.3.4(a)
+        page: 177
+        note: Same for Types C and D. Fast fault current is a separate section (13.6), not covered by this.
+      - doc: erec-g99
+        clause: Definitions, Power Park Module
+        page: 32
+        note: Includes Electricity Storage devices, so batteries get the same relief.
   fault-ride-through/matrix/synchronous-condensers/GB:
     hash: da70ce0c54
     date: 2026-12-25
@@ -2666,6 +2738,22 @@ checks:
         clause: ECC.6.3.1
         page: 377
         note: Storage rules hold importing or exporting.
+  reactive-voltage/matrix/q-at-low-output-ppm/G99:
+    hash: 33193f6249
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: 13.5.6, Figure 13.15
+        page: 182
+        note: "Image: +0.33 to 20% output; -0.33 to 50%, then to -0.12 at 20%; band of ±0.05 below 20%."
+      - doc: erec-g99
+        clause: 13.4.4.1
+        page: 178
+        note: Below 20% the plant may keep controlling voltage with any available reactive capability.
+      - doc: erec-g99
+        clause: "13.5"
+        page: 181
+        note: Nothing is said about reactive range while a battery imports. Limits shrink pro rata with plant in service.
   reactive-voltage/matrix/q-at-low-output-ppm/IE:
     hash: 311a2114f9
     date: 2026-12-25
@@ -3417,26 +3505,6 @@ checks:
         clause: PPM1.5.3.6
         page: 396
         note: TSO specifies settings at least 120 Business Days before the scheduled Operational Date.
-  frequency-response/pitfall/battery-charging-at-48-8-hz-ireland-and-ni:
-    hash: af0f945a43
-    date: 2026-12-25
-    evidence:
-      - doc: eirgrid-grid-code
-        clause: PPM1.5.3.3(b)
-        page: 394
-        note: "Storage: 60% within 5 s and 100% within 15 s of leaving F1–F3."
-      - doc: soni-grid-code
-        clause: CC.S2.1.7.2
-        page: 211
-        note: "Non-RfG governor: droop settable 2–20%; no default and no response time."
-      - doc: soni-grid-code
-        clause: CC.S2.1.12.2
-        page: 215
-        note: Requirements apply over the full range of storage operation, so also while charging.
-      - doc: grid-code
-        clause: ECC.6.3.7.2.3.1(f)
-        page: 393
-        note: Trip at 48.9 Hz if still importing.
   frequency-response/pitfall/adding-the-stay-on-times-together:
     hash: c64bfe9823
     date: 2026-12-25
@@ -3457,6 +3525,42 @@ checks:
         clause: CC.S2.1.11.2
         page: 214
         note: Two separate 60 min rows.
+  frequency-response/pitfall/ni-above-50-2-hz-two-slopes-two-starting-points:
+    hash: 7f66be4348
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC8.8.7.1(a) and figure
+        page: 146
+        note: RfG marker. Default 5% per 0.1 Hz above 50.2 Hz; figure shows 5% of Registered Capacity at 50.3 Hz.
+      - doc: soni-grid-code
+        clause: SDC3.6.1, SDC3.4.2.1
+        page: 456
+        note: "From 50.2 Hz: 2 to 5% per 0.1 Hz from target, normally 50 Hz. Three steps: 6 to 15%."
+      - doc: soni-grid-code
+        clause: CC8.8.7.3.2, FSM curve
+        page: 148
+        note: FSM reaches 10% at 50.2 Hz, so adding LFSM-O gives 15%, the top of the dispatch range.
+      - doc: soni-grid-code
+        clause: CC8.8.7.1(e)
+        page: 146
+        note: LFSM-O setpoint prevails over other Active Power setpoints. Worth adding; it does not settle whether the cuts add.
+  frequency-response/pitfall/ni-wind-or-solar-on-distribution-which-frequency:
+    hash: 0d8507a0e6
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC8.8.6.1, CC8.8.7
+        page: 144
+        note: RfG marker; for CDGUs and Controllable PPMs, which are 5 MW or more by definition (page 24).
+      - doc: soni-grid-code
+        clause: CC11.1.1, CC3.2
+        page: 158
+        note: CC8.8 applies only to the DNO; CC3.2 (page 127) also leaves CC8 out for distribution generators.
+      - doc: soni-grid-code
+        clause: CC8.8.4.2, Independent Generating Plant
+        page: 39
+        note: Defined as not centrally dispatched and not a Controllable PPM, so 5 MW-plus PPMs fall outside.
   frequency-response/study/frequency-response-study-and-tests:
     hash: d31cf86145
     date: 2026-12-25
@@ -3677,6 +3781,34 @@ checks:
         clause: SDC3.6.1
         page: 456
         note: 2 to 5% of output per 0.1 Hz deviation from target frequency.
+  frequency-response/matrix/lfsm-o-speed/GB:
+    hash: c7a56dd7a3
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: ECC.6.3.7.1.2(iii), (iv)
+        page: 389
+        note: As much as possible in 10 s, residue in 3 min, both from 50.4 Hz; delay over 2 s justified.
+      - doc: grid-code
+        clause: ECC.6.3.7.1.2(vi)
+        page: 390
+        note: "Types A, B without FSM: half in 10 s to 50.9 Hz; beyond, over 0.5% of initial output per second."
+  frequency-response/matrix/lfsm-o-speed/G99:
+    hash: 17a630b2a5
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: 13.2.4.1(c)
+        page: 163
+        note: "Types C, D: as much as possible within 10 s of 50.4 Hz; 2 s delay rule. No 3-minute limb."
+      - doc: erec-g99
+        clause: 11.2.4.1(b) to (d)
+        page: 142
+        note: "Type A: 2 s, half within 10 s to 50.9 Hz, then more than 0.5% of initial output per second."
+      - doc: erec-g99
+        clause: 12.2.4.1(b) to (d)
+        page: 150
+        note: "Type B: identical figures."
   frequency-response/matrix/lfsm-u/GB:
     hash: c41ac9f8f6
     date: 2026-12-25
@@ -3869,18 +4001,6 @@ checks:
         clause: PPM1.5.3.2, PPM1.5.3.13
         page: 393
         note: ±15 mHz in Active Power Control Mode (Non-RfG) and in FSM (RfG).
-  frequency-response/matrix/deadband-and-insensitivity/NI:
-    hash: fe60632190
-    date: 2026-12-25
-    evidence:
-      - doc: soni-grid-code
-        clause: CC8.8.7.3.2 figure and table
-        page: 148
-        note: ±15 mHz each in the table; figure marks 49.985 and 50.015 Hz.
-      - doc: soni-grid-code
-        clause: CC.S2.1.7.2(a)
-        page: 211
-        note: Non-RfG marker; edges 49 to 50 and 50 to 51 Hz, no default.
   frequency-response/matrix/deadband-and-insensitivity/RfG:
     hash: f0c47b429f
     date: 2026-12-25
@@ -6135,6 +6255,22 @@ checks:
         clause: PC.4.4.2
         page: 109
         note: DPD I 28 days; DPD II two years; adjustable.
+  models-compliance/matrix/planning-data-due/IE:
+    hash: 0bf014a278
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PC.4.2.2(b)
+        page: 31
+        note: The application form includes the relevant data listed in the Planning Code Appendix.
+      - doc: eirgrid-grid-code
+        clause: PC.6.6.1
+        page: 37
+        note: Remaining Appendix data by the earlier of the two dates, unless the CRU directs otherwise.
+      - doc: eirgrid-grid-code
+        clause: PC.A8.5
+        page: 76
+        note: Models follow PC.6.6.1. EirGrid may ask for some data earlier (PC.4.4.2, page 33).
   models-compliance/matrix/planning-data-due/NI:
     hash: 2bb8ff4f2b
     date: 2026-12-25
@@ -9573,6 +9709,34 @@ checks:
         clause: ECC.6.3.15.9.2.1(b)(iii)
         page: 413
         note: "Supergrid dips over 140 ms, Types C and D: 1 s from 0.9 pu at the entry point."
+  plants/battery-gb-transmission/number/fast-fault-current:
+    hash: cffeb95cef
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: ECC.6.3.16.1.4, Figures (b) and (c)
+        page: 416
+        note: 65% of the rise at 60 ms, all at 120 ms, counted from entry-point voltage falling below 0.9 pu.
+      - doc: grid-code
+        clause: Figure ECC.6.3.16(a)
+        page: 415
+        note: Reactive current reaches 1.0 pu at 0.5 pu retained voltage; nothing beyond 1.0 pu is required.
+      - doc: grid-code
+        clause: ECC.6.3.16.1.7
+        page: 417
+        note: "1.0 pu is on module MVA: 100 MW with 32.8 MVAr is 1.05 MVA per MW."
+  plants/battery-gb-transmission/number/mvar-at-full-output:
+    hash: f521463577
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: ECC.6.3.2.4.2, ECC.6.3.2.4.3, Figures (a) and (b)
+        page: 380
+        note: 0.95 lead to lag at Maximum Capacity. At or below 33 kV both full ranges meet only at 100% voltage.
+      - doc: grid-code
+        clause: Figure ECC.A.7.2.2b
+        page: 481
+        note: "Leading edge 97 to 105%, lagging edge 95 to 103%: both available from 97 to 103%."
   plants/battery-gb-transmission/number/mvar-at-low-output:
     hash: b5d1606d10
     date: 2026-12-25
@@ -9617,6 +9781,18 @@ checks:
         clause: ECC.6.3.13.2
         page: 404
         note: 1 Hz/s over a rolling 500 ms; grid forming modules 2 Hz/s, which the sheet excludes.
+  plants/battery-gb-transmission/number/frequency-high:
+    hash: e21c54ad94
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: ECC.6.3.7.1.1, ECC.6.3.7.1.2(i), (iii), (iv)
+        page: 389
+        note: Every module cuts above 50.4 Hz (50.5 in FSM); as much as possible in 10 s, residue in 3 minutes.
+      - doc: grid-code
+        clause: ECC.6.3.7.1.2(vi), Figure ECC.6.3.7.1
+        page: 390
+        note: "Pref is Maximum Capacity less units out of service. Types A and B: at least half within 10 s."
   plants/battery-gb-transmission/number/frequency-low-while-charging:
     hash: cd1bb25129
     date: 2026-12-25
@@ -9641,6 +9817,18 @@ checks:
         clause: ECC.6.3.7.2.1 and .2.2
         page: 391
         note: "Types C and D: at least 2% per 0.1 Hz below 49.5 Hz, only with headroom."
+  plants/battery-gb-transmission/number/trips-in-scotland:
+    hash: 2b235416c2
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: ECC.6.3.15.10(vi)
+        page: 414
+        note: Scottish power park modules shall trip on exactly these frequency, voltage and time limits; frequency times are maxima.
+      - doc: grid-code
+        clause: ECC.6.3.1
+        page: 377
+        note: Power park module requirements apply to non-synchronous storage modules, importing or exporting.
   plants/battery-gb-transmission/number/fsm:
     hash: 8d7fda5114
     date: 2026-12-25
@@ -9689,6 +9877,26 @@ checks:
         clause: 6.1.6.5
         page: 61
         note: "Embedded Large: the DNO keeps the parts of G99 the Grid Code does not replace."
+  plants/battery-gb-transmission/owe/studies:
+    hash: 5c9dfd0a11
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: ECP.A.3.4.1
+        page: 569
+        note: "Voltage control studies: Types C and D, Type B only if NESO specifies."
+      - doc: grid-code
+        clause: ECP.A.3.5.1, ECP.A.3.5.4
+        page: 572
+        note: 140 ms faults and long dips; repeated with half the units when the module is 100 MW or more.
+      - doc: grid-code
+        clause: ECP.A.3.6.9 to ECP.A.3.6.12
+        page: 575
+        note: Storage also simulates importing while frequency falls.
+      - doc: grid-code
+        clause: ECP.6.2.3.1, ECP.6.3.3.1(d)
+        page: 546
+        note: ECP.A.3 results are due before the ION. Type A has no ION and none of these studies.
   plants/battery-gb-transmission/owe/synchronising-ion:
     hash: 0404cc2f10
     date: 2026-12-25
@@ -9781,6 +9989,18 @@ checks:
         clause: Appendix A
         page: 17
         note: Says reactive tests should be done in both export and import mode.
+  plants/battery-gb-transmission/ask/fault-clearance-time:
+    hash: 7fe16e010f
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: ECC.6.2.2.2.2(a)
+        page: 368
+        note: Bilateral Agreement sets the time, never shorter than 80, 100 or 120 ms for these three voltage bands.
+      - doc: erec-g99
+        clause: 10.2.1(a)
+        page: 115
+        note: Target clearance times for plant on a DNO network are specified by the DNO, fault start to arc extinction.
   plants/battery-gb-transmission/ask/harmonics-and-voltage-steps:
     hash: 20232dc07c
     date: 2026-12-25
@@ -9801,6 +10021,18 @@ checks:
         clause: "5.4"
         page: 29
         note: General 3% step limit, whatever the frequency of occurrence.
+  plants/battery-gb-transmission/ask/fault-levels-for-studies:
+    hash: ef4ebaff37
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: ECC.6.3.15.8(ii)
+        page: 409
+        note: NESO gives pre-fault and post-fault short circuit capacity at the entry point on request.
+      - doc: grid-code
+        clause: ECP.A.3.5.1(ii), (iv)
+        page: 571
+        note: "Supergrid fault level at minimum; embedded: lowest DNO impedance, which may come from the maximum fault level."
   plants/battery-gb-transmission/ask/shared-site-with-wind-or-solar:
     hash: a057e52163
     date: 2026-12-25
@@ -9917,6 +10149,34 @@ checks:
         clause: ECC.6.3.15.9.2.1(b)(iii)
         page: 413
         note: "Supergrid dips over 140 ms, Types C and D: 1 s from 0.9 pu at the entry point."
+  plants/wind-solar-gb-transmission/number/fast-fault-current:
+    hash: ee9736ba6a
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: ECC.6.3.16.1.4, Figures (b) and (c)
+        page: 416
+        note: 65% of the rise at 60 ms, all at 120 ms, counted from entry-point voltage falling below 0.9 pu.
+      - doc: grid-code
+        clause: Figure ECC.6.3.16(a)
+        page: 415
+        note: Reactive current reaches 1.0 pu at 0.5 pu retained voltage; nothing beyond 1.0 pu is required.
+      - doc: grid-code
+        clause: ECC.6.3.16.1.7
+        page: 417
+        note: "1.0 pu is on module MVA: 100 MW with 32.8 MVAr is 1.05 MVA per MW."
+  plants/wind-solar-gb-transmission/number/mvar-at-full-output:
+    hash: 05931da920
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: ECC.6.3.2.4.2, ECC.6.3.2.4.3, Figures (a) and (b)
+        page: 380
+        note: 0.95 lead to lag at Maximum Capacity. At or below 33 kV both full ranges meet only at 100% voltage.
+      - doc: grid-code
+        clause: Figure ECC.A.7.2.2b
+        page: 481
+        note: "Leading edge 97 to 105%, lagging edge 95 to 103%: both available from 97 to 103%."
   plants/wind-solar-gb-transmission/number/mvar-at-low-output:
     hash: 97db531a53
     date: 2026-12-25
@@ -9961,6 +10221,18 @@ checks:
         clause: ECC.6.3.13.2
         page: 404
         note: 1 Hz/s over a rolling 500 ms; grid forming modules 2 Hz/s, which the sheet excludes.
+  plants/wind-solar-gb-transmission/number/frequency-high:
+    hash: 0075915dcd
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: ECC.6.3.7.1.1, ECC.6.3.7.1.2(i), (iii), (iv)
+        page: 389
+        note: Every module cuts above 50.4 Hz (50.5 in FSM); as much as possible in 10 s, residue in 3 minutes.
+      - doc: grid-code
+        clause: ECC.6.3.7.1.2(vi), Figure ECC.6.3.7.1
+        page: 390
+        note: "Pref is Maximum Capacity less units out of service. Types A and B: at least half within 10 s."
   plants/wind-solar-gb-transmission/number/frequency-low:
     hash: c1b434468f
     date: 2026-12-25
@@ -10029,6 +10301,22 @@ checks:
         clause: 6.1.6.5
         page: 61
         note: "Embedded Large: the DNO keeps the parts of G99 the Grid Code does not replace."
+  plants/wind-solar-gb-transmission/owe/studies:
+    hash: 6fea7d7319
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: ECP.A.3.4.1
+        page: 569
+        note: "Voltage control studies: Types C and D, Type B only if NESO specifies."
+      - doc: grid-code
+        clause: ECP.A.3.5.1, ECP.A.3.5.4
+        page: 572
+        note: 140 ms faults and long dips; repeated with half the units when the module is 100 MW or more.
+      - doc: grid-code
+        clause: ECP.A.3.6.1, ECP.A.3.6.5
+        page: 574
+        note: High-frequency studies for Types B to D, low-frequency for C and D.
   plants/wind-solar-gb-transmission/owe/synchronising-ion:
     hash: b02ef786c4
     date: 2026-12-25
@@ -10101,6 +10389,18 @@ checks:
         clause: ECP.8.2
         page: 555
         note: "Within 5 years of the FON: Compliance Statement and planning data; simulations and tests not required."
+  plants/wind-solar-gb-transmission/ask/fault-clearance-time:
+    hash: ea711c8bd0
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: ECC.6.2.2.2.2(a)
+        page: 368
+        note: Bilateral Agreement sets the time, never shorter than 80, 100 or 120 ms for these three voltage bands.
+      - doc: erec-g99
+        clause: 10.2.1(a)
+        page: 115
+        note: Target clearance times for plant on a DNO network are specified by the DNO, fault start to arc extinction.
   plants/wind-solar-gb-transmission/ask/harmonics-and-voltage-steps:
     hash: d468481cc7
     date: 2026-12-25
@@ -10121,6 +10421,18 @@ checks:
         clause: "5.4"
         page: 29
         note: General 3% step limit, whatever the frequency of occurrence.
+  plants/wind-solar-gb-transmission/ask/fault-levels-for-studies:
+    hash: 98b48d751f
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: ECC.6.3.15.8(ii)
+        page: 409
+        note: NESO gives pre-fault and post-fault short circuit capacity at the entry point on request.
+      - doc: grid-code
+        clause: ECP.A.3.5.1(ii), (iv)
+        page: 571
+        note: "Supergrid fault level at minimum; embedded: lowest DNO impedance, which may come from the maximum fault level."
   plants/wind-solar-gb-transmission/ask/oscillation-studies:
     hash: d485ddd6b1
     date: 2026-12-25
@@ -10153,6 +10465,22 @@ checks:
         clause: 4.1, Power Park Module; Table 6.1 scenario 9
         page: 32
         note: One connection point makes one module; page 50 aggregates added storage devices.
+  plants/battery-gb-dno/counts/if-the-station-is-medium:
+    hash: 66a044e6b6
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: GD, Medium Power Station
+        page: 57
+        note: Embedded on NGET's system, 50 MW or more but less than 100 MW, whatever the module Types.
+      - doc: grid-code
+        clause: ECC.3.3.1, ECC.3.3.2
+        page: 352
+        note: Without a Bilateral Agreement the DNO must ensure the listed ECC clauses are met.
+      - doc: erec-g99
+        clause: 13.8.1, 13.8.2
+        page: 186
+        note: Section 13.8 falls away when the Generator is party to the CUSC.
   plants/battery-gb-dno/counts/if-the-station-is-large:
     hash: ef25a9cc5d
     date: 2026-12-25
@@ -10213,6 +10541,22 @@ checks:
         clause: 13.3.1.11(e), 13.3.1
         page: 176
         note: "Types C and D: same; section 13.3.1 limits the scope to faults up to 140 ms."
+  plants/battery-gb-dno/number/fast-fault-current:
+    hash: d1c06ba531
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: Figures 12.7 and 12.8(a)
+        page: 157
+        note: 1.0 pu at 0.5 pu voltage; 65% of the rise at 60 ms, all at 120 ms from fault inception.
+      - doc: erec-g99
+        clause: 13.6.2, Figures 13.16 and 13.17
+        page: 183
+        note: Same curves for Types C and D.
+      - doc: erec-g99
+        clause: 12.6.2(d)
+        page: 158
+        note: 1 MW with 0.33 MVAr is a 1.05 MVA base.
   plants/battery-gb-dno/number/mvar-at-full-output:
     hash: 4fe770aa49
     date: 2026-12-25
@@ -10237,6 +10581,22 @@ checks:
         clause: 13.5.6, Figure 13.15
         page: 182
         note: Lag 0.33 to 20% output; lead 0.33 to 50%, tapering to 0.12 at 20% unless DNO specifies otherwise.
+  plants/battery-gb-dno/number/voltage-control:
+    hash: 5ab017cecf
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: C.5.3.2, C.5.3.3
+        page: 418
+        note: Set-point 95 to 105%, slope 2 to 7%, first setting 4%, at the Connection Point.
+      - doc: erec-g99
+        clause: C.5.4.1(ii)
+        page: 420
+        note: 90% of the MVAr change within 1 s from zero, 2 s between limits, after a voltage step.
+      - doc: erec-g99
+        clause: 11.1.6, 12.4.3.2
+        page: 155
+        note: "Types A and B: control scheme and settings agreed with the DNO."
   plants/battery-gb-dno/number/voltage-trips:
     hash: 587748c80b
     date: 2026-12-25
@@ -10269,6 +10629,34 @@ checks:
         clause: 12.2.1, 12.2.2, 13.2.1, 13.2.2
         page: 146
         note: Same limits for Type B; page 161 repeats them for Types C and D.
+  plants/battery-gb-dno/number/frequency-high:
+    hash: 8c90af7277
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: 11.2.4.1, 12.2.4.1
+        page: 150
+        note: 2% per 0.1 Hz of Registered Capacity; at least half within 10 s up to 50.9 Hz.
+      - doc: erec-g99
+        clause: 13.2.4.1(a), (c)
+        page: 163
+        note: "Types C and D: as much as possible of the reduction within 10 s."
+  plants/battery-gb-dno/number/frequency-low:
+    hash: 13095703bd
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: Section 2, storage importing
+        page: 20
+        note: These rules cover storage first connected on or after 1 March 2026, all Types.
+      - doc: erec-g99
+        clause: 13.2.5.2.1, 13.2.5.2.3, Figure 13.4
+        page: 166
+        note: Droop 0.6 to 1.2% below 49.5 Hz, importing or exporting; trip if still importing at 48.9 Hz.
+      - doc: erec-g99
+        clause: 10.3.3, 10.3.4
+        page: 117
+        note: Reconnect after 20 s in range; automatic systems for Types B to D need DNO authorisation.
   plants/battery-gb-dno/number/fsm:
     hash: 8b0a4bcf04
     date: 2026-12-25
@@ -10281,6 +10669,18 @@ checks:
         clause: Table 13.2
         page: 170
         note: "Modules without inertia: 1 s delay, 10% of Registered Capacity by 10 s."
+  plants/battery-gb-dno/owe/application:
+    hash: 9ccc510eca
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: 16.2.1, 16.2.3
+        page: 203
+        note: Standard Application Form above 50 kW; connection only after DNO approval and completed works.
+      - doc: erec-g99
+        clause: 10.3.4
+        page: 117
+        note: The assumed maximum ramp rate must be stated in the application.
   plants/battery-gb-dno/owe/module-document:
     hash: bbf8f74d46
     date: 2026-12-25
@@ -10337,6 +10737,38 @@ checks:
         clause: 17.2.5, 16.3.2
         page: 207
         note: 28 days for witnessed tests; Type A at least 15 days (page 204).
+  plants/battery-gb-dno/owe/final-certificate-fon:
+    hash: 036c01fffe
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: 17.4.1, 17.4.2
+        page: 209
+        note: Validated data, model evidence, test results, signed declaration; power park tests expected within 6 months.
+      - doc: erec-g99
+        clause: 18.4.1, 18.4.2
+        page: 213
+        note: Same list and 6 months for Type C, on Forms C2-1 and C3.
+      - doc: erec-g99
+        clause: 19.3.8.1, 19.5.4.1
+        page: 217
+        note: "Type D: ION renewable up to 24 months from first issue, longer only with a derogation request."
+  plants/battery-gb-dno/ask/one-module-or-two:
+    hash: c88aacbc57
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: Figure 4.6
+        page: 43
+        note: Storage with its own inverter is added to the solar and wind in one module.
+      - doc: erec-g99
+        clause: Table 6.1, scenario 7
+        page: 49
+        note: Storage added later with its own inverters forms an independent module.
+      - doc: erec-g99
+        clause: Figure 6.7
+        page: 55
+        note: The drawing for the same scenario adds 60 kW and 30 kW into one 90 kW module.
   plants/battery-gb-dno/ask/droop-at-low-frequency:
     hash: fefe83da95
     date: 2026-12-25
@@ -10389,6 +10821,22 @@ checks:
         clause: 13.4.1
         page: 177
         note: Recommended for Type C, mandatory for Type D, subject to design appraisal.
+  plants/battery-gb-dno/ask/fault-levels:
+    hash: 444935987a
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: B.4.4.3
+        page: 371
+        note: Minimum as notified by the DNO; 50 MVA assumed generically; DNO advises when lower.
+      - doc: erec-g99
+        clause: C.7.5.3
+        page: 439
+        note: Same rule for Types C and D.
+      - doc: erec-g99
+        clause: 9.7.4
+        page: 112
+        note: Switchgear is checked against the maximum short circuit duty.
   plants/battery-gb-dno/ask/harmonics-and-unbalance:
     hash: 8fef773873
     date: 2026-12-25
@@ -10425,6 +10873,34 @@ checks:
         clause: 4.1, Type A to Type D
         page: 35
         note: Bands of 1, 10 and 50 MW below 110 kV; Type D also any size from 110 kV.
+  plants/wind-solar-gb-dno/counts/what-adds-up:
+    hash: 87f9545192
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: Figure 4.5
+        page: 42
+        note: 25 units of 3 MW are one 75 MW Type D power park module.
+      - doc: erec-g99
+        clause: Registered Capacity
+        page: 33
+        note: For a power park module, the lesser of inverter rating and energy source rating.
+  plants/wind-solar-gb-dno/counts/if-the-station-is-medium:
+    hash: 7bd4f06d51
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: GD, Medium Power Station
+        page: 57
+        note: Embedded on NGET's system, 50 MW or more but less than 100 MW, whatever the module Types.
+      - doc: grid-code
+        clause: ECC.3.3.1, ECC.3.3.2
+        page: 352
+        note: Without a Bilateral Agreement the DNO must ensure the listed ECC clauses are met.
+      - doc: erec-g99
+        clause: 13.8.1, 13.8.2
+        page: 186
+        note: Section 13.8 falls away when the Generator is party to the CUSC.
   plants/wind-solar-gb-dno/counts/if-the-station-is-large:
     hash: 3c4daf8105
     date: 2026-12-25
@@ -10481,6 +10957,22 @@ checks:
         clause: 13.3.1.11(e), 13.3.1
         page: 176
         note: "Types C and D: same; section 13.3.1 limits the scope to faults up to 140 ms."
+  plants/wind-solar-gb-dno/number/fast-fault-current:
+    hash: afdaec7a49
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: Figures 12.7 and 12.8(a)
+        page: 157
+        note: 1.0 pu at 0.5 pu voltage; 65% of the rise at 60 ms, all at 120 ms from fault inception.
+      - doc: erec-g99
+        clause: 13.6.2, Figures 13.16 and 13.17
+        page: 183
+        note: Same curves for Types C and D.
+      - doc: erec-g99
+        clause: 12.6.2(d)
+        page: 158
+        note: 1 MW with 0.33 MVAr is a 1.05 MVA base.
   plants/wind-solar-gb-dno/number/mvar-at-full-output:
     hash: 4ab038de44
     date: 2026-12-25
@@ -10505,6 +10997,22 @@ checks:
         clause: 13.5.6, Figure 13.15
         page: 182
         note: Lag 0.33 to 20% output; lead 0.33 to 50%, tapering to 0.12 at 20% unless DNO specifies otherwise.
+  plants/wind-solar-gb-dno/number/voltage-control:
+    hash: 040b18ca16
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: C.5.3.2, C.5.3.3
+        page: 418
+        note: Set-point 95 to 105%, slope 2 to 7%, first setting 4%, at the Connection Point.
+      - doc: erec-g99
+        clause: C.5.4.1(ii)
+        page: 420
+        note: 90% of the MVAr change within 1 s from zero, 2 s between limits, after a voltage step.
+      - doc: erec-g99
+        clause: 11.1.6, 12.4.3.2
+        page: 155
+        note: "Types A and B: control scheme and settings agreed with the DNO."
   plants/wind-solar-gb-dno/number/voltage-trips:
     hash: 89a5ed9f70
     date: 2026-12-25
@@ -10537,6 +11045,58 @@ checks:
         clause: 12.2.1, 12.2.2, 13.2.1, 13.2.2
         page: 146
         note: Same limits for Type B; page 161 repeats them for Types C and D.
+  plants/wind-solar-gb-dno/number/frequency-high:
+    hash: 613baef4bf
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: 11.2.4.1, 12.2.4.1
+        page: 150
+        note: 2% per 0.1 Hz of Registered Capacity; at least half within 10 s up to 50.9 Hz.
+      - doc: erec-g99
+        clause: 13.2.4.1(a), (c)
+        page: 163
+        note: "Types C and D: as much as possible of the reduction within 10 s."
+  plants/wind-solar-gb-dno/number/frequency-low:
+    hash: 7ec75cc8d9
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: 11.2.3.1, 12.2.3.1, 13.2.3.1
+        page: 138
+        note: Constant output to 49.5 Hz, then no more than 5% lost at 47 Hz.
+      - doc: erec-g99
+        clause: 13.2.5.1(a)
+        page: 164
+        note: "Types C and D with headroom: at least 2% of Registered Capacity per 0.1 Hz below 49.5 Hz."
+  plants/wind-solar-gb-dno/number/fsm:
+    hash: 0b28cc4c17
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: Table 13.1
+        page: 168
+        note: Droop 3 to 5%, deadband 0 mHz, 10% of Registered Capacity.
+      - doc: erec-g99
+        clause: Table 13.2, Figure 13.7
+        page: 170
+        note: Delay at most 1 s without inertia, 2 s with; full 10% at 10 s.
+      - doc: erec-g99
+        clause: 13.2.6.1
+        page: 167
+        note: Set to LFSM unless a specific contract with the ISOP asks for FSM.
+  plants/wind-solar-gb-dno/owe/application:
+    hash: 378de63d45
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: 16.2.1, 16.2.3
+        page: 203
+        note: Standard Application Form above 50 kW; connection only after DNO approval and completed works.
+      - doc: erec-g99
+        clause: 10.3.4
+        page: 117
+        note: The assumed maximum ramp rate must be stated in the application.
   plants/wind-solar-gb-dno/owe/module-document:
     hash: b81ed09add
     date: 2026-12-25
@@ -10593,6 +11153,22 @@ checks:
         clause: 17.2.5, 16.3.2
         page: 207
         note: 28 days for witnessed tests; Type A at least 15 days (page 204).
+  plants/wind-solar-gb-dno/owe/final-certificate-fon:
+    hash: 6949c61cd0
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: 17.4.1, 17.4.2
+        page: 209
+        note: Validated data, model evidence, test results, signed declaration; power park tests expected within 6 months.
+      - doc: erec-g99
+        clause: 18.4.1, 18.4.2
+        page: 213
+        note: Same list and 6 months for Type C, on Forms C2-1 and C3.
+      - doc: erec-g99
+        clause: 19.3.8.1, 19.5.4.1
+        page: 217
+        note: "Type D: ION renewable up to 24 months from first issue, longer only with a derogation request."
   plants/wind-solar-gb-dno/ask/adding-to-an-older-farm:
     hash: 088952d218
     date: 2026-12-25
@@ -10605,6 +11181,18 @@ checks:
         clause: Table 6.1, scenarios 4 and 5
         page: 49
         note: "Scenario 5: compliance is required for the new module size."
+  plants/wind-solar-gb-dno/ask/mvar-at-low-output:
+    hash: 3769f24229
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: 13.5.6
+        page: 181
+        note: Leading limit falls below 50% output unless the DNO specifies full absorption down to 20%.
+      - doc: erec-g99
+        clause: Figure 13.15
+        page: 182
+        note: Leading range tapers from 0.33 to 0.12 between 50% and 20% output.
   plants/wind-solar-gb-dno/ask/reclose-and-clearance-times:
     hash: 9c982cad56
     date: 2026-12-25
@@ -10629,6 +11217,22 @@ checks:
         clause: 13.4.1
         page: 177
         note: Recommended for Type C, mandatory for Type D, subject to design appraisal.
+  plants/wind-solar-gb-dno/ask/fault-levels:
+    hash: 46520e673a
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: B.4.4.3
+        page: 371
+        note: Minimum as notified by the DNO; 50 MVA assumed generically; DNO advises when lower.
+      - doc: erec-g99
+        clause: C.7.5.3
+        page: 439
+        note: Same rule for Types C and D.
+      - doc: erec-g99
+        clause: 9.7.4
+        page: 112
+        note: Switchgear is checked against the maximum short circuit duty.
   plants/wind-solar-gb-dno/ask/harmonics-and-unbalance:
     hash: c34b01e1e7
     date: 2026-12-25
@@ -10765,6 +11369,22 @@ checks:
         clause: 13.5.1, Figure 13.12
         page: 179
         note: "Types C and D: 0.92 lag to lead between 0.95 and 1.05 pu."
+  plants/engine-gb-dno/number/excitation:
+    hash: c31e690061
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: C.4.2.3.1
+        page: 413
+        note: "Open-circuit step 90 to 100%: reaches 100% within 0.6 s, settles within 3 s."
+      - doc: erec-g99
+        clause: C.4.2.3.3
+        page: 414
+        note: On-load positive ceiling at least 2 pu of Rated Field Voltage, value in the Connection Agreement.
+      - doc: erec-g99
+        clause: 12.4.3.1
+        page: 155
+        note: "Type B: automatic excitation holding terminal voltage, no response time."
   plants/engine-gb-dno/number/voltage-trips:
     hash: 99a9645892
     date: 2026-12-25
@@ -10793,6 +11413,18 @@ checks:
         clause: 12.2.1, 12.2.2, 13.2.1, 13.2.2
         page: 146
         note: All five bands and RoCoF withstand match; page 161 repeats them for Types C and D.
+  plants/engine-gb-dno/number/frequency-high:
+    hash: 48f99064b7
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: 12.2.4.1(a), (c)
+        page: 150
+        note: "Type B: at least half within 10 s for deviations up to 50.9 Hz."
+      - doc: erec-g99
+        clause: 13.2.4.1(a), (c)
+        page: 163
+        note: "Types C and D: 2% of Registered Capacity per 0.1 Hz, as much as possible within 10 s."
   plants/engine-gb-dno/number/output-as-frequency-falls:
     hash: cfaecae35e
     date: 2026-12-25
@@ -10829,6 +11461,22 @@ checks:
         clause: Table 13.2
         page: 170
         note: "Modules with inertia: 2 s delay, 10% of Registered Capacity by 10 s."
+  plants/engine-gb-dno/owe/application:
+    hash: 6fb37756e0
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: 17.2.1
+        page: 206
+        note: Standard Application Form; connection only after approval and completed DNO works.
+      - doc: erec-g99
+        clause: 12.4.3.3
+        page: 155
+        note: Set points for voltage, power factor or reactive control agreed during the application.
+      - doc: erec-g99
+        clause: 10.3.4
+        page: 117
+        note: Assumed maximum ramp rate stated in the application.
   plants/engine-gb-dno/owe/module-document:
     hash: 27da5f56f2
     date: 2026-12-25
@@ -10857,6 +11505,22 @@ checks:
         clause: C.8.3
         page: 444
         note: Saturation curves normally before synchronising, never witnessed, results submitted; manufacturer data possible.
+  plants/engine-gb-dno/owe/site-tests:
+    hash: e871137a43
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: B.5.2, B.5.3
+        page: 374
+        note: "Type B: over-frequency response and output with falling frequency."
+      - doc: erec-g99
+        clause: C.8.5.1
+        page: 446
+        note: Four 1-hour runs at full and minimum load, two at a load in between without a set time.
+      - doc: erec-g99
+        clause: 17.2.5, 18.2.5
+        page: 207
+        note: At least 28 days' notice of tests the DNO will witness.
   plants/engine-gb-dno/owe/final-certificate-fon:
     hash: 922758ae31
     date: 2026-12-25
@@ -10873,6 +11537,18 @@ checks:
         clause: 19.5.4.1, 19.3.8.1
         page: 220
         note: Type D list matches; ION limit of 24 months is on page 217.
+  plants/engine-gb-dno/ask/which-sets-count-together:
+    hash: 1b523d4a66
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: Synchronous Power Generating Module
+        page: 35
+        note: Any prime mover and alternator able to run independently is a module; an integrated CCGT Module is one.
+      - doc: erec-g99
+        clause: Combined Cycle Gas Turbine Module
+        page: 26
+        note: Covers gas turbines or other gas engines feeding heat to a steam unit.
   plants/engine-gb-dno/ask/fewer-tests-for-identical-engines:
     hash: 0e07a53bf1
     date: 2026-12-25
@@ -10885,6 +11561,22 @@ checks:
         clause: C.8.1.2(iii)
         page: 443
         note: Same for Types C and D.
+  plants/engine-gb-dno/ask/stabiliser:
+    hash: ccb33904dc
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: ECC.A.6.2.1, ECC.A.6.2.5.1
+        page: 476
+        note: Every synchronous unit in a Type D module shall have a stabiliser.
+      - doc: grid-code
+        clause: ECC.3.3.2
+        page: 352
+        note: ECC.6.3.8, which brings in Appendix 6, applies to Medium stations through the DNO.
+      - doc: erec-g99
+        clause: 13.8.4.4
+        page: 187
+        note: "Medium: the ISOP can ask for one through the DNO; Annex C.4 itself asks for none."
   plants/engine-gb-dno/ask/fault-level-room:
     hash: 64a16aa501
     date: 2026-12-25
@@ -10909,6 +11601,18 @@ checks:
         clause: undervoltage delay against Figure 13.8
         page: 0
         note: The curve is below 0.8 pu until about 0.98 s, so a shorter delay could trip.
+  plants/engine-gb-dno/ask/island-running:
+    hash: c824dbbb15
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: 14.5.4
+        page: 193
+        note: No more than 10% voltage, 400 mHz and 15 degrees, and P28 still met.
+      - doc: erec-g99
+        clause: Section 2, paragraph 2.14
+        page: 21
+        note: Island mode is by agreement between Generator and DNO.
   plants/engine-gb-dno/ask/remote-control-of-mw:
     hash: 27aea53d18
     date: 2026-12-25
@@ -10929,6 +11633,26 @@ checks:
         clause: "Glossary: Non-RfG Generation Unit, exception (iii)"
         page: 481
         note: Energy Storage Units other than Pumped Storage Plant are Non-RfG; the RfG definition repeats the exclusion on page 489.
+  plants/battery-ireland/counts/rulebook:
+    hash: 8fa7f8c314
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.3.1
+        page: 381
+        note: PPM1 covers Grid Connected Controllable PPMs; the glossary sets no MW threshold.
+      - doc: eirgrid-grid-code
+        clause: Demarcation Table 1
+        page: 2
+        note: Plain circle is RfG units, struck circle is non-RfG units, unmarked applies to all relevant Users.
+      - doc: eirgrid-grid-code
+        clause: Glossary RfG Generation Unit (c)(iii)
+        page: 489
+        note: Energy Storage Units, except pumped storage, are excluded from RfG units, so they are non-RfG.
+      - doc: eirgrid-grid-code
+        clause: PPM1.3.2
+        page: 381
+        note: GC, PC, most of CC, OC and SDC1 apply as well; omission does not mislead here.
   plants/battery-ireland/counts/what-that-rules-out:
     hash: be0b95e8fa
     date: 2026-12-25
@@ -11005,6 +11729,18 @@ checks:
         clause: PPM1.5.3.3(b), Table PPM1.5.3.7.b, PPM1.5.3.15(b)
         page: 394
         note: "Storage: 60% in 5 s, 100% in 15 s; trigger ranges on page 397, five modes on page 402."
+  plants/battery-ireland/number/charging-when-frequency-is-low:
+    hash: 6462936af9
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: OC.5.5.8
+        page: 236
+        note: Stations unable to switch to generation need automatic disconnection when steady-state frequency stays below 49.5 Hz over 1 minute.
+      - doc: eirgrid-grid-code
+        clause: OC.5.5.9 and OC.5.5.11(ii)
+        page: 237
+        note: Applies at TSO direction and only while acting as demand; operates within 150 ms of the trigger.
   plants/battery-ireland/number/voltage-control:
     hash: c6a055b3c2
     date: 2026-12-25
@@ -11213,6 +11949,18 @@ checks:
         clause: "Glossary: RfG and Non-RfG Generation Unit"
         page: 480
         note: Non-RfG by contract needs purchase by 30 November 2018 and evidence acknowledged by 31 May 2019; otherwise RfG (489).
+  plants/wind-solar-ireland/counts/rulebook:
+    hash: e9b489c0ef
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.3.1
+        page: 381
+        note: Covers Grid Connected Controllable PPMs without an MW threshold.
+      - doc: eirgrid-grid-code
+        clause: Demarcation Table 1
+        page: 2
+        note: "New wind or solar is an RfG unit: plain circle and unmarked apply, struck circle does not."
   plants/wind-solar-ireland/counts/type-letter:
     hash: a7f5277521
     date: 2026-12-25
@@ -11249,6 +11997,30 @@ checks:
         clause: PPM1.4.2(b)
         page: 384
         note: Unmarked. 90% of lesser of available power or set-point, 500 ms after 90% voltage; 1 s beyond 140 ms faults.
+  plants/wind-solar-ireland/number/reactive-power:
+    hash: 3981074d27
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.6.3.1(a), Figure PPM 1.6.3.1.a
+        page: 412
+        note: Q/Pmax of minus 0.33 to plus 0.33, constant from Registered Capacity to 12%; below that a hatched area without figures.
+      - doc: eirgrid-grid-code
+        clause: CC.8.3.2
+        page: 144
+        note: Disturbed ranges are 350 to 420, 200 to 245 and 99 to 123 kV.
+      - doc: eirgrid-grid-code
+        clause: PPM1.6.3.4
+        page: 415
+        note: At Registered Capacity the 220 kV box starts at 0.90 pu (198 kV); part load starts at 200 kV.
+  plants/wind-solar-ireland/number/voltage-range-to-stay-on:
+    hash: 65b86f029a
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.6.1 (plain circle)
+        page: 406
+        note: Unlimited time at 360 to 420, 198 to 245 and 99 to 123 kV at the Connection Point.
   plants/wind-solar-ireland/number/frequency-range-to-stay-on:
     hash: 731c8990d0
     date: 2026-12-25
@@ -11285,6 +12057,22 @@ checks:
         clause: PPM1.5.3.13, Table PPM1.5.3.13.1
         page: 401
         note: Droop 2-12%, default 4%; combined deadband and insensitivity within 15 mHz; timing in PPM1.5.3.3(a), page 394.
+  plants/wind-solar-ireland/number/voltage-control:
+    hash: 820b25a8c1
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.6.2.3 (plain circle)
+        page: 410
+        note: Slope settable from 2 to 7% in steps up to 0.5%; the 1 to 10% range is struck circle.
+      - doc: eirgrid-grid-code
+        clause: PPM1.6.2.2(c)
+        page: 409
+        note: "Step in voltage: 90% of the steady-state reactive response in 1 s, settled within 5 s, tolerance 5% of maximum."
+      - doc: eirgrid-grid-code
+        clause: Glossary Voltage Regulation System Slope Setting
+        page: 498
+        note: Voltage change that takes Q/Pmax from +0.33 to minus 0.33 or back.
   plants/wind-solar-ireland/number/clearing-faults-on-your-plant:
     hash: 26cda89670
     date: 2026-12-25
@@ -11417,6 +12205,22 @@ checks:
         clause: PPM1.4.2(c)
         page: 384
         note: Only "at least proportional to the Voltage Dip", within rating; no gain or deadband found anywhere for PPMs.
+  plants/wind-solar-ireland/ask/response-curve-settings:
+    hash: 92dac4a480
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: Table PPM 1.5.3.7.a
+        page: 397
+        note: FB 49.5 to 50 Hz and FC 50 to 50.5 Hz; ranges only, for PPMs other than storage.
+      - doc: eirgrid-grid-code
+        clause: PPM1.5.3.15(a)
+        page: 402
+        note: EirGrid specifies Curve 1 and Curve 2 at least 120 Business Days before the Operational Date.
+      - doc: eirgrid-grid-code
+        clause: PPM1.5.3.11 and PPM1.5.3.12
+        page: 398
+        note: LFSM-O starts at 50.2 Hz; LFSM-U at 49.5 Hz (page 399).
   plants/wind-solar-ireland/ask/mvar-below-12-output:
     hash: f06a087d29
     date: 2026-12-25
@@ -11753,6 +12557,26 @@ checks:
         clause: Glossary, Non-RfG Generation Unit (e)(iii)
         page: 49
         note: Energy Storage Units, except pumped storage, are listed as exceptions, so they are Non-RfG at any date.
+  plants/battery-ni/counts/rulebook:
+    hash: 0ee60b5b22
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC.S2.1.1 and CC.S2.2.1
+        page: 198
+        note: Part I covers PPMs on transmission; Part II (page 217) covers PPMs on distribution and brings in Engineering Recommendations.
+      - doc: soni-grid-code
+        clause: Demarcation Table 1
+        page: 2
+        note: Struck circle is non-RfG, plain circle is RfG, unmarked applies to all Users.
+      - doc: soni-grid-code
+        clause: Glossary Non-RfG Generation Unit (e)(iii)
+        page: 49
+        note: Energy Storage Units, except pumped storage, are non-RfG.
+      - doc: soni-grid-code
+        clause: CC7.2
+        page: 139
+        note: The PPM Settings Schedule, not held, is deemed part of the Grid Code; worth naming in this row.
   plants/battery-ni/counts/the-clause-that-muddies-it:
     hash: 55ea096541
     date: 2026-12-25
@@ -11765,6 +12589,26 @@ checks:
         clause: CC.S2.2.7.2
         page: 227
         note: Same sentence for Part II, distribution.
+  plants/battery-ni/counts/size:
+    hash: 20ffc4b13a
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: Glossary Controllable PPM
+        page: 24
+        note: A PPM first connected from 1 April 2005 with Registered Capacity of 5 MW or more.
+      - doc: soni-grid-code
+        clause: CC3.1(a)
+        page: 127
+        note: On distribution, only CDGUs and Controllable PPMs are covered.
+      - doc: soni-grid-code
+        clause: CC.S2.1.7.2 and CC.S2.1.7.3(c)
+        page: 211
+        note: Governor, high frequency trip and oscillation limits bind only Controllable or Dispatchable PPMs.
+      - doc: soni-grid-code
+        clause: SDC3.4.1.1
+        page: 454
+        note: Also binds CDGUs, so a smaller centrally dispatched battery would still owe frequency response.
   plants/battery-ni/number/ride-through:
     hash: 8b2aff9859
     date: 2026-12-25
@@ -11917,6 +12761,42 @@ checks:
         clause: CC.S2.1.3.9(d)
         page: 206
         note: "Struck circle: no more average MVAr drawn in 10 s after than before; none if it was exporting MVAr."
+  plants/battery-ni/owe/standard-planning-data:
+    hash: 27b43c9ea5
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: PC7.1
+        page: 80
+        note: Application must include Standard Planning Data; Controllable PPMs below 10 MW Registered Capacity are excepted from applying.
+      - doc: soni-grid-code
+        clause: PC.A2.1.3 and PC.A2.3
+        page: 84
+        note: Maximum three-phase infeed and minimum zero sequence impedance; station and unit data follow on pages 86 and 87.
+      - doc: soni-grid-code
+        clause: PC.B2.1 and PC.B2.2
+        page: 104
+        note: Appendix B asks distribution plant for the same infeed, impedance and station data.
+      - doc: soni-grid-code
+        clause: PC.A2.1.4 and PC.D6
+        page: 123
+        note: Models are also Standard Planning Data, due at least six months before energisation; not mentioned in this line.
+  plants/battery-ni/owe/protection-settings:
+    hash: b451f25837
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC.S2.1.8.5
+        page: 213
+        note: Settings at the Connection Point are agreed with SONI during the application; unmarked, so it covers batteries.
+      - doc: soni-grid-code
+        clause: CC.S2.1.11.2(b) and (c)
+        page: 214
+        note: RoCoF setting goes to SONI a reasonable time before connection; SONI discusses it within 28 days.
+      - doc: soni-grid-code
+        clause: CC.S2.2.6.2(b)
+        page: 227
+        note: The 28 day RoCoF discussion also applies on distribution.
   plants/battery-ni/owe/detailed-planning-data:
     hash: 5675e6973d
     date: 2026-12-25
@@ -11973,6 +12853,18 @@ checks:
         clause: CC16.2.1 (distribution)
         page: 168
         note: Joint test panel issues it from 10 MW Registered Capacity.
+  plants/battery-ni/owe/ion-leave-to-operate:
+    hash: fc42327a87
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC16.2.1 and CC16.2.2
+        page: 174
+        note: EON covers internal network and auxiliaries; ION follows the CC10 information and lasts at most 24 months. Unmarked.
+      - doc: soni-grid-code
+        clause: CC17.2.2
+        page: 176
+        note: "Distribution: same terms, after the CC11 information, issued by the Commissioning/Acceptance Test Panel, not SONI alone."
   plants/battery-ni/owe/tests-and-fon:
     hash: 7e69d6b179
     date: 2026-12-25
@@ -12053,6 +12945,46 @@ checks:
         clause: CC.S2.2.1(d)
         page: 217
         note: Part II prints no MVAr range; SONI may notify its own requirements.
+  plants/battery-ni/ask/clearing-faults-on-your-plant:
+    hash: 65c881f345
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC.S2.1.8.1 to CC.S2.1.8.3
+        page: 212
+        note: SONI specifies target clearance times, no figure; back-up protection is mandatory, details on request (page 213).
+      - doc: soni-grid-code
+        clause: Schedule 2 Part II
+        page: 217
+        note: "Read pages 217 to 227: no clearance time for distribution PPMs."
+  plants/battery-ni/ask/fault-level-to-study:
+    hash: 3aab485283
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC.S2.1.4.3 and CC.S2.1.4.4
+        page: 208
+        note: Minimum MVA before and after the fault on request, inside the plain circle box, so RfG only.
+      - doc: soni-grid-code
+        clause: PC.D6
+        page: 123
+        note: "Unmarked: on request, SONI provides network data for compliance simulations if it deems it necessary."
+  plants/battery-ni/ask/power-quality-limits:
+    hash: e820299941
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC6.7
+        page: 138
+        note: SONI notifies limits during the application, in line with the Licence Standards; no figures.
+      - doc: erec-p28
+        clause: Footnote 15 to Figure 7
+        page: 29
+        note: Lower limits than Figure 7 (very infrequent events) apply in NI while G59/1/NI is applied.
+      - doc: soni-tssps
+        clause: Unacceptable power quality
+        page: 45
+        note: 2015 edition names G5/4-1, P16, P28 and P29.
   plants/battery-ni/ask/coming-back-after-a-trip:
     hash: f183a8b50e
     date: 2026-12-25
@@ -12113,6 +13045,58 @@ checks:
         clause: Demarcation, Table 1
         page: 2
         note: Plain circle RfG, struck circle Non-RfG, unmarked everyone.
+  plants/wind-solar-ni/counts/rulebook-on-distribution:
+    hash: 17490d1222
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC3.2 and CC.S2.2.1(d)
+        page: 127
+        note: "Distribution generators: CC11, Part II of the Schedules and Appendix 3; page 217 adds Engineering Recommendations."
+      - doc: soni-grid-code
+        clause: CC11.1.1
+        page: 158
+        note: CC8.8, which holds the RfG frequency clauses, is said to apply only to the DNO.
+      - doc: soni-grid-code
+        clause: CC7.2 and CC8.8.4.2
+        page: 139
+        note: The PPM Settings Schedule, not held, also governs; worth naming in this row.
+  plants/wind-solar-ni/counts/size:
+    hash: 3ddd2c5edb
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: Glossary Controllable PPM
+        page: 24
+        note: Registered Capacity of 5 MW or more, first connected from 1 April 2005.
+      - doc: soni-grid-code
+        clause: CC8.8.6.1 and CC8.8.7
+        page: 144
+        note: Frequency table, LFSM and FSM bind CDGUs and Controllable PPMs only.
+      - doc: soni-grid-code
+        clause: CC3.1(a)
+        page: 127
+        note: On distribution, only CDGUs and Controllable PPMs are covered.
+      - doc: soni-grid-code
+        clause: CC5.2 and CC5.3.2
+        page: 128
+        note: A smaller transmission farm must still be designed for 47 to 52 Hz; outside this sheet's scope.
+  plants/wind-solar-ni/number/ride-through:
+    hash: 639b2ce1ff
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC.S2.1.4 diagram (plain circle)
+        page: 207
+        note: 0 pu until 0.15 s, then a straight line to 0.85 pu at 2.9 s.
+      - doc: soni-grid-code
+        clause: CC.S2.2.3.4 diagram (plain circle)
+        page: 221
+        note: "5 MW or more: 0.15 pu until 0.25 s, then a straight line to 0.85 pu at 2.9 s."
+      - doc: soni-grid-code
+        clause: CC.S2.1.1(b) and CC.S2.2.1(b)
+        page: 217
+        note: Measured at the connection to the transmission or distribution system.
   plants/wind-solar-ni/number/current-during-the-dip:
     hash: 4171813c5b
     date: 2026-12-25
@@ -12241,6 +13225,50 @@ checks:
         clause: CC.S2.2.5.3
         page: 225
         note: Same for distribution.
+  plants/wind-solar-ni/number/clearing-faults-on-your-plant:
+    hash: 76bda0aa71
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC.S2.1.8.1
+        page: 212
+        note: Target times run from fault current inception to arc extinction and are specified by SONI; no figure.
+      - doc: soni-grid-code
+        clause: Schedule 2 Part II
+        page: 217
+        note: "Read pages 217 to 227: no clearance time for distribution PPMs."
+  plants/wind-solar-ni/number/voltage-steps-and-harmonics:
+    hash: 29fe747f29
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC5.4.2, CC5.5 and CC6.7
+        page: 130
+        note: Only refers to the Licence Standards; the single 3% voltage step figure (page 235) is for HVDC.
+      - doc: soni-tssps
+        clause: Unacceptable power quality; Table 6.2
+        page: 45
+        note: September 2015 edition names G5/4-1, P16, P28, P29; Table 6.2 (page 22) has step limits.
+      - doc: soni-tssps-review-2023
+        clause: p4
+        page: 4
+        note: "Not held on this computer: the June 2023 date could not be confirmed."
+  plants/wind-solar-ni/owe/standard-planning-data:
+    hash: 9a04074df2
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: PC7.1
+        page: 80
+        note: Application must include Standard Planning Data; Controllable PPMs below 10 MW Registered Capacity are excepted.
+      - doc: soni-grid-code
+        clause: PC.A2.1.3 and PC.A2.3.2(c), (d)
+        page: 86
+        note: Maximum infeed is on page 84; wind rose against MW, or an equivalent resource diagram for other PPMs.
+      - doc: soni-grid-code
+        clause: PC.B2.1.2 and PC.B2.2.1
+        page: 105
+        note: Appendix B asks distribution farms for the same items.
   plants/wind-solar-ni/owe/protection-settings:
     hash: 99fa48162b
     date: 2026-12-25
@@ -12365,6 +13393,22 @@ checks:
         clause: PC.D7
         page: 123
         note: Simulate and compare after testing; corrected model within 30 Business Days of notice, or as agreed.
+  plants/wind-solar-ni/ask/frequency-on-distribution:
+    hash: 4f51b9f286
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC8.8.6.1 and CC8.8.7 (plain circle)
+        page: 144
+        note: Worded as duties on all CDGUs and Controllable PPMs.
+      - doc: soni-grid-code
+        clause: CC11.1.1
+        page: 158
+        note: Tells distribution CDGUs and Controllable PPMs that CC8.8 applies only to the DNO.
+      - doc: soni-grid-code
+        clause: CC8.8.4.2
+        page: 144
+        note: "DNO route: Distribution Code must require G98/NI, G99/NI and the PPM Setting Schedule."
   plants/wind-solar-ni/ask/reactive-current-gain:
     hash: 3b8f646090
     date: 2026-12-25
@@ -12433,6 +13477,34 @@ checks:
         clause: CC8.8.7.3.2 table
         page: 149
         note: Deadband 15 mHz; no statement on adding them.
+  plants/wind-solar-ni/ask/clearance-time:
+    hash: cb2759fc48
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC.S2.1.8.1, .3 and .7
+        page: 213
+        note: SONI specifies the times and any auto-reclose policy; the generator must provide back-up protection.
+      - doc: soni-grid-code
+        clause: CC6.4.2(b)
+        page: 131
+        note: SONI gives auto-reclose details on request.
+  plants/wind-solar-ni/ask/power-quality-limits:
+    hash: 0150b525da
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC6.7
+        page: 138
+        note: SONI notifies limits during the application, in line with the Licence Standards; no figures.
+      - doc: erec-p28
+        clause: Footnote 15 to Figure 7
+        page: 29
+        note: Lower limits than Figure 7 (very infrequent events) apply in NI while G59/1/NI is applied.
+      - doc: soni-tssps
+        clause: Unacceptable power quality
+        page: 45
+        note: 2015 edition names G5/4-1, P16, P28 and P29.
   plants/wind-solar-ni/ask/reconnecting-after-a-trip:
     hash: 581e95a68c
     date: 2026-12-25
@@ -12605,6 +13677,22 @@ checks:
         clause: CC.S4.1.5.2
         page: 247
         note: Not greater than 80 ms at 275 kV and at 110 kV and below, unless otherwise agreed.
+  plants/syncon-ni/number/voltage-steps-and-harmonics:
+    hash: 3576212cd9
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC5.4.2, CC5.5, CC6.7 and Schedule 4
+        page: 130
+        note: Only refers to the Licence Standards; Schedule 4 (pages 242 to 250) gives no step or harmonic figure.
+      - doc: soni-tssps
+        clause: Unacceptable power quality; Table 6.2
+        page: 45
+        note: September 2015 edition names G5/4-1, P16, P28, P29; Table 6.2 (page 22) has step limits.
+      - doc: soni-tssps-review-2023
+        clause: p4
+        page: 4
+        note: "Not held on this computer: the June 2023 date could not be confirmed."
   plants/syncon-ni/owe/standard-planning-data:
     hash: 6c9c7aabe1
     date: 2026-12-25
@@ -12637,6 +13725,18 @@ checks:
         clause: CC6.4.12(b)(i)
         page: 135
         note: Settings relevant to the condenser agreed with SONI.
+  plants/syncon-ni/owe/detailed-planning-data:
+    hash: c0085ead31
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: PC7.2.3
+        page: 81
+        note: Detailed Planning Data due within 28 days of accepting the offer, or longer if SONI agrees.
+      - doc: soni-grid-code
+        clause: PC.A3.5.3 to PC.A3.5.5
+        page: 102
+        note: Reactances, time constants, saturation curve, transformer impedance at three taps, excitation and limiters; pages 102 to 104.
   plants/syncon-ni/owe/rms-and-emt-models:
     hash: 156d6e71a9
     date: 2026-12-25

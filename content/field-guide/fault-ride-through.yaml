@@ -172,8 +172,8 @@ matrix:
         RfG: { text: "The TSO chooses, for PPM types C and D. Fast fault current itself is the system operator's option", refs: [{ clause: "nc-rfg/Art.21", pin: "21(3)(e)" }, { clause: "nc-rfg/Art.20", pin: "20(2)(b)" }] }
     - param: "Fast fault current timing"
       cells:
-        GB:  { text: "65% of the required change by 60 ms, all of it by 120 ms", ref: "grid-code/ECC.6.3.16" }
-        G99: { text: "Types B–D: 65% of the required change by 60 ms, all of it by 120 ms, as GB", ref: { clause: "erec-g99/13.6", pin: "Figure 13.17, PDF pages 184 and 185" } }
+        GB:  { text: "PPMs, Types B to D: 65% of the required change in reactive current by 60 ms, all of it by 120 ms. The clock starts when voltage at the entry point falls below 0.9 pu", ref: { clause: "grid-code/ECC.6.3.16", pin: "ECC.6.3.16.1.4, PDF page 416" } }
+        G99: { text: "PPMs, Types B to D: 65% of the required change in reactive current by 60 ms, all of it by 120 ms, as GB. The clock starts with the fault", ref: { clause: "erec-g99/13.6", pin: "Figure 13.17, PDF pages 184 and 185" } }
         IE:  { text: "Rise within 100 ms, settle within 300 ms", ref: { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(c)" } }
         NI:  { text: "Rise within 100 ms, settle within 300 ms (RfG PPMs only)", ref: "soni-grid-code/CC.S2.1.4.5" }
     - param: "Fast fault current: how much"

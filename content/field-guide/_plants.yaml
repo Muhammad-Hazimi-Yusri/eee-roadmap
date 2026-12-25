@@ -264,8 +264,8 @@ plants:
             pin: 10.2.1(a)
         see: protection/Main clearance time
       - label: Trips on a DNO network
-        text: "Embedded Large: start from G99 Table 10.1, then agree settings with the DNO and NESO. Above 100 MW,
-          they must match the Grid Code, and loss-of-mains protection needs NESO's approval"
+        text: "Embedded Large: start from G99 Table 10.1, stay consistent with the Grid Code, agree settings with the
+          DNO and NESO. NESO must agree any RoCoF relay; above 100 MW, any loss-of-mains protection"
         refs:
           - clause: erec-g99/10.6.7
             pin: Table 10.1, PDF page 125
@@ -556,8 +556,8 @@ plants:
             pin: 10.2.1(a)
         see: protection/Main clearance time
       - label: Trips on a DNO network
-        text: "Embedded Large: start from G99 Table 10.1, then agree settings with the DNO and NESO. Above 100 MW,
-          they must match the Grid Code, and loss-of-mains protection needs NESO's approval"
+        text: "Embedded Large: start from G99 Table 10.1, stay consistent with the Grid Code, agree settings with the
+          DNO and NESO. NESO must agree any RoCoF relay; above 100 MW, any loss-of-mains protection"
         refs:
           - clause: erec-g99/10.6.7
             pin: Table 10.1, PDF page 125
@@ -588,8 +588,8 @@ plants:
           - grid-code/ECP.A.3.5
         see: fault-level/Fault level for ride-through studies
       - label: MVAr at low output
-        text: Ask NESO whether it wants the full leading range down to 20% output. Then check inverter MVAr limits at
-          low MW, and cable charging
+        text: "Types C and D: ask NESO whether it wants the full leading range down to 20% output. Then check inverter
+          MVAr limits at low MW, and cable charging"
         refs:
           - clause: grid-code/ECC.6.3.2.4
             pin: PDF pages 379 to 381
@@ -794,10 +794,14 @@ plants:
           - clause: erec-g99/10.3
             pin: 10.3.4, PDF page 117
       - label: Energising
-        when: "Type D and Medium stations: 28 days before"
-        text: Written list of plant ready to energise, protection settings, data and Site Responsibility Schedule, for
-          the DNO's EON. Types B and C need none, unless the station is Medium
+        when: "Before energising. Type D and Medium stations: 28 days before"
+        text: "Type D and Medium: plant list, protection settings, data and Site Responsibility Schedule for the EON.
+          Types B and C: no EON, but agree the Schedule and energising date with the DNO"
         refs:
+          - clause: erec-g99/17.2
+            pin: 17.2.6, PDF page 208
+          - clause: erec-g99/Form-C2-1
+            pin: 14.3, stage E, PDF page 398
           - clause: erec-g99/19.2
             pin: 19.2.2, 19.2.3, 19.2.5, PDF pages 214 and 215
           - clause: erec-g99/Form-B2-1
@@ -1122,10 +1126,14 @@ plants:
           - clause: erec-g99/10.3
             pin: 10.3.4, PDF page 117
       - label: Energising
-        when: "Type D and Medium stations: 28 days before"
-        text: Written list of plant ready to energise, protection settings, data and Site Responsibility Schedule, for
-          the DNO's EON. Types B and C need none, unless the station is Medium
+        when: "Before energising. Type D and Medium stations: 28 days before"
+        text: "Type D and Medium: plant list, protection settings, data and Site Responsibility Schedule for the EON.
+          Types B and C: no EON, but agree the Schedule and energising date with the DNO"
         refs:
+          - clause: erec-g99/17.2
+            pin: 17.2.6, PDF page 208
+          - clause: erec-g99/Form-C2-1
+            pin: 14.3, stage E, PDF page 398
           - clause: erec-g99/19.2
             pin: 19.2.2, 19.2.3, 19.2.5, PDF pages 214 and 215
           - clause: erec-g99/Form-B2-1
@@ -1202,8 +1210,8 @@ plants:
             pin: Table 6.1, scenarios 4 and 5, PDF page 49
         see: landscape/Repowering can pull old plant into the new rules
       - label: Voltage or power factor mode
-        text: "Agree mode and set-point with the DNO. Types A and B: usually fixed power factor, the generator
-          choosing the value. Types B to D: controlled at the connection point unless agreed otherwise"
+        text: "Agree mode and set-point with the DNO. Types A, B: usually power factor, value chosen by the generator.
+          Types C and D: controlled at the connection point; B too, unless otherwise agreed"
         refs:
           - clause: erec-g99/13.4
             pin: PDF page 178
@@ -1438,10 +1446,14 @@ plants:
           - clause: erec-g99/10.3
             pin: 10.3.4
       - label: Energising
-        when: "Type D and Medium stations: 28 days before"
-        text: Written list of plant ready to energise, protection settings, data and Site Responsibility Schedule, for
-          the DNO's EON. Types B and C need none, unless the station is Medium
+        when: "Before energising. Type D and Medium stations: 28 days before"
+        text: "Type D and Medium: plant list, protection settings, data and Site Responsibility Schedule for the EON.
+          Types B and C: no EON, but agree the Schedule and energising date with the DNO"
         refs:
+          - clause: erec-g99/17.2
+            pin: 17.2.6, PDF page 208
+          - clause: erec-g99/Form-C2-1
+            pin: 14.3, stage E, PDF page 398
           - clause: erec-g99/19.2
             pin: 19.2.2, 19.2.3, 19.2.5, PDF pages 214 and 215
           - clause: erec-g99/Form-B2-1
@@ -1514,9 +1526,11 @@ plants:
           - clause: erec-g99/C.8
             pin: C.8.1.2(iii), PDF page 443
       - label: Heat-led industrial CHP
-        text: Exempt from duties to vary MW if heat for the production process comes first and MW follows it.
-          Frequency high and output as frequency falls still count. Ask the DNO to confirm
+        text: "Types B and C: exempt from duties to vary MW if process heat leads and MW follows. Frequency high and
+          output as frequency falls still count. Type D: ask the DNO"
         refs:
+          - clause: grid-code/ECC.6.2.2.13
+            pin: ECC.6.2.2.13.2(c), PDF page 373
           - clause: erec-g99/2
             pin: PDF pages 21 and 22
       - label: Stabiliser
@@ -2136,6 +2150,8 @@ plants:
         text: No MWs or kA minimum in the code, but the short circuit ratio must meet IEC 60034-1. You declare stored
           energy in MWs, the inertia constant and the machine reactances
         refs:
+          - clause: eirgrid-grid-code/SCU1.4.1
+            pin: item (c), PDF page 432
           - clause: eirgrid-grid-code/PC.A10
             pin: PC.A10.1, PDF page 83
           - clause: eirgrid-grid-code/PC.A10.4
@@ -2393,8 +2409,10 @@ plants:
         see: frequency-response/RoCoF withstand
       - label: Frequency response
         text: "Always on unless SONI relieves you: full by 5 s, held to 90 s. Droop settable 2–20%, deadband edges
-          49–50 and 50–51 Hz, no default. Transmission and distribution"
+          49–50 and 50–51 Hz; check SONI's PPM Settings Schedule. Transmission and distribution"
         refs:
+          - clause: soni-grid-code/CC7.2
+            pin: PDF page 139
           - clause: soni-grid-code/Glossary.Operating-Reserve
             pin: PDF pages 54 and 58
           - soni-grid-code/SDC3.4.1.1
@@ -2530,9 +2548,11 @@ plants:
           - soni-grid-code/CC.S2.1.4.5
           - soni-grid-code/CC.S2.1.12.2
       - label: Frequency settings
-        text: Ask SONI for droop, deadband and high-frequency trip settings, whether droop counts on Registered
-          Capacity, and if it wants response faster than the code's 5 s
+        text: "Check SONI's PPM Settings Schedule (not held), then ask SONI: droop, deadband, high-frequency trip,
+          whether droop counts on Registered Capacity, and if it wants response faster than 5 s"
         refs:
+          - clause: soni-grid-code/CC7.2
+            pin: PDF page 139
           - clause: soni-grid-code/Glossary.Operating-Reserve
             pin: PDF pages 54 and 58
           - soni-grid-code/CC.S2.1.7.2
@@ -2873,9 +2893,11 @@ plants:
         refs:
           - soni-grid-code/CC.S2.1.8
       - label: Fault level to study
-        text: Ask SONI for minimum MVA before and after the fault at your connection point. It must answer, but may
-          give generic values. Ask for X/R too; no clause obliges it
+        text: "Ask SONI for minimum MVA before and after the fault at your connection point: it must answer, but may
+          give generic values. For X/R, cite PC.D6: network data SONI deems necessary"
         refs:
+          - clause: soni-grid-code/PC.D6
+            pin: PDF page 123
           - clause: soni-grid-code/CC.S2.1.4
             pin: CC.S2.1.4.3, .4, PDF pages 207 and 208
           - clause: soni-grid-code/CC.S2.2.3.4
@@ -3119,9 +3141,11 @@ plants:
         refs:
           - soni-grid-code/CC.S4.1.3.4
       - label: Fault level to study
-        text: Ask SONI for minimum MVA before and after the fault at your connection point. It must answer, but may
-          give generic values. Ask for X/R too; no clause obliges it
+        text: "Ask SONI for minimum MVA before and after the fault at your connection point: it must answer, but may
+          give generic values. For X/R, cite PC.D6: network data SONI deems necessary"
         refs:
+          - clause: soni-grid-code/PC.D6
+            pin: PDF page 123
           - clause: soni-grid-code/CC.S4.1.8.1
             pin: CC.S4.1.8.5, .6, PDF pages 249 and 250
       - label: Clearance time at 400 kV

@@ -5453,3 +5453,23 @@ clauses:
     studyTypes:   []
     forms:        []
     summary: "6.4.1.2: the least a generator gives during the application, except for Fully Type Tested Type A. 6.4.2.1: site data from Schedule 5a of the Distribution Code's data registration code."
+
+  - ref: dcode/DPC1.6
+    docId: dcode
+    clauseId: "DPC1.6"
+    title: "Standard and Detailed Planning Data"
+    pageStart: 50
+    projectTypes: [Synch, PPM, BESS]
+    studyTypes:   []
+    forms:        []
+    summary: "DPC1.6.1: Standard Planning Data comes with the connection application. DPC1.6.2: Detailed Planning Data follows when the DNO asks for it."
+
+  - ref: grid-code/ECC.6.2.2.13
+    docId: grid-code
+    clauseId: "ECC.6.2.2.13"
+    title: "Heat-led industrial CHP: what it need not do"
+    pageStart: 373
+    projectTypes: [Synch]
+    studyTypes:   []
+    forms:        []
+    summary: "Types A, B and C only, where process heat is the purpose and MW follows heat. The high-frequency cut (ECC.6.3.7.1) and output as frequency falls (ECC.6.3.3) still apply."

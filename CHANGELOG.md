@@ -11,6 +11,21 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.39.3] - 2026-12-25
+
+### Fixed
+
+- Northern Ireland: SONI's PPM Settings Schedule counts as part of the Grid Code and may set a droop or deadband that the code leaves open. The site had said there was no default. The schedule is not held here, so the lines now point to it.
+- Northern Ireland distribution: protection on plant of 5 MW or more follows G59/1/NI or its successor. One cell said the code names no document.
+- Northern Ireland off-frequency times: the 60-minute rule on distribution is for power park modules of 5 MW or more.
+- G99: Types B and C owe the DNO an agreed Site Responsibility Schedule and energising date, although they need no energising notice.
+- GB: NESO must agree any RoCoF relay, whatever the size. Heat-led CHP is safe to call exempt only for Types B and C.
+- Older GB plant: back-up protection may take 800 ms in England and Wales if completed before 20 January 2016.
+
+### Changed
+
+- The reworded lines from 0.39.0 and 0.39.1 have been read by another reviewer.
+
 ## [0.39.2] - 2026-12-25
 
 ### Changed
