@@ -5,14 +5,12 @@
  * @module progress
  */
 
+import { emptyProgress, readProgress, setItems, type ProgressField, type ProgressState } from './progressState';
+
 /** Storage type options */
 export type StorageType = 'local' | 'session';
 
-/** Progress state containing arrays of completed and important item keys */
-export interface ProgressState {
-  complete: string[];
-  important: string[];
-}
+export type { ProgressState } from './progressState';
 
 /** Progress store interface with all state management methods */
 export interface ProgressStore {
@@ -66,10 +64,7 @@ export function createProgressStore(
 
   function getProgress(): ProgressState {
     const storage = getStorage();
-    if (!storage) return { complete: [], important: [] };
-    
-    const saved = storage.getItem(storageKey);
-    return saved ? JSON.parse(saved) : { complete: [], important: [] };
+    return storage ? readProgress(storage, storageKey) : emptyProgress();
   }
 
   function saveProgress(progress: ProgressState): void {
@@ -86,53 +81,37 @@ export function createProgressStore(
     return getProgress().important.includes(key);
   }
 
-  function toggleComplete(key: string): boolean {
+  /** Switch an item on or off; returns true if that changed anything */
+  function set(field: ProgressField, key: string, on: boolean): boolean {
     const progress = getProgress();
-    if (progress.complete.includes(key)) {
-      progress.complete = progress.complete.filter(k => k !== key);
-      saveProgress(progress);
-      return false;
-    } else {
-      progress.complete.push(key);
-      saveProgress(progress);
-      return true;
-    }
+    if (progress[field].includes(key) === on) return false;
+    saveProgress(setItems(progress, field, [key], on));
+    return true;
+  }
+
+  function toggleComplete(key: string): boolean {
+    const on = !isComplete(key);
+    set('complete', key, on);
+    return on;
   }
 
   function toggleImportant(key: string): boolean {
-    const progress = getProgress();
-    if (progress.important.includes(key)) {
-      progress.important = progress.important.filter(k => k !== key);
-      saveProgress(progress);
-      return false;
-    } else {
-      progress.important.push(key);
-      saveProgress(progress);
-      return true;
-    }
+    const on = !isImportant(key);
+    set('important', key, on);
+    return on;
   }
 
   function setComplete(key: string): boolean {
-    const progress = getProgress();
-    if (progress.complete.includes(key)) return false;
-    progress.complete.push(key);
-    saveProgress(progress);
-    return true;
+    return set('complete', key, true);
   }
 
   function setImportant(key: string): boolean {
-    const progress = getProgress();
-    if (progress.important.includes(key)) return false;
-    progress.important.push(key);
-    saveProgress(progress);
-    return true;
+    return set('important', key, true);
   }
 
   function resetState(key: string): void {
-    const progress = getProgress();
-    progress.complete = progress.complete.filter(k => k !== key);
-    progress.important = progress.important.filter(k => k !== key);
-    saveProgress(progress);
+    set('complete', key, false);
+    set('important', key, false);
   }
 
   function clearAll(): void {

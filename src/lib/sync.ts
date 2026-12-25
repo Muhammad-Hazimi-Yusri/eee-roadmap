@@ -1,13 +1,15 @@
 import { supabase, isSupabaseConfigured } from './supabase';
 import type { CustomContent } from '../types/custom-content';
-import { emptyCustomContent } from '../types/custom-content';
+import {
+  asProgress, mergeProgress, readProgress, sameItems, sameProgress, emptyProgress, type ProgressState,
+} from '../utils/progressState';
+
+export { mergeProgress };
 
 const STORAGE_KEY = 'eee-progress-v2';
 
-interface ProgressState {
-  complete: string[];
-  important: string[];
-}
+/** PostgREST's code for "no such row": the user has saved nothing yet. Any other error means we don't know. */
+const NO_ROW = 'PGRST116';
 
 // Get current user ID
 export async function getCurrentUserId(): Promise<string | null> {
@@ -16,21 +18,35 @@ export async function getCurrentUserId(): Promise<string | null> {
   return session?.user?.id ?? null;
 }
 
+type CloudRead =
+  | { status: 'found'; progress: ProgressState }
+  | { status: 'empty' }
+  | { status: 'unavailable' };
+
+// Read the cloud copy. "Nothing saved yet" and "could not read it" must stay apart: only the first may be written over.
+async function readCloud(): Promise<CloudRead> {
+  if (!isSupabaseConfigured || !supabase) return { status: 'unavailable' };
+  try {
+    const userId = await getCurrentUserId();
+    if (!userId) return { status: 'unavailable' };
+
+    const { data, error } = await supabase
+      .from('user_progress')
+      .select('progress')
+      .eq('user_id', userId)
+      .single();
+
+    if (error) return { status: error.code === NO_ROW ? 'empty' : 'unavailable' };
+    return data?.progress ? { status: 'found', progress: asProgress(data.progress) } : { status: 'empty' };
+  } catch {
+    return { status: 'unavailable' };
+  }
+}
+
 // Load progress from Supabase
 export async function loadCloudProgress(): Promise<ProgressState | null> {
-  if (!isSupabaseConfigured || !supabase) return null;
-  
-  const userId = await getCurrentUserId();
-  if (!userId) return null;
-
-  const { data, error } = await supabase
-    .from('user_progress')
-    .select('progress')
-    .eq('user_id', userId)
-    .single();
-
-  if (error || !data) return null;
-  return data.progress as ProgressState;
+  const cloud = await readCloud();
+  return cloud.status === 'found' ? cloud.progress : null;
 }
 
 // Save progress to Supabase
@@ -40,22 +56,23 @@ export async function saveCloudProgress(progress: ProgressState): Promise<void> 
   const userId = await getCurrentUserId();
   if (!userId) return;
 
-  await supabase
+  const { error } = await supabase
     .from('user_progress')
     .upsert({
       user_id: userId,
       progress,
       updated_at: new Date().toISOString(),
     });
+  // Nothing is lost: this device keeps its copy, and the next page load merges and sends it again.
+  if (error) console.warn('Progress not uploaded yet:', error.message);
 }
 
 // Local storage helpers
 export function getLocalProgress(): ProgressState {
   try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    return saved ? JSON.parse(saved) : { complete: [], important: [] };
+    return readProgress(localStorage, STORAGE_KEY);
   } catch {
-    return { complete: [], important: [] };
+    return emptyProgress();
   }
 }
 
@@ -63,57 +80,37 @@ export function saveLocalProgress(progress: ProgressState): void {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
 }
 
-// Merge two progress states (union)
-export function mergeProgress(a: ProgressState, b: ProgressState): ProgressState {
-  return {
-    complete: [...new Set([...a.complete, ...b.complete])],
-    important: [...new Set([...a.important, ...b.important])],
-  };
+// One sync: read the cloud, merge item by item, keep the result on both sides. No copy replaces another.
+async function syncOnce(): Promise<boolean> {
+  const cloud = await readCloud();
+  if (cloud.status === 'unavailable') return false;
+
+  // Read this device's copy after the download, so a tick made meanwhile counts.
+  const local = getLocalProgress();
+  const merged = cloud.status === 'found' ? mergeProgress(local, cloud.progress) : local;
+
+  if (!sameProgress(merged, local)) saveLocalProgress(merged);
+  if (cloud.status === 'empty' || !sameProgress(merged, cloud.progress)) await saveCloudProgress(merged);
+
+  return !sameItems(local, merged);
+}
+
+let lastSync: Promise<unknown> = Promise.resolve();
+
+// Merge with the cloud, one sync at a time - returns true if this device's items changed
+export function pullAndMerge(): Promise<boolean> {
+  if (!isSupabaseConfigured) return Promise.resolve(false);
+  const sync = lastSync.then(syncOnce, syncOnce);
+  lastSync = sync;
+  return sync;
 }
 
 // Sync on login - merge local and cloud, save to both
 export async function syncOnLogin(): Promise<void> {
-  if (!isSupabaseConfigured) return;
-  
-  console.log('Signed in, syncing progress...');
-  
-  const local = getLocalProgress();
-  const cloud = await loadCloudProgress();
-  
-  const merged = cloud ? mergeProgress(local, cloud) : local;
-  
-  saveLocalProgress(merged);
-  await saveCloudProgress(merged);
-  
-  console.log('Progress synced:', merged);
+  await pullAndMerge();
 }
 
-// Pull from cloud and apply - returns true if there were changes
-export async function pullAndMerge(): Promise<boolean> {
-  if (!isSupabaseConfigured) return false;
-  
-  const userId = await getCurrentUserId();
-  if (!userId) return false;
-  
-  const local = getLocalProgress();
-  const cloud = await loadCloudProgress();
-  
-  if (!cloud) return false;
-  
-  const localStr = JSON.stringify(local);
-  const cloudStr = JSON.stringify(cloud);
-  
-  if (localStr !== cloudStr) {
-    // Trust cloud since we push immediately on every change
-    saveLocalProgress(cloud);
-    console.log('Progress synced from cloud');
-    return true;
-  }
-  
-  return false;
-}
-
-// Sync on page load - pull from cloud and reload if changes
+// Sync on page load - merge with the cloud and reload if items changed
 export async function syncOnPageLoad(): Promise<void> {
   const hasChanges = await pullAndMerge();
   if (hasChanges) {
@@ -129,36 +126,57 @@ export function queueSync(): void {
   
   if (syncTimeout) clearTimeout(syncTimeout);
   
-  syncTimeout = setTimeout(async () => {
-    const userId = await getCurrentUserId();
-    if (!userId) return;
-    
-    const progress = getLocalProgress();
-    await saveCloudProgress(progress);
-    console.log('Progress synced to cloud');
+  syncTimeout = setTimeout(() => {
+    syncTimeout = null;
+    void pullAndMerge();
   }, 1000);
 }
 
+// Leaving the page: don't wait for the timer. If this doesn't finish, the next page load does it.
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'hidden' || !syncTimeout) return;
+    clearTimeout(syncTimeout);
+    syncTimeout = null;
+    void pullAndMerge();
+  });
+}
+
+// Content handed out because the real one could not be read. Saving it would wipe the user's tracks and notes.
+const notLoaded = new WeakSet<CustomContent>();
+
+function contentNotLoaded(): CustomContent {
+  const content = newCustomContent();
+  notLoaded.add(content);
+  return content;
+}
+
+const newCustomContent = (): CustomContent => ({ tracks: {}, concepts: {}, conceptNotes: {} });
+
 // Load custom content from Supabase
 export async function loadCustomContent(): Promise<CustomContent> {
-  if (!isSupabaseConfigured || !supabase) return emptyCustomContent;
+  if (!isSupabaseConfigured || !supabase) return contentNotLoaded();
   
-  const userId = await getCurrentUserId();
-  if (!userId) return emptyCustomContent;
+  try {
+    const userId = await getCurrentUserId();
+    if (!userId) return contentNotLoaded();
 
-  const { data, error } = await supabase
-    .from('user_progress')
-    .select('custom_content')
-    .eq('user_id', userId)
-    .single();
+    const { data, error } = await supabase
+      .from('user_progress')
+      .select('custom_content')
+      .eq('user_id', userId)
+      .single();
 
-  if (error || !data?.custom_content) return emptyCustomContent;
-  return data.custom_content as CustomContent;
+    if (error && error.code !== NO_ROW) return contentNotLoaded();
+    return (data?.custom_content as CustomContent | undefined) ?? newCustomContent();
+  } catch {
+    return contentNotLoaded();
+  }
 }
 
 // Save custom content to Supabase
 export async function saveCustomContent(content: CustomContent): Promise<boolean> {
-  if (!isSupabaseConfigured || !supabase) return false;
+  if (!isSupabaseConfigured || !supabase || notLoaded.has(content)) return false;
   
   const userId = await getCurrentUserId();
   if (!userId) return false;
