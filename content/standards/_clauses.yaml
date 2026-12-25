@@ -728,7 +728,7 @@ clauses:
     projectTypes: [BESS, Synch, SynCon, PPM, HVDC]
     studyTypes:   [EMT, FRT]
     forms:        []
-    summary: "Users provide a positive-sequence RMS model (sub-transient to secondary-reserve timescales) and a three-phase EMT model; harmonic model where specified. One lumped, scalable plant model, documented as Laplace blocks or a standard IEEE model, with a sample case of plant and grid transformer on an infinite bus. If compliance tests show the model is not valid, the revised model is due within 90 Business Days of the end of the tests (PC.A8.6). Software and versions are as the TSO publishes (PC.A8.8)."
+    summary: "Users provide a positive-sequence RMS model (sub-transient to secondary-reserve timescales). EMT: PC.A8.2 asks for a three-phase model where specified, but PC.A8.3 asks Users for both RMS and EMT, so plan on both and ask EirGrid. Harmonic model where specified. One lumped, scalable plant model, documented as Laplace blocks or a standard IEEE model, with a sample case of plant and grid transformer on an infinite bus. If compliance tests show the model is not valid, the revised model is due within 90 Business Days of the end of the tests (PC.A8.6). Software and versions are as the TSO publishes (PC.A8.8)."
 
   - ref: eirgrid-grid-code/CC.7.3
     docId: eirgrid-grid-code
@@ -1200,7 +1200,7 @@ clauses:
     projectTypes: [BESS, PPM]
     studyTypes:   [FreqResp]
     forms:        []
-    summary: "Non-RfG PPMs, including storage: 49.5–50.5 Hz continuous, 47.5–52 Hz for 60 min, 47–47.5 Hz for 20 s."
+    summary: "Non-RfG PPMs on transmission, storage included: 49.5–50.5 Hz continuous, 47.5–49.5 Hz for 60 min, 50.5–52 Hz for 60 min, 47–47.5 Hz for 20 s, unless SONI has agreed to a frequency relay that trips sooner."
 
   - ref: soni-grid-code/CC.S2.1.11.4
     docId: soni-grid-code
@@ -1260,7 +1260,7 @@ clauses:
     projectTypes: [SynCon]
     studyTypes:   []
     forms:        []
-    summary: "Start up within 30 minutes of instruction."
+    summary: "Able to start up within 30 minutes. The clause does not say when the clock starts. Start-Up means going from shutdown to the speed needed to synchronise, not being synchronised (definition on PDF page 61)."
 
   - ref: soni-grid-code/CC.S4.1.5.2
     docId: soni-grid-code
@@ -3984,6 +3984,16 @@ clauses:
     forms:        []
     summary: "Any voltage above 200 kV."
 
+  - ref: grid-code/PC.4.4
+    docId: grid-code
+    clauseId: "PC.4.4"
+    title: "Planning data with the application and after the offer"
+    pageStart: 108
+    projectTypes: [BESS, PPM, Synch, HVDC, Demand]
+    studyTypes:   []
+    forms:        []
+    summary: "The application for a CUSC Contract includes the Standard Planning Data. After accepting the offer, the User sends Detailed Planning Data: DPD I generally within 28 days, DPD II generally at least two years before the Completion Date. NESO can set or agree other times (PDF page 109). For embedded Medium stations without a Bilateral Agreement, the network operator sends the data."
+
   - ref: erec-g99/Definitions.Interface-Protection
     docId: erec-g99
     clauseId: "Definitions (Interface Protection)"
@@ -4373,6 +4383,16 @@ clauses:
     studyTypes:   []
     forms:        []
     summary: "Normal maximum MW of a unit, a module or a whole facility, as declared, net of its own use and with the required reactive power. For a PPM, the lower of the inverter rating and the source rating."
+
+  - ref: erec-g99/6.4.3
+    docId: erec-g99
+    clauseId: "6.4.3"
+    title: "Planning data the DNO may ask for before the agreement"
+    pageStart: 70
+    projectTypes: [G99-A, G99-B, G99-C, G99-D]
+    studyTypes:   []
+    forms:        []
+    summary: "Before entering into a connection agreement the DNO may ask for the Standard and Detailed Planning Data in Schedules 5b and 5c of the Distribution Data Registration Code. It can be given in the Standard Application Form. 5b is generic data for all modules, 5c the detailed electrical parameters."
 
   - ref: dcode/DPC4.4.4
     docId: dcode
@@ -5293,3 +5313,103 @@ clauses:
     studyTypes:   [FaultLevel, AVR]
     forms:        []
     summary: "Auxiliary load, all machine reactances and time constants, inertia constant and open circuit saturation curve, transformer data at each tap, and excitation control including its limiters (PDF pages 102 to 104)."
+
+  - ref: grid-code/ECC.3.1
+    docId: grid-code
+    clauseId: "ECC.3.1"
+    title: "Who the ECC applies to"
+    pageStart: 351
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "Item (a): EU Generators, except those with only embedded Small stations. Storage counts as a power generating module. Item (b)(iii): for embedded Medium stations without a Bilateral Agreement, the DNO carries the duties listed in ECC.3.3.2."
+
+  - ref: grid-code/ECC.6.3.1
+    docId: grid-code
+    clauseId: "ECC.6.3.1"
+    title: "Plant performance: scope, storage and import included"
+    pageStart: 377
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "The power park module rules also cover converter storage, and the storage rules hold whether it is importing or exporting."
+
+  - ref: gn-storage/App-A
+    docId: gn-storage
+    clauseId: "Appendix A"
+    title: "Reactive capability and its tests for storage"
+    pageStart: 17
+    projectTypes: [BESS]
+    studyTypes:   []
+    forms:        []
+    summary: "NESO's summary of ECC.6.3.2 for storage, with a sample test schedule. The reactive tests are to be done both exporting and importing, at 85% or more of Registered Capacity."
+
+  - ref: grid-code/ECC.6.3.3
+    docId: grid-code
+    clauseId: "ECC.6.3.3"
+    title: "Output as frequency falls"
+    pageStart: 383
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "Constant MW from 49.5 to 50.5 Hz. Below that, the loss may grow in a straight line to no more than 5% at 47 Hz. Storage: when exporting. Item (c): a change in wind or sun is not a breach."
+
+  - ref: erec-g99/18.1
+    docId: erec-g99
+    clauseId: "18.1"
+    title: "Type C: general, and the 20% limit before voltage tests"
+    pageStart: 210
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "18.1.6: a Type C power park module may have no more than 20% of its Registered Capacity synchronised (or one unit, if that is larger) until the voltage control tests satisfy the DNO."
+
+  - ref: erec-g99/13.8
+    docId: erec-g99
+    clauseId: "13.8"
+    title: "Extra requirements for embedded Medium stations"
+    pageStart: 186
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "England and Wales, 50 to under 100 MW, not party to the CUSC. The station also meets the Grid Code connection conditions the DNO must secure, and gives the DNO a compliance statement before commissioning. NESO can call for tests or a power system stabiliser."
+
+  - ref: erec-g99/12.1
+    docId: erec-g99
+    clauseId: "12.1"
+    title: "Type B: general, and the input port for reducing output"
+    pageStart: 145
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "12.1.3: a Type B module needs an input port through which the DNO can reduce its MW. The protocol is agreed site by site; if nothing is said, a 4 to 20 mA signal stands for 0 to 1.0 pu of Registered Capacity."
+
+  - ref: erec-g99/13.1
+    docId: erec-g99
+    clauseId: "13.1"
+    title: "Types C and D: general, and following MW set-points"
+    pageStart: 160
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "13.1.3: Types C and D adjust their MW set-point on the DNO's instruction. 13.1.4: a new MW, voltage or MVAr set-point is reached within 2 minutes."
+
+  - ref: erec-g99/C.4
+    docId: erec-g99
+    clauseId: "Annex C.4"
+    title: "Excitation control for Type C and D synchronous modules"
+    pageStart: 413
+    projectTypes: [Synch]
+    studyTypes:   []
+    forms:        []
+    summary: "Automatic voltage regulator, 0.5% steady-state accuracy. Open-circuit step from 90% to 100%: 100% first reached in under 0.6 s, settled within 5% of the step in under 3 s. Ceiling at least 2 pu, normally up to 3 pu. Under- and over-excitation limiters. The DNO can set values outside these ranges."
+
+  - ref: erec-g99/14.5
+    docId: erec-g99
+    clauseId: "14.5"
+    title: "Synchronising"
+    pageStart: 193
+    projectTypes: [Synch, BESS, PPM]
+    studyTypes:   []
+    forms:        []
+    summary: "Automatic synchronising is the norm; manual needs the DNO's agreement. 14.5.4, for a set returning from island running: no more than 10% voltage difference, 400 mHz and 15 degrees, and EREC P28 is still met."

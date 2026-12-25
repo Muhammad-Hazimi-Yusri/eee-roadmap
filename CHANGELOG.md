@@ -11,6 +11,31 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.39.0] - 2026-12-25
+
+### Added
+
+- One-page sheets for eleven common plants: batteries, new wind and solar farms, gas engines and synchronous condensers in GB, Ireland and Northern Ireland. Each says what the plant counts as, its numbers and where they are measured, what is due and when, and what to ask. Every line cites its clause, and shows "not yet checked" until a second reviewer has read it.
+- The clauses on a sheet can be hidden, and start hidden on a phone. Sheets print without the menus.
+- Condensers: stay-on times, the voltage range for full MVAr (the Irish code contradicts itself, and the site says so), and what is not printed for inertia and fault current.
+- Northern Ireland: MVAr limits in the 10 s after a dip, two different slopes above 50.2 Hz, and which frequency rules reach a wind or solar farm on distribution.
+- When planning data is due, in all four rulebooks.
+
+- GB rows on the speed of LFSM-O and on ride-through at very low output, where the Grid Code and G99 differ for batteries.
+
+### Fixed
+
+- Irish overvoltage: plant must stay on up to 123, 245 and 420 kV without a time limit. The row called that the normal range, which ends lower.
+- GB limits before the voltage control tests pass are on how much of the park is connected, not on its MW output.
+- Ireland's 90 minutes off-frequency is two bands of 90 minutes, and Irish and NI batteries may come back automatically through a protection scheme or low-frequency relay.
+- G99 has no curve for dips over 140 ms, but Medium and Large stations must meet the Grid Code's.
+- Irish sheets: MVAr, voltage range and voltage control figures are for onshore farms.
+
+### Changed
+
+- The front page points to the sheets for a call in ten minutes.
+- The commit script checks code style before it changes the version.
+
 ## [0.38.0] - 2026-12-25
 
 ### Added

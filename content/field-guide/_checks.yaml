@@ -14,30 +14,6 @@ checks:
         clause: Demarcation of Requirements
         page: 2
         note: Which clauses apply depends on the unit's status.
-  landscape/big-picture:
-    hash: 2005cc13d0
-    date: 2026-12-25
-    evidence:
-      - doc: eirgrid-grid-code
-        clause: Demarcation of Requirements, Table 1
-        page: 2
-        note: Circle means RfG units, struck circle Non-RfG units; unmarked clauses apply to all relevant Users.
-      - doc: soni-grid-code
-        clause: Demarcation of Requirements, Table 1
-        page: 2
-        note: Circle means RfG units, struck circle Non-RfG units; unmarked clauses apply to all Users.
-      - doc: nc-rfg
-        clause: Article 5, Table 1
-        page: 14
-        note: "Threshold limits: GB 1, 50, 75 MW; Ireland and Northern Ireland 0.1, 5, 10 MW."
-      - doc: grid-code
-        clause: ECC.6.3.7.1.1, ECC.6.3.7.2.1, ECC.6.3.7.3.1
-        page: 389
-        note: LFSM-O for every module; LFSM-U (p.391) and FSM (p.394) for Types C and D.
-      - doc: grid-code
-        clause: ECC.6.3.15.1, ECC.6.3.15.6
-        page: 405
-        note: Ride through covers Types B to D; 0 pu PPM curve (p.408) is Type D at 110 kV.
   landscape/idea/rfg-is-a-menu-with-ceilings:
     hash: 6951593ff4
     date: 2026-12-25
@@ -87,6 +63,38 @@ checks:
         clause: Table 2 and note
         page: 5
         note: Modules connected at 110 kV or higher are automatically Type D.
+  landscape/idea/transmission-vs-distribution-in-gb:
+    hash: 69b7791a0d
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: ECC.3.1(a)
+        page: 351
+        note: ECC covers EU Generators except those with only Embedded Small stations; storage included.
+      - doc: grid-code
+        clause: ECC.3.3.1, ECC.3.3.2
+        page: 352
+        note: "Embedded Medium without a Bilateral Agreement: DNO must secure a listed set of ECC clauses."
+      - doc: grid-code
+        clause: GD Large Power Station
+        page: 51
+        note: 100, 30, 10 MW for NGET, SPT, SHETL areas, connected directly or embedded.
+      - doc: sqss
+        clause: MITS definition
+        page: 57
+        note: 132 kV is transmission in Scotland.
+  landscape/idea/type-is-per-module-large-or-small-is-per-station:
+    hash: afb9fb07cf
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: Figures 4.2 to 4.6
+        page: 43
+        note: Each gas engine is its own Type B module; station sum decides Large in north Scotland.
+      - doc: grid-code
+        clause: GD Large Power Station
+        page: 51
+        note: 20 MW is below 100 MW and 30 MW, above 10 MW.
   landscape/idea/legacy-vs-rfg-plant:
     hash: c35fb95d48
     date: 2026-12-25
@@ -103,6 +111,18 @@ checks:
         clause: CC.6.3.2
         page: 269
         note: CC still carries the requirements for GB Code Users; ECC.1.1 covers EU Code Users.
+  landscape/idea/in-ireland-and-ni-a-new-wind-or-solar-farm-is-an:
+    hash: a17aac5810
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: Glossary, Non-RfG and RfG Generation Unit
+        page: 480
+        note: Cut-off 30 November 2018; early purchase evidence acknowledged by 31 May 2019.
+      - doc: soni-grid-code
+        clause: Glossary, Non-RfG Generation Unit
+        page: 48
+        note: Before 27 April 2019; bought by 17 May 2018 with evidence by 11 November 2018.
   landscape/idea/repowering-can-pull-old-plant-into-the-new-rules:
     hash: 284b3f6894
     date: 2026-12-25
@@ -356,6 +376,42 @@ checks:
         clause: Article 5
         page: 13
         note: Sorts modules by voltage and maximum capacity and applies requirements accordingly.
+  landscape/matrix/large-medium-or-small-station/GB:
+    hash: cc92182c95
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: GD Large, Medium, Small Power Station
+        page: 51
+        note: 100/50 MW NGET, 30 MW SPT, 10 MW SHETL and offshore; Medium exists only in NGET's area.
+  landscape/matrix/large-medium-or-small-station/G99:
+    hash: e0267876b8
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: 6.1.3.1
+        page: 47
+        note: Large thresholds in words, and 6.4.4 and 13.8 from 50 MW in England and Wales.
+      - doc: erec-g99
+        clause: 6.1.4.2
+        page: 48
+        note: Same for synchronous modules.
+  landscape/matrix/large-medium-or-small-station/IE:
+    hash: 431e7f77a7
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: Glossary, Central Dispatch
+        page: 457
+        note: Thresholds given clause by clause; a search finds no Large, Medium or Small station class.
+  landscape/matrix/large-medium-or-small-station/NI:
+    hash: f6ea172291
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: Glossary, Controllable PPM
+        page: 24
+        note: 5 MW or more, connected from 1 April 2005; no Large, Medium or Small station class found.
   landscape/matrix/how-plant-is-sorted/GB:
     hash: 784235fd71
     date: 2026-12-25
@@ -532,22 +588,34 @@ checks:
         clause: Article 5, Table 1
         page: 14
         note: "Threshold limits: GB 1, 50, 75 MW; Ireland and Northern Ireland 0.1, 5, 10 MW."
-  landscape/matrix/staged-permission-to-operate/G99:
-    hash: 268e542e77
+  landscape/matrix/what-gets-its-own-type/GB:
+    hash: 10783424f6
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: GD Synchronous Power-Generating Module
+        page: 89
+        note: An indivisible set of installations.
+      - doc: grid-code
+        clause: GD Onshore Power Park Module
+        page: 66
+        note: Converter units or non-synchronous storage units joined with a single electrical connection point.
+      - doc: grid-code
+        clause: ECP.11.7, ECP.A.6.1.10
+        page: 604
+        note: "Co-located storage: how to show compliance, not how to split modules."
+  landscape/matrix/what-gets-its-own-type/G99:
+    hash: 613af357a3
     date: 2026-12-25
     evidence:
       - doc: erec-g99
-        clause: 19.1.1, 19.2.2, 19.3.1
-        page: 214
-        note: Type D needs EON, ION, FON; Large stations follow Grid Code procedures; NESO issues ION with a BEGA too.
+        clause: Figure 4.6 and its note
+        page: 43
+        note: Storage on the PV inverter adds nothing; storage with its own inverter joins the PPM.
       - doc: erec-g99
-        clause: 17.2.2, 17.3.6, 18.2.2, 18.3.6
-        page: 206
-        note: Module document 28 days ahead; interim notification at DNO discretion.
-      - doc: erec-g99
-        clause: 16.4.1
-        page: 204
-        note: "Type A: Installation Document."
+        clause: Table 6.1, scenarios 6 and 7
+        page: 49
+        note: Later AC-coupled storage forms an independent PPM.
   landscape/matrix/staged-permission-to-operate/IE:
     hash: b89469017c
     date: 2026-12-25
@@ -592,6 +660,18 @@ checks:
         clause: C.7.8
         page: 441
         note: Controller models are verified by study, then validated against test results.
+  landscape/matrix/dynamic-model-requirements/IE:
+    hash: ef8150aa3b
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PC.A8.1 to PC.A8.3
+        page: 74
+        note: All Users connected or applying; RMS model; EMT and harmonic where specified; A8.3 asks RMS and EMT.
+      - doc: eirgrid-scu-emt-spec
+        clause: "1.1"
+        page: 5
+        note: Says all Users must provide EMT models, citing PC.A8.1.
   landscape/matrix/dynamic-model-requirements/NI:
     hash: 099ab170c7
     date: 2026-12-25
@@ -616,6 +696,14 @@ checks:
         clause: 2 (a), (b)
         page: 19
         note: "Connected before 27 April 2019, or bought before 17 May 2018 with notice by 17 November 2018: use G59."
+  landscape/matrix/plant-that-stays-under-the-old-rules/IE:
+    hash: 8f500e3de0
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: Glossary, Non-RfG Generation Unit (a), (b)
+        page: 480
+        note: Two routes, both for a unit with a signed Connection Agreement; evidence only in (b).
   landscape/matrix/plant-that-stays-under-the-old-rules/NI:
     hash: 0732b08572
     date: 2026-12-25
@@ -668,6 +756,74 @@ checks:
         clause: Art. 4(1)(a)
         page: 12
         note: Type C or D modified so far that the agreement must be substantially revised; regulator decides which requirements apply.
+  landscape/matrix/what-registered-capacity-means/GB:
+    hash: 524fd5ac92
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: GD Registered Capacity (c)
+        page: 78
+        note: "Station: maximum MW deliverable at the entry point as declared, less own use."
+      - doc: grid-code
+        clause: GD Maximum Capacity
+        page: 56
+        note: Maximum continuous MW a module can supply, less its own demand.
+  landscape/matrix/what-registered-capacity-means/G99:
+    hash: 528b849919
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: Definitions, Registered Capacity
+        page: 33
+        note: Unit, module or facility; for a PPM the lesser of inverter and source rating.
+  landscape/matrix/what-registered-capacity-means/IE:
+    hash: 55c41718db
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: Glossary, Registered Capacity
+        page: 487
+        note: Whole MW, sustained, at the Connection Point, 10 °C, 70% humidity, 1013 hPa.
+  landscape/matrix/what-registered-capacity-means/NI:
+    hash: 208b9afaeb
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: Glossary, Registered Capacity
+        page: 57
+        note: Normal full load MW at the Connection Point; PPM units in aggregate.
+  landscape/matrix/what-mec-means-maximum-export-capacity/IE:
+    hash: fc6d22b740
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: Glossary, Maximum Export Capacity
+        page: 477
+        note: Value provided in the User's Connection Agreement.
+  landscape/matrix/what-mec-means-maximum-export-capacity/NI:
+    hash: e21c3fd5fe
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: Glossary, Maximum Export Capacity
+        page: 44
+        note: Value provided in the Connection Agreement.
+      - doc: soni-grid-code
+        clause: CC.S2.1.1(e)
+        page: 198
+        note: "Registered Capacity above MEC: compliance is shown at the MEC."
+  landscape/matrix/bega-bella-leemps-supergrid/GB:
+    hash: cb95a23a21
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: GD BEGA, Supergrid Voltage
+        page: 13
+        note: BEGA has the CUSC meaning; Supergrid is any voltage above 200 kV (page 88).
+      - doc: gn-oscillation
+        clause: Table 1 footnotes
+        page: 6
+        note: BELLA and LEEMPS spelled out as licence exemptible embedded Large and Medium.
   inertia-syncons/summary:
     hash: 3117c8dd85
     date: 2026-12-25
@@ -981,6 +1137,26 @@ checks:
         clause: CC19
         page: 180
         note: EON, ION and FON for condensers.
+  inertia-syncons/matrix/fault-ride-through/GB:
+    hash: 0ea2a72d3c
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: ECC.6.3.15.1.1, .1.2
+        page: 405
+        note: Curves apply to Types B to D, HVDC equipment and OTSDUW plant; condensers not named.
+      - doc: grid-code
+        clause: GD Synchronous Compensation
+        page: 89
+        note: Defined separately, with no ride-through duty.
+  inertia-syncons/matrix/fault-ride-through/G99:
+    hash: 1f11abc5bf
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: 7.1.7
+        page: 73
+        note: Technical requirements in general do not apply to synchronous compensators; DNO advises case by case.
   inertia-syncons/matrix/fault-ride-through/IE:
     hash: 68d69f4292
     date: 2026-12-25
@@ -1013,14 +1189,6 @@ checks:
         clause: SCU1.4.1(f)
         page: 433
         note: 0.9 pu to 1.05 at 400 kV, 1.114 at 220 kV, 1.118 at 110 kV, unlimited.
-  inertia-syncons/matrix/continuous-voltage-range/NI:
-    hash: 149bee2f14
-    date: 2026-12-25
-    evidence:
-      - doc: soni-grid-code
-        clause: CC.S4.1.3.2(f)(i)
-        page: 245
-        note: 0.9 pu to 1.1 at 110 kV, 1.09 at 275 kV, 1.05 at 400 kV, unlimited.
   inertia-syncons/matrix/rocof-withstand/GB:
     hash: 0f9897c0ee
     date: 2026-12-25
@@ -1057,26 +1225,6 @@ checks:
         clause: CC5.3.3(iii)
         page: 129
         note: 1 Hz/s over a rolling 500 ms for synchronous condenser units.
-  inertia-syncons/matrix/voltage-control/IE:
-    hash: c8128b962f
-    date: 2026-12-25
-    evidence:
-      - doc: eirgrid-grid-code
-        clause: SCU1.4.7.4
-        page: 440
-        note: Slope settable from 1% to 10%, settable online by the TSO.
-      - doc: eirgrid-grid-code
-        clause: SCU1.4.7.1
-        page: 438
-        note: Regulation system to perform generally as BS4999 part 140, or equivalent European Standards.
-  inertia-syncons/matrix/voltage-control/NI:
-    hash: ce16ce04f1
-    date: 2026-12-25
-    evidence:
-      - doc: soni-grid-code
-        clause: CC.S4.1.3.2(g)(ii)
-        page: 246
-        note: Excitation control includes UEL, OEL and stator current limiter; PSS assessed case by case.
   inertia-syncons/matrix/start-up/IE:
     hash: 20751170f2
     date: 2026-12-25
@@ -1101,14 +1249,6 @@ checks:
         clause: SCU1.6.1
         page: 441
         note: Own-plant faults cleared within 120 ms at 110 kV, 100 ms at 220 kV, 80 ms at 400 kV.
-  inertia-syncons/matrix/fault-clearance/NI:
-    hash: a1cbb564f2
-    date: 2026-12-25
-    evidence:
-      - doc: soni-grid-code
-        clause: CC.S4.1.5.2
-        page: 247
-        note: Clearance no longer than 80 ms at 275 kV and at 110 kV and below, unless otherwise agreed.
   inertia-syncons/matrix/dynamic-models/GB:
     hash: 1f4228de25
     date: 2026-12-25
@@ -1495,26 +1635,6 @@ checks:
         clause: Figure PPM1.4.1
         page: 383
         note: "Non-RfG: 15% to 625 ms."
-  fault-ride-through/matrix/deepest-dip-to-ride-through/NI:
-    hash: cff0398340
-    date: 2026-12-25
-    evidence:
-      - doc: soni-grid-code
-        clause: CC.S2.1.4
-        page: 207
-        note: 0 pu to 0.15 s, RfG, transmission.
-      - doc: soni-grid-code
-        clause: CC.S2.2.3.4, figure on 221
-        page: 220
-        note: 0.15 pu to 0.25 s, RfG, distribution, 5 MW or more.
-      - doc: soni-grid-code
-        clause: CC.S2.1.3.9(a); CC.S2.2.3.3(a) on 219
-        page: 205
-        note: 15% to 625 ms, Non-RfG, both connection levels.
-      - doc: soni-grid-code
-        clause: CC.S2.1.12.2
-        page: 215
-        note: All Part I requirements apply to storage.
   fault-ride-through/matrix/deepest-dip-to-ride-through/RfG:
     hash: dcf0d122db
     date: 2026-12-25
@@ -1527,6 +1647,14 @@ checks:
         clause: Article 16, Table 7.2
         page: 38
         note: "PPMs at 110 kV or above: Uret 0, tclear 0.14 to 0.15 s, or up to 0.25 s."
+  fault-ride-through/matrix/recovery-point/GB:
+    hash: 315333b209
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: Figures and Tables ECC.6.3.15.5 and .6
+        page: 407
+        note: Figures step to 0.9 pu at 180 s; tables stop at 0.85 pu, 2.2 s.
   fault-ride-through/matrix/recovery-point/G99:
     hash: 2ff5298053
     date: 2026-12-25
@@ -1579,14 +1707,6 @@ checks:
         clause: Figure ECC.6.3.15.9(b)
         page: 412
         note: 15% at 0.14 s, 80% at 1.2 s to 2.5 s, 85% to 3 minutes; Type C/D PPMs.
-  fault-ride-through/matrix/dips-longer-than-140-ms/G99:
-    hash: 11c5aed15e
-    date: 2026-12-25
-    evidence:
-      - doc: erec-g99
-        clause: 13.3.1
-        page: 171
-        note: Section covers faults up to 140 ms; no separate line for longer dips.
   fault-ride-through/matrix/dips-longer-than-140-ms/IE:
     hash: d0b14c5197
     date: 2026-12-25
@@ -1744,10 +1864,18 @@ checks:
         page: 38
         note: "Synchronous at 110 kV or above: Uret 0, tclear 0.14 to 0.15 s, or up to 0.25 s."
   fault-ride-through/matrix/active-power-recovery/GB:
-    hash: ""
-    date: ""
+    hash: 7b1a59fc13
+    date: 2026-12-25
     spot: When the clock starts differs by plant and dip length. Easy to misread.
-    evidence: []
+    evidence:
+      - doc: grid-code
+        clause: ECC.6.3.15.8(vii)
+        page: 410
+        note: "Types B to D: 90% within 0.5 s of voltage reaching 90%."
+      - doc: grid-code
+        clause: ECC.6.3.15.9.2.1(a)(iii), (b)(iii)
+        page: 411
+        note: "Supergrid dips over 140 ms: 1 s, from 1.0 pu synchronous, 0.9 pu PPM."
   fault-ride-through/matrix/active-power-recovery/G99:
     hash: 29ef41efc0
     date: 2026-12-25
@@ -1760,6 +1888,14 @@ checks:
         clause: 13.3.1, 13.3.1.11(e)
         page: 176
         note: "Type C/D: same 0.5 s and 90%; section 13.3 as a whole covers faults up to 140 ms (page 171)."
+  fault-ride-through/matrix/active-power-recovery/IE:
+    hash: 4877edf80c
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.4.2(b)
+        page: 384
+        note: No marker, so all Controllable PPMs; lesser of available power and set-point; from 90% voltage.
   fault-ride-through/matrix/current-priority-during-the-dip/GB:
     hash: 9d6ec13f83
     date: 2026-12-25
@@ -1860,18 +1996,6 @@ checks:
         clause: CC.S2.1.12.2
         page: 215
         note: "Unmarked: says all Schedule 2 Part I requirements apply to storage over its full operating range."
-  fault-ride-through/matrix/fast-fault-current-how-much/GB:
-    hash: 10136503ed
-    date: 2026-12-25
-    evidence:
-      - doc: grid-code
-        clause: ECC.6.3.16.1.5, .1.7
-        page: 417
-        note: 1.0 pu is rated MW at 0.95 pf; the unit base falls when 10 MVAr comes from other plant.
-      - doc: theory
-        clause: 1/0.95
-        page: 0
-        note: 1/0.95 = 1.053, so 1.05 x MW in MVA.
   fault-ride-through/matrix/fast-fault-current-how-much/IE:
     hash: f8e3cae0bd
     date: 2026-12-25
@@ -1916,6 +2040,14 @@ checks:
         clause: SCU1.4.1(g), Figure SCU1.4.1
         page: 434
         note: 0% to 0.150 s, 50% to 0.450 s, then 90%, at the connection point.
+  fault-ride-through/matrix/synchronous-condensers/NI:
+    hash: 2f6c0cfe38
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC.S4.1.8.1 diagram
+        page: 249
+        note: 0 pu to 0.15 s, 0.5 pu to 0.45 s, then 0.9 pu.
   fault-ride-through/example/floor-one-second-in:
     hash: d0443befdf
     date: 2026-12-25
@@ -1940,6 +2072,34 @@ checks:
         clause: Figure PPM1.4.1
         page: 383
         note: "Non-RfG curve from the image: 15% to 625 ms, 90% at 3000 ms. Floor 0.268 pu."
+  fault-ride-through/example/current-split-two-codes:
+    hash: d66a956740
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: Figure ECC.6.3.16(a), ECC.6.3.16.1.5
+        page: 415
+        note: Line reaches 1.0 pu reactive at 0.5 pu voltage; residual goes to active current.
+      - doc: eirgrid-grid-code
+        clause: PPM1.4.2(a), (c)
+        page: 384
+        note: Active power in proportion to voltage has priority; reactive at least proportional to the dip.
+      - doc: theory
+        clause: arithmetic redone
+        page: 0
+        note: 0.458, 24.1%, 0.95, 0.554 and 50% all confirmed.
+  fault-ride-through/example/voltage-at-the-inverter:
+    hash: 7eb2a710dc
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.4.1
+        page: 383
+        note: Non-RfG curve is measured at the HV terminals of the grid transformer; floor 15%.
+      - doc: theory
+        clause: phasor sum redone
+        page: 0
+        note: 0.260 and 0.190 give 0.322 pu; 0.15 and 0.190 give 0.242 pu.
   reactive-voltage/summary:
     hash: 1e84c6f1dc
     date: 2026-12-25
@@ -2093,10 +2253,22 @@ checks:
         page: 212
         note: "Transmission-connected: three switchable modes, reversion to voltage control, oscillations under 1% of Registered Capacity."
   reactive-voltage/pitfall/mec-is-not-registered-capacity:
-    hash: ""
-    date: ""
+    hash: e7c163a9c5
+    date: 2026-12-25
     spot: Sizes the inverters. The wrong base under-sizes the MVAr.
-    evidence: []
+    evidence:
+      - doc: soni-grid-code
+        clause: CC.S2.1.1(e)
+        page: 198
+        note: Compliance shown at MEC when Registered Capacity is higher; MVAr base not discussed.
+      - doc: eirgrid-grid-code
+        clause: Figure PPM1.6.3.1.a
+        page: 412
+        note: Q/Pmax against Registered Capacity.
+      - doc: soni-grid-code
+        clause: CC.S2.1.3.2, CC.S2.1.3.3
+        page: 200
+        note: Reactive points are set at Registered Capacity.
   reactive-voltage/pitfall/slope-definitions-differ:
     hash: a486fd87c0
     date: 2026-12-25
@@ -2202,14 +2374,6 @@ checks:
         clause: PPM1.6.3.1(a), Figure PPM 1.6.3.1.a
         page: 412
         note: 0.33 Q/Pmax each way from Registered Capacity down to 12%, then a smaller unvalued range.
-  reactive-voltage/matrix/q-at-full-output-ppm/NI:
-    hash: dfb6143dc2
-    date: 2026-12-25
-    evidence:
-      - doc: soni-grid-code
-        clause: CC.S2.1.3.2, diagram points A and B
-        page: 200
-        note: Plus or minus 0.33 at Registered Capacity, at the Connection Point, transmission PPMs.
   reactive-voltage/matrix/q-at-full-output-ppm/RfG:
     hash: 0b2423a87f
     date: 2026-12-25
@@ -2218,34 +2382,6 @@ checks:
         clause: Article 21(3)(b), Table 9
         page: 46
         note: Maximum Q/Pmax range 0.66 for GB and for Ireland and Northern Ireland.
-  reactive-voltage/matrix/q-at-low-output-ppm/GB:
-    hash: ad94054b6a
-    date: 2026-12-25
-    evidence:
-      - doc: grid-code
-        clause: ECC.6.3.2.4.4, Figure (c)
-        page: 381
-        note: Lag 0.33 to 20%; lead 0.33 to 50%, then 0.12 at 20%; dark corner optional; hatched 0.05 band.
-      - doc: grid-code
-        clause: ECC.6.3.8.4.1
-        page: 402
-        note: Below 20% voltage control may continue with available capability, else smooth transition to the shaded band.
-      - doc: gn-storage
-        clause: Appendix A
-        page: 17
-        note: NESO asks for reactive capability tests in export and import mode, so asking about importing is sound advice.
-  reactive-voltage/matrix/q-at-low-output-ppm/G99:
-    hash: 6217f7f69f
-    date: 2026-12-25
-    evidence:
-      - doc: erec-g99
-        clause: 13.5.6
-        page: 181
-        note: Leading limit falls linearly below 50% unless DNO specifies the full limit down to 20%.
-      - doc: erec-g99
-        clause: Figure 13.15
-        page: 182
-        note: Same corners as the Grid Code figure, on Registered Capacity.
   reactive-voltage/matrix/q-at-low-output-ppm/IE:
     hash: 311a2114f9
     date: 2026-12-25
@@ -2307,18 +2443,6 @@ checks:
         clause: PPM1.6.1
         page: 405
         note: Non-RfG marker covers PPMs and storage; both must stay continuously connected.
-  reactive-voltage/matrix/voltage-range-the-plant-must-stay-connected-for/NI:
-    hash: ace1cc9ce0
-    date: 2026-12-25
-    evidence:
-      - doc: soni-grid-code
-        clause: CC.S2.1.3.5
-        page: 204
-        note: "RfG box: 0.9 to 1.1, 1.09 and 1.05 pu without limit; 275 kV to 1.1 pu for 15 minutes."
-      - doc: soni-grid-code
-        clause: CC.S2.1.3.9(f)
-        page: 206
-        note: "Non-RfG box: 90 to 110% continuous, 110 to 115% for 10 s, 115 to 120% for 2 s."
   reactive-voltage/matrix/voltage-range-the-plant-must-stay-connected-for/RfG:
     hash: 7003ac4b7b
     date: 2026-12-25
@@ -2331,6 +2455,34 @@ checks:
         clause: Article 16(2)(a), Table 6.2
         page: 37
         note: "300–400 kV: GB 0.90–1.05, then 1.10 for 15 min; Ireland and NI 0.90–1.05."
+  reactive-voltage/matrix/staying-on-through-overvoltage/GB:
+    hash: 10e0349adb
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: ECC.6.1.4.1
+        page: 358
+        note: "Above 300 kV: 1.05 pu, or 1.10 for 15 min; 110 to 300 kV: 1.10 pu."
+      - doc: grid-code
+        clause: ECC.6.3.15.10(vi)
+        page: 414
+        note: Scottish PPMs trip above 120% (115% at 275 kV) for more than 1 s.
+      - doc: grid-code
+        clause: ECC.6.3.16.1.6
+        page: 417
+        note: Temporary overvoltage limits are in the Bilateral Agreement.
+  reactive-voltage/matrix/staying-on-through-overvoltage/G99:
+    hash: 00ae9878c0
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: 13.4.1
+        page: 177
+        note: ±10% of declared voltage recommended, mandatory for Type D; 11.4.1 and 12.4.1 recommend it.
+      - doc: erec-g99
+        clause: Table 10.1
+        page: 125
+        note: "HV: +10% 1.0 s, +13% 0.5 s; Type D and sites over 50 MW: stage 1 only."
   reactive-voltage/matrix/base-for-q-p/GB:
     hash: aa48dfb68c
     date: 2026-12-25
@@ -2363,6 +2515,18 @@ checks:
         clause: PPM1.6.3.1(a), Figure PPM 1.6.3.1.a
         page: 412
         note: 0.33 Q/Pmax each way from Registered Capacity down to 12%, then a smaller unvalued range.
+  reactive-voltage/matrix/base-for-q-p/NI:
+    hash: aacb9f16e2
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC.S2.1.3.2, CC.S2.1.3.3
+        page: 202
+        note: ±0.33 on Registered Capacity.
+      - doc: soni-grid-code
+        clause: CC.S2.1.1(e)
+        page: 198
+        note: Compliance shown at MEC; no word on the MVAr base.
   reactive-voltage/matrix/base-for-q-p/RfG:
     hash: 2df985e133
     date: 2026-12-25
@@ -3233,6 +3397,18 @@ checks:
         clause: A.4.2.1
         page: 311
         note: FSM (13.2.6) does not apply to storage commissioned before 1 September 2022.
+  frequency-response/matrix/fsm-droop/IE:
+    hash: 27acccd57c
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: OC.4.3.4.1.10(b)
+        page: 208
+        note: "RfG marker: 2 to 12%, default 4%."
+      - doc: eirgrid-grid-code
+        clause: PPM1.5.3.1
+        page: 393
+        note: Non-RfG except storage 2 to 10%, RfG 2 to 12%, default 4%.
   frequency-response/matrix/fsm-droop/NI:
     hash: 828b7bf777
     date: 2026-12-25
@@ -3321,6 +3497,34 @@ checks:
         clause: Table 13.1
         page: 168
         note: Insensitivity 15 mHz either way, deadband 0 mHz.
+  frequency-response/matrix/deadband-and-insensitivity/IE:
+    hash: 5236735e3d
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: OC.4.3.4.1.5, OC.4.3.4.1.10
+        page: 208
+        note: ±15 mHz maximum; RfG combined effect with insensitivity also ±15 mHz.
+      - doc: eirgrid-grid-code
+        clause: Tables PPM 1.5.3.7.a and .b
+        page: 397
+        note: Edges 49.5 to 50 and 50 to 50.5 Hz; no default printed.
+      - doc: eirgrid-grid-code
+        clause: PPM1.5.3.2, PPM1.5.3.13
+        page: 393
+        note: ±15 mHz in Active Power Control Mode (Non-RfG) and in FSM (RfG).
+  frequency-response/matrix/deadband-and-insensitivity/NI:
+    hash: fe60632190
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC8.8.7.3.2 figure and table
+        page: 148
+        note: ±15 mHz each in the table; figure marks 49.985 and 50.015 Hz.
+      - doc: soni-grid-code
+        clause: CC.S2.1.7.2(a)
+        page: 211
+        note: Non-RfG marker; edges 49 to 50 and 50 to 51 Hz, no default.
   frequency-response/matrix/deadband-and-insensitivity/RfG:
     hash: f0c47b429f
     date: 2026-12-25
@@ -3525,6 +3729,22 @@ checks:
         clause: Article 13(1)(a), Table 2
         page: 19
         note: GB 20 s; Ireland and Northern Ireland have no row below 47.5 Hz.
+  frequency-response/matrix/stay-on-at-47-5-49-hz/GB:
+    hash: c7dd9c86ac
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: ECC.6.1.2.1.2
+        page: 356
+        note: 90 minutes each time frequency is below 49 Hz.
+  frequency-response/matrix/stay-on-at-47-5-49-hz/G99:
+    hash: d41f81e4c2
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: 11.2.1, 12.2.1, 13.2.1
+        page: 138
+        note: 90 minutes each time, in all three Type sections.
   frequency-response/matrix/stay-on-at-47-5-49-hz/RfG:
     hash: 1cdf755b01
     date: 2026-12-25
@@ -3561,6 +3781,14 @@ checks:
         clause: 13.2.1
         page: 161
         note: "Types C and D: same."
+  frequency-response/matrix/stay-on-at-49-51-hz/IE:
+    hash: cef58eea16
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.5.1(a), (b), Table PPM1.5.1(e)
+        page: 387
+        note: Non-RfG continuous 49.5 to 50.5 Hz, 60 min within 47.5 to 52 Hz; RfG unlimited 49 to 51 Hz.
   frequency-response/matrix/stay-on-at-49-51-hz/RfG:
     hash: a30e385efc
     date: 2026-12-25
@@ -3569,6 +3797,30 @@ checks:
         clause: Article 13(1)(a), Table 2
         page: 19
         note: 49–51 Hz unlimited for GB and for Ireland and NI.
+  frequency-response/matrix/stay-on-at-51-51-5-hz/GB:
+    hash: 6928d243b5
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: ECC.6.1.2.1.2
+        page: 356
+        note: 90 minutes each time frequency is above 51 Hz.
+  frequency-response/matrix/stay-on-at-51-51-5-hz/G99:
+    hash: f2fccef9ec
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: 11.2.1, 12.2.1, 13.2.1
+        page: 138
+        note: 90 minutes each time.
+  frequency-response/matrix/stay-on-at-51-51-5-hz/IE:
+    hash: ea1feb88c0
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: Table PPM1.5.1(e), PPM1.5.1(b)
+        page: 389
+        note: RfG 90 minutes; Non-RfG inside the single 60 minutes.
   frequency-response/matrix/stay-on-at-51-51-5-hz/RfG:
     hash: 7d652a9376
     date: 2026-12-25
@@ -3577,6 +3829,30 @@ checks:
         clause: Article 13(1)(a), Table 2
         page: 19
         note: "51–51.5 Hz: 90 minutes for both areas."
+  frequency-response/matrix/stay-on-at-51-5-52-hz/GB:
+    hash: f53f9de781
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: ECC.6.1.2.1.2
+        page: 356
+        note: 15 minutes each time frequency is above 51.5 Hz.
+  frequency-response/matrix/stay-on-at-51-5-52-hz/G99:
+    hash: 63b799880e
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: 11.2.1, 12.2.1, 13.2.1
+        page: 138
+        note: 15 minutes each time.
+  frequency-response/matrix/stay-on-at-51-5-52-hz/IE:
+    hash: 217b250d67
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: Table PPM1.5.1(e), PPM1.5.1(b)
+        page: 389
+        note: RfG 60 minutes; Non-RfG inside the single 60 minutes.
   frequency-response/matrix/stay-on-at-51-5-52-hz/RfG:
     hash: a74a929dd4
     date: 2026-12-25
@@ -3734,6 +4010,22 @@ checks:
         clause: E.3.1
         page: 243
         note: EirGrid uses IEC 60909-0 Method B; SONI Method C is on page 284.
+  fault-level/idea/machines-push-hard-converters-are-capped:
+    hash: aba09aaeb5
+    date: 2026-12-25
+    evidence:
+      - doc: tytfs-2022
+        clause: E.1.1
+        page: 241
+        note: 5 to 10 times rated to 0.1 s; 2 to 6 times to 1 s.
+      - doc: grid-code
+        clause: ECC.6.3.16.1.5, .1.7
+        page: 417
+        note: No need to exceed 1.0 pu on the MVA rating at 0.95 power factor.
+      - doc: erec-g99
+        clause: 9.7.4
+        page: 112
+        note: Calculations must include inverter connected modules.
   fault-level/idea/a-synchronous-condenser-lifts-both-numbers:
     hash: 063a2bb53b
     date: 2026-12-25
@@ -4046,6 +4338,22 @@ checks:
         clause: ECC.6.3.15.8(ii),(iv)
         page: 409
         note: NESO specifies pre- and post-fault MVA on request, or generic values.
+  fault-level/matrix/fault-level-for-ride-through-studies/G99:
+    hash: 7e40921f2a
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: B.4.4
+        page: 371
+        note: Minimum notified by DNO; 50 MVA generic; DNO advises where lower.
+      - doc: erec-g99
+        clause: C.7.5.3
+        page: 439
+        note: Same for Types C and D.
+      - doc: erec-g99
+        clause: 12.3.1.7(c), 13.3.1.11(c)
+        page: 153
+        note: Site values before and after the fault, where necessary, on reasonable request.
   fault-level/matrix/fault-level-for-ride-through-studies/IE:
     hash: f73b49c29c
     date: 2026-12-25
@@ -4054,6 +4362,18 @@ checks:
         clause: PPM1.4.2(f)
         page: 386
         note: RfG marker; conditions set case by case where the PPM requests, and made public.
+  fault-level/matrix/fault-level-for-ride-through-studies/NI:
+    hash: ade81301db
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC.S2.1.4.3, CC.S2.1.4.4
+        page: 208
+        note: RfG marker; published in the Forecast Statement; site MVA on request or generic values.
+      - doc: soni-grid-code
+        clause: CC.S2.2.3.10, .11
+        page: 222
+        note: Same on distribution.
   fault-level/matrix/fault-level-for-ride-through-studies/RfG:
     hash: afabb9c217
     date: 2026-12-25
@@ -4470,6 +4790,18 @@ checks:
         clause: ECP.A.3.5.1
         page: 571
         note: Types B to D and HVDC; minimum at Supergrid HV connection point or as agreed.
+  grid-strength/matrix/fault-level-to-use-in-ride-through-studies/G99:
+    hash: 77353abe11
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: B.4.4
+        page: 371
+        note: Minimum notified by DNO; 50 MVA generic; DNO advises where lower.
+      - doc: erec-g99
+        clause: C.7.5.3
+        page: 439
+        note: Same for Types C and D.
   grid-strength/matrix/fault-level-to-use-in-ride-through-studies/IE:
     hash: 8ec97cca5a
     date: 2026-12-25
@@ -4478,6 +4810,18 @@ checks:
         clause: PPM1.4.2(f)
         page: 386
         note: RfG marker; pre- and post-fault minimum, case by case.
+  grid-strength/matrix/fault-level-to-use-in-ride-through-studies/NI:
+    hash: 3e8522a65b
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC.S2.1.4.3, CC.S2.1.4.4
+        page: 208
+        note: RfG marker; published in the Forecast Statement; site MVA on request or generic values.
+      - doc: soni-grid-code
+        clause: CC.S2.2.3.10, .11
+        page: 222
+        note: Same on distribution.
   grid-strength/matrix/fault-level-to-use-in-ride-through-studies/RfG:
     hash: 9a2859a393
     date: 2026-12-25
@@ -4566,6 +4910,26 @@ checks:
         clause: "2"
         page: 5
         note: Guidance covers all other inverter-based plant.
+  grid-strength/matrix/control-interaction-study/IE:
+    hash: 792b7f28fb
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: CC.7.5.4(e), (g) to (i)
+        page: 129
+        note: Interconnectors; item (e) carries the Non-HVDC marker; no such duty found for generators.
+  grid-strength/matrix/control-interaction-study/NI:
+    hash: a4ecad7154
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: PC.A3.4.5, PC.A3.4.6
+        page: 101
+        note: HVDC marker; studies are done by the connecting HVDC System.
+      - doc: soni-grid-code
+        clause: CC.S2.1.7.3(c)
+        page: 212
+        note: PPM limit on 0.25 to 1.75 Hz oscillation; no interaction study.
   grid-strength/matrix/damping-test-for-the-whole-system-the-operator-s/GB:
     hash: 8166b33b92
     date: 2026-12-25
@@ -4622,6 +4986,18 @@ checks:
         clause: PC.A.9.2.2
         page: 191
         note: Generators with Large Power Stations using converters provide EMT models.
+  grid-strength/matrix/emt-model/IE:
+    hash: 75241e833e
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PC.A8.1 to PC.A8.3
+        page: 74
+        note: All Users; A8.2 EMT where specified; A8.3 asks for both models.
+      - doc: eirgrid-scu-emt-spec
+        clause: "1.1"
+        page: 5
+        note: "July 2025: all Users to provide EMT models."
   grid-strength/matrix/emt-model/NI:
     hash: 5a552dd250
     date: 2026-12-25
@@ -5255,6 +5631,18 @@ checks:
         clause: 6.1.6.5
         page: 61
         note: Embedded large stations answer to the ISOP for Grid Code requirements.
+  models-compliance/matrix/emt-model/IE:
+    hash: dc2332d08e
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PC.A8.1 to PC.A8.3
+        page: 74
+        note: All Users; A8.2 EMT and harmonic where specified; A8.3 asks for both models.
+      - doc: eirgrid-scu-emt-spec
+        clause: "1.1"
+        page: 5
+        note: "July 2025: all Users to provide EMT models."
   models-compliance/matrix/emt-model/NI:
     hash: b57e1fff78
     date: 2026-12-25
@@ -5467,30 +5855,6 @@ checks:
         clause: Article 43(3)
         page: 61
         note: Owner provides a validated simulation model.
-  models-compliance/matrix/tests-on-site/G99:
-    hash: 4db9f9310d
-    date: 2026-12-25
-    evidence:
-      - doc: erec-g99
-        clause: B.5.2, B.6.2
-        page: 374
-        note: "Type B, both technologies: LFSM-O step and ramp tests. B.6.2 is on page 381."
-      - doc: erec-g99
-        clause: B.5.3, C.8.7
-        page: 378
-        note: Falling-frequency output test for synchronous modules only. C.8.7 is on page 449.
-      - doc: erec-g99
-        clause: C.9.3 to C.9.5
-        page: 452
-        note: Reactive capability, voltage control and frequency response tests for Type C and D power park modules.
-      - doc: erec-g99
-        clause: Form C2-1, 13.3 rows
-        page: 394
-        note: Ride-through shown by a simulation study and report; also page 400.
-      - doc: erec-g99
-        clause: 17.2.5, 18.2.5, 19.3.13; 16.3.2
-        page: 204
-        note: 28 days notice for Types B to D (shorter by agreement); 15 days for Type A.
   models-compliance/matrix/tests-on-site/IE:
     hash: f4f2a2d894
     date: 2026-12-25
@@ -5703,14 +6067,6 @@ checks:
         clause: PC.D7
         page: 123
         note: Models rerun and compared with test measurements.
-  models-compliance/matrix/ion-limits/G99:
-    hash: 4ebdb49ad6
-    date: 2026-12-25
-    evidence:
-      - doc: erec-g99
-        clause: 19.3.8.1, 19.3.10(a)
-        page: 217
-        note: 24 months; 20% or one unit, and 50 MW, until voltage control tests pass.
   models-compliance/matrix/ion-limits/IE:
     hash: 43aec01189
     date: 2026-12-25
@@ -6151,6 +6507,18 @@ checks:
         clause: 10.4.3, Table 23, Figure 16
         page: 84
         note: 0.5 at 132 kV and below; 0.1 to 0.66 above, by MVA.
+  power-quality/idea/ireland-raise-by-20-then-30-is-yours:
+    hash: 66128b8348
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-harmonics-policy
+        clause: Allocation (ii), (iii)
+        page: 3
+        note: Background raised 20%; 30% of the headroom to the User.
+      - doc: eirgrid-pq-req
+        clause: 4.3.3 step 3
+        page: 23
+        note: Simple aggregation as first criterion; another method may be justified.
   power-quality/idea/resonance-and-why-you-get-a-locus:
     hash: f1ae08011f
     date: 2026-12-25
@@ -6439,6 +6807,14 @@ checks:
         clause: "Definition: unacceptable power quality"
         page: 45
         note: G5/4-1.
+  power-quality/matrix/thd-planning-level/GB:
+    hash: 8051fabeb4
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g55
+        clause: Table 1
+        page: 21
+        note: 3.7% above 25 to 66 kV; 3% above 66 kV.
   power-quality/matrix/thd-planning-level/G99:
     hash: 24ed78463d
     date: 2026-12-25
@@ -6527,6 +6903,14 @@ checks:
         clause: 10.4.3.1
         page: 83
         note: 50 percent at 132 kV and below, whatever the size.
+  power-quality/matrix/share-of-headroom/IE:
+    hash: 068388708c
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-harmonics-policy
+        clause: Allocation (ii), (iii)
+        page: 3
+        note: 30% of the headroom to the User after raising background 20%.
   power-quality/matrix/share-of-headroom/NI:
     hash: 29415ea772
     date: 2026-12-25
@@ -6603,14 +6987,6 @@ checks:
         clause: Table 4
         page: 26
         note: Same limits as the Grid Code.
-  power-quality/matrix/short-dip-such-as-transformer-inrush/IE:
-    hash: c94e3d5aac
-    date: 2026-12-25
-    evidence:
-      - doc: eirgrid-grid-code
-        clause: CC.10.13.1(b)(ii)
-        page: 158
-        note: 5 percent; must recover to nominal in 3 seconds.
   power-quality/matrix/short-dip-such-as-transformer-inrush/NI:
     hash: 38d969d76f
     date: 2026-12-25
@@ -6619,6 +6995,50 @@ checks:
         clause: Footnote 15
         page: 29
         note: Lesser limits than Figure 7 in NI while G59/1/NI is applied.
+  power-quality/matrix/flicker-planning-level-pst-plt/GB:
+    hash: 0f1296158b
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: Table ECC.6.7.1(b)
+        page: 365
+        note: 0.9/0.7 up to 33 kV; 0.8/0.6 from 66 kV.
+      - doc: erec-p28
+        clause: 6.3.1, Stage 2
+        page: 40
+        note: Pst up to 0.5 needs no background check.
+  power-quality/matrix/flicker-planning-level-pst-plt/G99:
+    hash: a771d4dbfa
+    date: 2026-12-25
+    evidence:
+      - doc: erec-p28
+        clause: Table 2
+        page: 24
+        note: LV 1.0/0.8; 3.3 to 33 kV 0.9/0.7; 66 to 400 kV 0.8/0.6.
+      - doc: erec-p28
+        clause: 6.3.1, Stage 2
+        page: 40
+        note: Pst up to 0.5 needs no background check.
+  power-quality/matrix/flicker-planning-level-pst-plt/IE:
+    hash: 9a380c9697
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-pq-req
+        clause: 1 and 3.2
+        page: 14
+        note: Planning levels 0.8/0.6 (page 9); case by case limit, at least 0.35/0.25.
+  power-quality/matrix/flicker-planning-level-pst-plt/NI:
+    hash: 372f4d0d13
+    date: 2026-12-25
+    evidence:
+      - doc: erec-p28
+        clause: Table 2
+        page: 24
+        note: Values as stated.
+      - doc: soni-tssps
+        clause: Unacceptable power quality
+        page: 45
+        note: Names P28 with no issue number.
   power-quality/matrix/voltage-unbalance/GB:
     hash: a5813e3c81
     date: 2026-12-25
@@ -7331,6 +7751,14 @@ checks:
         clause: 9.2.3, 9.2.4
         page: 100
         note: Firm definition; firm or not by agreement.
+  planning-standards/matrix/infeed-one-event-may-disconnect/IE:
+    hash: 92cdbcab73
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-tssps
+        clause: 4.2 item ii
+        page: 15
+        note: "Busbar: largest infeed unit; coupler or section breaker: twice that; no MW printed."
   planning-standards/matrix/infeed-one-event-may-disconnect/NI:
     hash: 4166be0932
     date: 2026-12-25
@@ -8129,6 +8557,34 @@ checks:
         clause: CC.S2.1.8.3
         page: 213
         note: Same for PPMs; no time given.
+  protection/matrix/breaker-fails-to-open/G99:
+    hash: 697c101b3c
+    date: 2026-12-25
+    evidence:
+      - doc: dcode
+        clause: DPC4.4.4(c)
+        page: 59
+        note: Back-up by other breakers normally provided on HV; DNO advises if not required.
+  protection/matrix/breaker-fails-to-open/IE:
+    hash: e2e255f24d
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: CC.10.8
+        page: 148
+        note: EirGrid provides it where feasible on connection point breakers in new stations; no time.
+  protection/matrix/breaker-fails-to-open/NI:
+    hash: 170b3b1f91
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC6.4.3(b)
+        page: 132
+        note: User normally provides back-up; SONI informs if not required.
+      - doc: soni-grid-code
+        clause: CC.S2.1.8.4
+        page: 213
+        note: Agreement may include circuit breaker fail protection.
   protection/matrix/voltage-trip-settings/GB:
     hash: 723d9597d8
     date: 2026-12-25
@@ -8217,6 +8673,30 @@ checks:
         clause: Table 10.1
         page: 125
         note: "Same three frequency rows in every column: 47.5 Hz/20 s, 47.0 Hz/0.5 s, 52.0 Hz/0.5 s."
+  protection/matrix/frequency-trip-settings/IE:
+    hash: c23568bd59
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: CC.10.9.1(c), CC.10.9.2(b)
+        page: 148
+        note: Under frequency required; over frequency may be required; no settings.
+      - doc: eirgrid-grid-code
+        clause: OC.5.5.8, OC.5.5.9
+        page: 236
+        note: Below 49.5 Hz for more than 1 minute; at EirGrid's direction.
+  protection/matrix/frequency-trip-settings/NI:
+    hash: 2ef5b1667d
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC.S2.1.7.2(a), CC.S2.2.5.2(a)
+        page: 211
+        note: High frequency trip settable from 51 to 52 Hz; Non-RfG marker.
+      - doc: soni-grid-code
+        clause: CC.S2.1.11.4, CC.S2.2.5.4
+        page: 215
+        note: Demand disconnection after more than 1 minute below 49.5 Hz, at SONI's direction.
   protection/matrix/loss-of-mains/GB:
     hash: 88c5f5865d
     date: 2026-12-25
@@ -8333,6 +8813,14 @@ checks:
         clause: ECC.6.2.2.11.1
         page: 373
         note: CUSC parties need NESO instruction; not those outside the Balancing Codes.
+  protection/matrix/reconnecting-by-itself/G99:
+    hash: 94dbe84fc8
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: 10.3.3 to 10.3.5
+        page: 117
+        note: Prior DNO authorisation B to D; 20 s healthy supply; Type D fallback.
   protection/matrix/reconnecting-by-itself/RfG:
     hash: 2c51bc87a0
     date: 2026-12-25
@@ -8485,3 +8973,827 @@ checks:
         clause: CC.10.9.1(b)
         page: 148
         note: Back-up options include voltage controlled overcurrent; the code gives no reason, the link is engineering inference.
+  plants/battery-ireland/counts/status:
+    hash: a295696615
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: "Glossary: Non-RfG Generation Unit, exception (iii)"
+        page: 481
+        note: Energy Storage Units other than Pumped Storage Plant are Non-RfG; the RfG definition repeats the exclusion on page 489.
+  plants/battery-ireland/counts/what-that-rules-out:
+    hash: be0b95e8fa
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.4.2(f), PPM1.5.3.11 to .13, CC.15.9 to .10.3
+        page: 385
+        note: Each sits in a plain-circle box (PDF pages 385, 398, 399, 401, 167 and 168), so RfG units only.
+  plants/battery-ireland/number/ride-through:
+    hash: ff035a3ec4
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.4.1, Figure PPM1.4.1
+        page: 383
+        note: Struck-circle box. 15% held to 625 ms, straight line to 90% at 3000 ms, phase voltage at HV terminals.
+  plants/battery-ireland/number/current-during-the-dip:
+    hash: e6ce43ab08
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.4.2(a), (c)
+        page: 384
+        note: Unmarked. Active power has priority; reactive current at least proportional; rise 100 ms, settling 300 ms.
+      - doc: eirgrid-grid-code
+        clause: "Glossary: Rise Time, Settling Time"
+        page: 489
+        note: "Both run from Fault Inception: 90% of steady state, then within 10% (page 490)."
+  plants/battery-ireland/number/power-back-after-the-fault:
+    hash: 54466a0622
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.4.2(b)
+        page: 384
+        note: Unmarked. 90% of lesser of available power or set-point, 500 ms after 90% voltage; 1 s beyond 140 ms faults.
+  plants/battery-ireland/number/reactive-power:
+    hash: "07271e4787"
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.6.3.1(c), Figure PPM1.6.3.1.b
+        page: 413
+        note: Same MVAr from Registered Capacity to Maximum Import Capacity, Q/P 0.33, over the CC.8.3.2 disturbed ranges.
+  plants/battery-ireland/number/voltage-range-to-stay-on:
+    hash: 53d5231b1d
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.6.1, struck-circle box
+        page: 406
+        note: Storage stays connected over 350-420, 200-245 and 99-123 kV and for 10% voltage steps.
+  plants/battery-ireland/number/frequency-range-to-stay-on:
+    hash: afd977a953
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.5.1(a) to (c)
+        page: 387
+        note: Struck-circle box. Continuous 49.5-50.5 Hz; one 60 minute duration for 47.5-52 Hz; 20 s each time below 47.5 Hz.
+  plants/battery-ireland/number/rocof:
+    hash: fc30799098
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.5.1(d)(i)
+        page: 387
+        note: Struck-circle box. 1 Hz/s over rolling 500 ms; capability only, no relay setting implied.
+  plants/battery-ireland/number/frequency-response:
+    hash: 1b258a7305
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.5.3.3(b), Table PPM1.5.3.7.b, PPM1.5.3.15(b)
+        page: 394
+        note: "Storage: 60% in 5 s, 100% in 15 s; trigger ranges on page 397, five modes on page 402."
+  plants/battery-ireland/number/voltage-control:
+    hash: c6a055b3c2
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.6.2.3, PPM1.6.2.4
+        page: 410
+        note: "Struck circle: slope settable 1-10%. Unmarked: 90% of steady-state reactive response within 1 s of a Connection Point voltage step."
+      - doc: eirgrid-grid-code
+        clause: "Glossary: Voltage Regulation System Slope Setting"
+        page: 498
+        note: Percentage voltage change that moves output from Q/Pmax 0.33 to -0.33.
+  plants/battery-ireland/number/clearing-faults-on-your-plant:
+    hash: 6ab8f39a43
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: CC.10.1 list (clearance times)
+        page: 146
+        note: Covers Generators. 120, 100 and 80 ms at 110, 220 and 400 kV, for primary protection only.
+  plants/battery-ireland/number/voltage-steps-you-cause:
+    hash: 6a7394090f
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: CC.10.13.1(b)(ii)
+        page: 158
+        note: "All Users: 5% depression recovering in 3 s, 3% step, or an alternative EirGrid allocates, at the Connection Point."
+      - doc: eirgrid-pq-req
+        clause: 3.1, Table 3, 3.3
+        page: 14
+        note: Limits hold up to 10 times an hour at minimum short-circuit power; more limiting values possible.
+  plants/battery-ireland/number/harmonics:
+    hash: 4ee7f105d1
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-harmonics-policy
+        clause: Allocated Harmonic Distortion Limits, (i) to (iii)
+        page: 3
+        note: Measure background, raise it 20%, allocate 30% of remaining headroom; orders 2 to 40 (page 2).
+      - doc: eirgrid-grid-code
+        clause: CC.10.13.1(a)
+        page: 157
+        note: All Users stay within the increment EirGrid allocates at the Connection Point.
+  plants/battery-ireland/owe/storage-data:
+    hash: 6f1797fde1
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PC.A9, PC.A9.1 to PC.A9.9
+        page: 79
+        note: "Data for storage connection applications: MWh, charging MW, controls, ride-through, network, flicker, harmonics, unit and plant short-circuit contribution (page 82)."
+  plants/battery-ireland/owe/planning-data-and-models:
+    hash: 1aaeb79882
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PC.6.6.1
+        page: 37
+        note: Earlier of 18 months before scheduled Operational Date and six months after signing, unless the CRU directs otherwise.
+      - doc: eirgrid-grid-code
+        clause: PC.A8.3, PC.A8.5, PC.A8.8
+        page: 79
+        note: Models follow the PC.6.6.1 date, with documentation and an infinite-bus sample case.
+  plants/battery-ireland/owe/power-quality-report:
+    hash: b189146e6f
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-pq-req
+        clause: Data supplied by EirGrid; by the Customer
+        page: 3
+        note: EirGrid data 18 months ahead, report at least 12 months ahead of scheduled energisation; late report may delay it.
+  plants/battery-ireland/owe/eirgrid-s-settings:
+    hash: e94c998919
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.5.3.15(b), PPM1.5.4.3, PPM1.6.2.3
+        page: 402
+        note: All three settings come at least 120 Business Days before the scheduled Operational Date; plant implements them during Commissioning.
+  plants/battery-ireland/owe/protection-settings:
+    hash: 5bcfd21c18
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: CC.10.6
+        page: 147
+        note: Settings with Operational Effect are notified; EirGrid may prohibit ranges; mechanism sits in the Connection Agreement or other agreements.
+  plants/battery-ireland/owe/earthing-certificate:
+    hash: fbd3f296ae
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: CC.7.2.1.4
+        page: 96
+        note: "All Users: certified by a competent body; the Transmission Station cannot be energised until EirGrid receives it."
+  plants/battery-ireland/owe/commissioning-tests:
+    hash: dc21774b0d
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: CC.15.3
+        page: 165
+        note: "All Users: at least 15 Business Days' notice, reconfirmed at least 3 Business Days before."
+  plants/battery-ireland/owe/grid-code-tests:
+    hash: daa114ccb0
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: CC.15.2, CC.15.7
+        page: 164
+        note: Grid Code Tests before the Operational Date; planning data verified by then too (page 166).
+  plants/battery-ireland/owe/proof-the-model-fits:
+    hash: c6cb95116b
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PC.A8.6
+        page: 78
+        note: RMS comparison after commissioning; revised model, source code and documents within 90 Business Days of the end of compliance tests.
+  plants/battery-ireland/ask/which-notices:
+    hash: b6b5e4f906
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: CC.15.9, CC.15.10
+        page: 167
+        note: Plain-circle box; no Non-RfG notification procedure is printed, though CC.15.2 to CC.15.8 still apply to all Users.
+  plants/battery-ireland/ask/response-settings:
+    hash: 7f23fbde34
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.5.3.7, Table PPM1.5.3.7.b
+        page: 397
+        note: Triggers, trajectories and maximum responses are given only as ranges; no default is printed.
+  plants/battery-ireland/ask/reactive-current-gain:
+    hash: ca88113d55
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.4.2(c)
+        page: 384
+        note: Only "at least proportional to the Voltage Dip", within rating; no gain or deadband found anywhere for PPMs.
+  plants/battery-ireland/ask/charging-when-the-fault-hits:
+    hash: 360bb5069e
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.4.2(a), (b)
+        page: 384
+        note: Recovery is 90% of Available Active Power or set-point; both terms are defined as output or export (pages 455, 452).
+  plants/battery-ireland/ask/emt-model:
+    hash: 414ee16553
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PC.A8.2, PC.A8.3, PC.A8.8
+        page: 75
+        note: A8.3 obliges Users to give RMS and EMT models; A8.2 (74) says EMT where specified; software set by EirGrid (79).
+  plants/battery-ireland/ask/fault-level-to-study:
+    hash: 9ed0a50a65
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.4.2(f), text under the figure
+        page: 386
+        note: The clause promising pre-fault and post-fault MVA sits in a plain-circle box, so not for storage.
+      - doc: eirgrid-grid-code
+        clause: PC.A8.6
+        page: 77
+        note: EirGrid must give enough system information for the User's studies, without naming fault level.
+  plants/battery-ireland/ask/overvoltage:
+    hash: 453c02005e
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PC.A8.6, PPM1.6.1
+        page: 77
+        note: High Voltage Ride Through is a possible test; text search finds no voltage or duration above the PPM1.6.1 range.
+  plants/battery-ireland/ask/the-60-minutes:
+    hash: e706cca22a
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.5.1(b)
+        page: 387
+        note: One 60 minute duration for 47.5-52 Hz with no reset rule, unlike the 20 s item which says each time.
+  plants/battery-ireland/ask/reconnecting-after-a-trip:
+    hash: c795e6bd95
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: OC.9.5.5
+        page: 280
+        note: The generator reconnection ban sits in a plain-circle box, so not for storage.
+      - doc: eirgrid-grid-code
+        clause: "SDC2.4.2.13(a), Glossary: CDGU"
+        page: 360
+        note: Storage stations are CDGUs (457), synchronised only on EirGrid instruction, or automatically by special protection or low-frequency relays.
+  plants/wind-solar-ireland/counts/status:
+    hash: f47d46d0ee
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: "Glossary: RfG and Non-RfG Generation Unit"
+        page: 480
+        note: Non-RfG by contract needs purchase by 30 November 2018 and evidence acknowledged by 31 May 2019; otherwise RfG (489).
+  plants/wind-solar-ireland/counts/type-letter:
+    hash: a7f5277521
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: Demarcation of Requirements, Table 1
+        page: 2
+        note: Clauses are sorted by RfG symbols; no Type A to D bands found, only extension types on page 380.
+  plants/wind-solar-ireland/number/ride-through:
+    hash: b0b86b69e9
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.4.2(f), Figure PPM1.4.2
+        page: 386
+        note: Plain-circle box. 0% to 0.150 s, straight line to 85% at 2.900 s, at the Connection Point.
+  plants/wind-solar-ireland/number/current-during-the-dip:
+    hash: d201ca5d75
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.4.2(a), (c)
+        page: 384
+        note: Unmarked, so it covers RfG plant. Active power priority; proportional reactive current; 100 ms rise, 300 ms settling.
+      - doc: eirgrid-grid-code
+        clause: "Glossary: Rise Time"
+        page: 489
+        note: Counted from Fault Inception to 90% of steady state.
+  plants/wind-solar-ireland/number/power-back-after-the-fault:
+    hash: "25175973e3"
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.4.2(b)
+        page: 384
+        note: Unmarked. 90% of lesser of available power or set-point, 500 ms after 90% voltage; 1 s beyond 140 ms faults.
+  plants/wind-solar-ireland/number/frequency-range-to-stay-on:
+    hash: 731c8990d0
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.5.1(g), Table PPM1.5.1(e)
+        page: 389
+        note: Plain-circle box; table values match the statement for every band.
+  plants/wind-solar-ireland/number/rocof:
+    hash: fc654c501b
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.5.1(d)(ii)
+        page: 388
+        note: Plain-circle box. 1 Hz/s over rolling 500 ms; no relay setting implied.
+  plants/wind-solar-ireland/number/high-and-low-frequency-lfsm:
+    hash: 22150d79b8
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.5.3.11, PPM1.5.3.12
+        page: 398
+        note: From 50.2 Hz up and 49.5 Hz down (399), droop 2-12%, default 4%, up to Available Active Power.
+      - doc: theory
+        clause: droop arithmetic
+        page: 0
+        note: 0.1 Hz is 0.2% of 50 Hz; divided by 4% droop gives 5% of Registered Capacity.
+  plants/wind-solar-ireland/number/frequency-sensitive-mode-fsm:
+    hash: c8e50675bf
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.5.3.13, Table PPM1.5.3.13.1
+        page: 401
+        note: Droop 2-12%, default 4%; combined deadband and insensitivity within 15 mHz; timing in PPM1.5.3.3(a), page 394.
+  plants/wind-solar-ireland/number/clearing-faults-on-your-plant:
+    hash: 26cda89670
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: CC.10.1 list (clearance times)
+        page: 146
+        note: Covers Generators. 120, 100 and 80 ms at 110, 220 and 400 kV, for primary protection only.
+  plants/wind-solar-ireland/number/voltage-steps-you-cause:
+    hash: a1032adad0
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: CC.10.13.1(b)(ii)
+        page: 158
+        note: "All Users: 5% depression recovering in 3 s, 3% step, or an alternative EirGrid allocates, at the Connection Point."
+      - doc: eirgrid-pq-req
+        clause: 3.1, Table 3, 3.3
+        page: 14
+        note: Limits hold up to 10 times an hour at minimum short-circuit power; more limiting values possible.
+  plants/wind-solar-ireland/number/harmonics:
+    hash: f68607e1d9
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-harmonics-policy
+        clause: Allocated Harmonic Distortion Limits, (i) to (iii)
+        page: 3
+        note: Measure background, raise it 20%, allocate 30% of remaining headroom; orders 2 to 40 (page 2).
+      - doc: eirgrid-grid-code
+        clause: CC.10.13.1(a)
+        page: 157
+        note: All Users stay within the increment EirGrid allocates at the Connection Point.
+  plants/wind-solar-ireland/owe/planning-data-and-models:
+    hash: acdd9901b9
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PC.6.6.1
+        page: 37
+        note: Earlier of 18 months before scheduled Operational Date and six months after signing, unless the CRU directs otherwise.
+      - doc: eirgrid-grid-code
+        clause: PC.A8.3, PC.A8.5, PC.A8.8
+        page: 79
+        note: Models follow the PC.6.6.1 date, with documentation and an infinite-bus sample case.
+  plants/wind-solar-ireland/owe/power-quality-report:
+    hash: a4e734574a
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-pq-req
+        clause: Data supplied by EirGrid; by the Customer
+        page: 3
+        note: EirGrid data 18 months ahead, report at least 12 months ahead of scheduled energisation; late report may delay it.
+  plants/wind-solar-ireland/owe/eirgrid-s-settings:
+    hash: 99c2336503
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.5.3.15(a), PPM1.5.4.3, PPM1.6.2.3
+        page: 402
+        note: Curves, ramp rates and slope come 120 Business Days before scheduled Operational Date. Slope clause excludes offshore farms (410).
+  plants/wind-solar-ireland/owe/earthing-certificate:
+    hash: 1a5888f132
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: CC.7.2.1.4
+        page: 96
+        note: "All Users: certified by a competent body; the Transmission Station cannot be energised until EirGrid receives it."
+  plants/wind-solar-ireland/owe/eon-leave-to-energise:
+    hash: f5abcdfd66
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: CC.15.10.1
+        page: 167
+        note: Plain circle. EON follows its checklist, which requires agreed protection and control settings; then internal network may be energised.
+      - doc: eirgrid-grid-code
+        clause: CC.10.9.4, CC.10.9.5
+        page: 148
+        note: "Plain circle: control and protection schemes and settings are agreed with EirGrid."
+  plants/wind-solar-ireland/owe/ion-leave-to-generate:
+    hash: 451b20874e
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: CC.15.10.2
+        page: 168
+        note: Plain circle. ION follows its checklist, lasts at most 24 months, extension only by derogation under GC.9.3.
+  plants/wind-solar-ireland/owe/commissioning-tests:
+    hash: d37c925c7d
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: CC.15.3
+        page: 165
+        note: "All Users: at least 15 Business Days' notice, reconfirmed at least 3 Business Days before."
+  plants/wind-solar-ireland/owe/grid-code-tests-and-fon:
+    hash: fdf4689a6c
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: CC.15.2, CC.15.7
+        page: 164
+        note: Grid Code Tests before the Operational Date, planning data verified by then (166).
+      - doc: eirgrid-grid-code
+        clause: CC.15.10.3
+        page: 168
+        note: FON issued on completion of the FON checklist.
+  plants/wind-solar-ireland/owe/proof-the-model-fits:
+    hash: a3c06ee995
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PC.A8.6
+        page: 78
+        note: RMS comparison after commissioning; revised model, source code and documents within 90 Business Days of the end of compliance tests.
+  plants/wind-solar-ireland/ask/fault-level-for-ride-through:
+    hash: 0b43569fbe
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.4.2(f), text under Figure PPM1.4.2
+        page: 386
+        note: TSO gives pre-fault and post-fault minimum MVA and the MW, MVAr and voltage starting point, case by case, where requested.
+  plants/wind-solar-ireland/ask/reactive-current-gain:
+    hash: 189e912ecd
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.4.2(c)
+        page: 384
+        note: Only "at least proportional to the Voltage Dip", within rating; no gain or deadband found anywhere for PPMs.
+  plants/wind-solar-ireland/ask/mvar-below-12-output:
+    hash: f06a087d29
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.6.3.1(a) points E and F, PPM1.6.3.3
+        page: 414
+        note: No value for E and F (411); collector charging below 12% can alter the reactive requirement.
+  plants/wind-solar-ireland/ask/emt-model:
+    hash: a25009af5f
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PC.A8.2, PC.A8.3, PC.A8.8
+        page: 75
+        note: A8.3 obliges Users to give RMS and EMT models; A8.2 (74) says EMT where specified; software set by EirGrid (79).
+  plants/wind-solar-ireland/ask/the-three-checklists:
+    hash: 20c4097b07
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: CC.15.10.1 to CC.15.10.3
+        page: 167
+        note: Each notice depends on a named checklist; the contents are not printed beyond protection and control settings for the EON.
+  plants/wind-solar-ireland/ask/overvoltage:
+    hash: 97dd379270
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PC.A8.6, PPM1.6.1
+        page: 77
+        note: High Voltage Ride Through is a possible test; text search finds no voltage or duration above the PPM1.6.1 range.
+  plants/wind-solar-ireland/ask/reconnecting-after-a-trip:
+    hash: ccc1805970
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: OC.9.5.5
+        page: 280
+        note: "Plain-circle box: no reconnection after a transmission disturbance trip, and no automatic reconnection system, unless EirGrid specifies otherwise."
+  plants/syncon-ireland/counts/status:
+    hash: 66e2cbb296
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: SCU1.1
+        page: 431
+        note: Condensers fit neither the Generator nor the Demand class, so have their own provisions; SCU1 carries no RfG markers.
+  plants/syncon-ireland/counts/rulebook:
+    hash: 34456b7959
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: SCU1.3.2
+        page: 431
+        note: Excludes CC.7.3, CC.10.1 to CC.10.12 and PPM1 in full, among other clauses.
+  plants/syncon-ireland/counts/what-still-applies:
+    hash: 5994c8980d
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: SCU1.3.2
+        page: 431
+        note: PC, PC Appendix and CC other than listed exclusions apply; CC.10.13 and CC.15 are not excluded.
+      - doc: eirgrid-grid-code
+        clause: CC.15.25 to CC.15.29
+        page: 181
+        note: Condenser versions of EON, ION and FON.
+  plants/syncon-ireland/number/ride-through:
+    hash: 936396ce2f
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: SCU1.4.1(g), Figure SCU1.4.1
+        page: 434
+        note: 0% to 0.150 s, 50% to 0.450 s, 90% afterwards, at the connection point.
+  plants/syncon-ireland/number/reactive-power:
+    hash: 329bb29770
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: SCU1.4.6.1 table
+        page: 436
+        note: 0.8 of the unit MVA rating producing, 0.4 absorbing, measured at the Connection Point.
+  plants/syncon-ireland/number/voltage-range-for-that-mvar:
+    hash: e496916c54
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: SCU1.4.6.1 table, figures
+        page: 436
+        note: Table gives 99-123, 200-245, 360-420 kV; 220 kV figure starts at 0.90 pu; CC.8.3.2 gives 350 kV.
+  plants/syncon-ireland/number/voltage-range-to-stay-on:
+    hash: 1edbdd0a94
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: SCU1.4.1(f)
+        page: 433
+        note: 360-420, 198-245 and 99-123 kV at the connection point for an unlimited time.
+  plants/syncon-ireland/number/frequency-range-to-stay-on:
+    hash: 5c2d561e89
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: SCU1.4.1(d)(i), Table SCU1.4.1
+        page: 433
+        note: All six bands and times match the printed table.
+  plants/syncon-ireland/number/rocof:
+    hash: db58a54aee
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: SCU1.4.1(d)(ii)
+        page: 433
+        note: 1 Hz/s over rolling 500 ms while synchronised; no relay setting implied.
+  plants/syncon-ireland/number/voltage-control:
+    hash: b50c26a706
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: SCU1.4.7.2, SCU1.4.7.4
+        page: 439
+        note: Q and kV set-point modes at Connection Point; change starts within 20 s; slope 1-10%, set online by EirGrid (440).
+  plants/syncon-ireland/number/speed-after-a-voltage-step:
+    hash: 65f98a5a81
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: SCU1.4.7.1
+        page: 438
+        note: Continuously acting, generally per BS 4999 part 140 or European equivalent, accepted before the Connection Date; no response time printed.
+  plants/syncon-ireland/number/start-up:
+    hash: 4158ad308e
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: SCU1.4.1(e), SCU1.4.2
+        page: 433
+        note: 30 minutes from instruction to Synchronise; after disconnection, a timeframe agreed with EirGrid (435).
+  plants/syncon-ireland/number/clearing-faults-on-your-plant:
+    hash: 57359023d7
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: SCU1.6.1
+        page: 441
+        note: 120, 100 and 80 ms at 110, 220 and 400 kV, for primary protection only.
+  plants/syncon-ireland/number/voltage-steps-you-cause:
+    hash: b8606386c0
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: SCU1.4.8, CC.10.13.1(b)(ii)
+        page: 440
+        note: "SCU1.4.8 applies CC.10.13.1 to condensers: 5% depression recovering in 3 s, 3% step (page 158)."
+      - doc: eirgrid-pq-req
+        clause: 3.1, Table 3, 3.3
+        page: 14
+        note: Limits hold up to 10 times an hour at minimum short-circuit power; more limiting values possible.
+  plants/syncon-ireland/owe/machine-data:
+    hash: e63164a329
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PC.A10.1 to PC.A10.4
+        page: 83
+        note: Starred items must come from the applicant; dagger items are estimated by EirGrid at the applicant's sole risk.
+  plants/syncon-ireland/owe/planning-data-and-rms-model:
+    hash: 627c92ab5e
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PC.6.6.1
+        page: 37
+        note: Earlier of 18 months before scheduled Operational Date and six months after signing; SCU1.3.2 keeps PC and PCA in force.
+      - doc: eirgrid-grid-code
+        clause: PC.A8.5, PC.A8.8, PC.A10.6
+        page: 79
+        note: Models follow PC.6.6.1 with a sample case; excitation control diagram sits on page 86.
+  plants/syncon-ireland/owe/emt-model:
+    hash: 2cfd07e15f
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-scu-emt-spec
+        clause: SYNC_USA_1 to SYNC_USA_3, SYNC_ACU_18
+        page: 13
+        note: PSCAD 5 or EMTP 4.5 (page 14), or the version EirGrid specifies; aggregation is not permitted.
+      - doc: eirgrid-scu-emt-spec
+        clause: 8.2, SYNC_MAI_4 and SYNC_MAI_5
+        page: 20
+        note: Preliminary model 12 months, final model 3 months before first energisation.
+  plants/syncon-ireland/owe/power-quality-report:
+    hash: c6fabc0312
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-pq-req
+        clause: Applicability; data supplied by each party
+        page: 2
+        note: Applies to all new transmission connections; 18 and 12 month dates are on page 3.
+      - doc: eirgrid-grid-code
+        clause: SCU1.3.2
+        page: 431
+        note: CC.10.13 is not among the exclusions, so power quality limits bind condensers.
+  plants/syncon-ireland/owe/avr-and-protection:
+    hash: 4eaae32b13
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: SCU1.4.7.1, SCU1.4.7.4
+        page: 438
+        note: AVR characteristics accepted before the Connection Date; parameters and settings agreed (440).
+      - doc: eirgrid-grid-code
+        clause: SCU1.6.13, SCU1.4.1(h), CC.15.27
+        page: 444
+        note: Protection settings agreed; angular stability criteria agreed (434); EON checklist needs agreed settings (182).
+  plants/syncon-ireland/owe/eon-leave-to-energise:
+    hash: 5097f04401
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: CC.15.27
+        page: 182
+        note: EON follows its checklist, which requires agreed protection and control settings.
+      - doc: eirgrid-grid-code
+        clause: CC.7.2.1.4
+        page: 96
+        note: Earthing certificate from a competent body before the Transmission Station is energised; not excluded for condensers.
+  plants/syncon-ireland/owe/ion-leave-to-operate:
+    hash: 034ac485aa
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: CC.15.28
+        page: 182
+        note: ION follows its checklist, allows operation and inertia for at most 24 months; extension only by derogation.
+  plants/syncon-ireland/owe/tests-and-fon:
+    hash: ae7e152c73
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: SCU1.1
+        page: 431
+        note: Compliance testing is at EirGrid's discretion.
+      - doc: eirgrid-grid-code
+        clause: CC.15.2, CC.15.3, CC.15.29
+        page: 165
+        note: Grid Code Tests before Operational Date; 15 Business Days' notice; FON on completing its checklist (182).
+  plants/syncon-ireland/owe/proof-the-model-fits:
+    hash: 287b33ad00
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PC.A8.6
+        page: 78
+        note: RMS comparison after commissioning; revised model, source code and documents within 90 Business Days of the end of compliance tests.
+  plants/syncon-ireland/ask/lowest-voltage-for-full-mvar:
+    hash: a630616a91
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: SCU1.4.6.1 table, figures, SCU1.4.1(a)
+        page: 436
+        note: 200 kV in table, 198 kV from 0.90 pu figure; 360 kV in table, 350 kV through CC.8.3.2.
+  plants/syncon-ireland/ask/avr-speed:
+    hash: d79eaabd02
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: SCU1.4.6.3, SCU1.4.7.1
+        page: 436
+        note: Timescale for moving between U-Q points is set in the offer process; no AVR rise or settling time printed.
+  plants/syncon-ireland/ask/what-1-to-10-slope-means:
+    hash: ffe0c6cf49
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: "Glossary: Voltage Regulation System Slope Setting"
+        page: 498
+        note: Swing is defined for Interconnectors and Controllable PPMs only; SCU1.4.7.4 (440) gives 1-10% with no base.
+  plants/syncon-ireland/ask/loss-of-angular-stability:
+    hash: 8695c72913
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: SCU1.4.1(h), (i)
+        page: 434
+        note: Criteria for detecting loss of angular stability are agreed; a separate agreement covers technical capabilities aiding angular stability.
+  plants/syncon-ireland/ask/stabiliser-and-loss-of-mains:
+    hash: "8e58480959"
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: SCU1.6.10(d), (f)
+        page: 443
+        note: EirGrid may require RoCoF or vector shift protection and a power system stabiliser where shown prudent or necessary.
+  plants/syncon-ireland/ask/fault-recorder:
+    hash: 5d7d424bd7
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: SCU1.4.1(j)
+        page: 434
+        note: Recorder required; EirGrid specifies quality of supply parameters and oscillation trigger; settings and protocols are agreed.
+  plants/syncon-ireland/ask/fault-level-to-study:
+    hash: 2c20aa65d1
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: SCU1.4.1(g)
+        page: 433
+        note: Ride-through clause gives the curve but no fault level or operating point, and names nobody to set them.
+      - doc: eirgrid-grid-code
+        clause: PC.A8.6
+        page: 77
+        note: EirGrid must give enough system information for the User's studies.
+  plants/syncon-ireland/ask/reconnecting-after-a-trip:
+    hash: 8145092c65
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: OC.9.5.5, second paragraph
+        page: 280
+        note: Unmarked paragraph names Synchronous Condenser Unit Operators with the same two bans.
+      - doc: eirgrid-grid-code
+        clause: SCU1.4.2
+        page: 435
+        note: Must be able to resynchronise within a time agreed with EirGrid.

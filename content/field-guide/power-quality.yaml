@@ -149,7 +149,7 @@ matrix:
       cells:
         GB:  { text: "Up to 4 events a month: 10% for 100 ms, 6% to 2 s. One event in 3 months: 12% for 100 ms, 10% to 2 s. Then settled within 3%", ref: { clause: "grid-code/ECC.6.1.7", pin: "Table ECC.6.1.7(a), PDF page 362" } }
         G99: { text: "Same, from P28/2", refs: ["erec-g99/9.3", "erec-p28/5.3.2"] }
-        IE:  { text: "5%, recovering within 3 s", ref: { clause: "eirgrid-grid-code/CC.10.13.1", pin: "item (b)(ii)" } }
+        IE:  { text: "5%, recovering within 3 s, or another limit EirGrid allocates. Its 2015 power quality document calls 5% typical and says tighter limits may apply, so ask for yours", refs: [{ clause: "eirgrid-grid-code/CC.10.13.1", pin: "item (b)(ii), PDF page 158" }, { clause: "eirgrid-pq-req/3", pin: "3.1, Table 3 note, PDF page 14" }] }
         NI:  { text: "P28/2 says limits lower than its once-in-3-months envelope apply in NI while G59/1/NI is applied. Ask SONI", ref: { clause: "erec-p28/5.4", pin: "footnote 15, PDF page 29" } }
     - param: "Flicker planning level, Pst / Plt"
       cells:

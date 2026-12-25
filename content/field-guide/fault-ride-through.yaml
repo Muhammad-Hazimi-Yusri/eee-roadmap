@@ -128,7 +128,7 @@ matrix:
         GB:  { text: "0.10 pu for 140 ms below 110 kV; 0 pu for 140 ms for Type D at 110 kV or above", ref: { clause: "grid-code/ECC.6.3.15", pin: "Tables ECC.6.3.15.5, .6" } }
         G99: { text: "Types B–D: 0.10 pu for 140 ms below 110 kV; Type D at 110 kV or above, 0 pu for 140 ms. Type A: none unless agreed with the DNO. Batteries commissioned before 1 September 2022: exempt", refs: ["erec-g99/12.3", "erec-g99/13.3", "erec-g99/11", { clause: "erec-g99/A.4.2", pin: "A.4.2.1" }] }
         IE:  { text: "RfG: 0 pu for 150 ms. Non-RfG, incl. batteries: 0.15 pu for 625 ms", refs: ["eirgrid-grid-code/PPM1.4.2-f", "eirgrid-grid-code/PPM1.4.1"] }
-        NI:  { text: "RfG, transmission: 0 pu for 150 ms. RfG, distribution (5 MW+): 0.15 pu for 250 ms. Non-RfG: 0.15 pu for 625 ms (batteries by marker, but see CC.S2.1.12.2)", refs: ["soni-grid-code/CC.S2.1.4", "soni-grid-code/CC.S2.2.3.4", "soni-grid-code/CC.S2.1.3.9", "soni-grid-code/CC.S2.1.12.2"] }
+        NI:  { text: "RfG, transmission: 0 pu for 150 ms. RfG, distribution (5 MW+): 0.15 pu for 250 ms. Non-RfG, transmission or distribution (5 MW+): 0.15 pu for 625 ms (batteries by marker, but see CC.S2.1.12.2)", refs: ["soni-grid-code/CC.S2.1.4", "soni-grid-code/CC.S2.2.3.4", "soni-grid-code/CC.S2.1.3.9", { clause: "soni-grid-code/CC.S2.2.3.3", pin: "PDF page 219" }, "soni-grid-code/CC.S2.1.12.2"] }
         RfG: { text: "Below 110 kV: Uret 0.05–0.15 pu. Type D at 110 kV or above: 0 pu. tclear 0.14–0.15 s, up to 0.25 s if protection needs it", refs: [{ clause: "nc-rfg/Art.14", pin: "Table 3.2" }, { clause: "nc-rfg/Art.16", pin: "Table 7.2" }] }
     - param: "Recovery point"
       cells:
@@ -140,7 +140,7 @@ matrix:
     - param: "Dips longer than 140 ms"
       cells:
         GB:  { text: "Type C/D: 15% at 0.14 s to 80% at 1.2 s; 80% to 2.5 s; 85% to 3 min (retained voltage, by duration)", ref: { clause: "grid-code/ECC.6.3.15.9", pin: "Figure ECC.6.3.15.9(b)" } }
-        G99: { text: "No equivalent curve", ref: "erec-g99/13.3" }
+        G99: { text: "G99 has no curve for them. Medium stations (England and Wales, 50 to under 100 MW) and Large ones must meet the Grid Code's", refs: ["erec-g99/13.3", { clause: "grid-code/ECC.3.3", pin: "ECC.3.3.2, Medium" }, { clause: "erec-g99/6.1.6", pin: "6.1.6.5, Large" }] }
         IE:  { text: "No separate test: one curve covers every length. PPMs stay on above it, out to 2.9 s (RfG) or 3 s (Non-RfG, incl. batteries). Past 140 ms, power recovery gets 1 s instead of 500 ms", refs: ["eirgrid-grid-code/PPM1.4.2-f", "eirgrid-grid-code/PPM1.4.1", { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(b), PDF page 384" }] }
         NI:  { text: "No separate test: one curve covers every length. PPMs stay on above it, out to 2.9 s (RfG) or 3 s (Non-RfG). Past 140 ms, power recovery gets 1 s instead of 500 ms. Batteries: ask SONI", refs: ["soni-grid-code/CC.S2.1.4", "soni-grid-code/CC.S2.2.3.4", { clause: "soni-grid-code/CC.S2.1.3.9", pin: "items (a) and (c)" }, "soni-grid-code/CC.S2.1.4.6", "soni-grid-code/CC.S2.1.12.2"] }
     - param: "Measured at"
@@ -162,7 +162,7 @@ matrix:
         GB:  { text: "Dips up to 140 ms, Types B to D: 90% of pre-fault power within 0.5 s of voltage reaching 0.9 pu. Only Supergrid dips longer than 140 ms, Types C and D, get 1 s; synchronous plant counts that 1 s from 1.0 pu", refs: [{ clause: "grid-code/ECC.6.3.15.8", pin: "item (vii), PDF page 410" }, { clause: "grid-code/ECC.6.3.15.9", pin: "PDF pages 411 to 413" }] }
         G99: { text: "Types B–D: 90% of pre-fault power within 0.5 s of voltage reaching 0.9 pu, for faults up to 140 ms. No figure for longer ones", refs: [{ clause: "erec-g99/12.3", pin: "12.3.1.7(e), PDF page 153" }, { clause: "erec-g99/13.3", pin: "13.3.1, 13.3.1.11(e), PDF pages 171 and 176" }] }
         IE:  { text: "PPMs, batteries included. Fault cleared within 140 ms: 90% within 500 ms. Only a longer fault gets 1 s. The 90% is of available power or set-point, whichever is lower; the clock starts when voltage reaches 90%", refs: [{ clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(b), PDF page 384" }] }
-        NI:  { text: "PPMs. Fault cleared within 140 ms: 90% of steady-state power within 500 ms. Only a longer fault gets 1 s. The clock starts when voltage is back in the normal range", refs: [{ clause: "soni-grid-code/CC.S2.1.4.6", pin: "RfG, PDF page 209" }, { clause: "soni-grid-code/CC.S2.1.3.9", pin: "item (c), Non-RfG, PDF page 206" }] }
+        NI:  { text: "PPMs, transmission or distribution (5 MW+). Fault cleared within 140 ms: 90% of steady-state power within 500 ms. Only a longer fault gets 1 s. The clock starts when voltage is back in the normal range", refs: [{ clause: "soni-grid-code/CC.S2.1.4.6", pin: "RfG, PDF page 209" }, { clause: "soni-grid-code/CC.S2.1.3.9", pin: "item (c), Non-RfG, PDF page 206" }, { clause: "soni-grid-code/CC.S2.2.3.4", pin: "CC.S2.2.3.9, RfG on distribution, PDF page 222" }, { clause: "soni-grid-code/CC.S2.2.3.3", pin: "item (c), Non-RfG on distribution, PDF page 219" }] }
     - param: "Current priority during the dip"
       cells:
         GB:  { text: "Reactive (not in grid forming mode)", ref: { clause: "grid-code/ECC.6.3.16", pin: "ECC.6.3.16.1.5" } }
@@ -178,10 +178,18 @@ matrix:
         NI:  { text: "Rise within 100 ms, settle within 300 ms (RfG PPMs only)", ref: "soni-grid-code/CC.S2.1.4.5" }
     - param: "Fast fault current: how much"
       cells:
-        GB:  { text: "PPMs, up to 1.0 pu. The base is the module's current at full MW and 0.95 pf, so 1.05 × MW in MVA; a unit's base is lower if other plant supplies some MVAr. A maker's 1.1 pu may be on another base", refs: [{ clause: "grid-code/ECC.6.3.16", pin: "ECC.6.3.16.1.7, PDF page 417" }] }
-        G99: { text: "PPMs, Types B to D: up to 1.0 pu. The base is the current at full MW and 0.95 pf, at 1.0 pu voltage, so 1.05 × MW in MVA: 10.53 MVA for 10 MW", refs: [{ clause: "erec-g99/13.6", pin: "13.6.2(d), PDF page 185" }] }
+        GB:  { text: "PPMs, up to 1.0 pu, due once voltage is down to 0.5 pu. The base is the module's current at full MW and 0.95 pf, so 1.05 × MW in MVA; a unit's base is lower if other plant supplies some MVAr. A maker's 1.1 pu may be on another base", refs: [{ clause: "grid-code/ECC.6.3.16", pin: "ECC.6.3.16.1.7, PDF page 417" }] }
+        G99: { text: "PPMs, Types B to D: up to 1.0 pu, due once voltage is down to 0.5 pu. The base is the current at full MW and 0.95 pf, at 1.0 pu voltage, so 1.05 × MW in MVA: 10.53 MVA for 10 MW", refs: [{ clause: "erec-g99/13.6", pin: "13.6.2(d), PDF page 185" }] }
         IE:  { text: "At least in proportion to the voltage dip, within the plant's rating", ref: { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(c)" } }
         NI:  { text: "RfG PPMs: within the plant's capability", ref: "soni-grid-code/CC.S2.1.4.5" }
+    - param: "Very low output"
+      cells:
+        GB:
+          text: "PPMs below 5% of Rated MW need not meet the rule for dips longer than 140 ms. Batteries still must. The rule for dips up to 140 ms holds at any output"
+          refs: [{ clause: "grid-code/ECC.6.3.15.10", pin: "item (i), PDF page 413" }]
+        G99:
+          text: "PPMs, Types B to D, batteries included: the whole ride-through section falls away below 5% of Registered Capacity"
+          refs: [{ clause: "erec-g99/12.3", pin: "12.3.4(a), PDF page 153" }, { clause: "erec-g99/13.3", pin: "PDF page 176" }]
     - param: "Synchronous condensers"
       cells:
         GB:  { text: "No curve for them. The Grid Code's curves are written for power generating modules (Types B–D), HVDC and offshore transmission plant, and it defines condensers separately. Agree the requirement with NESO", refs: [{ clause: "grid-code/ECC.6.3.15", pin: "ECC.6.3.15.1.1, .1.2" }, "grid-code/GD.Synchronous-Compensation"] }
@@ -321,15 +329,25 @@ pitfalls:
   - title: "One recovery time, two limits"
     body: >-
       A supplier's "800 ms after a 150 ms fault" passes, because longer faults
-      get 1 s. For a 140 ms fault the limit is 500 ms, so the same plant fails.
-      That holds for GB Types C and D and for Irish and NI PPMs. Ask for both
-      times, the MW reached, and the voltage that starts the clock.
+      get 1 s. For a 140 ms fault the limit is 500 ms, so it fails. That holds
+      for Irish and NI PPMs, and for Grid Code Types C and D in Supergrid
+      dips. G99 prints only 0.5 s. Get both times, the MW reached, and the
+      voltage that starts the clock.
     refs:
       - { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(b), PDF page 384" }
       - "soni-grid-code/CC.S2.1.4.6"
       - { clause: "soni-grid-code/CC.S2.1.3.9", pin: "item (c), PDF page 206" }
       - { clause: "grid-code/ECC.6.3.15.8", pin: "item (vii), PDF page 410" }
       - { clause: "grid-code/ECC.6.3.15.9", pin: "PDF pages 411 to 413" }
+  - title: "NI battery: no extra MVAr after the dip"
+    body: >-
+      On NI transmission, a Non-RfG PPM, batteries included, must not draw more
+      MVAr on average in the 10 s after a disturbance than just before it. If it
+      was exporting MVAr, it must draw none during the dip or straight after.
+      The RfG and distribution clauses have no such rule. Plot MVAr for at least
+      those 10 s.
+    refs:
+      - { clause: "soni-grid-code/CC.S2.1.3.9", pin: "item (d), PDF page 206" }
 
 inStudies:
   - title: "The FRT study"

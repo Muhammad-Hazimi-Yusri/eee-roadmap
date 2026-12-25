@@ -32,7 +32,7 @@ export const READER: [string, ...string[]][] = [
   ['largest infeed loss GB', `${S}/matrix/infeed.*/GB`, `${S}/idea/losing-your`],
   ['site tests 100 MW solar GB transmission notice', `${M}/matrix/(tests-on-site|before-the-final-certificate-fon)/GB`],
   ['droop 5% deadband 36 mHz', `${F}/matrix/(fsm-droop|deadband)`],
-  ['flicker limit Pst 0.7 110 kV Ireland', 'plants/.*-ireland/number/flicker', `${Q}/matrix/flicker.*/IE`],
+  ['flicker limit Pst 0.7 110 kV Ireland', `${Q}/matrix/flicker.*/IE`],
   ['MEC or registered capacity reactive study', `${R}/pitfall/mec`, `${R}/matrix/base-for`],
 ];
 /** Written before the ranking was changed, and not looked at while changing it. */

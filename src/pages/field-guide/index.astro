@@ -79,7 +79,9 @@ const STATUS_MARK = { checked: '✓', inferred: '~', memory: '?' } as const;
         </p>
         <p class="fg-hero__checks">
           <a href={internalHref('field-guide/checks')}>{checked} of {guide.claims.length} statements checked against a page by a second reviewer →</a>
-          Start there if you have ten minutes.
+        </p>
+        <p class="fg-hero__checks">
+          Client call in ten minutes? {guide.plants.length > 0 ? <>Open the <a href={internalHref('field-guide/plants')}>one-page sheet for the plant</a>.</> : <>Start with <a href="#plant">Place your plant</a>.</>}
         </p>
         <ol class="fg-steps">
           <li><strong>Find the topic</strong> from the question you were asked.</li>

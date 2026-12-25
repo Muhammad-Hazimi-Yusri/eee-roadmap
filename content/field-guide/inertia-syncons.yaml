@@ -113,15 +113,27 @@ matrix:
         GB:  { text: "No curve is written for them. The Grid Code's curves cover power generating modules (Types B to D), HVDC and offshore transmission plant, and it defines condensers separately. Agree the requirement with NESO and have it written into the agreement", refs: [{ clause: "grid-code/ECC.6.3.15", pin: "ECC.6.3.15.1.1, .1.2, PDF page 405" }, "grid-code/GD.Synchronous-Compensation"] }
         G99: { text: "None: G99's technical rules do not in general apply to synchronous compensators. The DNO says if a site needs anything special", refs: [{ clause: "erec-g99/7.1.7", pin: "PDF page 73" }] }
         IE: { text: "0 pu to 150 ms → 0.5 pu to 450 ms → 0.9 pu", ref: { clause: "eirgrid-grid-code/SCU1.4.1", pin: "Figure SCU1.4.1" } }
-        NI:  { text: "0 pu to 150 ms, 0.5 pu to 450 ms, then 0.9 pu, at the connection point", refs: [{ clause: "soni-grid-code/CC.S4.1.8.1", pin: "PDF page 249" }] }
+        NI:  { text: "0 pu to 150 ms, 0.5 pu to 450 ms, then 0.9 pu, at the connection point. SONI may also write dips to 5% retained voltage into the Connection Agreement: if it does, ask it to confirm that 0 pu still applies", refs: [{ clause: "soni-grid-code/CC.S4.1.8.1", pin: "PDF page 249" }, { clause: "soni-grid-code/CC.S4.1.4.2", pin: "CC.S4.1.4.5, PDF page 247" }] }
     - param: "Reactive range"
       cells:
         IE: { text: "+0.8 × MVA (lagging) to −0.4 × MVA (leading)", ref: "eirgrid-grid-code/SCU1.4.6" }
         NI: { text: "≈ +0.8 to −0.4 Q/MVA", ref: "soni-grid-code/CC.S4.1.3.2" }
+    - param: "Voltage range for full MVAr"
+      cells:
+        IE:  { text: "110 kV: 99 to 123 kV. 220 kV: 200 to 245 kV in the table, but the figure starts at 198 kV. 400 kV: 360 to 420 kV, though SCU1.4.1(a) points to a range from 350 kV. The code contradicts itself: ask EirGrid", refs: [{ clause: "eirgrid-grid-code/SCU1.4.6", pin: "table and figures, PDF pages 436 to 438" }, { clause: "eirgrid-grid-code/SCU1.4.1", pin: "item (a), PDF page 432" }, { clause: "eirgrid-grid-code/CC.8.3", pin: "CC.8.3.2, PDF page 144" }] }
+        NI:  { text: "110 and 275 kV: 0.9 to 1.1 pu. 400 kV: 0.875 to 1.05 pu. That is wider than the range it must stay connected for (275 kV to 1.09 pu, 400 kV from 0.9 pu). Design for the wider one and ask SONI", refs: [{ clause: "soni-grid-code/CC.S4.1.3.2", pin: "item (a), figures, PDF pages 243 and 244; item (f), page 245" }] }
+    - param: "Minimum inertia or fault current"
+      cells:
+        IE:  { text: "No minimum printed for either. Short circuit ratio to IEC 60034-1, a rotating-machine standard not read for this page. You declare the inertia constant and reactances. Ask EirGrid what the site needs", refs: [{ clause: "eirgrid-grid-code/SCU1.4.1", pin: "item (c), PDF page 432" }, { clause: "eirgrid-grid-code/PC.A10", pin: "PDF pages 83 and 85" }] }
+        NI:  { text: "No minimum printed for either. The Connection Agreement sets a minimum impedance for the whole unit, from fault level and stability needs, so ask SONI for it before choosing the machine. You declare the inertia constant and fault infeed", refs: [{ clause: "soni-grid-code/CC.S4.1.3.4", pin: "PDF page 246" }, { clause: "soni-grid-code/PC.A2.4", pin: "PDF page 90" }, "soni-grid-code/PC.A2.1.3"] }
     - param: "Continuous voltage range"
       cells:
         IE: { text: "110 kV 0.9–1.118 · 220 kV 0.9–1.114 · 400 kV 0.9–1.05 pu", ref: "eirgrid-grid-code/SCU1.4.1" }
-        NI: { text: "110 kV 0.9–1.1 · 275 kV 0.9–1.09 · 400 kV 0.9–1.05 pu", ref: "soni-grid-code/CC.S4.1.3.2" }
+        NI:  { text: "110 kV 0.9–1.1 · 275 kV 0.9–1.09 (1.1 for up to 15 min) · 400 kV 0.9–1.05 pu", refs: [{ clause: "soni-grid-code/CC.S4.1.3.2", pin: "item (f), PDF page 245" }] }
+    - param: "Frequency range and stay-on times"
+      cells:
+        IE:  { text: "49 to 51 Hz: no limit. 47.5 to 49 and 51 to 51.5 Hz: 90 min. 51.5 to 52 Hz: 60 min. 47 to 47.5 Hz: 20 s", refs: [{ clause: "eirgrid-grid-code/SCU1.4.1", pin: "item (d)(i), Table SCU1.4.1, PDF pages 432 and 433" }] }
+        NI:  { text: "No times are printed for condensers; the 90 min table covers generators. Stay connected while frequency is inside the code's limits: normally 49.5 to 50.5 Hz, exceptionally 47 to 52 Hz. Ask SONI how long in each band", refs: [{ clause: "soni-grid-code/CC.S4.1.3.2", pin: "item (e)(ii), PDF page 245" }, { clause: "soni-grid-code/CC5.3.2", pin: "and CC5.3.1, PDF page 128" }, { clause: "soni-grid-code/CC8.8.6", pin: "CC8.8.6.1, PDF page 144" }] }
     - param: "RoCoF withstand"
       cells:
         GB: { text: "1 Hz/s, rolling 500 ms (applies to PGMs)", ref: "grid-code/ECC.6.3.13" }
@@ -130,8 +142,8 @@ matrix:
         NI: { text: "1 Hz/s, rolling 500 ms", ref: { clause: "soni-grid-code/CC5.3.3", pin: "CC5.3.3(iii)" } }
     - param: "Voltage control"
       cells:
-        IE: { text: "AVR to BS 4999-140; Q or kV setpoint; slope 1–10% set online", ref: "eirgrid-grid-code/SCU1.4.7" }
-        NI: { text: "UEL, OEL, stator current limiter; PSS case by case", ref: "soni-grid-code/CC.S4.1.3.2" }
+        IE:  { text: "AVR to BS 4999-140; Q or kV set-point; slope 1–10% set online. A new set-point starts within 20 s. No speed after a voltage step is printed: EirGrid must accept the AVR before the Connection Date", refs: [{ clause: "eirgrid-grid-code/SCU1.4.7", pin: "SCU1.4.7.1, .2, .4, PDF pages 438 to 440" }] }
+        NI:  { text: "Voltage or MVAr mode at the connection point. Under-excitation, over-excitation and stator current limiters; stabiliser (PSS) case by case. No slope or speed is printed: AVR performance is agreed with SONI", refs: [{ clause: "soni-grid-code/CC.S4.1.4.2", pin: "PDF page 247" }, { clause: "soni-grid-code/CC.S4.1.3.2", pin: "item (g), PDF pages 245 and 246" }] }
     - param: "Start-up"
       cells:
         IE: { text: "Synchronised within 30 min of instruction", ref: "eirgrid-grid-code/SCU1.4.1" }
@@ -139,7 +151,7 @@ matrix:
     - param: "Fault clearance"
       cells:
         IE: { text: "120 ms at 110 kV · 100 ms at 220 kV · 80 ms at 400 kV", ref: "eirgrid-grid-code/SCU1.6.1" }
-        NI: { text: "≤ 80 ms at 275 kV and at ≤110 kV", ref: "soni-grid-code/CC.S4.1.5.2" }
+        NI:  { text: "At most 80 ms at 275 kV and at 110 kV and below, unless agreed otherwise. Nothing is printed for 400 kV: ask SONI", refs: [{ clause: "soni-grid-code/CC.S4.1.5.2", pin: "PDF page 247" }] }
     - param: "Dynamic models"
       cells:
         GB: { text: "PC.A.9 (control system models)", ref: "grid-code/PC.A.9" }
