@@ -11,6 +11,14 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.40.1] - 2026-12-25
+
+### Changed
+
+- Worked examples: a formula that divides twice is drawn as one fraction instead of three stacked ones. The build checks that both forms give the same value.
+- Worked examples: more room between the rows of a formula that wraps on a phone.
+- Search: a whole-sheet result no longer repeats the country in its title.
+
 ## [0.40.0] - 2026-12-25
 
 ### Added

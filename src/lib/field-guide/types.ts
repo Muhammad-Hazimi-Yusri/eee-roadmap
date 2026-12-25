@@ -82,7 +82,8 @@ export interface Example {
   title: string;
   question: string;
   given: { say: string; tex: string }[];
-  steps: { say: string; tex: string }[];
+  /** `drawn` is `tex` with stacked fractions made one, when that differs. */
+  steps: { say: string; tex: string; drawn?: string }[];
   answer: string;
   takeaway: string;
   refs: ResolvedRef[];

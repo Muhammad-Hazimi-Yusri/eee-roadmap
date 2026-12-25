@@ -253,7 +253,7 @@ const STATUS_MARK = { checked: '✓', inferred: '~', memory: '?' } as const;
       a.href = `${input.dataset.topicBase}${doc.topic}/#${doc.anchor}`;
       a.append(
         el('span', 'fg-hits__meta', `${doc.topicTitle} · ${KIND[doc.kind] ?? doc.kind}${doc.checked ? ' · checked ✓' : ''}`),
-        el('strong', '', doc.column ? `${doc.title}, ${doc.column}` : doc.title),
+        el('strong', '', doc.column && doc.kind !== 'sheet' ? `${doc.title}, ${doc.column}` : doc.title),
         el('span', 'fg-hits__text', doc.text.length > 720 ? `${doc.text.slice(0, 700).replace(/\s\S*$/, '')}…` : doc.text),
         el('span', 'fg-hits__cites', doc.cites.slice(0, 4).join(' · ')),
       );

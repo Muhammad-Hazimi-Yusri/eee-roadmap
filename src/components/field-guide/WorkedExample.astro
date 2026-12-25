@@ -28,7 +28,7 @@ const tex = (s: string, display = false) => katex.renderToString(display ? `\\di
     {ex.steps.map(s => (
       <li>
         {s.say && <p>{s.say}</p>}
-        <div class="fg-ex__math" tabindex="0" role="group" aria-label="Calculation" set:html={tex(s.tex, true)} />
+        <div class="fg-ex__math" tabindex="0" role="group" aria-label="Calculation" set:html={tex(s.drawn ?? s.tex, true)} />
       </li>
     ))}
   </ol>
@@ -83,6 +83,11 @@ const tex = (s: string, display = false) => katex.renderToString(display ? `\\di
   .fg-ex__math {
     overflow: auto hidden;
     padding: 0.3rem 0;
+  }
+
+  /* A long formula wraps on a phone: keep one row's fractions clear of the next. */
+  .fg-ex__math :global(.base) {
+    margin-block: 0.3em;
   }
 
   .fg-ex__answer {

@@ -41,7 +41,8 @@ export function listClaims(topics, plants = []) {
     for (const ex of t.examples ?? []) {
       // The hash covers the working too, so a changed number or step drops the tick.
       const text = `${ex.title}. ${ex.question} Answer: ${ex.answer}`;
-      const working = JSON.stringify([ex.given, ex.steps, ex.takeaway]);
+      // `drawn` is only another drawing of the same formula; the build proves both give one value.
+      const working = JSON.stringify([ex.given, ex.steps.map(({ drawn: _, ...s }) => s), ex.takeaway]);
       out.push({ id: `${t.id}/example/${ex.id}`, kind: 'example', anchor: `example-${ex.id}`, text: squash(text), refs: ex.refs, hash: claimHash(`${text}\n${working}`, ex.refs) });
     }
   }

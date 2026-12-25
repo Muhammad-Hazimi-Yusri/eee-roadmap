@@ -55,6 +55,23 @@ describe('evaluateExample', () => {
   });
 });
 
+describe('stacked fractions', () => {
+  const ex = (expr, expect) => ({ id: 'x', title: 'T', question: 'Q', answer: '{d}', given: [
+    { name: 'f', value: 49.3 }, { name: 's', value: 1.2 }, { name: 'P', value: 40 }],
+  steps: [{ name: 'd', expr, expect, digits: 1 }] });
+  it('are drawn as one, and the formula as written is kept', () => {
+    const errors = [];
+    const [step] = evaluateExample(ex('(49.5 - f) / 50 / (s / 100) * P', 13.3), 'test', errors).steps;
+    expect(errors).toEqual([]);
+    expect(step.drawn.match(/frac/g)).toHaveLength(2);
+    expect(step.tex.match(/frac/g).length).toBeGreaterThan(2);
+    expect(step.drawn).toContain('= 13.3');
+  });
+  it('leaves a single fraction alone', () => {
+    expect(evaluateExample(ex('P * f / 50', 39.44), 'test', []).steps[0].drawn).toBeUndefined();
+  });
+});
+
 describe('independent checks', () => {
   const topic = body => ({
     id: 't', summary: 'S', bigPicture: 'B', pitfalls: [], inStudies: [], examples: [],
