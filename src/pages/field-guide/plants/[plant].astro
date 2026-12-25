@@ -113,6 +113,20 @@ const parts: { id: string; title: string; lead: string; rows: PlantRow[] }[] = [
   .ps-refs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.7rem; }
   .ps-see { font-size: 0.78rem; }
   .ps-others { margin-top: 1.5rem; }
+  .fg-toc { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0; }
+
+  .fg-toc a {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    padding: 0.25rem 0.55rem;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .fg-toc a:hover { border-color: var(--color-copper); color: var(--color-copper); }
+
   .ps-toggle { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.86rem; cursor: pointer; }
   .fg-page:has(#ps-clauses:not(:checked)) .ps-refs { display: none; }
 

@@ -78,3 +78,19 @@ export const UNSEEN: [string, ...string[]][] = [
   ['harmonic background 5th 1.8% limit 2%', `${Q}/(pitfall/under|example/fifth)`],
   ['notice before commissioning tests Ireland', 'plants/.*-ireland/owe/commissioning-tests', `${M}/matrix/(tests-on-site|before-synchronising-ion)/IE`],
 ];
+
+/** Questions that name a plant, written before the ranking knew about plant sheets. */
+export const PLANT: [string, ...string[]][] = [
+  ['gas engine stabiliser', 'plants/engine-gb-dno/ask/stabiliser', `${R}/idea/synchronous-plant`],
+  ['gas engine fault level', 'plants/engine-gb-dno/ask/fault-level', `${K}/matrix/.*/G99`],
+  ['gas engine ride through', 'plants/engine-gb-dno/number/ride-through', `${D}/matrix/synchronous-generators`],
+  ['gas engine island', 'plants/engine-gb-dno/ask/island'],
+  ['engine tests on site', 'plants/engine-gb-dno/owe/(site-tests|tests-before)', `${M}/matrix/tests-on-site/G99`],
+  ['CHP exemption', 'plants/engine-gb-dno/ask/heat-led'],
+  ['battery trips Scotland', 'plants/battery-gb-transmission/number/trips-in-scotland', `${P}/matrix/voltage-trip`],
+  ['battery response time Northern Ireland', 'plants/battery-ni/number/frequency-response', `${F}/matrix/fsm-speed/NI`],
+  ['wind farm final certificate DNO', 'plants/wind-solar-gb-dno/owe/final', `${M}/matrix/before-the-final`],
+  ['syncon stabiliser Ireland', 'plants/syncon-ireland/ask/stabiliser'],
+  ['battery one module or two solar DNO', 'plants/battery-gb-dno/(ask/one-module|counts/what-adds)', `${L}/matrix/what-gets-its-own`],
+  ['solar farm voltage control slope Northern Ireland', 'plants/wind-solar-ni/number/voltage-control', `${R}/matrix/.*slope.*/NI`],
+];

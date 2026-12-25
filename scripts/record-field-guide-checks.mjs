@@ -63,7 +63,7 @@ function main() {
     + '# `hash` is the wording and citations that were checked: edit a statement and its tick goes.\n'
     + '# `spot` puts a statement on the ten-minute shortlist and says why.\n';
   writeFileSync(OUT, header + YAML.stringify({ checks }, { lineWidth: 0 }));
-  console.log(`${claims.length - open.length} of ${claims.length} checked; ${open.length} open`);
+  console.log(`${claims.length - open.length} of ${claims.length} reviewed (the site counts those reviewed without a page apart); ${open.length} open`);
   if (process.env.OPEN) console.log(open.join('\n'));
 }
 

@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'fs';
 import { search } from '../search';
 import { searchDocs } from '../search-docs';
 import type { Guide } from '../types';
-import { READER, UNSEEN } from './search-questions';
+import { PLANT, READER, UNSEEN } from './search-questions';
 
 const file = new URL('../../../data/field-guide/guide.json', import.meta.url);
 
@@ -19,7 +19,7 @@ describe.skipIf(!existsSync(file))('search on the real guide', () => {
 
   it('every pattern still points at a statement that exists', () => {
     const ids = docs.map(d => d.id);
-    const dead = [...READER, ...UNSEEN].flatMap(([, ...want]) => want)
+    const dead = [...READER, ...UNSEEN, ...PLANT].flatMap(([, ...want]) => want)
       .filter(w => guide.plants.length > 0 || !w.startsWith('plants/'))
       .filter(w => !ids.some(id => new RegExp(`^${w}`).test(id)));
     expect(dead).toEqual([]);
@@ -28,6 +28,12 @@ describe.skipIf(!existsSync(file))('search on the real guide', () => {
   it('puts an answer in the top three for most questions', () => {
     expect(inTopThree(READER)).toBeGreaterThanOrEqual(0.85);
     expect(inTopThree(UNSEEN)).toBeGreaterThanOrEqual(0.9);
+  });
+
+  it('puts the sheet for the plant first when a question names one', () => {
+    expect(inTopThree(PLANT)).toBeGreaterThanOrEqual(0.9);
+    for (const h of search(docs, 'gas engine stabiliser')) expect(h.doc.topic).not.toMatch(/^plants\/(syncon|battery|wind)/);
+    expect(search(docs, 'battery trips Scotland')[0].doc.id).toBe('plants/battery-gb-transmission/number/trips-in-scotland');
   });
 
   it('answers a question about time at a frequency with a frequency row, not a voltage dip', () => {

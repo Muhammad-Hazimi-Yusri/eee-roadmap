@@ -27,7 +27,8 @@ const SYNONYMS: string[][] = [
   ['ppm', 'ppms', 'power park module', 'wind farm', 'wind', 'solar'],
   ['ireland', 'irish', 'ie', 'eirgrid'],
   ['ni', 'soni'],
-  ['gb', 'neso', 'britain', 'england', 'wales', 'scotland'],
+  ['scotland', 'scottish', 'shetl', 'spt'],
+  ['gb', 'neso', 'britain', 'england', 'wales'],
   ['rocof', 'rate of change of frequency'],
   ['q', 'reactive', 'mvar', 'power factor', 'pf'],
   ['scr', 'short-circuit ratio', 'short circuit ratio'],
@@ -44,7 +45,7 @@ const SYNONYMS: string[][] = [
   ['breaker fail', 'breaker-fail', 'breaker fails', 'breaker failure', 'cbf'],
   ['fsm', 'frequency sensitive mode', 'frequency sensitive'],
   ['lfsm-o', 'lfsm', 'overfrequency', 'over-frequency', 'high frequency'],
-  ['synchronous', 'synchronous generator', 'gas engine', 'gas engines', 'gas turbine', 'steam turbine', 'diesel', 'chp', 'alternator'],
+  ['synchronous', 'synchronous generator', 'gas engine', 'gas engines', 'engine', 'engines', 'gas turbine', 'steam turbine', 'diesel', 'chp', 'alternator'],
   ['mec', 'maximum export capacity', 'export capacity', 'export limit', 'export cap'],
   ['large', 'medium', 'small'],
   ['repower', 'repowering', 'repowered', 'modification', 'modified', 'modernisation', 'refurbishment', 'replacement', 'upgrade'],
@@ -79,7 +80,9 @@ const norm = (s: string) => s.toLowerCase().replace(/northern ireland/g, 'ni').r
   .replace(/[^a-z0-9.%+\-/]+/g, ' ').trim();
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
 /** Whole-word match for short terms (so "ni" does not hit "unit"); prefix match for longer ones. */
-const matcher = (term: string) => new RegExp(`(^|[^a-z0-9])${escape(term)}${term.length <= 3 ? '(?![a-z0-9])' : ''}`);
+const matcher = (term: string) => new RegExp(`(^|[^a-z0-9])${escape(term)}${term.length <= 3 ? '(?![a-z0-9])' : ''}${
+  // A question about a gas engine is not about a synchronous condenser.
+  term === 'synchronous' ? '(?! (?:condenser|compensator))' : ''}`);
 
 // "47.3 Hz" should find "47–47.5 Hz". A value that nothing contains is context
 // (the size of the caller's plant), so it never counts as a missing word.
@@ -131,11 +134,16 @@ function columnsNamed(groups: string[][]): Set<string> {
   const named = new Set<string>();
   if (has('ireland')) named.add('IE');
   if (has('ni')) named.add('NI');
-  if (has('gb')) named.add('GB').add('G99');
+  if (has('gb') || has('scotland')) named.add('GB').add('G99');
   if (has('g99') || has('dno')) named.add('G99').add('GB');
   if (named.size) named.add('RfG').add('');
   return named;
 }
+
+// The word group that names each kind of plant sheet, by the start of the sheet's id.
+const SHEETS: [string, string][] = [['battery', 'battery-'], ['ppm', 'wind-solar-'], ['syncon', 'syncon-'], ['gas engine', 'engine-']];
+/** The kinds of sheet a question names. A sheet for another plant answers another question. */
+const sheetsNamed = (groups: string[][]) => SHEETS.filter(([w]) => groups.some(g => g.includes(w)));
 
 interface Ready { doc: SearchDoc; title: string; body: string; topic: string; printed: string }
 const prepared = new WeakMap<SearchDoc[], Ready[]>();
@@ -159,14 +167,17 @@ export function search(docs: SearchDoc[], query: string, limit = 12): Hit[] {
   const { values, rest } = splitValues(query);
   const parsed = parseQuery(rest);
   const columns = columnsNamed(parsed);
-  const texts = ready(docs).filter(t => !columns.size || columns.has(t.doc.column));
+  const sheets = sheetsNamed(parsed);
+  const onNamedSheet = (doc: SearchDoc) => doc.kind === 'plant' && sheets.some(([, id]) => doc.topic.startsWith(`plants/${id}`));
+  const texts = ready(docs).filter(t => (!columns.size || columns.has(t.doc.column))
+    && (t.doc.kind !== 'plant' || !sheets.length || onNamedSheet(t.doc)));
   // A rare word says more about the question than a common one, so it weighs more:
   // 1 for a word in every statement, 2 for a word in only one.
   const groups = parsed.map(g => {
     const words = g.map(matcher);
     const found = texts.filter(t => words.some(r => r.test(t.title) || r.test(t.body) || r.test(t.topic))).length;
     const weight = texts.length > 1 && found > 0 ? 2 - Math.log(found) / Math.log(texts.length) : 1;
-    return { words, found, weight };
+    return { words, found, weight, plant: sheets.some(([w]) => g.includes(w)) };
   });
   // A word nothing mentions cannot choose between statements. The page names it instead.
   const unknown = groups.filter(g => g.found === 0).length;
@@ -179,8 +190,11 @@ export function search(docs: SearchDoc[], query: string, limit = 12): Hit[] {
     let score = 0;
     let covered = 0;
     let missing = unknown;
-    for (const { words, weight } of known) {
-      if (words.some(r => r.test(title))) { score += 3 * weight; covered += weight; }
+    const named = onNamedSheet(doc);
+    for (const { words, weight, plant } of known) {
+      // Every line of a sheet is about its plant, whether or not the line repeats the word.
+      if (plant && named) { score += 1.5 * weight; covered += weight; }
+      else if (words.some(r => r.test(title))) { score += 3 * weight; covered += weight; }
       else if (words.some(r => r.test(body))) { score += weight; covered += weight; }
       else if (words.some(r => r.test(topic))) { score += 0.5 * weight; covered += 0.5 * weight; }
       else missing++;
@@ -194,8 +208,8 @@ export function search(docs: SearchDoc[], query: string, limit = 12): Hit[] {
     }
     // Statements that answer directly rank above headline text.
     if (doc.kind === 'matrix' || doc.kind === 'idea') score += 0.5;
-    // A sheet repeats a topic's number for one plant, so the topic goes first unless the plant is named.
-    if (doc.kind === 'plant') score *= 0.85;
+    // A sheet repeats a topic's number for one plant, so the topic goes first, by less when the plant is named.
+    if (doc.kind === 'plant') score *= named ? 0.92 : 0.85;
     // "No answer here" is worth saying, after the statements that have one.
     if (doc.kind === 'gap') score -= 0.5;
     // Matching most of the question matters more than matching one word of it well.

@@ -11,6 +11,16 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.39.2] - 2026-12-25
+
+### Changed
+
+- Search: a question that names a plant now favours that plant's sheet and leaves out sheets for other plants. "Gas engine" no longer brings up synchronous condensers, and "Scotland" finds the Scottish rules.
+
+### Fixed
+
+- Plant sheets: the links under the title ran together in one line. They are separate buttons again.
+
 ## [0.39.1] - 2026-12-25
 
 ### Fixed
