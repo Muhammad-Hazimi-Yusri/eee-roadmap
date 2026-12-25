@@ -3,7 +3,7 @@
   "title": "Short-Circuit Fault Analysis",
   "domain": "power-systems",
   "difficulty": "advanced",
-  "description": "Calculate fault currents for the four main fault types — 3-phase, line-to-ground, line-to-line, and double line-to-ground — using the Z-bus / symmetrical-component method. Vary the fault impedance and Z₀/Z₁ ratio and watch the fault duty change.",
+  "description": "Calculate fault currents for the four main fault types — 3-phase, line-to-ground, line-to-line, and double line-to-ground — using the Z-bus / symmetrical-component method. Vary the fault impedance and Z₀/Z₁ ratio and watch the fault duty change. Symmetrical components split an unbalanced fault into three balanced sets, each with its own impedance: positive sequence (Z₁, normal rotation), negative sequence (Z₂, reverse rotation) and zero sequence (Z₀, all three phases together, returning through earth).",
   "simulator": "fault-analysis",
   "simulatorProps": { "networkId": "simple-3bus", "faultBus": 3 },
   "equations": [
@@ -19,7 +19,7 @@
         "hint": "The Z_kk diagonal element represents the Thevenin equivalent impedance at bus k — what a fault 'sees' looking back into the network."
       },
       {
-        "instruction": "Switch the Type dropdown to 'Line-to-Ground (L-G)'. Compare the fault current to the 3-phase value. With Z₀/Z₁ ≈ 3 (typical), the L-G fault is often the highest-current fault on a transmission system. This sets the maximum interrupting duty for breakers.",
+        "instruction": "Switch the Type dropdown to 'Line-to-Ground (L-G)'. Compare the fault current to the 3-phase value. With Z₀/Z₁ ≈ 3, the L-G fault is only 0.6 of the 3-phase current. L-G exceeds 3-phase only where Z₀ < Z₁, for example close to solidly earthed transformers, and there it sets the breaker duty.",
         "hint": "I_a = 3V₀ / (Z₁ + Z₂ + Z₀ + 3Z_f). Raising the Z₀/Z₁ ratio reduces L-G fault current (a high-impedance neutral grounding does the same in practice)."
       },
       {
@@ -28,7 +28,7 @@
       },
       {
         "instruction": "Increase Zf (arc resistance) to 0.05 pu. All four fault types reduce in magnitude. In real life, low-current arcing faults are harder to detect — this is why distance protection has 'reach' settings and why fault-passage indicators matter on rural networks.",
-        "hint": "Field studies show typical arc resistance of 1–10 Ω. On 132 kV with 100 MVA base, 1 Ω ≈ 0.0058 pu."
+        "hint": "Field studies show typical arc resistance of 1–10 Ω. On 132 kV with 100 MVA base, 1 Ω ≈ 0.0057 pu."
       },
       {
         "instruction": "Switch to Bus 2 and re-run. Bus 2 (closer to generation) has lower Thevenin impedance and therefore higher fault current. Use the 'Bus CSV' button to download the result for your study log. This is the same workflow you'd use to populate a fault-level table in IEC 60909.",

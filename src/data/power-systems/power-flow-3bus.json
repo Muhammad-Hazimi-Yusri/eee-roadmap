@@ -26,7 +26,7 @@
       },
       {
         "instruction": "Observe the Voltage Profile chart. All buses should be within the green zone (0.95–1.05 pu). If Bus 3 is in the orange or red zone, the network has a voltage violation that would require corrective action (e.g. reactive compensation or tap-changer adjustment).",
-        "hint": "UK Grid Code requires transmission voltages within ±5% of nominal in normal operating conditions."
+        "hint": "The GB Grid Code normally keeps 400 kV within ±5% of nominal, and 275 kV and 132 kV within ±10%. The green zone here is a tighter study target."
       }
     ]
   },

@@ -3,7 +3,7 @@
   "title": "Protection Coordination (IEC Inverse-Time)",
   "domain": "power-systems",
   "difficulty": "advanced",
-  "description": "Plot two IEC 60255 inverse-time overcurrent relays on the same time-current diagram, slide the fault current cursor, and watch the grading margin go green or red. The minimum workflow for any feeder protection setting calculation.",
+  "description": "Plot two IEC 60255 inverse-time overcurrent relays on the same time-current diagram, slide the fault current cursor, and watch the grading margin go green or red. The minimum workflow for any feeder protection setting calculation. Pickup (Iₛ) is the current at which a relay starts timing; TMS, the time multiplier setting, scales its whole curve; the grading margin is the time left between the two relays, so that the one nearer the fault trips first.",
   "simulator": "protection",
   "simulatorProps": {},
   "equations": [
@@ -20,8 +20,8 @@
         "hint": "Standard Inverse is the IEC default. North American IEEE C37.112 'Moderately Inverse' is a different equation — don't mix the two on a single feeder."
       },
       {
-        "instruction": "Drop R1's TMS to 0.05 (its minimum). At a 3000 A fault, R1 trips fast and R2 is now well-graded. But at low fault currents (just above pickup), the relays both flatten and discrimination weakens. This is why grading is hardest at the minimum fault current, not the maximum.",
-        "hint": "Always check discrimination at the MINIMUM fault current the downstream relay will see — that's where curves are flattest and margins shrink."
+        "instruction": "Drop R1's TMS to 0.05 (its minimum). At a 3000 A fault, R1 trips fast and R2 is now well-graded. At low fault currents (just above pickup) both curves are steep and the margin is wide; at high currents they flatten and the margin shrinks. This is why two relays with the same curve are graded at the maximum fault current.",
+        "hint": "Always check discrimination at the MAXIMUM fault current the downstream relay will see — that's where curves are flattest and margins shrink. Use the minimum fault current to check that the relay still picks up."
       },
       {
         "instruction": "Switch R1 to 'Extremely Inverse' (EI). The curve is much steeper — fast at high currents, very slow at low currents. EI is the natural choice for transformer protection or feeders with motor inrush, but it's harder to grade against an SI upstream because the curves cross.",

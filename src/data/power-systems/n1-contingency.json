@@ -8,7 +8,7 @@
   "simulatorProps": { "networkId": "ieee-14bus" },
   "equations": [
     { "label": "Loading metric", "tex": "L_{ij} = \\dfrac{|S_{ij}|}{S_{ij,\\text{rating}}} \\times 100\\%" },
-    { "label": "Post-contingency criterion", "tex": "L_{ij}^{(N{-}1)} \\le 1.0,\\quad 0.95 \\le |V_i| \\le 1.05" }
+    { "label": "Post-contingency criterion", "tex": "L_{ij}^{(N{-}1)} \\le 100\\%,\\quad 0.95 \\le |V_i| \\le 1.05" }
   ],
   "tutorial": {
     "steps": [
@@ -25,7 +25,7 @@
         "hint": "Voltage violations are remedied with reactive compensation (capacitor banks, SVC) or tap-changer adjustments — both visible as design recommendations in connection studies."
       },
       {
-        "instruction": "Try L7-9. This isolates the radial 11 kV section (buses 9–14). The power flow may diverge — that signals an island, which in real life would mean a load shed scheme is needed.",
+        "instruction": "Try L7-9. Nothing is islanded: buses 9–14 are still fed through T4-9 and through T5-6, so those paths pick up the flow. The only single outage that splits this network is L7-8, which cuts off Bus 8.",
         "hint": "If the solver doesn't converge, the network has split into electrical islands or has insufficient reactive support. Both are 'fail' cases for N-1."
       },
       {

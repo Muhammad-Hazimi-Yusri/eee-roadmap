@@ -9,11 +9,11 @@
   "tutorial": {
     "steps": [
       {
-        "instruction": "Enter the 4-variable majority function: '(A AND B) OR (A AND C) OR (A AND D) OR (B AND C) OR (B AND D) OR (C AND D)'. Output is 1 when 2 or more of A,B,C,D are 1.",
+        "instruction": "Enter the 4-variable 'at least two' (threshold) function: '(A AND B) OR (A AND C) OR (A AND D) OR (B AND C) OR (B AND D) OR (C AND D)'. Output is 1 when 2 or more of A,B,C,D are 1.",
         "hint": "A majority gate is used in fault-tolerant systems (triple modular redundancy) and voting circuits."
       },
       {
-        "instruction": "Count the rows where OUT = 1. For a 4-input majority function you should have 11 minterms (C(4,2) + C(4,3) + C(4,4) = 6 + 4 + 1 = 11).",
+        "instruction": "Count the rows where OUT = 1. For this 'at least two' function you should have 11 minterms (C(4,2) + C(4,3) + C(4,4) = 6 + 4 + 1 = 11).",
         "hint": "With 4 variables there are 2^4 = 16 rows total. Out of these, 11 have output 1."
       },
       {

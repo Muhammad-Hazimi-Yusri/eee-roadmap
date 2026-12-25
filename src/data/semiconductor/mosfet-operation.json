@@ -26,7 +26,7 @@
       },
       {
         "instruction": "Examine the family of I-V curves in the lower panel. Each curve corresponds to a different Vgs. The dashed curve is the saturation boundary (Vds = Vgs - Vth). The orange dot is your current operating point.",
-        "hint": "IC designers use these curves to choose the bias point (Vgs, Vds) for a given drain current. The slope in saturation (output resistance) ideally is zero."
+        "hint": "IC designers use these curves to choose the bias point (Vgs, Vds) for a given drain current. The slope in saturation (output conductance) ideally is zero, meaning infinite output resistance."
       }
     ]
   },

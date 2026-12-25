@@ -28,8 +28,8 @@
         "hint": "5th-harmonic filters are typically tuned slightly below 5·50 = 250 Hz (e.g. 245 Hz) so they don't shift into a parallel resonance under detuning."
       },
       {
-        "instruction": "Try the 'Square wave' preset. Odd-only harmonics with amplitudes 1/h give the classic square wave reconstruction. THD = 48.3% (the well-known theoretical value). This is what a switching-mode load looks like if it has zero filtering.",
-        "hint": "Even harmonics are absent because the waveform has half-wave symmetry: f(t + T/2) = −f(t). Real loads with DC offset (like single-phase rectifiers) do introduce even harmonics."
+        "instruction": "Try the 'Square wave' preset. Odd-only harmonics with amplitudes 1/h give the classic square wave reconstruction. THD here is about 44.5% because the preset stops at the 13th harmonic; the full series gives the theoretical 48.3%. This is what a switching-mode load looks like if it has zero filtering.",
+        "hint": "Even harmonics are absent because the waveform has half-wave symmetry: f(t + T/2) = −f(t). Real loads with DC offset (like half-wave rectifiers) do introduce even harmonics."
       },
       {
         "instruction": "Use the Spectrum CSV button to download a per-harmonic table including the G5/5 limit and pass/fail flag. This is the table you'd paste into a connection-study Word report under 'Harmonic compliance assessment'.",

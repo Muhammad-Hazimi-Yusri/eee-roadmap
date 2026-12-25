@@ -11,6 +11,21 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.40.5] - 2026-12-25
+
+### Fixed
+
+- Interactive lessons, read by a second reviewer for the first time: 18 errors corrected in 11 of the 25 lessons.
+  - Protection: two relays with the same curve are graded at the highest fault current, where the margin is smallest. The lesson said the lowest.
+  - Faults: at a zero-sequence ratio of 3, a line-to-ground fault is 0.6 of the three-phase current, not the highest.
+  - Swing: the rotor angle at heavy load is 21°, not 70°; the 1.5 s inertia case stays stable; the unstable case clears at 0.45 s.
+  - Load flow: Grid Code voltage limits by voltage level, a symmetric Y-bus with transformer taps, and what losing line 7-9 really does.
+  - Harmonics, MOS band diagrams, MOSFET output slope, truth table naming and trace width.
+
+### Added
+
+- Sequence impedances, relay time multiplier and pickup, and the Y-bus are explained where a lesson first needs them. The guide's front page spells out PPM and Non-RfG.
+
 ## [0.40.4] - 2026-12-25
 
 ### Fixed
