@@ -86,15 +86,16 @@ keyIdeas:
       - "soni-grid-code/PC.D8"
   - title: "Black boxes: the answer depends on model and country"
     body: >-
-      GB RMS: encrypted code and external DLLs are refused. GB EMT: encryption
-      is allowed if you document the hidden parts. The EirGrid and SONI codes
-      never mention it. They ask for enough to rebuild the model, and source
-      code of routines on request, so a sealed file alone falls short. EirGrid's
-      condenser EMT specification accepts black-boxed control code, with
-      electrical parts open.
+      NESO, RMS: encrypted code and external DLLs are refused. NESO, EMT:
+      encryption is allowed if you document the hidden parts. A DNO may take a
+      black box under G99 if the maker stands behind it. The EirGrid and SONI
+      codes never mention it: they ask for enough to rebuild the model, and
+      source code of routines on request, so a sealed file alone falls short.
+      EirGrid's condenser EMT specification accepts black-boxed control code.
     refs:
       - { clause: "grid-code/PC.A.9.8", pin: "PC.A.9.8.2.2" }
       - { clause: "grid-code/PC.A.9.9", pin: "PC.A.9.9.2" }
+      - { clause: "erec-g99/6.3.8", pin: "6.3.8.4, PDF page 68" }
       - { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.3, PDF page 75" }
       - "soni-grid-code/PC.D4"
       - { clause: "eirgrid-scu-emt-spec/6", pin: "SYNC_USA_8, _9" }
@@ -251,15 +252,15 @@ matrix:
         NI:  { text: "In a time agreed with SONI", ref: "soni-grid-code/PC.D8" }
     - param: "Firmware or control change, before the FON"
       cells:
-        GB:  { text: "No clause is written for this stage. Tell NESO in writing first. Update the models if control or operation changes. The FON pack must match the changed plant: data, model evidence, tests. Agree which ECP.A.3 studies and tests to repeat", refs: [{ clause: "grid-code/PC.A.1.2", pin: "(b), PDF page 133" }, { clause: "grid-code/PC.A.9.7", pin: "PC.A.9.7.6" }, { clause: "grid-code/ECP.7", pin: "ECP.7.3.1" }] }
-        G99: { text: "Firmware is not named, but notice is due before replacing a part that affects performance or protection: treat it the same. The DNO can ask for tests again. Types B to D: the FON needs updated data, model evidence, tests. Protection settings, once commissioned: only by written agreement", refs: [{ clause: "erec-g99/20.3", pin: "20.3.1-20.3.4" }, "erec-g99/20.1", "erec-g99/Definitions.Modification", { clause: "erec-g99/17.4", pin: "17.4.1" }, { clause: "erec-g99/18.4", pin: "18.4.1" }, { clause: "erec-g99/19.5", pin: "19.5.4.1" }, { clause: "erec-g99/10.1", pin: "10.1.4(e), 10.1.5" }] }
+        GB:  { text: "The compliance process has no step for this stage, but the Planning Code applies: tell NESO in writing, and update the models if control or operation changes. The FON pack must match the changed plant: data, model evidence, tests. Agree which ECP.A.3 studies and tests to repeat", refs: [{ clause: "grid-code/PC.A.1.2", pin: "(b), PDF page 133" }, { clause: "grid-code/PC.A.9.7", pin: "PC.A.9.7.6" }, { clause: "grid-code/ECP.7", pin: "ECP.7.3.1" }] }
+        G99: { text: "Section 20.3 does not name firmware, but notice is due before replacing a part that affects performance or protection: treat it the same. Type Tested interface protection: only people the maker empowers may change firmware. The DNO can ask for tests again. Types B to D: the FON needs updated data, model evidence, tests. Protection settings, once commissioned: only by written agreement", refs: [{ clause: "erec-g99/20.3", pin: "20.3.1-20.3.4" }, "erec-g99/20.1", "erec-g99/Definitions.Modification", { clause: "erec-g99/17.4", pin: "17.4.1" }, { clause: "erec-g99/18.4", pin: "18.4.1" }, { clause: "erec-g99/19.5", pin: "19.5.4.1" }, { clause: "erec-g99/10.1", pin: "10.1.4(a), (e), 10.1.5, PDF page 114" }] }
         IE:  { text: "All transmission Users, batteries too: report a change that may materially affect the model; resubmit parameters or model in the time EirGrid agrees. Tests to find new values after a material change are Commissioning Tests: 15 Business Days' notice. Which tests: not stated, so ask", refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.7" }, "eirgrid-grid-code/Glossary.Commissioning-Test", { clause: "eirgrid-grid-code/CC.15.2", pin: "CC.15.3" }] }
         NI:  { text: "Transmission plant, and centrally dispatched units (batteries included) and controllable PPMs on distribution: no hardware or software change without SONI's prior agreement. Send updated models, documents and data. Which tests: not stated, so agree them with SONI, or with the joint panel for distribution plant", refs: [{ clause: "soni-grid-code/PC.D7", pin: "PDF page 124" }, { clause: "soni-grid-code/PC.D2", pin: "PC.D2.1" }, "soni-grid-code/Glossary.Commissioning-Test", "soni-grid-code/Glossary.Test-Panel"] }
         RfG: { text: "Tell the system operator before a planned change to technical capability that may affect compliance. It can ask for tests and simulations again", refs: [{ clause: "nc-rfg/Art.40", pin: "40(2)" }, { clause: "nc-rfg/Art.41", pin: "41(2)" }] }
     - param: "Firmware or control change, after the FON"
       cells:
         GB:  { text: "Types B to D, HVDC: a Modification, or a change NESO expects to alter performance materially, brings a limited notification (LON). Models 1 month before it. 28 days before resynchronising: data, relevant studies, test schedule, interim Compliance Statement. Then tests and a new FON. Older plant: CP.9, same steps", refs: [{ clause: "grid-code/ECP.9", pin: "ECP.9.5.1, .5.6, ECP.9.6, ECP.9.10" }, { clause: "grid-code/GD.Modification", pin: "with Material Effect, PDF page 55" }, { clause: "grid-code/PC.A.9.6", pin: "PC.A.9.6.1.4, .2.5" }, "grid-code/CP.9"] }
-        G99: { text: "Type D: LON from the DNO, similar pack 28 days before resynchronising. Types A to C: no LON; give notice first, agree if the change is significant, reconfirm compliance for the part affected. The DNO can ask for tests. Large stations: NESO's process", refs: [{ clause: "erec-g99/19.6", pin: "19.6.4.1, 19.6.4.6, 19.6.5" }, { clause: "erec-g99/20.3", pin: "20.3.1-20.3.4" }, { clause: "erec-g99/6.1.6", pin: "6.1.6.5" }] }
+        G99: { text: "Type D: LON from the DNO, similar pack 28 days before resynchronising. Types A to C: no LON, but give notice first. If the change is not significant, reconfirm compliance for the part affected. If it is, the whole module must meet the latest G99. The DNO can ask for tests. Large stations: NESO's process", refs: [{ clause: "erec-g99/19.6", pin: "19.6.4.1, 19.6.4.6, 19.6.5" }, { clause: "erec-g99/20.3", pin: "20.3.1-20.3.6, PDF pages 225 and 226" }, { clause: "erec-g99/6.1.6", pin: "6.1.6.5" }] }
         IE:  { text: "As before the FON. RfG units also tell EirGrid immediately of a significant Modification that affects performance, and apply for a LON if that will last over 3 months. EirGrid can test. Condenser EMT model: full package, typically within 1 month of the change", refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.7" }, "eirgrid-grid-code/CC.15.11", { clause: "eirgrid-grid-code/OC.10.5", pin: "OC.10.5.5" }, { clause: "eirgrid-scu-emt-spec/8.2", pin: "SYNC_MAI_6" }] }
         NI:  { text: "SONI's prior agreement, as before the FON. RfG units: notice before changing technical capability. All generators: tell SONI immediately of a significant modification that affects performance; LON if it will last over 3 months", refs: [{ clause: "soni-grid-code/PC.D7", pin: "PDF page 124" }, "soni-grid-code/CC1.4", "soni-grid-code/CC16.3", { clause: "soni-grid-code/CC16-distribution", pin: "CC16.3, CC16.4, PDF page 169" }] }
         RfG: { text: "Type D: tell the system operator immediately of a significant modification that affects performance; LON if it will last over 3 months, for up to 12 months", ref: { clause: "nc-rfg/Art.37", pin: "37(1)-(3)" } }
@@ -412,13 +413,17 @@ pitfalls:
       - "eirgrid-grid-code/Glossary.RfG"
   - title: "New firmware between the ION and the FON"
     body: >-
-      In GB the limited notification starts only after the FON, so no clause is
-      written for a change at this stage. The final pack must still fit the
-      plant as it now is: data, model evidence and test results. Tests run on
-      the old firmware may not count. Before loading it, ask NESO or the DNO in
-      writing what to repeat.
+      In GB the limited notification starts only after the FON, so the
+      compliance process sets no step for a change now. Notice is still a
+      duty: tell NESO in writing and update the models; G99 wants notice to
+      the DNO before the change. The final pack must fit the plant as it now
+      is. Tests run on the old firmware may not count, so ask in writing what
+      to repeat.
     refs:
       - { clause: "grid-code/ECP.9", pin: "ECP.9.5.1" }
+      - { clause: "grid-code/PC.A.1.2", pin: "(b), PDF page 133" }
+      - { clause: "grid-code/PC.A.9.7", pin: "PC.A.9.7.6, PDF page 195" }
+      - { clause: "erec-g99/20.3", pin: "20.3.2, PDF page 225" }
       - { clause: "grid-code/ECP.7", pin: "ECP.7.3.1" }
       - { clause: "erec-g99/19.6", pin: "19.6.4.1" }
       - { clause: "erec-g99/19.5", pin: "19.5.4.1" }

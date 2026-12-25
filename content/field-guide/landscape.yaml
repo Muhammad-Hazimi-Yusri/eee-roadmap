@@ -54,12 +54,12 @@ keyIdeas:
       - "ie-rfg-banding/Table"
   - title: "Transmission vs distribution in GB"
     body: >-
-      At 132 kV, ask whose network it is: transmission in Scotland and offshore,
-      normally the DNO's in England and Wales. The ECC covers
-      transmission-connected and embedded Large plant: from 100 MW in England
-      and Wales, 30 MW in the south of Scotland, 10 MW in the north. Embedded
-      Medium stations meet its main clauses through the DNO. The rest follows
-      G99, whose Sections 12 and 13 track the ECC.
+      At 132 kV, ask whose network it is: transmission in Scotland and
+      offshore, normally the DNO's in England and Wales. The ECC covers
+      transmission-connected plant of any size, and embedded Large plant: from
+      100 MW in England and Wales, 30 MW in the south of Scotland, 10 MW in
+      the north. Embedded Medium stations without a Bilateral Agreement meet
+      its main clauses through the DNO. The rest follows G99.
     refs:
       - { clause: "grid-code/GD.Transmission-Interface-Circuit", pin: "PDF page 94" }
       - { clause: "sqss/MITS", pin: "PDF page 57" }

@@ -11,6 +11,22 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.37.1] - 2026-12-25
+
+### Fixed
+
+- Losing a tower line in GB: the network rule covers lines above 200 kV, and any voltage on NGET's or SHET's lines. Three entries left that out.
+- New firmware before the final certificate: telling NESO and the DNO is a duty, not a tip.
+- G99 after a significant change: the whole module must meet the latest G99, not only the part changed.
+- Encrypted models: the refusal is NESO's. A DNO may accept a black box under G99.
+- Transmission-connected plant in GB is under the ECC at any size.
+- Batteries in Ireland and Northern Ireland that cannot switch to generating: a 49.5 Hz, 1 minute rule for disconnecting their demand.
+- Voltage dips in GB: when the 10% and 12% limits tighten.
+
+### Changed
+
+- 94 statements have had their second review.
+
 ## [0.37.0] - 2026-12-25
 
 ### Added

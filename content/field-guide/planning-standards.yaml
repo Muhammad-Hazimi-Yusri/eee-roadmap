@@ -71,11 +71,12 @@ keyIdeas:
       - { clause: "soni-tssps/largest-infeed", pin: "500 MW; 650 = 1.3 × 500" }
   - title: "Secured means the network holds, not your export"
     body: >-
-      The SQSS has two rules for a lost tower line, and both are true. Infeed:
-      up to 1,800 MW of generation may be cut off. Network: what stays connected
-      must not overload, lose voltage or go unstable. If both your circuits
-      share that line, your export stops and the standard is met. If another
-      route remains, it is planned for your full output.
+      Two SQSS rules cover a lost tower line. Infeed: up to 1,800 MW of
+      generation may be cut off. Network (above 200 kV, or any voltage if part
+      is NGET's or SHET's): what stays connected must not overload, lose
+      voltage or go unstable. If both your circuits share that line, your
+      export stops and the standard is met. If another route remains, it is
+      planned for your full output.
     refs:
       - { clause: "sqss/2.6", pin: "2.6.4, PDF page 12" }
       - { clause: "sqss/2.10", pin: "2.10.2, 2.10.3" }
@@ -161,7 +162,7 @@ matrix:
         NI:  { text: "2015 edition: any circuit, with another circuit or unit out. Economic re-dispatch allowed between the two", refs: [{ clause: "soni-tssps/2.9", pin: "2.9.3, 2.9.5" }, { clause: "soni-tssps/4.6", pin: "4.6.4" }, { clause: "soni-tssps/5", pin: "5.2, 5.3; confirm with SONI" }] }
     - param: "Infeed one event may disconnect"
       cells:
-        GB:  { text: "The most generation the design may let one event cut off; no promise that yours stays on. One transmission circuit: none. A generation circuit (your only link), a busbar section, both circuits of a tower line, or a trip during an outage: 1,800 MW", refs: ["sqss/2.6", "sqss/generation-circuit", "sqss/infeed-loss-risk"] }
+        GB:  { text: "Onshore: the most generation one event may cut off; no promise that yours stays on. One transmission circuit: none. A generation circuit (your only link), a busbar section, both circuits of a tower line, or a trip during an outage: 1,800 MW. Offshore: other limits, in Section 7", refs: ["sqss/2.6", "sqss/generation-circuit", "sqss/infeed-loss-risk"] }
         G99: { text: "Outside EREC P2. A firm connection exports in full with any one distribution circuit out; firm or not is agreed with the DNO", refs: ["dcode/revision-41", { clause: "erec-g99/9.2", pin: "9.2.3, 9.2.4" }] }
         IE:  { text: "Busbar fault: the largest infeed unit on the system. Coupler or section breaker fault: twice that", ref: "eirgrid-tssps/4.2" }
         NI:  { text: "2015 edition: main system circuit, none. Generation circuit or busbar section, 500 MW. Tower line or trip during an outage, 650 MW", refs: [{ clause: "soni-tssps/2.6", pin: "confirm with SONI" }, "soni-tssps/largest-infeed"] }
@@ -348,11 +349,12 @@ pitfalls:
     refs: ["sqss/Table-6.2", "sqss/Table-6.4", "eirgrid-tssps/2.3.6", "eirgrid-oss/7"]
   - title: "Treating every double outage as N-2"
     body: >-
-      Losing a tower line gives no time to act. A trip during planned work does:
-      Irish planning allows re-dispatch between the two. In GB, above 200 kV,
-      the network left after a tower line trip must hold, though plant on that
-      line may be cut off. Ireland's test table lists no thermal limit, yet the
-      2022 all- island studies stopped at overloads, so study it.
+      Losing a tower line gives no time to act. A trip during planned work
+      does: Irish planning allows re-dispatch between the two. In GB, above
+      200 kV, or at any voltage on NGET's or SHET's lines, the network left
+      after a tower line trip must hold; plant on that line may be cut off.
+      Ireland's test table lists no thermal limit, yet the 2022 studies for
+      the whole island stopped at overloads, so study it.
     refs:
       - { clause: "sqss/2.10", pin: "2.10.2, 2.10.3: above 200 kV, or any voltage if part is NGET's or SHET's" }
       - { clause: "sqss/2.6", pin: "2.6.4" }
@@ -427,11 +429,12 @@ inStudies:
     refs: ["tytfs-2022/B.1", "grid-code/PC.A.8"]
   - title: "Can we export with two circuits out?"
     body: >-
-      Ask first if both circuits share one tower line. If they do, with no other
-      route, the answer is zero. If a route remains, a standard GB design
-      carries full output after that trip from an intact network. During a local
-      planned outage it may rely on turning generation down. Check for a lesser
-      design at the client's request, and what the agreement says.
+      Ask first if both circuits share one tower line. If they do, with no
+      other route, the answer is zero. If a route remains, a standard GB
+      design carries full output after that trip from an intact network, above
+      200 kV or on any NGET or SHET line. In a local planned outage it may
+      rely on turning generation down. Check for a lesser design at the
+      client's request, and what the agreement says.
     refs:
       - "sqss/generation-circuit"
       - { clause: "sqss/2.10", pin: "no local system outage" }

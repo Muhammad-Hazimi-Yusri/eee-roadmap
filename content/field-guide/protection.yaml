@@ -157,8 +157,8 @@ matrix:
       cells:
         GB:  { text: "Outside 47 to 52 Hz the owner decides whether to disconnect. In Scotland, PPMs must trip once above 52 Hz or below 47 Hz for more than 2 s", refs: [ { clause: "grid-code/ECC.6.3.13", pin: "ECC.6.3.13.1" }, { clause: "grid-code/ECC.6.3.15.10", pin: "item (vi), PDF page 414" } ] }
         G99: { text: "Long-term parallel running, all Types: 47.5 Hz for 20 s, 47.0 Hz for 0.5 s, 52.0 Hz for 0.5 s", ref: { clause: "erec-g99/10.6.7", pin: "Table 10.1" } }
-        IE:  { text: "Generators: underfrequency protection is mandatory, and EirGrid may require overfrequency too. No setting given", ref: { clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.1(c), CC.10.9.2(b)" } }
-        NI:  { text: "Non-RfG PPMs of 5 MW or more, batteries included: a high-frequency trip settable from 51 to 52 Hz", ref: { clause: "soni-grid-code/CC.S2.1.7.2", pin: "item (a)" } }
+        IE:  { text: "Generators: underfrequency protection is mandatory, and EirGrid may require overfrequency too. No setting given. Batteries that cannot switch to generating: able to disconnect their demand after more than 1 minute below 49.5 Hz, if EirGrid directs", refs: [{ clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.1(c), CC.10.9.2(b)" }, "eirgrid-grid-code/OC.5.5.8"] }
+        NI:  { text: "Non-RfG PPMs of 5 MW or more, batteries included: a high-frequency trip settable from 51 to 52 Hz. Batteries that cannot switch to generating: the same 49.5 Hz rule as Ireland", refs: [{ clause: "soni-grid-code/CC.S2.1.7.2", pin: "item (a)" }, "soni-grid-code/CC.S2.1.11.4", "soni-grid-code/CC.S2.2.5.4"] }
     - param: "Loss of mains"
       cells:
         GB:  { text: "No setting in the ECC. A RoCoF relay that trips between 47 and 52 Hz needs NESO's agreement", ref: "grid-code/ECC.6.3.12" }

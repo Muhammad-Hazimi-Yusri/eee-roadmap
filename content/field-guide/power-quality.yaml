@@ -100,12 +100,12 @@ keyIdeas:
   - title: "How often sets the dip; 3% sets the finish"
     body: >-
       P28/2 and the GB Grid Code allow a deeper dip for rarer events: 6% if
-      frequent, 10% up to four times a month, 12% once in three months. Each
-      lasts 100 ms, then tightens to a 3% finish. Ireland has one set, however
-      rare the event, up to ten an hour: a 5% dip recovered in 3 s and a 3%
-      step.
+      frequent, 10% up to four times a month, 12% once in three months. That
+      depth may last 100 ms. The limit then tightens to 3%, by 2 s at the
+      latest. Ireland has one set, however rare the event, up to ten an hour:
+      a 5% dip recovered in 3 s and a 3% step.
     refs:
-      - { clause: "erec-p28/5.3.2", pin: "Table 4, PDF page 26" }
+      - { clause: "erec-p28/5.3.2", pin: "Table 4, PDF page 26; Figures 5 to 7, pages 28 and 29" }
       - "erec-p28/5.4"
       - { clause: "grid-code/ECC.6.1.7", pin: "Table ECC.6.1.7(a)" }
       - { clause: "eirgrid-grid-code/CC.10.13.1", pin: "item (b)(ii), PDF page 158" }
@@ -366,12 +366,12 @@ inStudies:
       - { clause: "erec-p28/8.7", pin: "8.9, PDF page 64" }
   - title: "Unbalance: the figure is the network's, not yours"
     body: >-
-      No document read here prints an allowance for one plant: ask for the
-      background level and how much you may add. GB embedded Medium stations
-      without a Bilateral Agreement get the Grid Code level through the DNO. In
-      Ireland, generating units and condensers must stay on through unbalanced
-      load to IEC 60034-1, a rotating-machine standard: ask EirGrid about
-      inverters.
+      Above G99's 50 kW, no document read here prints an allowance for one
+      plant: ask for the background level and how much you may add. GB
+      embedded Medium stations without a Bilateral Agreement get the Grid Code
+      level through the DNO. In Ireland, generating units and condensers must
+      stay on through unbalanced load to IEC 60034-1, a rotating-machine
+      standard: ask EirGrid about inverters.
     refs:
       - { clause: "grid-code/ECC.3.3", pin: "ECC.3.3.2" }
       - { clause: "eirgrid-grid-code/CC.8.4", pin: "PDF page 145" }
