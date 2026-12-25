@@ -155,7 +155,7 @@ matrix:
         GB:  { text: "ETYS Appendix D: winter peak and summer minimum. The 2025 edition gives the minimum for 2025/26 only", ref: { clause: "etys-appendix-d/results" } }
         G99: { text: "The DNO's Long Term Development Statement: maximum-demand conditions", refs: [ { clause: "erec-g99/12.3", pin: "12.3.1.7(c), PDF page 153" }, { clause: "erec-g99/13.3", pin: "13.3.1.11(c), PDF page 176" } ] }
         IE:  { text: "Ten-Year Transmission Forecast Statement: initial and transient current, X/R. You derive make and break (2022 edition read)", ref: { clause: "tytfs-2022/E.3", pin: "E.3.2, E.3.3, PDF page 244" } }
-        NI:  { text: "Same statement: initial current, peak make, RMS break at 50 ms, X/R and ratings (2022 edition read)", ref: { clause: "tytfs-2022/E.4", pin: "E.4.3, PDF page 285" } }
+        NI:  { text: "Ten-Year Transmission Forecast Statement: initial current, peak make, RMS break at 50 ms, X/R and ratings (2022 edition read)", ref: { clause: "tytfs-2022/E.4", pin: "E.4.3, PDF page 285" } }
 
 examples:
   - id: source-and-transformer

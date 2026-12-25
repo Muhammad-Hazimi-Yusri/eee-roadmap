@@ -36,6 +36,16 @@ describe.skipIf(!existsSync(file))('search on the real guide', () => {
     expect(search(docs, 'battery trips Scotland')[0].doc.id).toBe('plants/battery-gb-transmission/number/trips-in-scotland');
   });
 
+  it('gives the whole sheet when a question names only a plant and a place', () => {
+    for (const [q, id] of [
+      ['60 MW wind farm Northern Ireland 110 kV', 'wind-solar-ni'], ['new solar farm Ireland', 'wind-solar-ireland'],
+      ['gas engines Wales', 'engine-gb-dno'], ['syncon NI', 'syncon-ni'],
+    ]) expect(search(docs, q)[0].doc.id, q).toBe(`plants/${id}`);
+    expect(search(docs, '40 MW battery DNO 33 kV Aberdeen').slice(0, 2).map(h => h.doc.kind)).toEqual(['sheet', 'sheet']);
+    // With a real question, the line that answers it comes before the sheet.
+    expect(search(docs, 'battery trips Scotland')[0].doc.kind).toBe('plant');
+  });
+
   it('answers a question about time at a frequency with a frequency row, not a voltage dip', () => {
     const hits = search(docs, 'battery 49.2 Hz Northern Ireland how long').slice(0, 3);
     expect(hits.length).toBe(3);

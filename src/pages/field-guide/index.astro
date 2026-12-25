@@ -211,6 +211,7 @@ const STATUS_MARK = { checked: '✓', inferred: '~', memory: '?' } as const;
   const status = document.getElementById('fg-search-status');
   const questions = document.getElementById('fg-ask-list');
   const KIND: Record<string, string> = {
+    sheet: 'one-page sheet',
     gap: 'no answer here yet',
     idea: 'Key idea', pitfall: 'Pitfall', study: 'In studies', matrix: 'Side by side',
     example: 'Worked example', plant: 'Plant sheet', summary: 'Summary', 'big-picture': 'Big picture',

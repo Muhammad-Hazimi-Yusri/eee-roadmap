@@ -11,6 +11,23 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.40.0] - 2026-12-25
+
+### Added
+
+- Worked example: a GB battery is charging when frequency falls to 49.3 Hz. At the shallowest droop the code allows, import reaches zero at exactly the frequency where the code trips it.
+- Search: a question that names only a plant and a place, such as "60 MW wind farm Northern Ireland", gives the whole sheet first. Scottish city names count as Scotland.
+
+### Changed
+
+- Fixes from a test reader preparing five client calls from the site alone (11 of 17 answers complete, none missing):
+  - Final certificate dates say why they differ: 28 days for synchronous plant, 6 months for inverter plant.
+  - The second GB ride-through test opens by saying who it is for. A Small station under G99 has no such test.
+  - Battery response to low frequency is given as a share of full power per 0.1 Hz, not only as droop.
+  - MVAr below 20% output is on the GB sheets, with its base.
+  - The NI wind and solar sheet warns about the dispatch code's steeper high-frequency cut on the line itself.
+- Cells that said only "Same" now stand on their own.
+
 ## [0.39.3] - 2026-12-25
 
 ### Fixed

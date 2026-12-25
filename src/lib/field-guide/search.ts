@@ -27,7 +27,7 @@ const SYNONYMS: string[][] = [
   ['ppm', 'ppms', 'power park module', 'wind farm', 'wind', 'solar'],
   ['ireland', 'irish', 'ie', 'eirgrid'],
   ['ni', 'soni'],
-  ['scotland', 'scottish', 'shetl', 'spt'],
+  ['scotland', 'scottish', 'shetl', 'spt', 'aberdeen', 'inverness', 'dundee', 'perth', 'glasgow', 'edinburgh'],
   ['gb', 'neso', 'britain', 'england', 'wales'],
   ['rocof', 'rate of change of frequency'],
   ['q', 'reactive', 'mvar', 'power factor', 'pf'],
@@ -145,6 +145,10 @@ const SHEETS: [string, string][] = [['battery', 'battery-'], ['ppm', 'wind-solar
 /** The kinds of sheet a question names. A sheet for another plant answers another question. */
 const sheetsNamed = (groups: string[][]) => SHEETS.filter(([w]) => groups.some(g => g.includes(w)));
 
+// Words that say where the plant is, or nothing at all: they do not ask anything about it.
+const PLACE = new Set(['ireland', 'ni', 'gb', 'scotland', 'dno', 'g99', 'transmission', 'distribution', 'network',
+  'connected', 'connect', 'connection', 'farm', 'plant', 'station', 'site', 'new', 'sheet', 'near'].map(stem));
+
 interface Ready { doc: SearchDoc; title: string; body: string; topic: string; printed: string }
 const prepared = new WeakMap<SearchDoc[], Ready[]>();
 /** The statements ready for matching, worked out once: a search runs on every keystroke. */
@@ -168,9 +172,10 @@ export function search(docs: SearchDoc[], query: string, limit = 12): Hit[] {
   const parsed = parseQuery(rest);
   const columns = columnsNamed(parsed);
   const sheets = sheetsNamed(parsed);
-  const onNamedSheet = (doc: SearchDoc) => doc.kind === 'plant' && sheets.some(([, id]) => doc.topic.startsWith(`plants/${id}`));
+  const isSheet = (doc: SearchDoc) => doc.kind === 'plant' || doc.kind === 'sheet';
+  const onNamedSheet = (doc: SearchDoc) => isSheet(doc) && sheets.some(([, id]) => doc.topic.startsWith(`plants/${id}`));
   const texts = ready(docs).filter(t => (!columns.size || columns.has(t.doc.column))
-    && (t.doc.kind !== 'plant' || !sheets.length || onNamedSheet(t.doc)));
+    && (!isSheet(t.doc) || !sheets.length || onNamedSheet(t.doc)));
   // A rare word says more about the question than a common one, so it weighs more:
   // 1 for a word in every statement, 2 for a word in only one.
   const groups = parsed.map(g => {
@@ -183,10 +188,13 @@ export function search(docs: SearchDoc[], query: string, limit = 12): Hit[] {
   const unknown = groups.filter(g => g.found === 0).length;
   const known = groups.filter(g => g.found > 0);
   const telling = values.filter(v => TELLING.has(v.unit));
+  // A plant and a place, and no question: the whole sheet is the answer.
+  const bare = sheets.length > 0 && !telling.length && parsed.every(g => g.some(w => PLACE.has(w)) || sheets.some(([w]) => g.includes(w)));
   const whole = known.reduce((a, g) => a + g.weight, 0) + 1.5 * telling.length;
 
   const hits: Hit[] = [];
   for (const { doc, title, body, topic, printed } of texts) {
+    if (doc.kind === 'sheet' && !bare) continue;
     let score = 0;
     let covered = 0;
     let missing = unknown;
@@ -210,6 +218,7 @@ export function search(docs: SearchDoc[], query: string, limit = 12): Hit[] {
     if (doc.kind === 'matrix' || doc.kind === 'idea') score += 0.5;
     // A sheet repeats a topic's number for one plant, so the topic goes first, by less when the plant is named.
     if (doc.kind === 'plant') score *= named ? 0.92 : 0.85;
+    if (doc.kind === 'sheet') score += 8;
     // "No answer here" is worth saying, after the statements that have one.
     if (doc.kind === 'gap') score -= 0.5;
     // Matching most of the question matters more than matching one word of it well.

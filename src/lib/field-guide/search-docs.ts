@@ -48,5 +48,12 @@ export function searchDocs(guide: Guide): SearchDoc[] {
       anchor: `row-${slug(row.param)}`, checked: false, cites: [],
     }))));
 
-  return [...guide.claims.map(toDoc), ...gaps];
+  // The sheet itself, for a question that names only a plant and a place.
+  const sheets: SearchDoc[] = guide.plants.map(p => ({
+    id: `plants/${p.id}`, topic: `plants/${p.id}`, topicTitle: 'Plant sheets', kind: 'sheet', column: p.column,
+    title: p.title, text: plainText(p.applies), anchor: 'counts', checked: false, cites: [],
+    ...(p.column === 'G99' && { also: 'gb dno distribution' }),
+  }));
+
+  return [...guide.claims.map(toDoc), ...sheets, ...gaps];
 }

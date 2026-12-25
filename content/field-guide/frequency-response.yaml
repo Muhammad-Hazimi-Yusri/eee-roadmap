@@ -123,13 +123,13 @@ keyIdeas:
       A fast proportional governor with droop settable 2–20%, adjustable
       deadband edges, and curtailed running at 50–100% of available output to
       hold reserve, on transmission or distribution. Transmission-connected
-      RfG PPMs follow CC8.8.7 instead: 2–12%, default 4%.
-      Distribution-connected RfG plant is sent to G99/NI, which we have not
-      read.
+      RfG PPMs follow CC8.8.7 instead: 2–12%, default 4%. For RfG PPMs on
+      distribution the code does not settle which rules bind: see the pitfall
+      on this page.
     refs: ["soni-grid-code/CC.S2.1.7.2", "soni-grid-code/CC.S2.2.5.2", "soni-grid-code/CC8.8.7"]
 
 matrix:
-  caption: "Frequency response settings and how long to stay connected. NI entries for RfG plant are for transmission connections; distribution RfG plant is sent to G99/NI. HVDC and DC-connected plant have their own tables"
+  caption: "Frequency response settings and how long to stay connected. NI entries for RfG plant are for transmission connections; on distribution the code contradicts itself (see the pitfall below). HVDC and DC-connected plant have their own tables"
   rows:
     - param: "Normal running mode"
       cells:
@@ -201,10 +201,10 @@ matrix:
         RfG: { text: "Starts within 2 s with inertia, TSO's choice without; full within 30 s", ref: { clause: "nc-rfg/Art.15", pin: "Table 5" } }
     - param: "Battery charging, frequency at 48.8 Hz"
       cells:
-        GB:  { text: "Import run back from 49.5 Hz, on into export if it can. Tripped if still importing at 48.9 Hz", ref: { clause: "grid-code/ECC.6.3.7.2", pin: "ECC.6.3.7.2.3.1" } }
-        G99: { text: "Same, for storage first connected from 1 March 2026", refs: ["erec-g99/2", { clause: "erec-g99/13.2", pin: "13.2.5.2" }] }
+        GB:  { text: "Import run back from 49.5 Hz, by 17 to 33% of full import per 0.1 Hz, and on into export if it can. Tripped if still importing at 48.9 Hz, then off until NESO says it may reconnect", refs: [{ clause: "grid-code/ECC.6.3.7.2", pin: "ECC.6.3.7.2.3.1" }, { clause: "grid-code/ECC.6.3.7.2", pin: "ECC.6.3.7.2.3.1(f) and Figure ECC.6.3.7.2.3(a), PDF page 393" }] }
+        G99: { text: "Storage first connected from 1 March 2026: import run back from 49.5 Hz, by 17 to 33% of full import per 0.1 Hz, and on into export if it can. Tripped if still importing at 48.9 Hz", refs: ["erec-g99/2", { clause: "erec-g99/13.2", pin: "13.2.5.2" }] }
         IE:  { text: "Can reverse: its mode sets the MW change, starting at 49.5–50 Hz; 60% in 5 s, 100% in 15 s. Cannot: disconnect after 1 min below 49.5 Hz, if EirGrid directs", refs: ["eirgrid-grid-code/PPM1.5.3-storage", "eirgrid-grid-code/OC.5.5.8"] }
-        NI:  { text: "Can reverse, 5 MW or more: governor acting, droop set in 2–20%, no time stated. Cannot: disconnect after 1 min below 49.5 Hz, if SONI directs", refs: ["soni-grid-code/CC.S2.1.7.2", "soni-grid-code/CC.S2.2.5.2", "soni-grid-code/CC.S2.1.11.4", "soni-grid-code/CC.S2.2.5.4"] }
+        NI:  { text: "Can reverse, 5 MW or more: governor acting, droop set in 2–20%, reserve full by 5 s. Cannot: disconnect after 1 min below 49.5 Hz, if SONI directs", refs: ["soni-grid-code/CC.S2.1.7.2", "soni-grid-code/CC.S2.2.5.2", "soni-grid-code/CC.S2.1.11.4", "soni-grid-code/CC.S2.2.5.4", { clause: "soni-grid-code/Glossary.Operating-Reserve", pin: "PDF page 54" }] }
     - param: "RoCoF withstand"
       cells:
         GB:  { text: "1 Hz/s over 500 ms (2 Hz/s for grid forming PPMs)", ref: "grid-code/ECC.6.3.13" }
@@ -288,6 +288,26 @@ examples:
       - { name: dP, tex: '\Delta P', expr: "(f - 50.4) / 50 / (s / 100) * Pref", unit: "MW", digits: 1, say: "Droop from the 50.4 Hz threshold", expect: 4 }
     answer: "{dP} MW. With all inverters in service it would be 5 MW."
     refs: ["grid-code/ECC.6.3.7.1"]
+  - id: gb-battery-low-frequency
+    title: "A GB battery is charging when frequency falls to 49.3 Hz"
+    question: >-
+      A {P} MW battery in GB is importing at full power. Frequency falls to {f} Hz.
+      How far must import fall, at the steepest and the shallowest droop allowed?
+    given:
+      - { name: P, tex: 'P_{imp}', value: 40, unit: "MW", say: "Maximum Import Power" }
+      - { name: f, tex: 'f', value: 49.3, unit: "Hz", digits: 1 }
+      - { name: f0, tex: 'f_0', value: 49.5, unit: "Hz", digits: 1, say: "Where the response starts: fixed by the code" }
+      - { name: s1, tex: 's_1', value: 0.6, unit: "%", digits: 1, say: "Steepest droop, and the typical one" }
+      - { name: s2, tex: 's_2', value: 1.2, unit: "%", digits: 1, say: "Shallowest droop allowed" }
+    steps:
+      - { name: a, tex: '\Delta P_1', expr: "(f0 - f) / 50 / (s1 / 100) * P", unit: "MW", digits: 1, say: "Cut at the steepest droop", expect: 26.7 }
+      - { name: b, tex: '\Delta P_2', expr: "(f0 - f) / 50 / (s2 / 100) * P", unit: "MW", digits: 1, say: "Cut at the shallowest droop", expect: 13.3 }
+      - { name: z1, tex: 'f_{z1}', expr: "f0 - 50 * s1 / 100", unit: "Hz", digits: 1, say: "Import reaches zero, steepest droop", expect: 49.2 }
+      - { name: z2, tex: 'f_{z2}', expr: "f0 - 50 * s2 / 100", unit: "Hz", digits: 1, say: "Import reaches zero, shallowest droop", expect: 48.9 }
+    answer: "Import must fall by {b} to {a} MW, as much of it as possible within 10 s."
+    takeaway: "At {s2}% droop, import reaches zero at {z2} Hz, which is exactly where the code trips a battery that is still importing. There is no margin. At {s1}% it reaches zero at {z1} Hz."
+    refs:
+      - { clause: "grid-code/ECC.6.3.7.2", pin: "ECC.6.3.7.2.3.1(a) to (f), Figure ECC.6.3.7.2.3(a), PDF pages 392 and 393" }
   - id: ireland-battery-low-frequency
     title: "An Irish battery is charging when frequency drops to 48.8 Hz"
     question: >-

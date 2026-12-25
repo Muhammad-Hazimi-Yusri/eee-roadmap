@@ -59,11 +59,12 @@ keyIdeas:
       - { clause: "grid-code/ECC.6.3.15", pin: "Tables ECC.6.3.15.2 to .6" }
   - title: "GB: a second test for longer dips"
     body: >-
-      Type C and D plant must also ride through balanced Supergrid dips longer
-      than 140 ms. These lines plot retained voltage against duration. PPMs:
-      15% at 0.14 s rising to 80% at 1.2 s, 80% to 2.5 s, 85% to 3 min.
-      Synchronous: 33% at 0.14 s rising to 85% at 1.088 s, 85% to 3 min. G99
-      has no equivalent.
+      Grid Code only: Types C and D, connected to transmission or in a Large
+      or Medium station. A Small station under G99 has no such test. It covers
+      balanced Supergrid dips longer than 140 ms, drawn as retained voltage
+      against duration. PPMs: 15% at 0.14 s rising to 80% at 1.2 s, 80% to 2.5
+      s, 85% to 3 min. Synchronous: 33% at 0.14 s rising to 85% at 1.088 s,
+      85% to 3 min.
     refs:
       - { clause: "grid-code/ECC.6.3.15.9", pin: "Figures ECC.6.3.15.9(a), (b)" }
       - "erec-g99/13.3"

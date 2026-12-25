@@ -86,10 +86,12 @@ plants:
             pin: Figures (a) and (b), PDF page 380
         see: reactive-voltage/Q at full output (PPM)
       - label: MVAr at low output
-        text: "Types C and D: lagging 0.33 down to 20% output. Leading 0.33 to 50%, then down to 0.12 at 20%, unless
-          NESO asks for more. All × Maximum Capacity"
+        text: "Types C, D, × Maximum Capacity: lagging 0.33 to 20% output; leading 0.33 to 50%, then 0.12 at 20% (0.33
+          if NESO asks). Below 20%: within ±0.05, or keep controlling voltage"
         where: Grid Entry Point; User System Entry Point if embedded
         refs:
+          - clause: grid-code/ECC.6.3.8
+            pin: ECC.6.3.8.4.1, PDF page 402
           - clause: grid-code/ECC.6.3.2.4
             pin: Figure (c), PDF page 381
         see: reactive-voltage/Q at low output (PPM)
@@ -127,9 +129,11 @@ plants:
             pin: PDF pages 389 and 390
         see: frequency-response/LFSM-O droop
       - label: Frequency low while charging
-        text: "Every Type: from 49.5 Hz, cut import and move to export on a 0.6 to 1.2% droop. Still importing at 48.9
-          Hz: trip, and wait for NESO before reconnecting"
+        text: "Every Type: from 49.5 Hz, cut import, then export: 17–33% of full power per 0.1 Hz (droop 1.2–0.6%), as
+          much as possible within 10 s. Still importing at 48.9 Hz: trip"
         refs:
+          - clause: grid-code/ECC.6.3.7.2
+            pin: Figure ECC.6.3.7.2.3(a), PDF page 393
           - clause: grid-code/ECC.6.3.7.2
             pin: ECC.6.3.7.2.3.1, PDF pages 392 and 393
         see: frequency-response/Battery charging, frequency at 48.8 Hz
@@ -396,10 +400,12 @@ plants:
             pin: Figures (a) and (b), PDF page 380
         see: reactive-voltage/Q at full output (PPM)
       - label: MVAr at low output
-        text: "Types C and D: lagging 0.33 down to 20% output. Leading 0.33 to 50%, then down to 0.12 at 20%, unless
-          NESO asks for more. All × Maximum Capacity"
+        text: "Types C, D, × Maximum Capacity: lagging 0.33 to 20% output; leading 0.33 to 50%, then 0.12 at 20% (0.33
+          if NESO asks). Below 20%: within ±0.05, or keep controlling voltage"
         where: Grid Entry Point; User System Entry Point if embedded
         refs:
+          - clause: grid-code/ECC.6.3.8
+            pin: ECC.6.3.8.4.1, PDF page 402
           - clause: grid-code/ECC.6.3.2.4
             pin: Figure (c), PDF page 381
         see: reactive-voltage/Q at low output (PPM)
@@ -698,10 +704,12 @@ plants:
             pin: Figures 13.13 and 13.14, PDF pages 180 and 181
         see: reactive-voltage/Q at full output (PPM)
       - label: MVAr at low output
-        text: "Types C and D: lagging 0.33 down to 20% output. Leading 0.33 to 50%, then down to 0.12 at 20%, unless
-          the DNO asks for more. All × Registered Capacity"
+        text: "Types C, D, × Registered Capacity: lagging 0.33 to 20% output; leading 0.33 to 50%, then 0.12 at 20%
+          (0.33 if DNO asks). Below 20%: within ±0.05, or keep controlling voltage"
         where: Connection Point
         refs:
+          - clause: erec-g99/13.4
+            pin: 13.4.4.1, PDF page 178
           - clause: erec-g99/13.5
             pin: 13.5.6, Figure 13.15, PDF pages 181 and 182
         see: reactive-voltage/Q at low output (PPM)
@@ -755,8 +763,8 @@ plants:
             pin: 13.2.4.1, PDF pages 162 and 163
         see: frequency-response/LFSM-O droop
       - label: Frequency low
-        text: "First connected from 1 March 2026: 0.6 to 1.2% droop below 49.5 Hz, charging or discharging. Still
-          importing at 48.9 Hz: trip. Auto-reconnect after 20 healthy seconds; Types B–D need DNO
+        text: "Connected from 1 March 2026: from 49.5 Hz, 17–33% of full power per 0.1 Hz towards export (droop
+          1.2–0.6%). Importing at 48.9 Hz: trip. Auto-reconnect: 20 healthy seconds; B–D need DNO
           authorisation"
         refs:
           - clause: erec-g99/10.3
@@ -853,8 +861,8 @@ plants:
             pin: 16.3.2
         see: models-compliance/Tests on site
       - label: Final certificate (FON)
-        when: "Types B and C: tests and commissioning normally finished within 6 months. Type D: within 24 months of
-          the first ION"
+        when: "Types B and C: tests and commissioning should take no more than 6 months (28 days is the rule for
+          synchronous plant). Type D: within 24 months of the first ION"
         text: "Types B to D: finished module document, commissioning form (B3 or C3), validated data, proof the models
           fit, test results, signed Compliance Declaration"
         refs:
@@ -1038,10 +1046,12 @@ plants:
             pin: Figures 13.13 and 13.14, PDF pages 180 and 181
         see: reactive-voltage/Q at full output (PPM)
       - label: MVAr at low output
-        text: "Types C and D: lagging 0.33 down to 20% output. Leading 0.33 to 50%, then down to 0.12 at 20%, unless
-          the DNO asks for more. All × Registered Capacity"
+        text: "Types C, D, × Registered Capacity: lagging 0.33 to 20% output; leading 0.33 to 50%, then 0.12 at 20%
+          (0.33 if DNO asks). Below 20%: within ±0.05, or keep controlling voltage"
         where: Connection Point
         refs:
+          - clause: erec-g99/13.4
+            pin: 13.4.4.1, PDF page 178
           - clause: erec-g99/13.5
             pin: 13.5.6, Figure 13.15, PDF pages 181 and 182
         see: reactive-voltage/Q at low output (PPM)
@@ -1185,8 +1195,8 @@ plants:
             pin: 16.3.2
         see: models-compliance/Tests on site
       - label: Final certificate (FON)
-        when: "Types B and C: tests and commissioning normally finished within 6 months. Type D: within 24 months of
-          the first ION"
+        when: "Types B and C: tests and commissioning should take no more than 6 months (28 days is the rule for
+          synchronous plant). Type D: within 24 months of the first ION"
         text: "Types B to D: finished module document, commissioning form (B3 or C3), validated data, proof the models
           fit, test results, signed Compliance Declaration"
         refs:
@@ -1494,8 +1504,8 @@ plants:
             pin: 18.2.5
         see: models-compliance/Tests on site
       - label: Final certificate (FON)
-        when: "Types B and C: normally within 28 days of first synchronising. Type D: within 24 months of the first
-          ION"
+        when: "Types B and C: normally within 28 days of first synchronising (6 months is the rule for inverter
+          plant). Type D: within 24 months of the first ION"
         text: Finished module document, commissioning form (B3 or C3), validated data, proof the models fit, test
           results, signed Compliance Declaration
         refs:
@@ -1590,8 +1600,9 @@ plants:
         refs:
           - eirgrid-grid-code/Glossary.RfG
       - label: Rulebook
-        text: PPM1, the power park module section, for transmission-connected plant of any MW. Struck-circle and
-          unmarked clauses apply, unless the text leaves out ESPSs (storage). Plain-circle clauses do not
+        text: PPM1, the power park module section, for transmission-connected plant of any MW. Non-RfG (struck-circle)
+          and unmarked clauses apply, unless the text leaves out ESPSs (storage). RfG (plain-circle) clauses
+          do not
         refs:
           - eirgrid-grid-code/PPM1.3.1
           - eirgrid-grid-code/Demarcation
@@ -2711,9 +2722,11 @@ plants:
             pin: CC5.3.3(ii), PDF page 129
         see: frequency-response/RoCoF withstand
       - label: High and low frequency (LFSM)
-        text: "Transmission: above 50.2 Hz cut 5% of Registered Capacity per 0.1 Hz; below 49.5 Hz raise as much, if
-          output is held back. Droop 4%, settable 2 to 12%"
+        text: "Transmission: from 50.2 Hz cut 5% of Registered Capacity per 0.1 Hz; the dispatch code wants 6 to 15%
+          cut at 50.3 Hz: ask SONI. Below 49.5 Hz: raise, if available"
         refs:
+          - clause: soni-grid-code/SDC3.6.1
+            pin: PDF page 456
           - clause: soni-grid-code/CC8.8.7
             pin: CC8.8.7.1, .2, PDF pages 145 to 147
         see: frequency-response/LFSM-O threshold
@@ -2855,8 +2868,8 @@ plants:
         refs:
           - soni-grid-code/CC.S2.1.4.5
       - label: Slope and speed
-        text: Ask SONI for voltage slope, set-point and response time. The WFPS or PPM Settings Schedule counts as
-          part of the code and is not held here
+        text: Ask SONI for voltage slope, set-point and response time. Its Settings Schedule (one for wind farms, one
+          for other PPMs) counts as part of the code and is not held here
         refs:
           - soni-grid-code/CC7.2
           - soni-grid-code/CC.S2.1.7.3
