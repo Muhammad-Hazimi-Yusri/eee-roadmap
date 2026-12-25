@@ -5413,3 +5413,43 @@ clauses:
     studyTypes:   []
     forms:        []
     summary: "Automatic synchronising is the norm; manual needs the DNO's agreement. 14.5.4, for a set returning from island running: no more than 10% voltage difference, 400 mHz and 15 degrees, and EREC P28 is still met."
+
+  - ref: eirgrid-grid-code/PC.4.2.2
+    docId: eirgrid-grid-code
+    clauseId: "PC.4.2.2"
+    title: "What a connection application must include"
+    pageStart: 31
+    projectTypes: [Synch, PPM, BESS]
+    studyTypes:   []
+    forms:        []
+    summary: "Item (b): the relevant data listed in the Planning Code Appendix goes in with the application form."
+
+  - ref: soni-grid-code/Glossary.Operating-Reserve
+    docId: soni-grid-code
+    clauseId: "Glossary, Operating Reserve"
+    title: "Primary and secondary operating reserve"
+    pageStart: 54
+    projectTypes: [Synch, PPM, BESS]
+    studyTypes:   [FreqResp]
+    forms:        []
+    summary: "Primary: automatic, fully available by 5 s after the frequency change and held to at least 15 s. Secondary (PDF page 58): fully available and held from 15 to 90 s."
+
+  - ref: soni-grid-code/CC3.1
+    docId: soni-grid-code
+    clauseId: "CC3.1"
+    title: "Who the Connection Conditions apply to"
+    pageStart: 127
+    projectTypes: [Synch, PPM, BESS]
+    studyTypes:   []
+    forms:        []
+    summary: "Plant on the transmission system, and on distribution the centrally dispatched units and Controllable PPMs (5 MW or more)."
+
+  - ref: erec-g99/6.4.1
+    docId: erec-g99
+    clauseId: "6.4.1"
+    title: "Data to give the DNO during the application"
+    pageStart: 68
+    projectTypes: [Synch, PPM, BESS]
+    studyTypes:   []
+    forms:        []
+    summary: "6.4.1.2: the least a generator gives during the application, except for Fully Type Tested Type A. 6.4.2.1: site data from Schedule 5a of the Distribution Code's data registration code."

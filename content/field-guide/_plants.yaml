@@ -66,10 +66,12 @@ plants:
             pin: PDF pages 412 and 413
         see: fault-ride-through/Active power recovery
       - label: Fast fault current
-        text: "Types B to D: reactive current up to 1.0 pu, reached at 0.5 pu voltage. 65% of it by 60 ms, all by 120
-          ms. Base: 1.05 MVA per MW"
+        text: "Types B to D: up to 1.0 pu reactive at 0.5 pu voltage. Once below 0.9 pu: 65% of the rise within 60 ms,
+          all within 120 ms. Base: 1.05 MVA/MW"
         where: Grid Entry Point; User System Entry Point if embedded
         refs:
+          - clause: grid-code/ECC.6.3.16
+            pin: ECC.6.3.16.1.4, PDF page 416
           - clause: grid-code/ECC.6.3.16
             pin: Figure ECC.6.3.16(a), PDF page 415; ECC.6.3.16.1.7, PDF page 417
         see: "fault-ride-through/Fast fault current: how much"
@@ -78,6 +80,8 @@ plants:
           below 33 kV, only at 1.00 pu"
         where: Grid Entry Point; User System Entry Point if embedded
         refs:
+          - clause: grid-code/ECC.A.7.2
+            pin: Figure ECC.A.7.2.2b, PDF page 481
           - clause: grid-code/ECC.6.3.2.4
             pin: Figures (a) and (b), PDF page 380
         see: reactive-voltage/Q at full output (PPM)
@@ -116,8 +120,8 @@ plants:
             pin: PDF page 404
         see: frequency-response/Stay on at 47.5–49 Hz
       - label: Frequency high
-        text: "Every Type: above 50.4 Hz (50.5 Hz in FSM), lower MW by at least 2% of Maximum Capacity per 0.1 Hz.
-          Types C and D: within 10 s if possible"
+        text: "Every Type: above 50.4 Hz (FSM 50.5), cut ≥2% of Maximum Capacity per 0.1 Hz. Types C and D: as much as
+          possible within 10 s, the rest within 3 min"
         refs:
           - clause: grid-code/ECC.6.3.7.1
             pin: PDF pages 389 and 390
@@ -136,6 +140,16 @@ plants:
           - clause: grid-code/ECC.6.3.7.2
             pin: ECC.6.3.7.2.1; ECC.6.3.7.2.3.3, PDF page 394
         see: frequency-response/LFSM-U
+      - label: Trips in Scotland
+        text: "Batteries count as power park modules: must trip outside 47 to 52 Hz within 2 s, below 80% voltage
+          after 2.5 s, above 120% (115% at 275 kV) after 1 s"
+        where: "Voltage: Onshore Connection Point; User System Entry Point if embedded"
+        refs:
+          - clause: grid-code/ECC.6.3.15.10
+            pin: item (vi), PDF page 414
+          - grid-code/GD.Storage-PPM
+          - grid-code/ECC.6.3.1
+        see: protection/Voltage trip settings
       - label: FSM
         text: "Types C and D must be able to: 3 to 5% droop, no deadband, start within 1 s, 10% of Maximum Capacity
           within 10 s. Used only when NESO instructs"
@@ -168,9 +182,11 @@ plants:
         see: models-compliance/Before energising (EON)
       - label: Studies
         when: With the ION pack
-        text: "ECP.A.3 set: faults to 140 ms, long dips, MVAr, voltage control, frequency, charging at low frequency.
-          Modules from 100 MW: repeat ride-through with half the units"
+        text: "ECP.A.3 set: faults to 140 ms, MVAr, frequency, charging at low frequency. Types C and D: also long
+          dips and voltage control. Modules from 100 MW: repeat ride-through with half the units"
         refs:
+          - clause: grid-code/ECP.A.3.4
+            pin: ECP.A.3.4.1, PDF page 569
           - grid-code/ECP.A.3.1
           - clause: grid-code/ECP.A.3.5
             pin: ECP.A.3.5.4, PDF page 572
@@ -241,16 +257,18 @@ plants:
             pin: PDF page 17
       - label: Fault clearance time
         text: "Transmission: ask NESO. The agreement cannot ask for less than 80 ms above 300 kV, 100 ms above 132 kV,
-          120 ms at 132 kV. Embedded: ask the DNO"
+          120 ms at 132 kV or below. Embedded: ask the DNO"
         refs:
           - grid-code/ECC.6.2.2.2.2
           - clause: erec-g99/10.2.1
             pin: 10.2.1(a)
         see: protection/Main clearance time
       - label: Trips on a DNO network
-        text: "Embedded Large: ask the DNO and NESO together for voltage, frequency and loss-of-mains settings. Above
-          100 MW, loss-of-mains protection needs NESO's approval"
+        text: "Embedded Large: start from G99 Table 10.1, then agree settings with the DNO and NESO. Above 100 MW,
+          they must match the Grid Code, and loss-of-mains protection needs NESO's approval"
         refs:
+          - clause: erec-g99/10.6.7
+            pin: Table 10.1, PDF page 125
           - clause: erec-g99/10.3
             pin: 10.3.1, PDF page 117
           - clause: erec-g99/6.1.6
@@ -259,13 +277,6 @@ plants:
             pin: item (vi), PDF page 410
           - grid-code/ECC.6.3.12
         see: protection/Loss of mains
-      - label: Trips in Scotland
-        text: Power park modules there trip outside 47 to 52 Hz within 2 s, below 80% voltage after 2.5 s, above 120%
-          after 1 s. Are batteries included? Ask NESO
-        refs:
-          - clause: grid-code/ECC.6.3.15.10
-            pin: item (vi), PDF page 414
-        see: protection/Voltage trip settings
       - label: Harmonics and voltage steps
         text: "Ask for the site's harmonic limits and background: NESO if connected to transmission, the DNO if
           embedded. The settled voltage step limit is 3% in both cases"
@@ -277,8 +288,8 @@ plants:
           - erec-p28/5.4
         see: power-quality/Share of headroom
       - label: Fault levels for studies
-        text: "Ask NESO for the minimum fault level, before and after the fault, at the entry point. Embedded: ask the
-          DNO as well for its maximum, which sets the impedance used"
+        text: "Ask NESO for the entry-point fault level before and after the fault, and the minimum at the Supergrid
+          connection point. Embedded: also the DNO's maximum, which sets the impedance used"
         refs:
           - clause: grid-code/ECC.6.3.15.8
             pin: item (ii)
@@ -365,10 +376,12 @@ plants:
             pin: PDF pages 412 and 413
         see: fault-ride-through/Active power recovery
       - label: Fast fault current
-        text: "Types B to D: reactive current up to 1.0 pu, reached at 0.5 pu voltage. 65% of it by 60 ms, all by 120
-          ms. Base: 1.05 MVA per MW"
+        text: "Types B to D: up to 1.0 pu reactive at 0.5 pu voltage. Once below 0.9 pu: 65% of the rise within 60 ms,
+          all within 120 ms. Base: 1.05 MVA/MW"
         where: Grid Entry Point; User System Entry Point if embedded
         refs:
+          - clause: grid-code/ECC.6.3.16
+            pin: ECC.6.3.16.1.4, PDF page 416
           - clause: grid-code/ECC.6.3.16
             pin: Figure ECC.6.3.16(a), PDF page 415; ECC.6.3.16.1.7, PDF page 417
         see: "fault-ride-through/Fast fault current: how much"
@@ -377,6 +390,8 @@ plants:
           below 33 kV, only at 1.00 pu"
         where: Grid Entry Point; User System Entry Point if embedded
         refs:
+          - clause: grid-code/ECC.A.7.2
+            pin: Figure ECC.A.7.2.2b, PDF page 481
           - clause: grid-code/ECC.6.3.2.4
             pin: Figures (a) and (b), PDF page 380
         see: reactive-voltage/Q at full output (PPM)
@@ -415,8 +430,8 @@ plants:
             pin: PDF page 404
         see: frequency-response/Stay on at 47.5–49 Hz
       - label: Frequency high
-        text: "Every Type: above 50.4 Hz (50.5 Hz in FSM), lower MW by at least 2% of Maximum Capacity per 0.1 Hz.
-          Types C and D: within 10 s if possible"
+        text: "Every Type: above 50.4 Hz (FSM 50.5), cut ≥2% of Maximum Capacity per 0.1 Hz. Types C and D: as much as
+          possible within 10 s, the rest within 3 min"
         refs:
           - clause: grid-code/ECC.6.3.7.1
             pin: PDF pages 389 and 390
@@ -470,9 +485,11 @@ plants:
         see: models-compliance/Before energising (EON)
       - label: Studies
         when: With the ION pack
-        text: "ECP.A.3 set: faults to 140 ms, long dips (Types C and D), MVAr, voltage control, frequency. Modules
-          from 100 MW: repeat ride-through with half the units"
+        text: "ECP.A.3 set: faults to 140 ms, MVAr, frequency. Types C and D: also long dips and voltage control.
+          Modules from 100 MW: repeat ride-through with half the units"
         refs:
+          - clause: grid-code/ECP.A.3.4
+            pin: ECP.A.3.4.1, PDF page 569
           - grid-code/ECP.A.3.1
           - clause: grid-code/ECP.A.3.5
             pin: ECP.A.3.5.4, PDF page 572
@@ -532,16 +549,18 @@ plants:
     ask:
       - label: Fault clearance time
         text: "Transmission: ask NESO. The agreement cannot ask for less than 80 ms above 300 kV, 100 ms above 132 kV,
-          120 ms at 132 kV. Embedded: ask the DNO"
+          120 ms at 132 kV or below. Embedded: ask the DNO"
         refs:
           - grid-code/ECC.6.2.2.2.2
           - clause: erec-g99/10.2.1
             pin: 10.2.1(a)
         see: protection/Main clearance time
       - label: Trips on a DNO network
-        text: "Embedded Large: ask the DNO and NESO together for voltage, frequency and loss-of-mains settings. Above
-          100 MW, loss-of-mains protection needs NESO's approval"
+        text: "Embedded Large: start from G99 Table 10.1, then agree settings with the DNO and NESO. Above 100 MW,
+          they must match the Grid Code, and loss-of-mains protection needs NESO's approval"
         refs:
+          - clause: erec-g99/10.6.7
+            pin: Table 10.1, PDF page 125
           - clause: erec-g99/10.3
             pin: 10.3.1, PDF page 117
           - clause: erec-g99/6.1.6
@@ -561,16 +580,16 @@ plants:
           - erec-p28/5.4
         see: power-quality/Share of headroom
       - label: Fault levels for studies
-        text: "Ask NESO for the minimum fault level, before and after the fault, at the entry point. Embedded: ask the
-          DNO as well for its maximum, which sets the impedance used"
+        text: "Ask NESO for the entry-point fault level before and after the fault, and the minimum at the Supergrid
+          connection point. Embedded: also the DNO's maximum, which sets the impedance used"
         refs:
           - clause: grid-code/ECC.6.3.15.8
             pin: item (ii)
           - grid-code/ECP.A.3.5
         see: fault-level/Fault level for ride-through studies
       - label: MVAr at low output
-        text: Ask NESO whether it wants the full leading range down to 20% output. That can change the inverter count
-          or call for extra reactive plant
+        text: Ask NESO whether it wants the full leading range down to 20% output. Then check inverter MVAr limits at
+          low MW, and cable charging
         refs:
           - clause: grid-code/ECC.6.3.2.4
             pin: PDF pages 379 to 381
@@ -606,8 +625,8 @@ plants:
           - erec-g99/6.1.3
         see: landscape/Type is per module, Large or Small is per station
       - label: If the station is Medium
-        text: "England and Wales, 50 to under 100 MW in total: this sheet, plus ECC clauses the DNO must secure, such
-          as ride-through for dips up to 3 min"
+        text: "England and Wales, 50 to under 100 MW in total: this sheet plus the ECC clauses the DNO must secure.
+          With a NESO bilateral agreement, the ECC applies directly"
         refs:
           - clause: erec-g99/13.8
             pin: PDF pages 186 and 187
@@ -657,8 +676,8 @@ plants:
             pin: 13.3.1.11(e), PDF page 176
         see: fault-ride-through/Active power recovery
       - label: Fast fault current
-        text: "Types B to D: reactive current up to 1.0 pu, reached at 0.5 pu voltage. 65% of it by 60 ms, all by 120
-          ms. Base: 1.05 MVA per MW"
+        text: "Types B to D: up to 1.0 pu reactive at 0.5 pu voltage. From fault start: 65% of the rise by 60 ms, all
+          by 120 ms. Base: 1.05 MVA/MW"
         where: Connection Point
         refs:
           - clause: erec-g99/12.6
@@ -687,8 +706,8 @@ plants:
             pin: 13.5.6, Figure 13.15, PDF pages 181 and 182
         see: reactive-voltage/Q at low output (PPM)
       - label: Voltage control
-        text: "Types C and D: set-point 95 to 105%, slope 2 to 7% (starts at 4%), 90% of full MVAr within 1 s. Types
-          A, B: agreed with the DNO"
+        text: "Types C and D: set-point 95 to 105%, slope 2–7%, initially 4%. 90% of change: zero to full MVAr 1 s,
+          lead to lag 2 s. Types A, B: as agreed"
         where: Connection Point
         refs:
           - clause: erec-g99/C.5
@@ -725,8 +744,8 @@ plants:
             pin: 13.2.1, 13.2.2
         see: frequency-response/Stay on at 47.5–49 Hz
       - label: Frequency high
-        text: "Every Type: above 50.4 Hz, lower MW by at least 2% of Registered Capacity per 0.1 Hz. Within 10 s: A
-          and B half, C and D most"
+        text: "Every Type: above 50.4 Hz, cut ≥2% of Registered Capacity per 0.1 Hz. Within 10 s: A and B half (up to
+          50.9 Hz), C and D as much as possible"
         refs:
           - clause: erec-g99/11
             pin: 11.2.4.1
@@ -736,9 +755,12 @@ plants:
             pin: 13.2.4.1, PDF pages 162 and 163
         see: frequency-response/LFSM-O droop
       - label: Frequency low
-        text: "First connected from 1 March 2026, every Type: from 49.5 Hz, a 0.6 to 1.2% droop, charging or
-          discharging. Still importing at 48.9 Hz: trip. Reconnect after 20 healthy seconds"
+        text: "First connected from 1 March 2026: 0.6 to 1.2% droop below 49.5 Hz, charging or discharging. Still
+          importing at 48.9 Hz: trip. Auto-reconnect after 20 healthy seconds; Types B–D need DNO
+          authorisation"
         refs:
+          - clause: erec-g99/10.3
+            pin: 10.3.3, PDF page 117
           - clause: erec-g99/2
             pin: PDF page 20
           - clause: erec-g99/11
@@ -759,10 +781,12 @@ plants:
         see: frequency-response/FSM speed
     owe:
       - label: Application
-        when: Before anything is built; the DNO must approve it
+        when: As early as possible. You may connect only once the DNO has approved it and finished any works it needs
         text: Standard Application Form to the DNO, for any battery over 50 kW. State the fastest MW ramp rate you
           assume
         refs:
+          - clause: erec-g99/16.2
+            pin: 16.2.3, PDF page 203
           - clause: erec-g99/16.2
             pin: 16.2.1, PDF pages 202 and 203
           - clause: erec-g99/17.2
@@ -772,7 +796,7 @@ plants:
       - label: Energising
         when: "Type D and Medium stations: 28 days before"
         text: Written list of plant ready to energise, protection settings, data and Site Responsibility Schedule, for
-          the DNO's EON. Types B and C need no EON
+          the DNO's EON. Types B and C need none, unless the station is Medium
         refs:
           - clause: erec-g99/19.2
             pin: 19.2.2, 19.2.3, 19.2.5, PDF pages 214 and 215
@@ -825,7 +849,8 @@ plants:
             pin: 16.3.2
         see: models-compliance/Tests on site
       - label: Final certificate (FON)
-        when: After the tests, normally within 6 months; Type D within 24 months of the first ION
+        when: "Types B and C: tests and commissioning normally finished within 6 months. Type D: within 24 months of
+          the first ION"
         text: "Types B to D: finished module document, commissioning form (B3 or C3), validated data, proof the models
           fit, test results, signed Compliance Declaration"
         refs:
@@ -840,9 +865,11 @@ plants:
         see: models-compliance/Before the final certificate (FON)
     ask:
       - label: One module or two
-        text: "Battery with its own inverter beside solar: ask the DNO how it counts them. G99 adds them together on a
-          new site but separates a battery added later"
+        text: "Battery with its own inverter beside solar: ask the DNO. On a new site G99 adds them together. For one
+          added later, Table 6.1 separates them but Figure 6.7 adds them"
         refs:
+          - clause: erec-g99/6.1.4
+            pin: Figure 6.7, PDF page 55
           - clause: erec-g99/4-examples
             pin: Figure 4.6, PDF page 43
           - clause: erec-g99/6.1.4
@@ -884,8 +911,8 @@ plants:
             pin: 13.4.1
         see: reactive-voltage/Voltage range the plant must stay connected for
       - label: Fault levels
-        text: "Ask the DNO for site values: the minimum for ride-through studies, the maximum for switchgear.
-          Otherwise it may give a generic figure"
+        text: "Ask the DNO for site values: the minimum for ride-through studies, the maximum for switchgear. Until it
+          answers, G99 assumes a 50 MVA minimum; the DNO says if yours is lower"
         refs:
           - clause: erec-g99/B.4.4
             pin: PDF page 371
@@ -927,15 +954,15 @@ plants:
         see: landscape/What gets its own Type
       - label: What adds up
         text: "All turbines or inverters behind one connection point: twenty-five 3 MW turbines are one 75 MW Type D
-          module. For solar, take the inverter MW, not the panels"
+          module. For solar, take the lower of inverter MW and panel MW"
         refs:
           - clause: erec-g99/4-examples
             pin: Figure 4.5, PDF page 42
           - erec-g99/Definitions.Registered-Capacity
         see: landscape/Type is per module, Large or Small is per station
       - label: If the station is Medium
-        text: "England and Wales, 50 to under 100 MW in total: this sheet, plus ECC clauses the DNO must secure, such
-          as ride-through for dips up to 3 min"
+        text: "England and Wales, 50 to under 100 MW in total: this sheet plus the ECC clauses the DNO must secure.
+          With a NESO bilateral agreement, the ECC applies directly"
         refs:
           - clause: erec-g99/13.8
             pin: PDF pages 186 and 187
@@ -985,8 +1012,8 @@ plants:
             pin: 13.3.1.11(e), PDF page 176
         see: fault-ride-through/Active power recovery
       - label: Fast fault current
-        text: "Types B to D: reactive current up to 1.0 pu, reached at 0.5 pu voltage. 65% of it by 60 ms, all by 120
-          ms. Base: 1.05 MVA per MW"
+        text: "Types B to D: up to 1.0 pu reactive at 0.5 pu voltage. From fault start: 65% of the rise by 60 ms, all
+          by 120 ms. Base: 1.05 MVA/MW"
         where: Connection Point
         refs:
           - clause: erec-g99/12.6
@@ -1015,8 +1042,8 @@ plants:
             pin: 13.5.6, Figure 13.15, PDF pages 181 and 182
         see: reactive-voltage/Q at low output (PPM)
       - label: Voltage control
-        text: "Types C and D: set-point 95 to 105%, slope 2 to 7% (starts at 4%), 90% of full MVAr within 1 s. Types
-          A, B: agreed with the DNO"
+        text: "Types C and D: set-point 95 to 105%, slope 2–7%, initially 4%. 90% of change: zero to full MVAr 1 s,
+          lead to lag 2 s. Types A, B: as agreed"
         where: Connection Point
         refs:
           - clause: erec-g99/C.5
@@ -1053,8 +1080,8 @@ plants:
             pin: 13.2.1, 13.2.2
         see: frequency-response/Stay on at 47.5–49 Hz
       - label: Frequency high
-        text: "Every Type: above 50.4 Hz, lower MW by at least 2% of Registered Capacity per 0.1 Hz. Within 10 s: A
-          and B half, C and D most"
+        text: "Every Type: above 50.4 Hz, cut ≥2% of Registered Capacity per 0.1 Hz. Within 10 s: A and B half (up to
+          50.9 Hz), C and D as much as possible"
         refs:
           - clause: erec-g99/11
             pin: 11.2.4.1
@@ -1064,7 +1091,7 @@ plants:
             pin: 13.2.4.1, PDF pages 162 and 163
         see: frequency-response/LFSM-O droop
       - label: Frequency low
-        text: "Every Type: lose at most 5% of MW by 47 Hz, weather aside. Types C and D, if curtailed: add ≥2% of
+        text: "Every Type: no loss down to 49.5 Hz, then at most 5% by 47 Hz. Types C and D, if curtailed: add ≥2% of
           Registered Capacity per 0.1 Hz below 49.5 Hz"
         refs:
           - clause: erec-g99/11
@@ -1075,17 +1102,19 @@ plants:
             pin: 13.2.3, 13.2.5.1, PDF page 164
         see: frequency-response/LFSM-U
       - label: FSM
-        text: "Types C and D: 3 to 5% droop, no deadband, start within 1 s (2 s with inertia), 10% of Registered
-          Capacity within 10 s. Only under a contract"
+        text: "Capability, Types C and D: 3 to 5% droop, no deadband, start within 1 s (2 s with inertia), 10% of
+          Registered Capacity within 10 s. Used only under contract"
         refs:
           - clause: erec-g99/13.2
             pin: 13.2.6, Tables 13.1 and 13.2, PDF pages 167 to 171
         see: frequency-response/FSM speed
     owe:
       - label: Application
-        when: Before anything is built; the DNO must approve it
+        when: As early as possible. You may connect only once the DNO has approved it and finished any works it needs
         text: Standard Application Form to the DNO, for any farm over 50 kW. State the fastest MW ramp rate you assume
         refs:
+          - clause: erec-g99/16.2
+            pin: 16.2.3, PDF page 203
           - clause: erec-g99/16.2
             pin: 16.2.1, PDF pages 202 and 203
           - clause: erec-g99/17.2
@@ -1095,7 +1124,7 @@ plants:
       - label: Energising
         when: "Type D and Medium stations: 28 days before"
         text: Written list of plant ready to energise, protection settings, data and Site Responsibility Schedule, for
-          the DNO's EON. Types B and C need no EON
+          the DNO's EON. Types B and C need none, unless the station is Medium
         refs:
           - clause: erec-g99/19.2
             pin: 19.2.2, 19.2.3, 19.2.5, PDF pages 214 and 215
@@ -1148,7 +1177,8 @@ plants:
             pin: 16.3.2
         see: models-compliance/Tests on site
       - label: Final certificate (FON)
-        when: After the tests, normally within 6 months; Type D within 24 months of the first ION
+        when: "Types B and C: tests and commissioning normally finished within 6 months. Type D: within 24 months of
+          the first ION"
         text: "Types B to D: finished module document, commissioning form (B3 or C3), validated data, proof the models
           fit, test results, signed Compliance Declaration"
         refs:
@@ -1172,17 +1202,19 @@ plants:
             pin: Table 6.1, scenarios 4 and 5, PDF page 49
         see: landscape/Repowering can pull old plant into the new rules
       - label: Voltage or power factor mode
-        text: Ask the DNO which mode, set-point and measuring point it wants. For Types A and B, G99 gives no
-          settings, only that fixed power factor is typical
+        text: "Agree mode and set-point with the DNO. Types A and B: usually fixed power factor, the generator
+          choosing the value. Types B to D: controlled at the connection point unless agreed otherwise"
         refs:
+          - clause: erec-g99/13.4
+            pin: PDF page 178
           - clause: erec-g99/12.4
             pin: 12.4.3.2, 12.4.3.3, PDF page 155
           - clause: erec-g99/D.4
             pin: PDF page 472
         see: reactive-voltage/Voltage set-point (PPM)
       - label: MVAr at low output
-        text: "Types C and D: ask the DNO whether it wants the full leading range down to 20% output. That can change
-          the inverter count"
+        text: "Types C and D: ask the DNO whether it wants the full leading range down to 20% output. Then check
+          inverter MVAr limits at low MW, and cable charging"
         refs:
           - clause: erec-g99/13.5
             pin: 13.5.6, PDF page 181
@@ -1206,8 +1238,8 @@ plants:
             pin: 13.4.1
         see: reactive-voltage/Voltage range the plant must stay connected for
       - label: Fault levels
-        text: "Ask the DNO for site values: the minimum for ride-through studies, the maximum for switchgear.
-          Otherwise it may give a generic figure"
+        text: "Ask the DNO for site values: the minimum for ride-through studies, the maximum for switchgear. Until it
+          answers, G99 assumes a 50 MVA minimum; the DNO says if yours is lower"
         refs:
           - clause: erec-g99/B.4.4
             pin: PDF page 371
@@ -1324,8 +1356,8 @@ plants:
             pin: 13.5.1, Figure 13.12, PDF page 179
         see: reactive-voltage/Synchronous Type C/D
       - label: Excitation
-        text: "Type B: automatic, no speed given. Types C and D: open-circuit step to 100% voltage gets there within
-          0.6 s, settles within 3 s. Ceiling at least 2 pu"
+        text: "Type B: automatic, no speed given. Types C and D: open-circuit step from 90 to 100% voltage arrives
+          within 0.6 s, settles within 3 s. Ceiling: at least 2 pu field voltage"
         where: Generator terminals
         refs:
           - clause: erec-g99/12.4
@@ -1358,8 +1390,8 @@ plants:
             pin: 13.2.1, 13.2.2
         see: frequency-response/Stay on at 47.5–49 Hz
       - label: Frequency high
-        text: "Above 50.4 Hz, lower MW by at least 2% of Registered Capacity per 0.1 Hz. Within 10 s: Type B half,
-          Types C and D as much as possible"
+        text: "Above 50.4 Hz, cut at least 2% of Registered Capacity per 0.1 Hz. Within 10 s: Type B half (up to 50.9
+          Hz), Types C and D as much as possible"
         refs:
           - clause: erec-g99/12.2
             pin: 12.2.4.1, PDF pages 149 and 150
@@ -1391,10 +1423,12 @@ plants:
         see: frequency-response/FSM speed
     owe:
       - label: Application
-        when: Before anything is built; the DNO must approve it
+        when: As early as possible. You may connect only once the DNO has approved it and finished any works it needs
         text: Standard Application Form to the DNO. Settle the voltage or power factor mode and set-points at this
           stage, and state the fastest MW ramp rate
         refs:
+          - clause: erec-g99/16.2
+            pin: 16.2.3, PDF page 203
           - clause: erec-g99/17.2
             pin: 17.2.1, PDF page 206
           - clause: erec-g99/18.2
@@ -1406,7 +1440,7 @@ plants:
       - label: Energising
         when: "Type D and Medium stations: 28 days before"
         text: Written list of plant ready to energise, protection settings, data and Site Responsibility Schedule, for
-          the DNO's EON. Types B and C need no EON
+          the DNO's EON. Types B and C need none, unless the station is Medium
         refs:
           - clause: erec-g99/19.2
             pin: 19.2.2, 19.2.3, 19.2.5, PDF pages 214 and 215
@@ -1436,7 +1470,7 @@ plants:
       - label: Site tests
         when: 28 days' notice of witnessed tests
         text: "Type B: frequency high, output as frequency falls. Types C and D: also excitation and limiters, MVAr
-          range (four 1-hour runs), governor. Ride-through is simulated"
+          range (four 1-hour runs, two more at mid load), governor. Ride-through is simulated"
         refs:
           - clause: erec-g99/B.5
             pin: B.5.2, B.5.3, PDF pages 374 to 379
@@ -1464,8 +1498,8 @@ plants:
         see: models-compliance/Before the final certificate (FON)
     ask:
       - label: Which sets count together
-        text: Each engine is a module of its own, but a gas turbine and its steam turbine count as one. Ask the DNO to
-          confirm any arrangement in between
+        text: A set that can run alone is its own module. Gas turbines or engines sharing a steam turbine count as one
+          with it. Ask the DNO to confirm anything in between
         refs:
           - clause: erec-g99/4-examples
             pin: Figure 4.1, PDF pages 37 and 38
@@ -1480,15 +1514,19 @@ plants:
           - clause: erec-g99/C.8
             pin: C.8.1.2(iii), PDF page 443
       - label: Heat-led industrial CHP
-        text: Ask the DNO whether the CHP exemption applies. It drops the duties to vary MW, but frequency high and
-          output as frequency falls still count
+        text: Exempt from duties to vary MW if heat for the production process comes first and MW follows it.
+          Frequency high and output as frequency falls still count. Ask the DNO to confirm
         refs:
           - clause: erec-g99/2
             pin: PDF pages 21 and 22
       - label: Stabiliser
-        text: "G99 needs none by default. Medium stations: ask the DNO whether NESO wants one, since NESO can require
-          it to be fitted"
+        text: "G99 needs none by default. Medium stations: the Grid Code requires one on every Type D set. For smaller
+          sets, ask the DNO whether NESO wants one"
         refs:
+          - clause: grid-code/ECC.A.6.2.5
+            pin: ECC.A.6.2.5.1, PDF page 476
+          - clause: grid-code/ECC.3.3
+            pin: ECC.3.3.2, PDF page 352
           - clause: erec-g99/13.8
             pin: 13.8.4.4, PDF page 187
           - clause: erec-g99/C.8
@@ -1516,7 +1554,8 @@ plants:
         refs:
           - clause: erec-g99/14.5
             pin: 14.5.4
-          - erec-g99/7.1.7
+          - clause: erec-g99/2
+            pin: PDF page 21
       - label: Remote control of MW
         text: Ask the DNO which signals it wants. Type B must be able to reduce output on a signal, Types C and D
           follow a new set-point within 2 min
@@ -2267,8 +2306,8 @@ plants:
           - clause: soni-grid-code/Glossary.RfG
             pin: item (e)(iii), PDF page 49
       - label: Rulebook
-        text: "Schedule 2 of the Connection Conditions: Part I on transmission, Part II on distribution. A struck
-          circle, or no marker, applies. A plain circle is for RfG units"
+        text: "Schedule 2: Part I on transmission; Part II, plus NI Distribution Code and Engineering Recommendations
+          (not held), on distribution. Struck circle or no marker applies; plain circle is for RfG units"
         refs:
           - soni-grid-code/CC.S2.1.1
           - soni-grid-code/CC.S2.2.1
@@ -2280,8 +2319,11 @@ plants:
           - clause: soni-grid-code/CC.S2.1.12.2
             pin: PDF pages 215 and 216; CC.S2.2.7.2, PDF page 227, for distribution
       - label: Size
-        text: 5 MW Registered Capacity or more makes it a Controllable PPM, on transmission or distribution
+        text: "5 MW or more: a Controllable PPM. Below that, frequency response, high frequency and MW swing rows do
+          not bind, nor do distribution figures unless centrally dispatched"
         refs:
+          - clause: soni-grid-code/CC3.1
+            pin: PDF page 127
           - soni-grid-code/Glossary.Controllable-PPM
     numbers:
       - label: Ride-through
@@ -2350,9 +2392,11 @@ plants:
             pin: CC5.3.3(i), PDF pages 128 and 129
         see: frequency-response/RoCoF withstand
       - label: Frequency response
-        text: "Transmission and distribution: on at all times unless SONI relieves you. Droop settable 2 to 20%,
-          deadband edges 49 to 50 and 50 to 51 Hz. No default, no time"
+        text: "Always on unless SONI relieves you: full by 5 s, held to 90 s. Droop settable 2–20%, deadband edges
+          49–50 and 50–51 Hz, no default. Transmission and distribution"
         refs:
+          - clause: soni-grid-code/Glossary.Operating-Reserve
+            pin: PDF pages 54 and 58
           - soni-grid-code/SDC3.4.1.1
           - soni-grid-code/CC.S2.1.7.2
           - soni-grid-code/CC.S2.2.5.2
@@ -2400,7 +2444,7 @@ plants:
         see: "fault-ride-through/NI battery: no extra MVAr after the dip"
     owe:
       - label: Standard planning data
-        when: With the application
+        when: With the application, from 10 MW. Below that, ask SONI
         text: Site and plant data, maximum fault infeed, minimum zero-sequence impedance. Distribution batteries send
           SONI the Appendix B version
         refs:
@@ -2408,8 +2452,8 @@ plants:
           - soni-grid-code/PC.A2.1.3
       - label: Protection settings
         when: "Transmission: during the application"
-        text: Agree every breaker and relay setting with SONI. Give it any RoCoF relay setting before connection; it
-          discusses it within 28 days
+        text: Agree the breaker and relay settings at your connection point with SONI. Give it any RoCoF relay setting
+          before connection; it discusses it within 28 days
         refs:
           - clause: soni-grid-code/CC.S2.1.8
             pin: CC.S2.1.8.5, PDF page 213
@@ -2449,8 +2493,9 @@ plants:
             pin: CC16.2.1, PDF page 174
           - soni-grid-code/CC16-distribution
       - label: "ION: leave to operate"
-        when: Before it exports
-        text: Issued once the readiness information is in. It lasts up to 24 months
+        when: Before the battery operates, charging included
+        text: Issued once the readiness information is in. It lasts up to 24 months. The EON covers only your internal
+          network and auxiliaries
         refs:
           - clause: soni-grid-code/CC16.2
             pin: CC16.2.2, PDF page 174
@@ -2485,9 +2530,11 @@ plants:
           - soni-grid-code/CC.S2.1.4.5
           - soni-grid-code/CC.S2.1.12.2
       - label: Frequency settings
-        text: Ask SONI for droop, deadband, response time and high-frequency trip, whether droop counts on Registered
-          Capacity, and which mode the battery runs in
+        text: Ask SONI for droop, deadband and high-frequency trip settings, whether droop counts on Registered
+          Capacity, and if it wants response faster than the code's 5 s
         refs:
+          - clause: soni-grid-code/Glossary.Operating-Reserve
+            pin: PDF pages 54 and 58
           - soni-grid-code/CC.S2.1.7.2
           - soni-grid-code/SDC3.4.1.1
           - soni-grid-code/Glossary.Governor-Droop
@@ -2511,20 +2558,20 @@ plants:
         refs:
           - soni-grid-code/CC.S2.2.1
       - label: Clearing faults on your plant
-        text: No figure in the code for a PPM. Ask SONI for the target clearance time at your voltage, and the back-up
-          it wants
+        text: "No figure in the code for a PPM. Transmission: ask SONI for the target clearance time at your voltage
+          and the back-up it wants. Distribution: ask the distribution company"
         refs:
           - soni-grid-code/CC.S2.1.8
       - label: Fault level to study
-        text: Ask SONI for minimum and maximum MVA and X/R, before and after the fault. The clause that promises them
-          is marked for RfG units
+        text: Ask SONI for minimum and maximum MVA and X/R, before and after the fault. One clause promises the
+          minimum MVA, but it is marked for RfG units
         refs:
           - clause: soni-grid-code/CC.S2.1.4
             pin: CC.S2.1.4.3, .4, PDF pages 207 and 208
           - soni-grid-code/PC.D6
       - label: Power quality limits
-        text: Ask SONI which issue of G5 and P28 applies, your harmonic allocation, and the lower inrush limits that
-          hold while G59/1/NI is in use
+        text: "Transmission: ask SONI which issue of G5 and P28 applies, your harmonic allocation, and the lower
+          inrush limits while G59/1/NI is in use. Distribution: ask the distribution company"
         refs:
           - clause: soni-grid-code/CC6.7
             pin: PDF page 138
@@ -2567,21 +2614,24 @@ plants:
           - soni-grid-code/CC8.8.6
           - soni-grid-code/Demarcation
       - label: Rulebook on distribution
-        text: Schedule 2 Part II, plus the NI Distribution Code and G99/NI, which are not held. Frequency figures on
-          this sheet are for transmission unless a row says otherwise
+        text: Schedule 2 Part II, plus the NI Distribution Code and Engineering Recommendations, which are not held.
+          Frequency figures on this sheet are for transmission unless a row says otherwise
         refs:
-          - soni-grid-code/CC.S2.2.1
-          - soni-grid-code/CC8.8.4.2
+          - clause: soni-grid-code/CC.S2.2.1
+            pin: items (d) and (f), PDF pages 217 and 218
           - clause: soni-grid-code/CC11
             pin: CC11.1.1, PDF page 158
       - label: Size
-        text: 5 MW Registered Capacity or more makes it a Controllable PPM, on transmission or distribution
+        text: "5 MW or more: a Controllable PPM. Below that, frequency range, LFSM, FSM and MW swing rows do not bind,
+          nor do distribution figures unless centrally dispatched"
         refs:
+          - clause: soni-grid-code/CC3.1
+            pin: PDF page 127
           - soni-grid-code/Glossary.Controllable-PPM
     numbers:
       - label: Ride-through
-        text: "Transmission: stay on at 0 pu for 150 ms. Distribution: at 0.15 pu for 250 ms. Then, on both, a
-          straight line up to 0.85 pu at 2.9 s"
+        text: "Transmission: stay on at 0 pu for 150 ms. Distribution, 5 MW or more: 0.15 pu for 250 ms. Then, on
+          both, a straight line to 0.85 pu at 2.9 s"
         where: Connection point
         refs:
           - clause: soni-grid-code/CC.S2.1.4
@@ -2673,16 +2723,17 @@ plants:
           - soni-grid-code/CC.S2.2.5.3
         see: grid-strength/Oscillation rule for converter plant
       - label: Clearing faults on your plant
-        text: No figure in the code for a power park module. SONI sets the target clearance time, from fault start to
-          arc extinction
+        text: "No figure in the code for a power park module. Transmission: SONI sets the target clearance time, from
+          fault start to arc extinction. Distribution: ask the distribution company"
         refs:
           - clause: soni-grid-code/CC.S2.1.8
             pin: CC.S2.1.8.1, PDF pages 212 and 213
         see: protection/Main clearance time
       - label: Voltage steps and harmonics
-        text: "No figure in the Grid Code. SONI's 2015 planning standard names ER P28, G5/4-1 and P29. It was updated
-          in 2023: ask for the text in force"
+        text: "Not in the Grid Code. Transmission: SONI's 2015 planning standard names ER P28, G5/4-1 and P29; ask for
+          the June 2023 edition. Distribution: ask the distribution company"
         refs:
+          - soni-tssps-review-2023/p4
           - soni-grid-code/CC5.5
           - clause: soni-tssps/power-quality
             pin: PDF page 45
@@ -2690,7 +2741,7 @@ plants:
         see: power-quality/Harmonic rule
     owe:
       - label: Standard planning data
-        when: With the application
+        when: With the application, from 10 MW. Below that, ask SONI
         text: Site and plant data, maximum fault infeed, and a wind rose against MW, or the solar equivalent.
           Distribution farms send SONI the Appendix B version
         refs:
@@ -2778,7 +2829,6 @@ plants:
           - clause: soni-grid-code/CC11
             pin: CC11.1.1, PDF page 158
           - soni-grid-code/CC8.8.6
-          - soni-grid-code/CC8.8.4.2
       - label: Reactive current gain
         text: No figure in the code. Ask SONI which gain and deadband to model, and how to split positive and negative
           sequence
@@ -2818,21 +2868,21 @@ plants:
           - clause: soni-grid-code/CC8.8.7
             pin: CC8.8.7.3.2, PDF pages 148 and 149
       - label: Clearance time
-        text: Ask SONI for the target clearance time at your voltage, the back-up it wants, and any auto-reclose to
-          work with
+        text: "Transmission: ask SONI for the target clearance time at your voltage, the back-up it wants, and any
+          auto-reclose. Distribution: ask the distribution company"
         refs:
           - soni-grid-code/CC.S2.1.8
       - label: Fault level to study
-        text: Ask SONI for minimum MVA before and after the fault at your connection point, plus X/R. It must answer,
-          but may give generic values
+        text: Ask SONI for minimum MVA before and after the fault at your connection point. It must answer, but may
+          give generic values. Ask for X/R too; no clause obliges it
         refs:
           - clause: soni-grid-code/CC.S2.1.4
             pin: CC.S2.1.4.3, .4, PDF pages 207 and 208
           - clause: soni-grid-code/CC.S2.2.3.4
             pin: CC.S2.2.3.10, .11, PDF page 222
       - label: Power quality limits
-        text: Ask SONI which issue of G5 and P28 applies, your harmonic allocation, and the lower inrush limits that
-          hold while G59/1/NI is in use
+        text: "Transmission: ask SONI which issue of G5 and P28 applies, your harmonic allocation, and the lower
+          inrush limits while G59/1/NI is in use. Distribution: ask the distribution company"
         refs:
           - clause: soni-grid-code/CC6.7
             pin: PDF page 138
@@ -2953,9 +3003,10 @@ plants:
             pin: CC.S4.1.5.1, .2, PDF page 247
         see: inertia-syncons/Fault clearance
       - label: Voltage steps and harmonics
-        text: "No figure in the Grid Code. SONI's 2015 planning standard names ER P28, G5/4-1 and P29. It was updated
-          in 2023: ask for the text in force"
+        text: "No figure in the Grid Code. SONI's 2015 planning standard names ER P28, G5/4-1 and P29. A June 2023
+          edition exists: ask SONI for the text in force"
         refs:
+          - soni-tssps-review-2023/p4
           - soni-grid-code/CC5.5
           - clause: soni-tssps/power-quality
             pin: PDF page 45
@@ -2979,8 +3030,8 @@ plants:
             pin: CC.S4.1.5.4, .5, PDF page 248
       - label: Detailed planning data
         when: Within 28 days of accepting SONI's offer
-        text: All machine reactances and time constants, saturation curve, transformer at each tap, and excitation
-          control with its limiters
+        text: All machine reactances and time constants, saturation curve, transformer impedance at maximum, minimum
+          and nominal tap, and excitation control with its limiters
         refs:
           - soni-grid-code/PC7.2.3
           - soni-grid-code/PC.A3.5
@@ -3068,8 +3119,8 @@ plants:
         refs:
           - soni-grid-code/CC.S4.1.3.4
       - label: Fault level to study
-        text: Ask SONI for minimum MVA before and after the fault at your connection point, plus X/R. It must answer,
-          but may give generic values
+        text: Ask SONI for minimum MVA before and after the fault at your connection point. It must answer, but may
+          give generic values. Ask for X/R too; no clause obliges it
         refs:
           - clause: soni-grid-code/CC.S4.1.8.1
             pin: CC.S4.1.8.5, .6, PDF pages 249 and 250

@@ -77,8 +77,7 @@ keyIdeas:
       If main protection fails, the generator's back-up clears HV connection
       faults within 300 ms, even at minimum infeed. If a breaker fails to
       open, its neighbours stop the current within 200 ms of when it should
-      have cleared. Our sum: 280 to 320 ms from fault start (80 to 120 ms
-      clearance). The breaker-fail rule covers above 132 kV, and 132 kV in
+      have cleared. Our sum: 280 to 320 ms from fault start (80 to 120 ms clearance, the shortest NESO may ask for). The breaker-fail rule covers above 132 kV, and 132 kV in
       Scotland and offshore.
     refs:
       - { clause: "grid-code/ECC.6.2.2.2.2", pin: "(a), (b), (c), PDF pages 368 and 369; the totals are our sum" }
@@ -166,7 +165,7 @@ matrix:
         GB:  { text: "No setting in the ECC. A RoCoF relay that trips between 47 and 52 Hz needs NESO's agreement", ref: "grid-code/ECC.6.3.12" }
         G99: { text: "Long-term parallel running, Types A to C: RoCoF 1 Hz/s for 0.5 s, or intertripping. Type D: the DNO decides, and intertripping is expected. No RoCoF relay at 50 MW or more; above 100 MW NESO must sanction any. Vector shift not accepted", refs: [ "erec-g99/10.4", "erec-g99/10.6.2", "erec-g99/10.6.7", { clause: "erec-g99/10.3", pin: "10.3.1" } ] }
         IE:  { text: "No setting given. EirGrid may require it, by RoCoF or vector shift, and may prohibit ranges of settings. The same goes for demand sites with generation", refs: [ { clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.2(d)" }, { clause: "eirgrid-grid-code/CC.10.11", pin: "CC.10.11.2(c)" }, "eirgrid-grid-code/CC.10.6", { clause: "eirgrid-grid-code/SCU1.6.8", pin: "SCU1.6.10(d)" } ] }
-        NI:  { text: "No setting given. Non-RfG PPMs, batteries included, must detect isolation at once and shut down. Transmission PPMs: RoCoF relay settings are agreed with SONI. Distribution, RfG units: G99/NI, which we have not read", refs: [ { clause: "soni-grid-code/CC.S2.1.7.2", pin: "item (a), PDF page 211" }, { clause: "soni-grid-code/CC.S2.2.5.2", pin: "item (a), PDF page 225" }, "soni-grid-code/CC.S2.1.11.2-b", "soni-grid-code/CC8.8.4.2", "soni-grid-code/CC5.3.3" ] }
+        NI:  { text: "No setting given. Non-RfG PPMs, batteries included, must detect isolation at once and shut down. Transmission PPMs: RoCoF relay settings are agreed with SONI. Distribution: the relevant Engineering Recommendations, which the code does not list; ask the distribution company", refs: [ { clause: "soni-grid-code/CC.S2.1.7.2", pin: "item (a), PDF page 211" }, { clause: "soni-grid-code/CC.S2.2.5.2", pin: "item (a), PDF page 225" }, "soni-grid-code/CC.S2.1.11.2-b", { clause: "soni-grid-code/CC.S2.2.1", pin: "item (d), PDF page 218" }, "soni-grid-code/CC5.3.3" ] }
         RfG: { text: "The system operator, with the TSO, specifies RoCoF-type protection", ref: { clause: "nc-rfg/Art.13", pin: "13(1)(b)" } }
     - param: "Fault current asked of converters"
       cells:

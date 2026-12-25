@@ -142,7 +142,7 @@ matrix:
         GB:  { text: "Types C and D only. Type A or B: no", ref: { clause: "grid-code/ECC.6.3.7.3", pin: "ECC.6.3.7.3.1" } }
         G99: { text: "Types C and D only. Type A or B: no, unless it takes a contract", refs: [{ clause: "erec-g99/13.2", pin: "13.2.6.1" }, { clause: "erec-g99/12.2", pin: "12.2.4.1" }, { clause: "erec-g99/11", pin: "11.2.4.1" }] }
         IE:  { text: "Transmission: every RfG PPM, no size limit. Non-RfG PPMs except storage: when in Active Power Control Mode. Storage: Modes 1–5 instead", refs: ["eirgrid-grid-code/PPM1.5.3.13", { clause: "eirgrid-grid-code/PPM1.5.3", pin: "PPM1.5.3.2" }, "eirgrid-grid-code/PPM1.5.3-storage"] }
-        NI:  { text: "CDGUs and every PPM of 5 MW or more first connected from 1 April 2005. RfG plant on distribution also follows G99/NI (not read)", refs: ["soni-grid-code/SDC3.4.1.1", "soni-grid-code/Glossary.Controllable-PPM", "soni-grid-code/CC8.8.4.2"] }
+        NI:  { text: "CDGUs and every PPM of 5 MW or more first connected from 1 April 2005. On distribution, PPMs must also meet the relevant Engineering Recommendations, which the code does not list", refs: ["soni-grid-code/SDC3.4.1.1", "soni-grid-code/Glossary.Controllable-PPM", { clause: "soni-grid-code/CC.S2.2.1", pin: "item (d), PDF page 218" }] }
         RfG: { text: "Type C and up", ref: { clause: "nc-rfg/Art.15", pin: "15(2)(d)" } }
     - param: "LFSM-O threshold"
       cells:
@@ -160,10 +160,10 @@ matrix:
     - param: "LFSM-O speed"
       cells:
         GB:
-          text: "Types C and D: as much of the cut as possible within 10 s, starting within 2 s unless justified. Types A and B up to 50.9 Hz: at least half within 10 s; beyond it, more than 0.5% of initial output per second"
-          refs: [{ clause: "grid-code/ECC.6.3.7.1", pin: "ECC.6.3.7.1.2(iii), (vi), PDF pages 389 and 390" }]
+          text: "Every Type: start within 2 s unless justified. The clock starts at 50.4 Hz. C and D: as much of the cut as possible within 10 s, the rest within 3 min. A and B: at least half within 10 s up to 50.9 Hz; beyond it, over 0.5% of initial output per second"
+          refs: [{ clause: "grid-code/ECC.6.3.7.1", pin: "ECC.6.3.7.1.2(iii), (iv), (vi), PDF pages 389 and 390" }]
         G99:
-          text: "Types C and D: as much of the cut as possible within 10 s, starting within 2 s unless justified. Types A and B up to 50.9 Hz: at least half within 10 s; beyond it, more than 0.5% of initial output per second"
+          text: "Every Type: start within 2 s unless justified. The clock starts at 50.4 Hz. C and D: as much of the cut as possible within 10 s. A and B: at least half within 10 s up to 50.9 Hz; beyond it, over 0.5% of initial output per second"
           refs: [{ clause: "erec-g99/13.2", pin: "13.2.4.1(c), PDF page 163" }, { clause: "erec-g99/11", pin: "11.2.4.1(c), (d)" }, { clause: "erec-g99/12.2", pin: "12.2.4.1" }]
     - param: "LFSM-U"
       cells:
@@ -197,7 +197,7 @@ matrix:
         GB:  { text: "Starts within 2 s (1 s without inertia); full within 10 s", ref: "grid-code/ECC.6.3.7.3" }
         G99: { text: "Type C/D: starts within 2 s (1 s without inertia) unless a longer delay is justified; the full 10% of Registered Capacity within 10 s. Storage commissioned before 1 September 2022: exempt", refs: [{ clause: "erec-g99/13.2", pin: "13.2.6.4, Table 13.2, PDF pages 170 and 171" }, { clause: "erec-g99/A.4.2", pin: "A.4.2.1" }] }
         IE:  { text: "PPMs: 60% in 5 s, 100% in 15 s", ref: { clause: "eirgrid-grid-code/PPM1.5.3", pin: "PPM1.5.3.3" } }
-        NI:  { text: "RfG plant: no intentional delay; PPMs 60% of the expected response in 5 s, CDGUs 10% of Registered Capacity in 5 s", ref: { clause: "soni-grid-code/CC8.8.7", pin: "CC8.8.7.3.3" } }
+        NI:  { text: "RfG plant: no intentional delay; PPMs 60% of the expected response in 5 s, CDGUs 10% of Registered Capacity in 5 s. Every CDGU and PPM of 5 MW or more, batteries included: reserve full by 5 s, held to 90 s", refs: [{ clause: "soni-grid-code/CC8.8.7", pin: "CC8.8.7.3.3" }, "soni-grid-code/SDC3.4.1.1", { clause: "soni-grid-code/Glossary.Operating-Reserve", pin: "PDF pages 54 and 58" }] }
         RfG: { text: "Starts within 2 s with inertia, TSO's choice without; full within 30 s", ref: { clause: "nc-rfg/Art.15", pin: "Table 5" } }
     - param: "Battery charging, frequency at 48.8 Hz"
       cells:
@@ -224,28 +224,28 @@ matrix:
         GB:  { text: "90 min, each time frequency is below 49 Hz", refs: [{ clause: "grid-code/ECC.6.1.2", pin: "ECC.6.1.2.1.2" }] }
         G99: { text: "90 min each time, every Type", refs: [{ clause: "erec-g99/11", pin: "11.2.1" }, { clause: "erec-g99/12.2", pin: "12.2.1" }, { clause: "erec-g99/13.2", pin: "13.2.1" }] }
         IE:  { text: "RfG: 90 min at 47.5–48.5 Hz and 90 min at 48.5–49 Hz; the code does not say if they restart. Non-RfG, incl. batteries: 60 min, one allowance shared by every frequency from 47.5 to 52 Hz outside 49.5–50.5 Hz", refs: [{ clause: "eirgrid-grid-code/PPM1.5", pin: "PPM1.5.1(b), Table PPM1.5.1(e), PDF pages 387 and 389" }, { clause: "eirgrid-grid-code/CC.7.3.1.1-freq", pin: "(b), PDF page 101" }] }
-        NI:  { text: "RfG: 90 min at 47.5–48.5 Hz and 90 min at 48.5–49 Hz. Non-RfG PPMs, incl. batteries: 60 min for 47.5–49.5 Hz as a whole. Smaller Non-RfG plant on distribution (100 kW to 5 MW): 1 h at 48–49.5 Hz, 5 min at 47–48 Hz", refs: ["soni-grid-code/CC8.8.6", { clause: "soni-grid-code/CC.S2.1.11.2", pin: "PDF page 214" }, { clause: "soni-grid-code/CC.S2.2.6.2", pin: "PDF page 226" }] }
+        NI:  { text: "RfG (5 MW or more): 90 min at 47.5–48.5 Hz, 90 min at 48.5–49 Hz. Non-RfG PPMs, incl. batteries: 60 min for all of 47.5–49.5 Hz. Other Non-RfG distribution plant from 100 kW, not centrally dispatched: 1 h at 48–49.5 Hz, 5 min at 47–48 Hz", refs: ["soni-grid-code/CC8.8.6", { clause: "soni-grid-code/CC.S2.1.11.2", pin: "PDF page 214" }, { clause: "soni-grid-code/CC.S2.2.6.2", pin: "PDF page 226" }, { clause: "soni-grid-code/CC8.8.4.1", pin: "PDF page 143" }] }
         RfG: { text: "GB, Ireland and NI: 90 min to 48.5 Hz; above that the TSO sets 90 min or more", ref: { clause: "nc-rfg/Art.13", pin: "Table 2" } }
     - param: "Stay on at 49–51 Hz"
       cells:
         GB:  { text: "Continuous. Older plant under the CC has the same times in every band", refs: [{ clause: "grid-code/ECC.6.1.2", pin: "ECC.6.1.2.1.2" }, "grid-code/CC.6.1.3"] }
         G99: { text: "Continuous, every Type", refs: [{ clause: "erec-g99/11", pin: "11.2.1" }, { clause: "erec-g99/12.2", pin: "12.2.1" }, { clause: "erec-g99/13.2", pin: "13.2.1" }] }
         IE:  { text: "RfG: no limit. Non-RfG, incl. batteries: continuous at 49.5–50.5 Hz. Outside that, 60 min, one allowance shared by every frequency from 47.5 to 52 Hz", refs: [{ clause: "eirgrid-grid-code/PPM1.5", pin: "PPM1.5.1(a), (b), Table PPM1.5.1(e), PDF pages 387 and 389" }, { clause: "eirgrid-grid-code/CC.7.3.1.1-freq", pin: "(a), (b), PDF page 101" }] }
-        NI:  { text: "RfG: no limit. Non-RfG PPMs, incl. batteries: continuous at 49.5–50.5 Hz; 60 min for 47.5–49.5 Hz as a whole, and 60 min for 50.5–52 Hz. Smaller Non-RfG plant on distribution (100 kW to 5 MW): 1 h at 48–49.5 Hz, continuous above", refs: ["soni-grid-code/CC8.8.6", { clause: "soni-grid-code/CC.S2.1.11.2", pin: "PDF page 214" }, { clause: "soni-grid-code/CC.S2.2.6.2", pin: "PDF page 226" }] }
+        NI:  { text: "RfG (5 MW or more): no limit. Non-RfG PPMs, incl. batteries: continuous at 49.5–50.5 Hz; 60 min for 47.5–49.5 Hz; 60 min for 50.5–52 Hz. Other Non-RfG distribution plant from 100 kW, not centrally dispatched: 1 h at 48–49.5 Hz, continuous above", refs: ["soni-grid-code/CC8.8.6", { clause: "soni-grid-code/CC.S2.1.11.2", pin: "PDF page 214" }, { clause: "soni-grid-code/CC.S2.2.6.2", pin: "PDF page 226" }, { clause: "soni-grid-code/CC8.8.4.1", pin: "PDF page 143" }] }
         RfG: { text: "No limit", ref: { clause: "nc-rfg/Art.13", pin: "Table 2" } }
     - param: "Stay on at 51–51.5 Hz"
       cells:
         GB:  { text: "90 min, each time frequency is above 51 Hz", refs: [{ clause: "grid-code/ECC.6.1.2", pin: "ECC.6.1.2.1.2" }] }
         G99: { text: "90 min each time, every Type", refs: [{ clause: "erec-g99/11", pin: "11.2.1" }, { clause: "erec-g99/12.2", pin: "12.2.1" }, { clause: "erec-g99/13.2", pin: "13.2.1" }] }
         IE:  { text: "RfG: 90 min. Non-RfG, incl. batteries: 60 min, one allowance shared by every frequency from 47.5 to 52 Hz outside 49.5–50.5 Hz", refs: [{ clause: "eirgrid-grid-code/PPM1.5", pin: "PPM1.5.1(b), Table PPM1.5.1(e), PDF pages 387 and 389" }, { clause: "eirgrid-grid-code/CC.7.3.1.1-freq", pin: "(b), PDF page 101" }] }
-        NI:  { text: "RfG: 90 min. Non-RfG PPMs, incl. batteries: 60 min for 50.5–52 Hz as a whole. Smaller Non-RfG plant on distribution (100 kW to 5 MW): continuous, set through the NI Distribution Code", refs: ["soni-grid-code/CC8.8.6", { clause: "soni-grid-code/CC.S2.1.11.2", pin: "PDF page 214" }, { clause: "soni-grid-code/CC.S2.2.6.2", pin: "PDF page 226" }] }
+        NI:  { text: "RfG (5 MW or more): 90 min. Non-RfG PPMs, incl. batteries: 60 min for 50.5–52 Hz as a whole. Other Non-RfG distribution plant from 100 kW, not centrally dispatched: continuous, set through the NI Distribution Code", refs: ["soni-grid-code/CC8.8.6", { clause: "soni-grid-code/CC.S2.1.11.2", pin: "PDF page 214" }, { clause: "soni-grid-code/CC.S2.2.6.2", pin: "PDF page 226" }, { clause: "soni-grid-code/CC8.8.4.1", pin: "PDF page 143" }] }
         RfG: { text: "GB, Ireland and NI: 90 min", ref: { clause: "nc-rfg/Art.13", pin: "Table 2" } }
     - param: "Stay on at 51.5–52 Hz"
       cells:
         GB:  { text: "15 min, each time frequency is above 51.5 Hz", refs: [{ clause: "grid-code/ECC.6.1.2", pin: "ECC.6.1.2.1.2" }] }
         G99: { text: "15 min each time, every Type", refs: [{ clause: "erec-g99/11", pin: "11.2.1" }, { clause: "erec-g99/12.2", pin: "12.2.1" }, { clause: "erec-g99/13.2", pin: "13.2.1" }] }
         IE:  { text: "RfG: 60 min. Non-RfG, incl. batteries: 60 min, one allowance shared by every frequency from 47.5 to 52 Hz outside 49.5–50.5 Hz", refs: [{ clause: "eirgrid-grid-code/PPM1.5", pin: "PPM1.5.1(b), Table PPM1.5.1(e), PDF pages 387 and 389" }, { clause: "eirgrid-grid-code/CC.7.3.1.1-freq", pin: "(b), PDF page 101" }] }
-        NI:  { text: "RfG: 60 min. Non-RfG PPMs, incl. batteries: 60 min for 50.5–52 Hz as a whole. Smaller Non-RfG plant on distribution (100 kW to 5 MW): continuous, set through the NI Distribution Code", refs: ["soni-grid-code/CC8.8.6", { clause: "soni-grid-code/CC.S2.1.11.2", pin: "PDF page 214" }, { clause: "soni-grid-code/CC.S2.2.6.2", pin: "PDF page 226" }] }
+        NI:  { text: "RfG (5 MW or more): 60 min. Non-RfG PPMs, incl. batteries: 60 min for 50.5–52 Hz as a whole. Other Non-RfG distribution plant from 100 kW, not centrally dispatched: continuous, set through the NI Distribution Code", refs: ["soni-grid-code/CC8.8.6", { clause: "soni-grid-code/CC.S2.1.11.2", pin: "PDF page 214" }, { clause: "soni-grid-code/CC.S2.2.6.2", pin: "PDF page 226" }, { clause: "soni-grid-code/CC8.8.4.1", pin: "PDF page 143" }] }
         RfG: { text: "GB: 15 min. Ireland and NI: no figure, set nationally", ref: { clause: "nc-rfg/Art.13", pin: "Table 2" } }
     - param: "Stay on: small Non-RfG plant on NI distribution"
       cells:
@@ -395,25 +395,26 @@ pitfalls:
       - { clause: "soni-grid-code/CC.S2.1.11.2", pin: "PDF page 214" }
   - title: "NI above 50.2 Hz: two slopes, two starting points"
     body: >-
-      New wind and solar: LFSM-O cuts 5% per 0.1 Hz above 50.2 Hz, so 5% at 50.3
-      Hz. The dispatch code wants 2 to 5% per 0.1 Hz above target frequency
-      (normally 50 Hz), so 6 to 15% there. They agree if LFSM-O adds to what FSM
-      has already cut, but the code does not say. Ask SONI what it will test.
+      New wind and solar: by default, LFSM-O cuts 5% per 0.1 Hz above 50.2 Hz,
+      so 5% at 50.3 Hz. The dispatch code wants 2 to 5% of output per 0.1 Hz
+      above target frequency (normally 50 Hz), so 6 to 15% there. They agree
+      if LFSM-O adds to what FSM has already cut, but the code does not say.
+      Ask SONI what it will test.
     refs:
       - { clause: "soni-grid-code/CC8.8.7", pin: "CC8.8.7.1(a), PDF pages 145 and 146; FSM curve, page 148" }
       - { clause: "soni-grid-code/SDC3.6.1", pin: "PDF page 456" }
   - title: "NI wind or solar on distribution: which frequency rules?"
     body: >-
       CC8.8.6 and CC8.8.7 (stay-on times, LFSM, FSM settings) are written for
-      every PPM of 5 MW or more. Yet CC11.1.1 says CC8.8 applies only to the
-      distribution company, and CC8.8.4.2 sends distribution plant to G99/NI,
-      not read for this page. The code contradicts itself: ask SONI and the
-      distribution company which figures bind you.
+      RfG PPMs of 5 MW or more. Yet CC11.1.1 says CC8.8 applies only to the
+      distribution company. CC8.8.4.2, which points to G99/NI, does not settle
+      it: it covers only smaller plant that is not centrally dispatched. Ask
+      SONI and the distribution company which figures bind you.
     refs:
       - { clause: "soni-grid-code/CC8.8.6", pin: "CC8.8.6.1, PDF page 144" }
       - { clause: "soni-grid-code/CC8.8.7", pin: "PDF page 145" }
       - { clause: "soni-grid-code/CC11", pin: "CC11.1.1, PDF page 158" }
-      - "soni-grid-code/CC8.8.4.2"
+      - { clause: "soni-grid-code/CC8.8.4.2", pin: "PDF page 144; Independent Generating Plant is defined on page 39" }
 
 inStudies:
   - title: "Frequency response study and tests"

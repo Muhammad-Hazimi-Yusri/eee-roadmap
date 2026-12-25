@@ -11,6 +11,29 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.39.1] - 2026-12-25
+
+### Fixed
+
+- Northern Ireland batteries: the code does give a response time. Reserve is full by 5 s and held to 90 s. The sheet said there was none, and the frequency page left it out.
+- Northern Ireland sheets: lines on clearance time, power quality and protection settings now say which part is for transmission, and what to ask on distribution.
+- Northern Ireland sheets: what changes below 5 MW and below 10 MW, and that a battery needs its ION before it charges, not only before it exports.
+- GB trip settings in Scotland: batteries count as power park modules, so the trips are a requirement. The battery sheet had them as a question for NESO.
+- GB fast fault current: the 65% at 60 ms is of the rise from the current before the fault, and the clock starts when voltage passes 0.9 pu.
+- GB high frequency: what cannot be cut within 10 s is due within 3 minutes.
+- GB studies: the network's lowest fault level is taken at the Supergrid connection point, which is not the entry point of an embedded plant.
+- Gas engines: a Type D engine in a Medium station needs a power system stabiliser. Types B and C in a Medium station need an energising notice.
+- G99 sheets: the 50 MVA fault level to assume until the DNO answers, 2 s for full lead to full lag, and the 50.9 Hz limit on the "half within 10 s" rule.
+- G99 batteries: Types B to D need the DNO's authorisation to reconnect automatically. For a battery added later beside solar, G99's own table and figure disagree, and the sheet says so.
+- Northern Ireland wind and solar on distribution: the clause that points to G99/NI covers only smaller plant that is not centrally dispatched, so it does not decide which frequency rules a farm of 5 MW or more follows.
+- Ireland: after a trip caused by a grid disturbance, RfG plant may not reconnect at all without EirGrid's permission. One cell said only automatic reconnection was barred.
+- Planning data: Ireland and G99 want a first set with the application itself.
+- G99 stations with a NESO agreement (BEGA) get NESO's notices too, whatever their size.
+
+### Changed
+
+- All eleven plant sheets have had their second review. Lines reworded since then show "not yet checked".
+
 ## [0.39.0] - 2026-12-25
 
 ### Added

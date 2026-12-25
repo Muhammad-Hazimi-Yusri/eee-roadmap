@@ -128,7 +128,7 @@ matrix:
         GB:  { text: "0.10 pu for 140 ms below 110 kV; 0 pu for 140 ms for Type D at 110 kV or above", ref: { clause: "grid-code/ECC.6.3.15", pin: "Tables ECC.6.3.15.5, .6" } }
         G99: { text: "Types B–D: 0.10 pu for 140 ms below 110 kV; Type D at 110 kV or above, 0 pu for 140 ms. Type A: none unless agreed with the DNO. Batteries commissioned before 1 September 2022: exempt", refs: ["erec-g99/12.3", "erec-g99/13.3", "erec-g99/11", { clause: "erec-g99/A.4.2", pin: "A.4.2.1" }] }
         IE:  { text: "RfG: 0 pu for 150 ms. Non-RfG, incl. batteries: 0.15 pu for 625 ms", refs: ["eirgrid-grid-code/PPM1.4.2-f", "eirgrid-grid-code/PPM1.4.1"] }
-        NI:  { text: "RfG, transmission: 0 pu for 150 ms. RfG, distribution (5 MW+): 0.15 pu for 250 ms. Non-RfG, transmission or distribution (5 MW+): 0.15 pu for 625 ms (batteries by marker, but see CC.S2.1.12.2)", refs: ["soni-grid-code/CC.S2.1.4", "soni-grid-code/CC.S2.2.3.4", "soni-grid-code/CC.S2.1.3.9", { clause: "soni-grid-code/CC.S2.2.3.3", pin: "PDF page 219" }, "soni-grid-code/CC.S2.1.12.2"] }
+        NI:  { text: "PPMs. RfG, transmission: 0 pu for 150 ms. RfG, distribution (5 MW or more): 0.15 pu for 250 ms. Non-RfG, both (distribution: 5 MW or more): 0.15 pu for 625 ms. Batteries are Non-RfG, but CC.S2.1.12.2 applies every transmission PPM rule to storage: ask SONI", refs: ["soni-grid-code/CC.S2.1.4", "soni-grid-code/CC.S2.2.3.4", "soni-grid-code/CC.S2.1.3.9", { clause: "soni-grid-code/CC.S2.2.3.3", pin: "PDF page 219" }, "soni-grid-code/CC.S2.1.12.2"] }
         RfG: { text: "Below 110 kV: Uret 0.05–0.15 pu. Type D at 110 kV or above: 0 pu. tclear 0.14–0.15 s, up to 0.25 s if protection needs it", refs: [{ clause: "nc-rfg/Art.14", pin: "Table 3.2" }, { clause: "nc-rfg/Art.16", pin: "Table 7.2" }] }
     - param: "Recovery point"
       cells:
@@ -173,7 +173,7 @@ matrix:
     - param: "Fast fault current timing"
       cells:
         GB:  { text: "65% of the required change by 60 ms, all of it by 120 ms", ref: "grid-code/ECC.6.3.16" }
-        G99: { text: "Types B–D: 65% by 60 ms, all by 120 ms, as GB", ref: { clause: "erec-g99/13.6", pin: "Figure 13.17, PDF pages 184 and 185" } }
+        G99: { text: "Types B–D: 65% of the required change by 60 ms, all of it by 120 ms, as GB", ref: { clause: "erec-g99/13.6", pin: "Figure 13.17, PDF pages 184 and 185" } }
         IE:  { text: "Rise within 100 ms, settle within 300 ms", ref: { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(c)" } }
         NI:  { text: "Rise within 100 ms, settle within 300 ms (RfG PPMs only)", ref: "soni-grid-code/CC.S2.1.4.5" }
     - param: "Fast fault current: how much"
@@ -189,7 +189,7 @@ matrix:
           refs: [{ clause: "grid-code/ECC.6.3.15.10", pin: "item (i), PDF page 413" }]
         G99:
           text: "PPMs, Types B to D, batteries included: the whole ride-through section falls away below 5% of Registered Capacity"
-          refs: [{ clause: "erec-g99/12.3", pin: "12.3.4(a), PDF page 153" }, { clause: "erec-g99/13.3", pin: "PDF page 176" }]
+          refs: [{ clause: "erec-g99/12.3", pin: "12.3.4(a), PDF page 154" }, { clause: "erec-g99/13.3", pin: "13.3.4(a), PDF page 177" }]
     - param: "Synchronous condensers"
       cells:
         GB:  { text: "No curve for them. The Grid Code's curves are written for power generating modules (Types B–D), HVDC and offshore transmission plant, and it defines condensers separately. Agree the requirement with NESO", refs: [{ clause: "grid-code/ECC.6.3.15", pin: "ECC.6.3.15.1.1, .1.2" }, "grid-code/GD.Synchronous-Compensation"] }
