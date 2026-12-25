@@ -11,6 +11,13 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.40.3] - 2026-12-25
+
+### Fixed
+
+- Certificates under G99: a Small station with a NESO agreement (BEGA) gets the DNO's notices first, then NESO's balancing compliance notifications. The row had said NESO's ION and FON.
+- Northern Ireland, new wind and solar on distribution: the code does not settle which frequency rules bind, and the overview table now says so, as the frequency page already did.
+
 ## [0.40.2] - 2026-12-25
 
 ### Fixed

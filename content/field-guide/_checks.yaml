@@ -656,6 +656,42 @@ checks:
         clause: ECP.7.1
         page: 551
         note: FON stage.
+  landscape/matrix/staged-permission-to-operate/G99:
+    hash: b7756e0b56
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: 19.1.1, 19.1.2, 19.2.2
+        page: 214
+        note: "Type D needs EON, ION, FON. Large or BEGA: ISOP issues ION and FON. Large EON follows Grid Code."
+      - doc: erec-g99
+        clause: 19.5.1
+        page: 218
+        note: "Large or BEGA: ISOP issues a FON; DNO FON restricted to sections 6-10 (ends page 219)."
+      - doc: erec-g99
+        clause: 6.2.4.6
+        page: 66
+        note: BEGA holders need a DNO FON, then an ISOP Final-Balancing Compliance Notification or FON.
+      - doc: grid-code
+        clause: ECP.6.3.1, ECP.6.3.10, ECP.7.4
+        page: 549
+        note: "Small with BEGA, completed from 5 September 2024: DNO ION/FON before interim balancing notice, DNO FON before final (page 554)."
+      - doc: grid-code
+        clause: ECP.6.2.10
+        page: 545
+        note: "Types B and C, Small with BEGA: DNO FON 'as applicable' and PGMD status precede the interim balancing notice."
+      - doc: grid-code
+        clause: ECP.5
+        page: 540
+        note: NESO issues the Grid Code EON for Types B, C and D.
+      - doc: erec-g99
+        clause: 17.2.2, 17.2.10, 17.3.6; 18.2.2, 18.2.10, 18.3.6
+        page: 206
+        note: "Types B and C: PGMD at least 28 days before first synchronising, then DNO FON; an ION is discretionary."
+      - doc: erec-g99
+        clause: 16.4.1
+        page: 204
+        note: Type A notification is made by completing an Installation Document.
   landscape/matrix/staged-permission-to-operate/IE:
     hash: b89469017c
     date: 2026-12-25
@@ -772,6 +808,54 @@ checks:
         clause: CC.15.10, OC.9.5.5
         page: 280
         note: RfG markers. EON, ION, FON (page 167); no reconnection or automatic system unless the TSO specifies otherwise.
+  landscape/matrix/what-rfg-status-changes-for-wind-and-solar/NI:
+    hash: 4f2d7ed54e
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: "Table 1: Demarcation of Requirements"
+        page: 2
+        note: Plain circle marks RfG units; struck circle marks Non-RfG. Every RfG item listed sits in a plain-circle box.
+      - doc: soni-grid-code
+        clause: CC.S2.1.4, CC.S2.1.4.1, CC.S2.1.4.5
+        page: 207
+        note: "Transmission RfG: ride-through at 0 pu to 0.15 s, 0.85 pu by 2.9 s; fast fault current (page 208)."
+      - doc: soni-grid-code
+        clause: CC.S2.1.3.3(f), CC.S2.1.3.5
+        page: 204
+        note: Damping contribution, and unlimited operation from 0.9 pu to 1.1, 1.09 or 1.05 pu by voltage level.
+      - doc: soni-grid-code
+        clause: CC8.8.6.1
+        page: 144
+        note: 90 minutes for 47.5-49 and 51-51.5 Hz; 60 minutes to 52 Hz; 20 seconds below 47.5 Hz.
+      - doc: soni-grid-code
+        clause: CC8.8.7.1 to CC8.8.7.3
+        page: 145
+        note: LFSM-O, LFSM-U and FSM, droop settable 2-12%, default 4%.
+      - doc: soni-grid-code
+        clause: CC.S2.2.3.4, CC.S2.2.3.8
+        page: 220
+        note: "RfG from 5 MW: 0.15 pu for 0.25 s, 0.85 pu at 2.9 s; fast fault current (page 221)."
+      - doc: soni-grid-code
+        clause: CC.S2.2.3.3(a)
+        page: 219
+        note: "Non-RfG distribution: 15% retained voltage for 625 ms, recovering to 90% at 3 s."
+      - doc: soni-grid-code
+        clause: CC3.2, CC11.1.1
+        page: 158
+        note: CC8.8 is disapplied for distribution users, yet CC8.8.6 and CC8.8.7 address all Controllable PPMs. Genuinely unresolved.
+      - doc: soni-grid-code
+        clause: CC8.8.4.2; definition of Independent Generating Plant
+        page: 144
+        note: The G99/NI frequency route covers Independent Generating Plant, which excludes Controllable PPMs (definition, page 39).
+      - doc: soni-grid-code
+        clause: CC.S2.2.5.2, CC.S2.2.6.2(a)
+        page: 225
+        note: Schedule 2 distribution governor and frequency-range rules (page 226) are marked Non-RfG only, so do not fill the gap.
+      - doc: soni-grid-code
+        clause: OC7.8.2
+        page: 338
+        note: "RfG units: automatic reconnection needs TSO prior authorisation and TSO reconnection conditions."
   landscape/matrix/old-plant-that-is-repowered/GB:
     hash: a763b35202
     date: 2026-12-25
@@ -2260,6 +2344,22 @@ checks:
         clause: ECC.6.3.16.1.1
         page: 415
         note: Covers Type B, C and D Power Park Modules not in grid-forming mode.
+  fault-ride-through/matrix/fast-fault-current-timing/G99:
+    hash: 8c079b9f4c
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: 12.6.2(c), Figure 12.8(a)
+        page: 157
+        note: "Type B PPM: 0.65 of the reactive current change by 60 ms, full value by 120 ms, from fault inception."
+      - doc: erec-g99
+        clause: 13.6, Figure 13.17(b)
+        page: 185
+        note: "Types C and D: the same envelope, 65% at 60 ms and full at 120 ms."
+      - doc: grid-code
+        clause: ECC.6.3.16.1.4, Figures (b) and (c)
+        page: 416
+        note: Same envelope for GB; inception there is when voltage falls below 0.9 pu.
   fault-ride-through/matrix/fast-fault-current-timing/IE:
     hash: c53472f9fe
     date: 2026-12-25
@@ -3412,6 +3512,30 @@ checks:
         clause: Figures PPM1.5.3.11, .12
         page: 399
         note: Ramps start from zero at 50.2 Hz and 49.5 Hz (page 400).
+  frequency-response/idea/ni-non-rfg-ppms-batteries-included-a-wide-range-:
+    hash: 65f9cbe32a
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC.S2.1.7.2
+        page: 211
+        note: "Non-RfG, transmission: droop 2-20%, deadband edges 49-50 and 50-51 Hz, constrained running at 50-100%."
+      - doc: soni-grid-code
+        clause: CC.S2.2.5.2
+        page: 225
+        note: "Non-RfG, distribution: the same governor, deadband and constrained-running rules."
+      - doc: soni-grid-code
+        clause: CC8.8.7.3.2
+        page: 149
+        note: "RfG Controllable PPMs: droop settable 2-12%, default 4%."
+      - doc: soni-grid-code
+        clause: CC11.1.1
+        page: 158
+        note: Says CC8.8 applies only to the DNO, so distribution RfG PPMs are left unsettled.
+      - doc: soni-grid-code
+        clause: "Glossary: Controllable PPM"
+        page: 24
+        note: PPM of 5 MW or more first connected on or after 1 April 2005.
   frequency-response/pitfall/droop-on-the-wrong-base:
     hash: a86b5fa4a0
     date: 2026-12-25
@@ -3697,6 +3821,22 @@ checks:
         clause: PPM1.5.3.2
         page: 393
         note: "Non-RfG PPMs other than storage: FSM while in Active Power Control Mode."
+  frequency-response/matrix/is-fsm-needed/NI:
+    hash: d2bcc76d82
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: SDC3.4.1.1
+        page: 454
+        note: All synchronised CDGUs and Controllable PPMs run in FSM at all times unless the TSO relieves them.
+      - doc: soni-grid-code
+        clause: "Glossary: Controllable PPM"
+        page: 24
+        note: 5 MW or more, first connected on or after 1 April 2005.
+      - doc: soni-grid-code
+        clause: CC.S2.2.1(d), (f)
+        page: 217
+        note: Distribution PPMs meet relevant Engineering Recommendations; item (f), page 218, names only G59/1/NI, for protection.
   frequency-response/matrix/is-fsm-needed/RfG:
     hash: cd9fec141d
     date: 2026-12-25
@@ -4077,6 +4217,26 @@ checks:
         clause: PPM1.5.3.3
         page: 394
         note: "PPMs, storage included: 60% of response within 5 s, 100% within 15 s."
+  frequency-response/matrix/fsm-speed/NI:
+    hash: 266dfe29bf
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC8.8.7.3.3
+        page: 150
+        note: "RfG: initial delay 0 s; 5 s activation; CDGU 10% of Registered Capacity, PPM 60% of expected output."
+      - doc: soni-grid-code
+        clause: CC8.8.7.3.3(iii), (iv)
+        page: 151
+        note: Longer delay needs technical evidence to the TSO; full response able to last 20 minutes.
+      - doc: soni-grid-code
+        clause: "Glossary: Primary, Secondary Operating Reserve"
+        page: 54
+        note: "Primary: full by 5 s, to at least 15 s. Secondary, page 58: 15 to 90 s."
+      - doc: soni-grid-code
+        clause: SDC3.4.1.1
+        page: 454
+        note: FSM means Primary plus Secondary Operating Reserve, for all CDGUs and Controllable PPMs.
   frequency-response/matrix/fsm-speed/RfG:
     hash: 5e6ef5e0ba
     date: 2026-12-25
@@ -4085,6 +4245,74 @@ checks:
         clause: Article 15, Table 5
         page: 31
         note: Initial delay 2 s with inertia, TSO's choice without; full activation within 30 s.
+  frequency-response/matrix/battery-charging-frequency-at-48-8-hz/GB:
+    hash: 0a2c83a1b0
+    date: 2026-12-25
+    evidence:
+      - doc: grid-code
+        clause: ECC.6.3.7.2.3.1(a)
+        page: 392
+        note: "Droop 0.6 to 1.2%: 0.3 to 0.6 Hz for full import, so 33% to 17% per 0.1 Hz."
+      - doc: grid-code
+        clause: ECC.6.3.7.2.3.1(e), (f)
+        page: 393
+        note: 20 s from 49.2 Hz; tripped if importing at 48.9 Hz; reconnects only when The Company instructs.
+      - doc: grid-code
+        clause: Figure ECC.6.3.7.2.3(a)
+        page: 393
+        note: Envelope edge runs from full import at 49.5 Hz through zero at 48.9 Hz to export at 48.3 Hz.
+  frequency-response/matrix/battery-charging-frequency-at-48-8-hz/G99:
+    hash: b7eae67ff7
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: "2"
+        page: 20
+        note: Import-mode rules (11.2.3.3, 12.2.3.3, 13.2.5.2) apply to storage first connected on or after 1 March 2026.
+      - doc: erec-g99
+        clause: 13.2.5.2.1
+        page: 165
+        note: "Droop 0.6 to 1.2%, from 49.5 Hz, into export: 33% to 17% of full import per 0.1 Hz."
+      - doc: erec-g99
+        clause: 13.2.5.2.1(e), (f), Figure 13.4
+        page: 166
+        note: 20 s from 49.2 Hz, otherwise import to zero immediately; tripped if still importing at 48.9 Hz.
+      - doc: erec-g99
+        clause: 11.2.3.3.1, 12.2.3.3.1
+        page: 140
+        note: Types A and B (pages 139, 140, 147, 148) have the same wording and figures.
+  frequency-response/matrix/battery-charging-frequency-at-48-8-hz/IE:
+    hash: fd9c3c03a0
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.5.3.1, Table PPM 1.5.3.7.b
+        page: 397
+        note: Storage trigger frequency F1 is settable 49.5 to 50 Hz; the maximum response is a mode setting.
+      - doc: eirgrid-grid-code
+        clause: PPM1.5.3.3(b)
+        page: 394
+        note: "Storage: at least 60% of expected response in 5 s and 100% in 15 s."
+      - doc: eirgrid-grid-code
+        clause: OC.5.5.8, OC.5.5.9
+        page: 236
+        note: "Cannot switch to generation: automatic disconnection, below 49.5 Hz over 1 minute, at TSO's direction, only as Demand."
+  frequency-response/matrix/battery-charging-frequency-at-48-8-hz/NI:
+    hash: c7b69cde8e
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC.S2.1.7.2, CC.S2.2.5.2
+        page: 211
+        note: "Non-RfG Controllable PPMs, storage named: governor with droop 2-20%, both networks (page 225)."
+      - doc: soni-grid-code
+        clause: CC.S2.1.11.4, CC.S2.2.5.4
+        page: 215
+        note: "Cannot switch to generation: automatic disconnection, below 49.5 Hz over 1 minute, at TSO's direction, only as Demand."
+      - doc: soni-grid-code
+        clause: "Glossary: Primary Operating Reserve"
+        page: 54
+        note: Fully available by 5 seconds after the frequency change.
   frequency-response/matrix/rocof-withstand/GB:
     hash: 144cd79871
     date: 2026-12-25
@@ -4217,6 +4445,26 @@ checks:
         clause: CC.7.3.1.1(b)
         page: 101
         note: Same for synchronous units.
+  frequency-response/matrix/stay-on-at-47-5-49-hz/NI:
+    hash: f866751fef
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC8.8.6.1
+        page: 144
+        note: "RfG CDGUs and Controllable PPMs: 90 min at 47.5-48.5 Hz and 90 min at 48.5-49 Hz."
+      - doc: soni-grid-code
+        clause: CC.S2.1.11.2(a)
+        page: 214
+        note: "Non-RfG PPMs, transmission, any size: 60 min at 47.5-49.5 and 50.5-52 Hz, continuous between."
+      - doc: soni-grid-code
+        clause: CC.S2.2.6.2(a)
+        page: 226
+        note: "Non-RfG Controllable and Dispatchable PPMs, distribution: the same table, so 5 MW or more."
+      - doc: soni-grid-code
+        clause: CC8.8.4.1
+        page: 143
+        note: "Non-RfG Independent Generating Plant from 100 kW: 49.5-52 Hz continuous, 48-49.5 one hour, 47-48 five minutes."
   frequency-response/matrix/stay-on-at-47-5-49-hz/RfG:
     hash: 1cdf755b01
     date: 2026-12-25
@@ -4261,6 +4509,26 @@ checks:
         clause: PPM1.5.1(a), (b), Table PPM1.5.1(e)
         page: 387
         note: Non-RfG continuous 49.5 to 50.5 Hz, 60 min within 47.5 to 52 Hz; RfG unlimited 49 to 51 Hz.
+  frequency-response/matrix/stay-on-at-49-51-hz/NI:
+    hash: a3fa20ca20
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC8.8.6.1
+        page: 144
+        note: "RfG CDGUs and Controllable PPMs: unlimited at 49-51 Hz."
+      - doc: soni-grid-code
+        clause: CC.S2.1.11.2(a)
+        page: 214
+        note: "Non-RfG PPMs, transmission, any size: 60 min at 47.5-49.5 and 50.5-52 Hz, continuous between."
+      - doc: soni-grid-code
+        clause: CC.S2.2.6.2(a)
+        page: 226
+        note: "Non-RfG Controllable and Dispatchable PPMs, distribution: the same table, so 5 MW or more."
+      - doc: soni-grid-code
+        clause: CC8.8.4.1
+        page: 143
+        note: "Non-RfG Independent Generating Plant from 100 kW: 49.5-52 Hz continuous, 48-49.5 one hour, 47-48 five minutes."
   frequency-response/matrix/stay-on-at-49-51-hz/RfG:
     hash: a30e385efc
     date: 2026-12-25
@@ -4293,6 +4561,26 @@ checks:
         clause: Table PPM1.5.1(e), PPM1.5.1(b)
         page: 389
         note: RfG 90 minutes; Non-RfG inside the single 60 minutes.
+  frequency-response/matrix/stay-on-at-51-51-5-hz/NI:
+    hash: 94a48eac03
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC8.8.6.1
+        page: 144
+        note: "RfG CDGUs and Controllable PPMs: 90 min at 51-51.5 Hz."
+      - doc: soni-grid-code
+        clause: CC.S2.1.11.2(a)
+        page: 214
+        note: "Non-RfG PPMs, transmission, any size: 60 min at 47.5-49.5 and 50.5-52 Hz, continuous between."
+      - doc: soni-grid-code
+        clause: CC.S2.2.6.2(a)
+        page: 226
+        note: "Non-RfG Controllable and Dispatchable PPMs, distribution: the same table, so 5 MW or more."
+      - doc: soni-grid-code
+        clause: CC8.8.4.1
+        page: 143
+        note: "Non-RfG Independent Generating Plant from 100 kW: 49.5-52 Hz continuous, 48-49.5 one hour, 47-48 five minutes."
   frequency-response/matrix/stay-on-at-51-51-5-hz/RfG:
     hash: 7d652a9376
     date: 2026-12-25
@@ -4325,6 +4613,26 @@ checks:
         clause: Table PPM1.5.1(e), PPM1.5.1(b)
         page: 389
         note: RfG 60 minutes; Non-RfG inside the single 60 minutes.
+  frequency-response/matrix/stay-on-at-51-5-52-hz/NI:
+    hash: 6d8add7223
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC8.8.6.1
+        page: 145
+        note: "RfG CDGUs and Controllable PPMs: 60 min at 51.5-52 Hz (last table row)."
+      - doc: soni-grid-code
+        clause: CC.S2.1.11.2(a)
+        page: 214
+        note: "Non-RfG PPMs, transmission, any size: 60 min at 47.5-49.5 and 50.5-52 Hz, continuous between."
+      - doc: soni-grid-code
+        clause: CC.S2.2.6.2(a)
+        page: 226
+        note: "Non-RfG Controllable and Dispatchable PPMs, distribution: the same table, so 5 MW or more."
+      - doc: soni-grid-code
+        clause: CC8.8.4.1
+        page: 143
+        note: "Non-RfG Independent Generating Plant from 100 kW: 49.5-52 Hz continuous, 48-49.5 one hour, 47-48 five minutes."
   frequency-response/matrix/stay-on-at-51-5-52-hz/RfG:
     hash: a74a929dd4
     date: 2026-12-25
@@ -9409,6 +9717,30 @@ checks:
         clause: SCU1.6.10(d)
         page: 443
         note: "Condensers: same."
+  protection/matrix/loss-of-mains/NI:
+    hash: 7fd229976e
+    date: 2026-12-25
+    evidence:
+      - doc: soni-grid-code
+        clause: CC5.3.3
+        page: 128
+        note: Imposes no RoCoF protection and no specific setting for anti-islanding or loss-of-mains relays.
+      - doc: soni-grid-code
+        clause: CC.S2.1.7.2(a), CC.S2.2.5.2(a)
+        page: 211
+        note: "Non-RfG Controllable PPMs, both networks: detect isolation immediately and shut down (page 225)."
+      - doc: soni-grid-code
+        clause: CC8.8.7.5
+        page: 152
+        note: "RfG CDGUs and Controllable PPMs: capable of island operation if the TSO requires; detection method agreed."
+      - doc: soni-grid-code
+        clause: CC.S2.1.11.2(b), (c), CC.S2.2.6.2
+        page: 214
+        note: Proposed RoCoF settings go to the TSO and are agreed (pages 215, 226, 227).
+      - doc: soni-grid-code
+        clause: CC.S2.2.1(f)
+        page: 218
+        note: "From 5 MW: G59/1/NI protection must not trip inside the frequency limits, unless agreed with the TSO."
   protection/matrix/loss-of-mains/RfG:
     hash: 386031b803
     date: 2026-12-25
@@ -10061,6 +10393,30 @@ checks:
         clause: 10.2.1(a)
         page: 115
         note: Target clearance times for plant on a DNO network are specified by the DNO, fault start to arc extinction.
+  plants/battery-gb-transmission/ask/trips-on-a-dno-network:
+    hash: 3e72535f8e
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: 10.6.2
+        page: 123
+        note: RoCoF type loss-of-mains protection shall not be installed for facilities at or above 50 MW.
+      - doc: erec-g99
+        clause: 10.3.1
+        page: 117
+        note: "Over 100 MW: settings consistent with the Grid Code; loss-of-mains protection only if the ISOP sanctions it."
+      - doc: erec-g99
+        clause: 10.6.7, Table 10.1; 10.6.9, 10.6.10
+        page: 125
+        note: Table 10.1 applies generally; other settings are agreed with the DNO.
+      - doc: erec-g99
+        clause: 6.1.6.5
+        page: 61
+        note: "Embedded large: sections 12-13, 17 and 18 superseded; the DNO keeps the rest, including section 10."
+      - doc: grid-code
+        clause: ECC.6.3.15.8(vi)
+        page: 410
+        note: Undervoltage protection set as wide as possible and agreed with The Company and the Network Operator.
   plants/battery-gb-transmission/ask/harmonics-and-voltage-steps:
     hash: 20232dc07c
     date: 2026-12-25
@@ -10465,6 +10821,30 @@ checks:
         clause: 10.2.1(a)
         page: 115
         note: Target clearance times for plant on a DNO network are specified by the DNO, fault start to arc extinction.
+  plants/wind-solar-gb-transmission/ask/trips-on-a-dno-network:
+    hash: 6987d371ed
+    date: 2026-12-25
+    evidence:
+      - doc: erec-g99
+        clause: 10.6.2
+        page: 123
+        note: RoCoF type loss-of-mains protection shall not be installed for facilities at or above 50 MW.
+      - doc: erec-g99
+        clause: 10.3.1
+        page: 117
+        note: "Over 100 MW: settings consistent with the Grid Code; loss-of-mains protection only if the ISOP sanctions it."
+      - doc: erec-g99
+        clause: 10.6.7, Table 10.1; 10.6.9, 10.6.10
+        page: 125
+        note: Table 10.1 applies generally; other settings are agreed with the DNO.
+      - doc: erec-g99
+        clause: 6.1.6.5
+        page: 61
+        note: "Embedded large: sections 12-13, 17 and 18 superseded; the DNO keeps the rest, including section 10."
+      - doc: grid-code
+        clause: ECC.6.3.15.8(vi)
+        page: 410
+        note: Undervoltage protection set as wide as possible and agreed with The Company and the Network Operator.
   plants/wind-solar-gb-transmission/ask/harmonics-and-voltage-steps:
     hash: d468481cc7
     date: 2026-12-25
@@ -11805,6 +12185,26 @@ checks:
         clause: "Glossary: Non-RfG Generation Unit, exception (iii)"
         page: 481
         note: Energy Storage Units other than Pumped Storage Plant are Non-RfG; the RfG definition repeats the exclusion on page 489.
+  plants/battery-ireland/counts/rulebook:
+    hash: f28550816d
+    date: 2026-12-25
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.3.1, PPM1.3.2
+        page: 381
+        note: PPM1 covers grid connected Controllable PPMs; listed sections include GC, PC, CC and OCs, but not OC.5.
+      - doc: eirgrid-grid-code
+        clause: OC.5.3(d), OC.5.5.8
+        page: 234
+        note: OC.5 applies to Energy Storage Power Stations when acting as Demand.
+      - doc: eirgrid-grid-code
+        clause: "Glossary: Controllable PPM, ESPS"
+        page: 460
+        note: No MW threshold for a Controllable PPM; storage is a PPM (page 467).
+      - doc: eirgrid-grid-code
+        clause: "Demarcation; Glossary: Non-RfG Generation Unit"
+        page: 2
+        note: Struck circle is Non-RfG, unmarked is everyone; storage units are Non-RfG (page 481).
   plants/battery-ireland/counts/what-that-rules-out:
     hash: be0b95e8fa
     date: 2026-12-25
