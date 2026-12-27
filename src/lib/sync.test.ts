@@ -460,7 +460,7 @@ describe('pullAndMerge', () => {
     expect(JSON.parse(mockLocalStorage.getItem('eee-progress-v2')!)).toEqual(cloudProgress);
   });
 
-  it('trusts cloud data (overwrites, does not merge)', async () => {
+  it('merges with cloud data and never overwrites the items on this device', async () => {
     const cloudProgress = { complete: ['y'], important: [] };
     setupSupabase({
       session: { user: { id: 'user-123' } },
@@ -471,8 +471,7 @@ describe('pullAndMerge', () => {
     await pullAndMerge();
 
     const saved = JSON.parse(mockLocalStorage.getItem('eee-progress-v2')!);
-    expect(saved).toEqual(cloudProgress);
-    expect(saved.complete).not.toContain('x');
+    expect(saved).toEqual({ complete: ['x', 'y'], important: [] });
   });
 });
 

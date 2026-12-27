@@ -127,11 +127,11 @@ const tracksData = getAllTracks().map(({ slug, meta }) => {
 <script>
   import { createIcons, icons } from 'lucide';
   import { supabase, isSupabaseConfigured } from '../lib/supabase';
-  import { queueSync } from '../lib/sync';
+  import { queueSync, getLocalProgress, saveLocalProgress } from '../lib/sync';
+  import { addProgress, asProgress, replaceProgress, type ProgressState } from '../utils/progressState';
 
   const tracksData = (window as any).__tracksData;
   const baseUrl = (window as any).__baseUrl;
-  const STORAGE_KEY = 'eee-progress-v2';
 
   // DOM elements
   const avatarEl = document.getElementById('user-avatar');
@@ -142,15 +142,7 @@ const tracksData = getAllTracks().map(({ slug, meta }) => {
   const overviewEl = document.getElementById('progress-overview');
   const gridEl = document.getElementById('progress-grid');
 
-  // Get progress from localStorage
-  function getProgress(): { complete: string[]; important: string[] } {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      return saved ? JSON.parse(saved) : { complete: [], important: [] };
-    } catch {
-      return { complete: [], important: [] };
-    }
-  }
+  const getProgress = getLocalProgress;
 
   // Update user section based on auth state
   async function updateUserSection() {
@@ -280,7 +272,7 @@ const tracksData = getAllTracks().map(({ slug, meta }) => {
   const importReplaceBtn = document.getElementById('import-replace');
   const importCancelBtn = document.getElementById('import-cancel');
 
-  let pendingImportData: { complete: string[]; important: string[] } | null = null;
+  let pendingImportData: ProgressState | null = null;
 
   // Import progress from JSON - show dialog
   importInput?.addEventListener('change', async () => {
@@ -297,7 +289,7 @@ const tracksData = getAllTracks().map(({ slug, meta }) => {
       }
 
       // Store for dialog actions
-      pendingImportData = data.progress;
+      pendingImportData = asProgress(data.progress);
 
       // Show info in dialog
       const completeCount = data.progress.complete.length;
@@ -326,19 +318,13 @@ const tracksData = getAllTracks().map(({ slug, meta }) => {
   importMergeBtn?.addEventListener('click', () => {
     if (!pendingImportData) return;
 
-    const current = getProgress();
-    const merged = {
-      complete: [...new Set([...current.complete, ...pendingImportData.complete])],
-      important: [...new Set([...current.important, ...pendingImportData.important])],
-    };
-
-    applyImport(merged, 'merged');
+    applyImport(addProgress(getProgress(), pendingImportData), 'merged');
   });
 
   // Replace: overwrite completely
   importReplaceBtn?.addEventListener('click', () => {
     if (!pendingImportData) return;
-    applyImport(pendingImportData, 'replaced');
+    applyImport(replaceProgress(getProgress(), pendingImportData), 'replaced');
   });
 
   // Cancel
@@ -356,9 +342,9 @@ const tracksData = getAllTracks().map(({ slug, meta }) => {
   });
 
   // Apply import (shared logic)
-  function applyImport(progress: { complete: string[]; important: string[] }, action: string) {
+  function applyImport(progress: ProgressState, action: string) {
     // Save to localStorage
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    saveLocalProgress(progress);
 
     // Sync to cloud if logged in
     if (isSupabaseConfigured) {
