@@ -11,6 +11,19 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.28.1] - 2026-12-27
+
+### Fixed
+
+- **Progress could be lost when signed in.** The site compared this device's copy with the cloud copy and let one replace the other. Now every tick and untick carries its own time, and copies are merged item by item.
+  - Closing the tab within a second of a tick, or a failed upload, lost that tick on the next page load.
+  - Signing in while the download failed replaced the cloud copy with whatever was on that device.
+  - A second device with an older copy wiped newer ticks, and brought back items that had been unticked.
+  - A save that could not be read was replaced by an empty one. It is now set aside first.
+  - Importing with "replace" now holds after a sync.
+- **Custom tracks and notes could be wiped.** If they failed to load, the next save replaced them all. That save is now refused.
+- Older saves keep working, and fields this version does not know are kept.
+
 ## [0.28.0] - 2026-05-31
 
 **Grid Code Viewer hardening — test coverage + user-facing error handling**
