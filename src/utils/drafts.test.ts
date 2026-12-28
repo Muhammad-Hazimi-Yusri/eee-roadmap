@@ -223,6 +223,19 @@ describe('the browser was killed before localStorage reached the disk', () => {
     expect(texts().sort()).toEqual(['Old text, and half a minute more', 'never reached the disk']);
   });
 
+  it('also after the clock had been ahead for a while', async () => {
+    const now = Date.now();
+    vi.setSystemTime(now + 3 * 86_400_000);
+    startDraft<string>(note).save('typed with the wrong date');
+    vi.setSystemTime(now);
+    const onDisk = new Map(store);
+    startDraft<string>({ ...note, target: 'another' }).save('never reached the disk');
+    store.clear();
+    onDisk.forEach((value, key) => store.set(key, value));
+    await nextStart();
+    expect(texts().sort()).toEqual(['never reached the disk', 'typed with the wrong date']);
+  });
+
   it('does not bring back a draft that was saved or discarded', async () => {
     const one = startDraft<string>(note);
     one.save('text');

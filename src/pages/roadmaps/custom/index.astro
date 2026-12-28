@@ -1295,13 +1295,14 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
         bubbleScroll: true,
         scrollSensitivity: 100,
         scrollSpeed: 15,
-        onEnd: (evt) => {
-          if (evt.oldIndex !== undefined && evt.newIndex !== undefined) {
-            const [moved] = state.sections.splice(evt.oldIndex, 1);
-            state.sections.splice(evt.newIndex, 0, moved);
-            // The fields carry their position, so draw them again
-            setTimeout(() => renderSections(state));
-          }
+        onEnd: ({ oldIndex, newIndex }) => {
+          if (oldIndex === undefined || newIndex === undefined) return;
+          // The fields carry their position. Move and draw in one step, or text typed in between goes to the wrong section.
+          setTimeout(() => {
+            const [moved] = state.sections.splice(oldIndex, 1);
+            state.sections.splice(newIndex, 0, moved);
+            renderSections(state);
+          });
         }
       });
     }
@@ -1325,12 +1326,14 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
           bubbleScroll: true,
           scrollSensitivity: 100,
           scrollSpeed: 15,
-          onEnd: (evt) => {
-            if (evt.oldIndex !== undefined && evt.newIndex !== undefined) {
-              const [moved] = state.sections[sectionIndex].items.splice(evt.oldIndex, 1);
-              state.sections[sectionIndex].items.splice(evt.newIndex, 0, moved);
-              setTimeout(() => renderSections(state));
-            }
+          onEnd: ({ oldIndex, newIndex }) => {
+            if (oldIndex === undefined || newIndex === undefined) return;
+            setTimeout(() => {
+              const { items } = state.sections[sectionIndex];
+              const [moved] = items.splice(oldIndex, 1);
+              items.splice(newIndex, 0, moved);
+              renderSections(state);
+            });
           }
         });
         topicsSortables.push(sortable);

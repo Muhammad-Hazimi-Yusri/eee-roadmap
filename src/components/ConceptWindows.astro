@@ -2352,12 +2352,9 @@ Supports: **bold**, *italic*, LaTeX: $E = mc^2$`;
     }
   }
 
-  // Load the saved notes once. If that fails, leave them unset so the next window tries again.
   async function loadNotes() {
-    if ((window as any).conceptNotes) return;
-    const { loadCustomContent, isContentLoaded } = await import('../lib/sync');
-    const content = await loadCustomContent();
-    if (isContentLoaded(content)) (window as any).conceptNotes ??= content.conceptNotes || {};
+    const { loadConceptNotes } = await import('../utils/customContent');
+    await loadConceptNotes();
   }
 
   // Load user notes and render window content

@@ -153,13 +153,17 @@ export function renameNotes(notes: Notes, from: string, to: string, keep = false
 }
 
 /**
- * Remove a track with its own notes. Only those: a track called "Fundamentals" has the same address as the site's
- * Fundamentals track, and the notes there must stay.
+ * Remove a track with its own notes. Earlier versions gave a track called "Fundamentals" the same address as the
+ * site's Fundamentals track (`atSiteTrack`). Whose a note is can't be told there, so all of them stay.
  */
-export function removeTrack(content: CustomContent, slug: string): void {
+export function removeTrack(content: CustomContent, slug: string, atSiteTrack: boolean): void {
   const notes = (content.conceptNotes ??= {});
   const track = content.tracks?.[slug] as TrackShape | undefined;
   if (!track) return;
+  if (atSiteTrack) {
+    delete content.tracks[slug];
+    return;
+  }
   tidyTrack(track, slug, notes);
   const own = topicsOf(track).map(topic => `${slug}/${topic.id}`);
   for (const key of Object.keys(notes)) {

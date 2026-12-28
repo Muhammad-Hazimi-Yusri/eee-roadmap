@@ -56,12 +56,12 @@ export async function loadCloudProgress(): Promise<ProgressState | null> {
   return cloud.status === 'found' ? cloud.progress : null;
 }
 
-// Save progress to Supabase. Returns true once it is there.
-export async function saveCloudProgress(progress: ProgressState): Promise<boolean> {
+// Save progress to Supabase. Returns true once it is there. `owner`: only if this person is still the one signed in.
+export async function saveCloudProgress(progress: ProgressState, owner?: string): Promise<boolean> {
   if (!isSupabaseConfigured || !supabase) return false;
   
   const userId = await getCurrentUserId();
-  if (!userId) return false;
+  if (!userId || (owner && owner !== userId)) return false;
 
   const { error } = await supabase
     .from('user_progress')
@@ -146,9 +146,12 @@ async function syncOnce(): Promise<SyncResult> {
   } catch {
     return nothing; // storage full: rather no sync than two people's progress in one account
   }
+  const owner = localStorage.getItem(OWNER_KEY);
 
   const cloud = await readCloud(userId);
-  if (signedOut) return nothing;
+  // Signed out meanwhile, here or in another tab: their progress is put away and must not come back for the next person
+  const stillIn = await getCurrentUserId().catch(() => null) === userId;
+  if (signedOut || !stillIn || localStorage.getItem(OWNER_KEY) !== owner) return nothing;
 
   // Read this device's copy after the download, so a tick made meanwhile counts.
   const local = getLocalProgress();
@@ -156,7 +159,7 @@ async function syncOnce(): Promise<SyncResult> {
   const merged = cloud.status === 'found' ? mergeProgress(local, cloud.progress) : local;
 
   if (!sameProgress(merged, local)) saveLocalProgress(merged);
-  const uploaded = cloud.status === 'found' && sameProgress(merged, cloud.progress) ? true : await saveCloudProgress(merged);
+  const uploaded = cloud.status === 'found' && sameProgress(merged, cloud.progress) ? true : await saveCloudProgress(merged, userId);
 
   return { changed: !sameItems(shown, merged), uploaded };
 }
@@ -166,8 +169,22 @@ let lastSync: Promise<unknown> = Promise.resolve();
 /** Waiting to upload a change */
 let syncTimeout: ReturnType<typeof setTimeout> | null = null;
 
+/** Sent on `document` when ticks from another device arrived. A page that draws them calls preventDefault. */
+export const PROGRESS_ARRIVED = 'eee-progress-arrived';
+
+/** The page shows the ticks that arrived last */
+let drawn = false;
+
+async function syncAndDraw(): Promise<SyncResult> {
+  const result = await syncOnce();
+  if (result.changed && typeof document !== 'undefined') {
+    drawn = !document.dispatchEvent(new Event(PROGRESS_ARRIVED, { cancelable: true }));
+  }
+  return result;
+}
+
 function startSync(): Promise<SyncResult> {
-  const sync = lastSync.then(syncOnce, syncOnce);
+  const sync = lastSync.then(syncAndDraw, syncAndDraw);
   lastSync = sync;
   return sync;
 }
@@ -179,12 +196,12 @@ export async function pullAndMerge(): Promise<boolean> {
 
 /**
  * Before signing out: send what is not in the account yet, then clear this browser for the next person.
- * Returns false if it could not all be sent. Either way a copy stays here under the user's name, and comes back
- * when they sign in again.
+ * Returns false if it could not all be sent, or if the sign-in had run out. Either way a copy stays here under the
+ * user's name, and comes back when they sign in again.
  */
 export async function finishBeforeSignOut(patience = 8000): Promise<boolean> {
-  const userId = await getCurrentUserId();
-  if (!userId) return true;
+  const userId = await getCurrentUserId().catch(() => null) ?? localStorage.getItem(OWNER_KEY);
+  if (!userId) return false;
   if (syncTimeout) clearTimeout(syncTimeout);
   syncTimeout = null;
   const { uploaded } = await Promise.race([
@@ -196,6 +213,20 @@ export async function finishBeforeSignOut(patience = 8000): Promise<boolean> {
     putAwayProgress(userId);
   } catch { /* storage full: it stays where it is, marked as theirs */ }
   return uploaded;
+}
+
+/**
+ * Take the sign-in out of this browser, also when the server can't be reached. The library then keeps it, and the
+ * next person at this computer would be in this account.
+ */
+export async function forgetSignIn(patience = 5000): Promise<void> {
+  await Promise.race([
+    supabase?.auth.signOut().catch(() => {}),
+    new Promise(resolve => { setTimeout(resolve, patience); }),
+  ]);
+  for (const key of Object.keys(localStorage)) {
+    if (/^sb-.+-auth-token/.test(key)) localStorage.removeItem(key);
+  }
 }
 
 // Sync on login - merge local and cloud, save to both
@@ -214,8 +245,9 @@ if (typeof document !== 'undefined') {
 // Sync on page load - merge with the cloud and show the result
 export async function syncOnPageLoad(): Promise<void> {
   if (!await pullAndMerge()) return;
-  if (inUse) showToast('Progress from another device has arrived. Reload the page to see it.', 'info', 8000);
-  else window.location.reload();
+  if (!inUse) window.location.reload();
+  else if (drawn) showToast('Progress from another device has arrived.', 'info');
+  else showToast('Progress from another device has arrived. Reload the page to see it.', 'info', 8000);
 }
 
 // Debounced sync for continuous updates

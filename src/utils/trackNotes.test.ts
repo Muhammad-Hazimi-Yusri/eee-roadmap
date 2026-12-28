@@ -82,18 +82,24 @@ describe('moving and removing', () => {
     renameNotes(notes, 'p', 'c', false, rest => rest === 'a/One');
     expect(notes).toEqual({ 'c/a/One': '1', 'p/b/Two': '2', 'pp/a/One': '3' });
   });
-  it('removing a track called like an official one leaves the official notes', () => {
+  it('removes a track with its own notes and concepts, and nothing of another track', () => {
     const content = {
-      tracks: { fundamentals: track(topic('mine', { name: 'One' })) },
-      concepts: { 'fundamentals/algebra-trig': [], 'fundamentals/mine': [] },
-      conceptNotes: { 'fundamentals/algebra-trig/Vectors': 'a month of work', 'fundamentals/mine/One': 'own' },
+      tracks: { mine: track(topic('a', { name: 'One', notes: 'inside' })) },
+      concepts: { 'mine/a': [], 'mine-too/a': [] },
+      conceptNotes: { 'mine/a/One': 'own', 'mine-too/a/One': 'another' },
     };
-    removeTrack(content as any, 'fundamentals');
-    expect(content).toEqual({
-      tracks: {},
-      concepts: { 'fundamentals/algebra-trig': [] },
-      conceptNotes: { 'fundamentals/algebra-trig/Vectors': 'a month of work' },
-    });
+    removeTrack(content as any, 'mine', false);
+    expect(content).toEqual({ tracks: {}, concepts: { 'mine-too/a': [] }, conceptNotes: { 'mine-too/a/One': 'another' } });
+  });
+  it('removing a track at an official address leaves every note there, also on a topic both have', () => {
+    const notes = { 'fundamentals/dc-circuits/Ohm': 'a month of work', 'fundamentals/algebra-trig/Vectors': 'more' };
+    const content = {
+      tracks: { fundamentals: track(topic('dc-circuits', { name: 'Ohm', notes: 'inside the track' }, { name: 'Mine' })) },
+      concepts: { 'fundamentals/dc-circuits': [] },
+      conceptNotes: { ...notes },
+    };
+    removeTrack(content as any, 'fundamentals', true);
+    expect(content).toEqual({ tracks: {}, concepts: { 'fundamentals/dc-circuits': [] }, conceptNotes: notes });
   });
 });
 

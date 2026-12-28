@@ -294,6 +294,82 @@ describe('two people, one browser', () => {
     expect(done('ben')).toEqual(['a']);
   });
 
+  it('a download still running in another tab does not put the ticks back after the sign-out', async () => {
+    use(device());
+    store().setComplete('a');
+    const tab = await page();
+    const other = await page();
+    await tab.syncOnLogin();
+    const single = async () => { await waiting; return { data: structuredClone(rows.ann), error: null }; };
+    let arrive = () => {};
+    const waiting = new Promise<void>(resolve => { arrive = resolve; });
+    const { from } = mockSupabase.supabase;
+    mockSupabase.supabase.from = () => ({ ...from(), select: () => ({ eq: () => ({ single }) }) });
+    const late = other.pullAndMerge();
+    await vi.advanceTimersByTimeAsync(0);
+    mockSupabase.supabase.from = from;
+    await tab.finishBeforeSignOut();
+    user = null;
+    arrive();
+    await late;
+    expect(store().getProgress().complete).toEqual([]);
+    user = 'ben';
+    await (await page()).syncOnLogin();
+    expect(done('ben')).toEqual([]);
+  });
+
+  it('nor does one in the tab that signs out', async () => {
+    use(device());
+    store().setComplete('a');
+    const sync = await page();
+    await sync.syncOnLogin();
+    let arrive = () => {};
+    const { from } = mockSupabase.supabase;
+    const waiting = new Promise<void>(resolve => { arrive = resolve; });
+    mockSupabase.supabase.from = () => ({ ...from(), select: () => ({ eq: () => ({ single: async () => {
+      await waiting;
+      return { data: structuredClone(rows.ann), error: null };
+    } }) }) });
+    const out = sync.finishBeforeSignOut(1000);
+    await vi.advanceTimersByTimeAsync(1100);
+    expect(await out).toBe(false);
+    arrive();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(store().getProgress().complete).toEqual([]);
+  });
+
+  it('a sign-in that ran out: does not say that everything is in the account, and keeps the ticks for that person', async () => {
+    use(device());
+    const sync = await page();
+    await sync.syncOnLogin();
+    store().setComplete('a');
+    user = null;
+    expect(await sync.finishBeforeSignOut()).toBe(false);
+    expect(store().getProgress().complete).toEqual([]);
+    user = 'ann';
+    await (await page()).syncOnLogin();
+    expect(done('ann')).toEqual(['a']);
+  });
+
+  it('signs out here, also when the server cannot be reached or never answers', async () => {
+    for (const signOut of [async () => ({ error: { message: 'network' } }), () => new Promise(() => {})]) {
+      const laptop = device();
+      use(laptop);
+      // The real localStorage lists its keys
+      Object.defineProperty(globalThis, 'localStorage', { value: new Proxy(laptop, {
+        ownKeys: () => Object.keys(laptop.store),
+        getOwnPropertyDescriptor: () => ({ enumerable: true, configurable: true }),
+      }), writable: true, configurable: true });
+      laptop.setItem('sb-project-auth-token', '{}');
+      laptop.setItem(KEY, '{}');
+      mockSupabase.supabase.auth.signOut = signOut;
+      const out = (await page()).forgetSignIn(1000);
+      await vi.advanceTimersByTimeAsync(1100);
+      await out;
+      expect(Object.keys(laptop.store)).toEqual([KEY]);
+    }
+  });
+
   it('signing out sends the last tick first; if that fails it says so and the tick waits here', async () => {
     use(device());
     let sync = await page();

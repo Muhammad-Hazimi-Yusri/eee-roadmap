@@ -3,7 +3,7 @@
 import type { CustomConcept } from '../types/custom-content';
 import { isContentLoaded, loadCustomContent } from '../lib/sync';
 import { showToast } from './toast';
-import { removeTrack } from './trackNotes';
+import { removeTrack, tidyContent } from './trackNotes';
 
 /**
  * Injects custom concepts into existing topics on the current roadmap page.
@@ -339,12 +339,23 @@ function openImportDialog(): void {
 }
 
 /**
- * Loads user concept notes into window.conceptNotes.
- * Call this after page load and auth state is resolved.
+ * Loads user concept notes into window.conceptNotes, once. If that fails they stay unset, so the next call tries again.
+ * Notes that an earlier version kept inside a custom track are among them.
  */
 export async function loadConceptNotes(): Promise<void> {
+  const page = window as unknown as { conceptNotes?: Record<string, string>; isCustomTrack?: boolean; trackSlug?: string };
+  if (page.conceptNotes) return;
   const content = await loadCustomContent();
-  if (isContentLoaded(content)) (window as any).conceptNotes = content.conceptNotes || {};
+  if (!isContentLoaded(content)) return;
+  if (page.isCustomTrack && page.trackSlug) tidyContent(content, page.trackSlug);
+  page.conceptNotes ??= content.conceptNotes ?? {};
+}
+
+/** Is this address one of the site's own tracks? If the page doesn't know, assume so: then no notes are deleted. */
+function isSiteTrack(slug: string): boolean {
+  type SiteTracks = { slug: string }[] | undefined;
+  const page = window as unknown as { officialTracksData: SiteTracks; tracksData: SiteTracks };
+  return (page.officialTracksData ?? page.tracksData)?.some(track => track.slug === slug) ?? true;
 }
 
 /**
@@ -352,7 +363,7 @@ export async function loadConceptNotes(): Promise<void> {
  */
 export async function deleteCustomTrack(slug: string): Promise<boolean> {
   const { updateCustomContent } = await import('../lib/sync');
-  const result = await updateCustomContent(content => removeTrack(content, slug));
+  const result = await updateCustomContent(content => removeTrack(content, slug, isSiteTrack(slug)));
   return result === 'saved';
 }
 

@@ -15,8 +15,8 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
-- **Deleting your own track could delete your notes on the site's track of the same name.** A custom track called "Fundamentals", "Core" or "Advanced" got the same address as the official one. New tracks get an address of their own, and deleting a track only removes notes on its own topics.
-- **Two people using one browser got each other's ticks.** Progress now belongs to the person who signed in. Signing out first sends the last changes, then puts that person's ticks away; they come back at the next sign-in. If the changes can't be sent, the site says so and keeps them.
+- **Deleting your own track could delete your notes on the site's track of the same name.** A custom track called "Fundamentals", "Core" or "Advanced" got the same address as the official one. New tracks get an address of their own. Deleting an older track at an official address leaves all notes there.
+- **Two people using one browser got each other's ticks.** Progress now belongs to the person who signed in. Signing out first sends the last changes, then puts that person's ticks away; they come back at the next sign-in. If the changes can't be sent, the site says so and keeps them. Signing out also works when the server can't be reached.
 - **Two topics with the same title in a custom track shared one note.** Each topic now has its own. A note that was shared is kept in both.
 - **A note on your own track had two homes.** One written in the track editor was missing from the concept window's edit box, and vanished from view when you added to it there. There is one place now. Where the two differed, both texts are kept.
 - Notes made in the Preview of a new track:
@@ -29,9 +29,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Drafts survive the whole browser being killed or the battery dying: they are also kept in IndexedDB, which is written to the disk at once.
 - Two custom tracks with a topic and concept of the same name no longer share ticks.
 - Ticks and notes on concepts that were renamed on the site are shown again. `npm run validate` now fails if a published concept disappears without an entry in `content/renamed-concepts.json`.
-- The page no longer reloads itself while you are using it, when progress arrives from another device.
+- When progress arrives from another device or tab, the page shows it at once. It no longer reloads itself while you are using it.
+- Track editor: text typed right after dragging a section or topic could land in another one, if the page was busy.
 - Signing in brings you back to the track or draft you were on.
-- The Verilog playground and the per-unit list keep what you typed. An example no longer replaces your list for good.
+- The Verilog playground and the per-unit list keep what you typed. Lists that an example replaced can be brought back.
 - Grid Code viewer: removing an uploaded PDF asks first, and a damaged list of pins is set aside instead of replaced.
 
 ## [0.28.2] - 2026-12-28

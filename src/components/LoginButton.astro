@@ -74,7 +74,7 @@ import { RefreshCw } from '@lucide/astro';
 
 <script>
   import { supabase, isSupabaseConfigured } from '../lib/supabase';
-  import { adoptLocalProgress, finishBeforeSignOut, syncOnLogin, syncOnPageLoad, pullAndMerge } from '../lib/sync';
+  import { adoptLocalProgress, finishBeforeSignOut, forgetSignIn, syncOnLogin, syncOnPageLoad, pullAndMerge } from '../lib/sync';
   import { RENAMED } from '../utils/progressKeys';
   import { showToast } from '../utils/toast';
 
@@ -143,7 +143,7 @@ import { RefreshCw } from '@lucide/astro';
       if (!outcome) return;
       sessionStorage.removeItem(SIGNED_OUT_KEY);
       showToast(outcome === 'sent' ? 'Signed out. Your progress is safe in your account.'
-        : 'Signed out. Your latest changes could not reach your account yet. They are kept in this browser until you sign in here again.',
+        : 'Signed out. Your latest changes may not be in your account yet. They are kept in this browser until you sign in here again.',
       'info', 8000);
     } catch { /* no session storage */ }
   }
@@ -216,10 +216,7 @@ import { RefreshCw } from '@lucide/astro';
     if (!supabase) return;
     showState('loading');
     const allSent = await finishBeforeSignOut();
-    const { error } = await supabase.auth.signOut();
-    if (error) {
-      console.error('Sign out error:', error);
-    }
+    await forgetSignIn();
     try {
       sessionStorage.setItem(SIGNED_OUT_KEY, allSent ? 'sent' : 'kept');
     } catch { /* no session storage: no message */ }

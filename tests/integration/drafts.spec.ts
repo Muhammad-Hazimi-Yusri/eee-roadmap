@@ -1,5 +1,6 @@
 // What someone types must survive a closed tab, a second tab, a second device and a full storage.
 // Two browser contexts stand for two devices; both talk to one fake Supabase row, through the real client.
+import { readFileSync } from 'node:fs';
 import { test, expect, type Browser, type BrowserContext, type Page, type Route } from '@playwright/test';
 
 const API = 'https://fakeproject.supabase.co';
@@ -330,7 +331,41 @@ test.describe('notes', () => {
   });
 });
 
+test('a tick from another device appears on an open page, so a click there does not switch it off', async ({ browser }) => {
+  const cloud = new Cloud();
+  const page = await (await device(browser, cloud)).newPage();
+  await page.goto('/roadmaps/fundamentals/');
+  await page.waitForSelector('body[data-js-ready="true"]');
+  await page.waitForLoadState('networkidle');
+  const pill = (name: string) => page.locator(`[data-node-id="algebra-trig"] .concept-pill[data-concept="${name}"]`);
+  await page.locator('[data-node-id="algebra-trig"] .node-button').press('Enter');
+  cloud.write({ progress: { complete: ['algebra-trig:Complex numbers'], important: [] } });
+  await pill('Trig identities').dblclick();
+  await expect(pill('Complex numbers')).toHaveClass(/concept-pill--completed/);
+  await expect.poll(() => [...cloud.row!.progress.complete].sort()).toEqual(['algebra-trig:Complex numbers', 'algebra-trig:Trig identities']);
+});
+
 test.describe('custom tracks', () => {
+  // The version of 0.28.1 kept the notes from its track editor inside the track
+  test('notes that an earlier version saved inside a track are shown, exported and kept', async ({ browser }) => {
+    const cloud = new Cloud();
+    const old = track('Mine');
+    Object.assign(old.sections[0]!.items[0]!.concepts[0]!, { notes: 'twenty minutes of work' });
+    cloud.setTrack('mine', old);
+    const page = await (await device(browser, cloud)).newPage();
+    await page.goto('/roadmaps/custom/?track=mine');
+    await page.waitForSelector('body[data-js-ready="true"]');
+    await page.waitForLoadState('networkidle');
+    await page.evaluate(() => (window as any).conceptModal.open('ohm', 'Law'));
+    await expect(page.locator('.concept-window-body')).toContainText('twenty minutes of work');
+
+    const download = page.waitForEvent('download');
+    await page.locator('#export-track-btn').press('Enter');
+    const file = readFileSync(await (await download).path(), 'utf8');
+    expect(file).toContain('twenty minutes of work');
+    expect(JSON.stringify(cloud.row)).toContain('twenty minutes of work');
+  });
+
   const open = async (context: BrowserContext, query: string) => {
     const page = await context.newPage();
     await page.goto(`/roadmaps/custom/${query}`);
@@ -517,12 +552,13 @@ test.describe('custom tracks', () => {
 
     // One that an earlier version saved under the official address
     cloud.setTrack('fundamentals', track('Fundamentals'));
-    cloud.setNote('fundamentals/ohm/Law', 'own');
+    cloud.setNote('fundamentals/ohm/Law', 'on a topic that both could have');
     await page.goto('/roadmaps/custom/?track=fundamentals');
     await page.locator('#delete-track-btn').press('Enter');
     await page.locator('.delete-confirm').press('Enter');
     await page.waitForURL(/roadmaps\/$/);
-    expect(cloud.notes).toEqual({ [KEY]: 'a month of notes' });
+    expect(cloud.tracks).toEqual({});
+    expect(cloud.notes).toEqual({ [KEY]: 'a month of notes', 'fundamentals/ohm/Law': 'on a topic that both could have' });
     await context.close();
   });
 

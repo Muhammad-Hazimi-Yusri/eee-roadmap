@@ -133,14 +133,24 @@ export function removeDraft(id: string): void {
   }
 }
 
+/** Drafts this page saved or discarded */
+const gone = new Set<string>();
+
 function forget(storage: Storage, id: string): void {
+  gone.add(id);
   storage.removeItem(PREFIX + id);
   backUpDraft(id, null);
 }
 
+/** When a draft last changed here. A time still to come says nothing: the clock was ahead then. */
+function lastChange(storage: Storage): number {
+  const at = Number(storage.getItem(LAST_CHANGE)) || 0;
+  return at > Date.now() ? 0 : at;
+}
+
 function noteChange(storage: Storage, at: number): void {
   try {
-    storage.setItem(LAST_CHANGE, String(Math.max(at, Number(storage.getItem(LAST_CHANGE)) || 0)));
+    storage.setItem(LAST_CHANGE, String(Math.max(at, lastChange(storage))));
   } catch { /* full: at worst a draft that was finished is offered once more */ }
 }
 
@@ -180,22 +190,23 @@ function write(storage: Storage, draft: Draft): boolean {
 
 /**
  * Bring back drafts that localStorage lost because the browser was killed before it wrote them to the disk.
- * Wait for this before listing drafts.
+ * Wait for this before listing drafts. A slow or stuck database doesn't hold up the page: what it has comes back later.
  */
-export function restoreDrafts(): Promise<void> {
-  return (restored ??= bringBack());
+export function restoreDrafts(patience = 3000): Promise<void> {
+  return (restored ??= Promise.race([bringBack(), new Promise<void>(resolve => { setTimeout(resolve, patience); })]));
 }
 let restored: Promise<void> | null = null;
 
 async function bringBack(): Promise<void> {
   const storage = getStorage();
   if (!storage) return;
-  const lastChange = Number(storage.getItem(LAST_CHANGE)) || 0;
+  const changedBefore = lastChange(storage);
   for (const text of await readBackup()) {
     try {
       const draft = JSON.parse(text) as Draft;
+      if (gone.has(draft.id)) continue;
       const here = storage.getItem(PREFIX + draft.id);
-      const known = here ? (JSON.parse(here) as Draft).saved : lastChange;
+      const known = here ? (JSON.parse(here) as Draft).saved : changedBefore;
       if (draft.saved > known) storage.setItem(PREFIX + draft.id, text);
       else if (!here) backUpDraft(draft.id, null); // finished or discarded since
     } catch { /* unreadable, or no room: the copy stays where it is */ }

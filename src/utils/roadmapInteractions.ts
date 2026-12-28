@@ -26,7 +26,7 @@ import {
   type ModeName,
 } from '../utils/tools';
 
-import { queueSync } from '../lib/sync';
+import { PROGRESS_ARRIVED, queueSync } from '../lib/sync';
 import { keyOnPage } from './progressKeys';
 
 export function initRoadmapInteractions(): void {
@@ -272,6 +272,34 @@ export function initRoadmapInteractions(): void {
     });
     
     updatePrereqCompletionStatus();
+  }
+
+  /** Draw all ticks again. A page that shows old ones would switch off what was ticked on another device. */
+  function drawProgress() {
+    document.querySelectorAll('.concept-pill').forEach((pill) => {
+      const topicId = pill.getAttribute('data-topic-id');
+      const concept = pill.getAttribute('data-concept');
+      if (!topicId || !concept) return;
+      const key = keyOnPage(topicId, concept);
+      pill.classList.toggle('concept-pill--completed', isComplete(key));
+      pill.classList.toggle('concept-pill--important', isImportant(key));
+    });
+    document.querySelectorAll('.prereq-tag--static[data-static-prereq]').forEach((tag) => {
+      tag.classList.toggle('prereq-tag--completed', isComplete(`static:${tag.getAttribute('data-static-prereq')}`));
+    });
+    document.querySelectorAll('[data-node-id]').forEach(node => updateTopicStatus(node.getAttribute('data-node-id')!));
+    updatePrereqCompletionStatus();
+  }
+
+  /** Ticks can change under an open page: from another device, or in another tab */
+  function initProgressUpdates() {
+    document.addEventListener(PROGRESS_ARRIVED, (event) => {
+      event.preventDefault();
+      drawProgress();
+    });
+    window.addEventListener('storage', (event) => {
+      if (event.key === null || event.key === 'eee-progress-v2') drawProgress();
+    });
   }
 
   // ============================================
@@ -975,6 +1003,7 @@ export function initRoadmapInteractions(): void {
   initHashNavigation();
   initProgressTracking();
   initStaticPrereqs();
+  initProgressUpdates();
   initPrereqBehavior();
   initSettingsPanel();
   initExpandCollapseAll();

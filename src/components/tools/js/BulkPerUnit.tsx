@@ -68,8 +68,8 @@ export default function BulkPerUnit() {
   const [baseMVA,   setBaseMVA]   = useState<number>(100);
   const [baseKV,    setBaseKV]    = useState<number>(132);
   const [pasted,    setPasted]    = useKept<string>('per-unit-list', FIRST_LIST);
-  /** The user's own list, when an example has replaced it */
-  const [ownList,   setOwnList]   = useKept<string>('per-unit-list-before-example', '');
+  /** The user's own lists that an example has replaced, latest first */
+  const [ownLists,  setOwnLists]  = useKept<string[]>('per-unit-lists-before-example', []);
   const [outputs,   setOutputs]   = useState<ToolOutput[]>([]);
 
   const parseInput = useCallback((): number[] => {
@@ -82,8 +82,17 @@ export default function BulkPerUnit() {
       .filter(n => Number.isFinite(n));
   }, [pasted]);
 
+  const isOwn = !!pasted.trim() && pasted !== FIRST_LIST && !EXAMPLES.some(e => e.pasted === pasted);
+  const [lastOwn, ...olderOwn] = ownLists.filter(list => list !== pasted);
+
+  /** Put the latest list back. The one on the page goes behind the others, so pressing again reaches each of them. */
+  const bringBack = () => {
+    setPasted(lastOwn!);
+    setOwnLists(isOwn ? [...olderOwn, pasted] : olderOwn);
+  };
+
   const loadExample = useCallback((ex: BulkPerUnitExample) => {
-    if (pasted.trim() && pasted !== FIRST_LIST && !EXAMPLES.some(e => e.pasted === pasted)) setOwnList(pasted);
+    if (isOwn) setOwnLists([pasted, ...ownLists.filter(list => list !== pasted)].slice(0, 10));
     setDirection(ex.direction);
     setQuantity(ex.quantity);
     setPhase(ex.phase);
@@ -91,7 +100,7 @@ export default function BulkPerUnit() {
     setBaseKV(ex.baseKV);
     setPasted(ex.pasted);
     setOutputs([]);
-  }, [pasted, setPasted, setOwnList]);
+  }, [pasted, isOwn, ownLists, setPasted, setOwnLists]);
 
   const run = useCallback(() => {
     const values = parseInput();
@@ -192,8 +201,8 @@ export default function BulkPerUnit() {
       />
 
       <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
-        {ownList && ownList !== pasted && (
-          <button onClick={() => { setPasted(ownList); setOwnList(''); }} style={btnPrimary(true)}>
+        {lastOwn && (
+          <button onClick={bringBack} style={btnPrimary(true)}>
             ↩ Bring back my list
           </button>
         )}
