@@ -705,6 +705,48 @@
     margin-top: 1rem;
   }
 
+  /* Drafts: what was typed but not saved yet */
+  .draft-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px dashed var(--color-copper);
+    border-radius: 4px;
+    font-size: 0.8rem;
+  }
+
+  .draft-bar-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .draft-bar-row > span {
+    flex: 1 1 12rem;
+  }
+
+  .draft-status {
+    flex: 1 1 8rem;
+    align-self: center;
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+  }
+
+  .draft-status--failed {
+    color: #b91c1c;
+    font-weight: 600;
+  }
+
+  .draft-choice-text {
+    max-width: 26rem;
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+  }
+
   /* Placeholder hint in concept window */
   .placeholder-hint {
     display: block;

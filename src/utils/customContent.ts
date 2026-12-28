@@ -1,7 +1,7 @@
 // src/utils/customContent.ts
 
 import type { CustomConcept } from '../types/custom-content';
-import { loadCustomContent } from '../lib/sync';
+import { isContentLoaded, loadCustomContent } from '../lib/sync';
 import { showToast } from './toast';
 
 /**
@@ -135,39 +135,24 @@ function openAddConceptModal(trackSlug: string, topicId: string): void {
     (saveBtn as HTMLButtonElement).disabled = true;
 
     try {
-      const { loadCustomContent, saveCustomContent } = await import('../lib/sync');
-      const content = await loadCustomContent();
-
-      // Initialize concepts map if needed
-      if (!content.concepts) {
-        content.concepts = {};
-      }
+      const { updateCustomContent } = await import('../lib/sync');
 
       // Key format: "track-slug/topic-id"
       const key = `${trackSlug}/${topicId}`;
-      if (!content.concepts[key]) {
-        content.concepts[key] = [];
-      }
+      const result = await updateCustomContent(content => {
+        const concepts = ((content.concepts ??= {})[key] ??= []);
+        if (concepts.some(c => c.name === name)) return false;
+        concepts.push({ name, isCustom: true });
+      });
 
-      // Check for duplicate
-      const exists = content.concepts[key].some(c => c.name === name);
-      if (exists) {
+      if (result === 'cancelled') {
         showToast('A concept with this name already exists in this topic.', 'error');
         saveBtn!.textContent = 'Add';
         (saveBtn as HTMLButtonElement).disabled = false;
         return;
       }
 
-      // Add new concept
-      content.concepts[key].push({
-        name,
-        isCustom: true,
-      });
-
-      // Save to Supabase
-      const success = await saveCustomContent(content);
-
-      if (success) {
+      if (result === 'saved') {
         closeModal();
         // Reload to show new concept
         window.location.reload();
@@ -219,14 +204,20 @@ export async function injectCustomTracks(): Promise<void> {
   const { getCurrentUserId } = await import('../lib/sync');
   const userId = await getCurrentUserId();
   
-  // Only show section for signed-in users
-  if (!userId) return;
+  // Tracks that were being written but never saved, on this device
+  const { hasLockedDrafts, listDrafts } = await import('./drafts');
+  const { draftTime } = await import('./draftUi');
+  const drafts = listDrafts<{ track: unknown }>('track', userId).filter(d => !d.replaced);
+
+  if (hasLockedDrafts('track', userId)) showToast('You have an unsaved track here. Sign in to see it.', 'info', 7000);
+
+  // Only show section for signed-in users, or if there is something to continue
+  if (!userId && drafts.length === 0) return;
 
   const section = document.getElementById('custom-tracks-section');
   const grid = document.getElementById('custom-tracks-grid');
   if (!section || !grid) return;
 
-  // Show the section (for signed-in users)
   section.removeAttribute('hidden');
 
   // Load custom content
@@ -234,7 +225,20 @@ export async function injectCustomTracks(): Promise<void> {
   const tracks = content.tracks || {};
   const trackEntries = Object.entries(tracks);
 
-  // Always add "Create New Track" card first
+  for (const draft of drafts) {
+    if (draft.target !== 'new' && tracks[draft.target]) continue; // shown on the track's own card
+    const page = draft.target === 'new' ? 'new=true' : `track=${encodeURIComponent(draft.target)}&edit=true`;
+    const card = document.createElement('a');
+    card.className = 'custom-track-card';
+    card.href = `/roadmaps/custom/?${page}&draft=${draft.id}`;
+    card.innerHTML = '<span class="custom-badge">DRAFT</span><h3 class="custom-track-card__title"></h3><p class="custom-track-card__desc"></p>';
+    card.querySelector('h3')!.textContent = draft.label;
+    card.querySelector('p')!.textContent = `Not saved yet. Last typed ${draftTime(draft.saved)}. Open to continue.`;
+    grid.appendChild(card);
+  }
+  if (!userId) return;
+
+  // Then the "Create New Track" card
   const createCard = document.createElement('div');
   createCard.className = 'custom-track-card custom-track-card--create';
   createCard.innerHTML = `
@@ -269,6 +273,8 @@ export async function injectCustomTracks(): Promise<void> {
         ${track.sections.length} section${track.sections.length !== 1 ? 's' : ''}
       </div>
     `;
+    const draft = drafts.find(d => d.target === slug);
+    if (draft) card.querySelector('.custom-track-card__stats')!.append(` · unsaved changes from ${draftTime(draft.saved)}`);
 
     // Delete button handler
     card.querySelector('.custom-track-card__delete')?.addEventListener('click', async (e) => {
@@ -336,40 +342,24 @@ function openImportDialog(): void {
  */
 export async function loadConceptNotes(): Promise<void> {
   const content = await loadCustomContent();
-  (window as any).conceptNotes = content.conceptNotes || {};
+  if (isContentLoaded(content)) (window as any).conceptNotes = content.conceptNotes || {};
 }
 
 /**
  * Deletes a custom track and all associated data (concepts, conceptNotes).
  */
 export async function deleteCustomTrack(slug: string): Promise<boolean> {
-  const { loadCustomContent, saveCustomContent } = await import('../lib/sync');
-  const content = await loadCustomContent();
+  const { updateCustomContent } = await import('../lib/sync');
+  const prefix = `${slug}/`;
+  const withoutTrack = <V>(map: Record<string, V> = {}): Record<string, V> =>
+    Object.fromEntries(Object.entries(map).filter(([key]) => !key.startsWith(prefix)));
 
-  // Remove the track
-  delete content.tracks[slug];
-
-  // Remove associated custom concepts
-  if (content.concepts) {
-    const prefix = `${slug}/`;
-    Object.keys(content.concepts).forEach(key => {
-      if (key.startsWith(prefix)) {
-        delete content.concepts![key];
-      }
-    });
-  }
-
-  // Remove associated concept notes
-  if (content.conceptNotes) {
-    const prefix = `${slug}/`;
-    Object.keys(content.conceptNotes).forEach(key => {
-      if (key.startsWith(prefix)) {
-        delete content.conceptNotes![key];
-      }
-    });
-  }
-
-  return await saveCustomContent(content);
+  const result = await updateCustomContent(content => {
+    if (content.tracks) delete content.tracks[slug];
+    content.concepts = withoutTrack(content.concepts);
+    content.conceptNotes = withoutTrack(content.conceptNotes);
+  });
+  return result === 'saved';
 }
 
 /**
