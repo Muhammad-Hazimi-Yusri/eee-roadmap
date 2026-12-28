@@ -8,6 +8,9 @@ export { mergeProgress };
 
 const STORAGE_KEY = 'eee-progress-v2';
 
+/** Postgres' code for "that row already exists" */
+const ROW_EXISTS = '23505';
+
 /** PostgREST's code for "no such row": the user has saved nothing yet. Any other error means we don't know. */
 const NO_ROW = 'PGRST116';
 
@@ -151,6 +154,11 @@ function contentNotLoaded(): CustomContent {
   return content;
 }
 
+/** False if this is only a stand-in for content that could not be read */
+export function isContentLoaded(content: CustomContent): boolean {
+  return !notLoaded.has(content);
+}
+
 const newCustomContent = (): CustomContent => ({ tracks: {}, concepts: {}, conceptNotes: {} });
 
 // Load custom content from Supabase
@@ -190,4 +198,56 @@ export async function saveCustomContent(content: CustomContent): Promise<boolean
     });
 
   return !error;
+}
+
+/**
+ * Change the custom content without losing what another tab or device saves at the same moment.
+ *
+ * All tracks and notes share one database field, so a save writes all of them. This reads the newest copy,
+ * applies the change to it, and writes only if nobody wrote in between; otherwise it starts again. `change`
+ * may therefore run more than once. It returns false to stop without saving.
+ */
+export async function updateCustomContent(
+  change: (content: CustomContent) => boolean | void,
+): Promise<'saved' | 'cancelled' | 'failed'> {
+  if (!isSupabaseConfigured || !supabase) return 'failed';
+  try {
+    let lastSeen: string | null | undefined;
+    for (let attempt = 0; attempt < 6; attempt++) {
+      const userId = await getCurrentUserId();
+      if (!userId) return 'failed';
+
+      const { data, error } = await supabase
+        .from('user_progress')
+        .select('custom_content, updated_at')
+        .eq('user_id', userId)
+        .single();
+      if (error && error.code !== NO_ROW) return 'failed';
+
+      const content = (data?.custom_content as CustomContent | undefined) ?? newCustomContent();
+      if (change(content) === false) return 'cancelled';
+      const values = { custom_content: content, updated_at: new Date().toISOString() };
+
+      if (!data) {
+        const { error: insertError } = await supabase.from('user_progress').insert({ user_id: userId, ...values });
+        if (!insertError) return 'saved';
+        if (insertError.code !== ROW_EXISTS) return 'failed';
+        continue;
+      }
+
+      const seen = (data.updated_at as string | null) ?? null;
+      // Refused although nobody wrote: the check itself does not work here, so save without it.
+      if (seen === lastSeen) return (await saveCustomContent(content)) ? 'saved' : 'failed';
+      lastSeen = seen;
+
+      const update = supabase.from('user_progress').update(values).eq('user_id', userId);
+      const { data: written, error: updateError } = await (seen === null
+        ? update.is('updated_at', null)
+        : update.eq('updated_at', seen)
+      ).select('user_id');
+      if (updateError) return 'failed';
+      if (written?.length) return 'saved';
+    }
+  } catch { /* offline: the caller still has the text */ }
+  return 'failed';
 }

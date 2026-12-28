@@ -11,6 +11,25 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.28.2] - 2026-12-28
+
+### Fixed
+
+- **Text you were typing could be lost.** Notes and custom tracks were only stored when Save was pressed. Closing the tab, reloading, Cancel, or closing the window threw the rest away.
+  - Every change is now kept on the device as you type, and offered again when you come back. The editor says when it was last kept.
+  - Each tab keeps its own draft. Up to 30 are kept, or about 2 million characters; beyond that the oldest goes first.
+  - A draft goes away once it has reached your account, or when you discard it (two clicks).
+  - If the browser's storage is full, the editor says so and the page asks before closing.
+- **An older copy could overwrite a newer one.** If a note or track was changed in another tab or on another device since you started, the site now asks: keep both, use yours, or go back.
+- Two devices saving different notes or tracks at the same moment now both keep their changes.
+- An imported track survives a reload before it is saved.
+- Track editor:
+  - After dragging a section or topic, typing changed the wrong one.
+  - Adding a topic no longer clears a half-written note, concept name or resource.
+  - Renaming a track or topic no longer hides its notes: the track's address and the topic ids stay the same.
+  - The "Order" number is saved, and quotes in a title are kept.
+- Notes on concepts with a colon in their name are shown again after saving.
+
 ## [0.28.1] - 2026-12-27
 
 ### Fixed

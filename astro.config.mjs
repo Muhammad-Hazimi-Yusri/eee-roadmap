@@ -7,6 +7,8 @@ import react from '@astrojs/react';
 export default defineConfig({
   integrations: [tailwind(), sitemap(), react()],
   vite: {
+    // Loaded on demand; preparing them up front avoids a page reload on first use in development
+    optimizeDeps: { include: ['marked', 'sortablejs'] },
     build: {
       rollupOptions: {
         // These WASM-heavy / CDN-only packages are lazy-loaded on demand

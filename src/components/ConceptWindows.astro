@@ -1009,7 +1009,7 @@
     }
 
     savedWindows.forEach(saved => {
-      const [topicId, conceptName] = saved.id.split(':');
+      const [topicId, conceptName] = splitWindowId(saved.id);
       if (!topicId || !conceptName) return;
       // Drop entries whose topic/concept no longer exists in the current data.
       if (!allData[topicId] || !allData[topicId][conceptName]) {
@@ -1513,7 +1513,8 @@
     const bodyEl = win.querySelector('.concept-window-body');
     if (bodyEl) {
       // Load and render content (async to fetch user notes if needed)
-      renderWindowContent(bodyEl, topicId, conceptName, concept.notesHtml || '');
+      renderWindowContent(bodyEl, topicId, conceptName, concept.notesHtml || '')
+        .then(() => showDraftNotice(win, windowId));
     }
 
     // Update edit button title based on context
@@ -1651,7 +1652,7 @@
     // Edit notes
     editBtn?.addEventListener('click', (e) => {
       e.stopPropagation();
-      openNotesEditor(win, windowId);
+      if (!win.querySelector('.concept-notes-editor')) void openNotesEditor(win, windowId);
     });
 
     // Minimize
@@ -2030,10 +2031,77 @@
     });
   }
 
-  // Open notes editor in the concept window
-  function openNotesEditor(win: HTMLElement, windowId: string) {
-    const [topicId, conceptName] = windowId.split(':');
-    const trackSlug = (window as any).trackSlug || 'unknown';
+  // "topic:concept name" - the name itself may contain a colon
+  function splitWindowId(windowId: string): [string, string] {
+    const at = windowId.indexOf(':');
+    return [windowId.slice(0, at), windowId.slice(at + 1)];
+  }
+
+  function getNoteKey(windowId: string): string {
+    const [topicId, conceptName] = splitWindowId(windowId);
+    return `${(window as any).trackSlug || 'unknown'}/${topicId}/${conceptName}`;
+  }
+
+  // A saved note. Notes on names with a colon used to be stored under the part before it.
+  function readNote(notes: Record<string, string>, noteKey: string): string {
+    return notes[noteKey] ?? notes[noteKey.split(':')[0]] ?? '';
+  }
+
+  // Drafts of one note that hold something the saved note doesn't, newest first
+  async function getNoteDrafts(noteKey: string) {
+    const { listDrafts } = await import('../utils/drafts');
+    const { getCurrentUserId } = await import('../lib/sync');
+    const saved = readNote((window as any).conceptNotes || {}, noteKey);
+    return listDrafts<string>('note', await getCurrentUserId(), target => target === noteKey)
+      .filter(draft => draft.value !== saved);
+  }
+
+  // Tell the reader of a concept that an unsaved draft is waiting
+  async function showDraftNotice(win: HTMLElement, windowId: string) {
+    const { draftBar, draftTime } = await import('../utils/draftUi');
+    const draft = (await getNoteDrafts(getNoteKey(windowId))).find(d => !d.replaced);
+    const bodyEl = win.querySelector('.concept-window-body');
+    if (!bodyEl || bodyEl.querySelector('.concept-notes-editor')) return;
+    bodyEl.querySelector('.draft-bar')?.remove();
+    if (!draft) return;
+    bodyEl.prepend(draftBar([{
+      text: `Unsaved draft from ${draftTime(draft.saved)}`,
+      actions: [{ label: 'Continue', run: () => { void openNotesEditor(win, windowId, draft.id); } }],
+    }]));
+    for (let el: Element | null = bodyEl; el && el !== win; el = el.parentElement) el.scrollTop = 0;
+  }
+
+  // Once per visit: point out drafts on this page whose window is not open
+  async function announceDrafts() {
+    const { listDrafts, hasLockedDrafts } = await import('../utils/drafts');
+    const { getCurrentUserId } = await import('../lib/sync');
+    const { showToast } = await import('../utils/toast');
+    const track = `${(window as any).trackSlug}/`;
+    const isHere = (target: string) => target.startsWith(track);
+    const owner = await getCurrentUserId();
+    const waiting = listDrafts<string>('note', owner, isHere)
+      .filter(d => !d.replaced && !openWindows.some(w => getNoteKey(w.id) === d.target));
+    const seenKey = `eee-drafts-announced:${track}`;
+    const message = waiting.length
+      ? `Unsaved note: ${[...new Set(waiting.map(d => d.label))].join(', ')}. Open the concept to continue.`
+      : hasLockedDrafts('note', owner, isHere) ? 'You have an unsaved note here. Sign in to see it.' : '';
+    try {
+      if (!message || sessionStorage.getItem(seenKey) === message) return;
+      sessionStorage.setItem(seenKey, message);
+    } catch { /* no session storage: say it every time */ }
+    showToast(message, 'info', 7000);
+  }
+
+  // Open notes editor in the concept window, continuing an unsaved draft if there is one
+  async function openNotesEditor(win: HTMLElement, windowId: string, draftId?: string) {
+    const [topicId, conceptName] = splitWindowId(windowId);
+    const noteKey = getNoteKey(windowId);
+    const { startDraft, fingerprint } = await import('../utils/drafts');
+    const { askBeforeLosing, draftBar, draftTime, showDraftStatus } = await import('../utils/draftUi');
+    const { getCurrentUserId } = await import('../lib/sync');
+    const owner = await getCurrentUserId();
+    await loadNotes();
+    const drafts = await getNoteDrafts(noteKey);
     
     // Check if this is a custom concept
     const isCustomTrack = (window as any).isCustomTrack || false;
@@ -2045,24 +2113,17 @@
     if (!bodyEl) return;
     
     // Store original content for cancel
-    const originalHtml = bodyEl.innerHTML;
-    
-    // Determine what to load in the editor
-    let existingContent = '';
-    
-    if (isCustomConcept) {
-      // Custom concept: load the raw markdown from conceptNotes or empty
-      // For custom concepts, we store markdown in conceptNotes with same key pattern
-      const noteKey = `${trackSlug}/${topicId}/${conceptName}`;
-      const conceptNotes = (window as any).conceptNotes || {};
-      existingContent = conceptNotes[noteKey] || '';
-    } else {
-      // Official concept: load user's additional notes
-      const noteKey = `${trackSlug}/${topicId}/${conceptName}`;
-      const conceptNotes = (window as any).conceptNotes || {};
-      existingContent = conceptNotes[noteKey] || '';
-    }
-    
+    bodyEl.querySelector('.draft-bar')?.remove();
+    const originalHtml = win.dataset.beforeEdit ?? bodyEl.innerHTML;
+    win.dataset.beforeEdit = originalHtml;
+
+    // Continue the draft asked for, or else the newest one that started from the version saved now.
+    // A draft from an older version is offered, never put over the newer text by itself.
+    const savedText = readNote((window as any).conceptNotes || {}, noteKey);
+    const draft = drafts.find(d => (draftId ? d.id === draftId : !d.replaced && d.base === fingerprint(savedText))) ?? null;
+    const base = draft?.base ?? fingerprint(savedText);
+    const session = startDraft<string>({ kind: 'note', target: noteKey, label: conceptName, base, owner }, draft);
+
     // Different placeholder text based on concept type
     const placeholder = isCustomConcept 
       ? `Write your concept notes in Markdown...
@@ -2081,135 +2142,165 @@ Supports: **bold**, *italic*, LaTeX: $E = mc^2$`;
     // Create editor UI
     bodyEl.innerHTML = `
       <div class="concept-notes-editor">
-        <textarea class="concept-notes-textarea" placeholder="${placeholder}">${existingContent}</textarea>
+        <textarea class="concept-notes-textarea" placeholder="${placeholder}"></textarea>
         <div class="concept-notes-editor-actions">
+          <span class="draft-status" aria-live="polite"></span>
           <button class="btn btn--sm concept-notes-cancel">Cancel</button>
           <button class="btn btn--sm btn--primary concept-notes-save">Save</button>
         </div>
       </div>
     `;
     
-    // Focus textarea
+    // Set as a value, not as HTML: a note may contain tags and entities
     const textarea = bodyEl.querySelector('.concept-notes-textarea') as HTMLTextAreaElement;
-    textarea?.focus();
-    
-    // Cancel button - restore original content
+    const statusEl = bodyEl.querySelector('.draft-status');
+    textarea.value = draft ? draft.value : savedText;
+    textarea.focus();
+
+    const reopen = (id?: string) => { void openNotesEditor(win, windowId, id); };
+    const rows: Parameters<typeof draftBar>[0] = drafts.filter(d => d !== draft).map(d => ({
+      text: d.replaced ? `Version you replaced at ${draftTime(d.saved)}`
+        : `Unsaved draft from ${draftTime(d.saved)}${d.base === fingerprint(savedText) ? '' : ', started from an older version'}`,
+      actions: [{ label: 'Open', run: () => reopen(d.id) }],
+    }));
+    if (draft) {
+      rows.unshift({
+        text: `Continuing your draft from ${draftTime(draft.saved)}`,
+        actions: [{ label: 'Discard draft', confirm: 'Click again to discard', run: () => {
+          session.finish();
+          reopen();
+        } }],
+      });
+    }
+    if (rows.length) bodyEl.querySelector('.concept-notes-editor')?.prepend(draftBar(rows));
+
+    // Keep every change on this device until it is saved
+    askBeforeLosing(() => session.failed && textarea.isConnected);
+    const keep = () => {
+      session.save(textarea.value);
+      showDraftStatus(statusEl, session);
+    };
+    textarea.addEventListener('input', keep);
+
+    // Cancel button - restore original content; what was typed stays as a draft
     bodyEl.querySelector('.concept-notes-cancel')?.addEventListener('click', () => {
+      delete win.dataset.beforeEdit;
       bodyEl.innerHTML = originalHtml;
+      mountConceptWidgets(bodyEl);
+      void showDraftNotice(win, windowId);
     });
-    
+
     // Save button
-    bodyEl.querySelector('.concept-notes-save')?.addEventListener('click', async () => {
-      const markdown = textarea?.value || '';
-      await saveConceptNotes(windowId, markdown, win, isCustomConcept);
+    const saveBtn = bodyEl.querySelector('.concept-notes-save') as HTMLButtonElement;
+    saveBtn?.addEventListener('click', async () => {
+      const setSaving = (saving: boolean) => {
+        textarea.readOnly = saving;
+        saveBtn.disabled = saving;
+        saveBtn.textContent = saving ? 'Saving...' : 'Save';
+      };
+      setSaving(true);
+      try {
+        if (!await saveConceptNote(noteKey, conceptName, base, owner, textarea, keep)) {
+          setSaving(false);
+          return;
+        }
+        session.finish();
+        delete win.dataset.beforeEdit;
+        await showSavedNote(windowId, textarea.value, bodyEl, isCustomConcept);
+        void showDraftNotice(win, windowId);
+      } catch (err) {
+        console.error('Failed to save concept notes:', err);
+        const { showToast } = await import('../utils/toast');
+        showToast('Failed to save notes. Your text is still here.', 'error');
+        setSaving(false);
+      }
     });
   }
 
-  // Save concept notes to Supabase and update display
-  async function saveConceptNotes(
-    windowId: string,
-    markdown: string, 
-    win: HTMLElement,
-    isCustomConcept: boolean
-  ) {
-    const [topicId, conceptName] = windowId.split(':');
-    const trackSlug = (window as any).trackSlug || 'unknown';
-    const noteKey = `${trackSlug}/${topicId}/${conceptName}`;
-    
-    const bodyEl = win.querySelector('.concept-window-body');
-    if (!bodyEl) return;
-    
-    // Show saving state
-    const saveBtn = bodyEl.querySelector('.concept-notes-save') as HTMLButtonElement;
-    if (saveBtn) {
-      saveBtn.disabled = true;
-      saveBtn.textContent = 'Saving...';
+  // Save one note to Supabase. Returns true once it has reached the account.
+  async function saveConceptNote(
+    noteKey: string, label: string, base: string, owner: string | null, textarea: HTMLTextAreaElement, keep: () => void,
+  ): Promise<boolean> {
+    const { updateCustomContent } = await import('../lib/sync');
+    const { fingerprint, keepReplaced } = await import('../utils/drafts');
+    const { askWhichVersion } = await import('../utils/draftUi');
+    const { showToast } = await import('../utils/toast');
+
+    for (;;) {
+      const text = textarea.value;
+      let theirs = '';
+      const result = await updateCustomContent(content => {
+        const notes = (content.conceptNotes ??= {});
+        theirs = readNote(notes, noteKey);
+        // Someone saved another version after this text was started: ask first
+        if (theirs && theirs !== text && fingerprint(theirs) !== base) return false;
+        if (text.trim()) notes[noteKey] = text;
+        else delete notes[noteKey];
+      });
+      if (result === 'saved') return true;
+      if (result === 'failed') {
+        keep();
+        showToast(owner ? 'Could not reach your account. Your text is kept here; try Save again.'
+          : 'Sign in to save. Your text is kept on this device.', 'error', 6000);
+        return false;
+      }
+
+      const choice = await askWhichVersion('This note', 'puts the saved version under yours');
+      if (choice === 'cancel') return false;
+      if (choice === 'both') {
+        textarea.value = `${text}\n\n---\n\n${theirs}`;
+        keep();
+      } else {
+        keepReplaced({ kind: 'note', target: noteKey, label, value: theirs, base: fingerprint(text), owner });
+      }
+      base = fingerprint(theirs);
     }
-    
-    try {
-      const { loadCustomContent, saveCustomContent } = await import('../lib/sync');
-      const { parseNotesClient } = await import('../utils/parseNotesClient');
-      const { showToast } = await import('../utils/toast');
-      
-      // Load existing content
-      const content = await loadCustomContent();
-      
-      // Initialize conceptNotes if needed
-      if (!content.conceptNotes) {
-        content.conceptNotes = {};
+  }
+
+  // Show a note that was just saved
+  async function showSavedNote(windowId: string, markdown: string, bodyEl: Element, isCustomConcept: boolean) {
+    const [topicId, conceptName] = splitWindowId(windowId);
+    const noteKey = getNoteKey(windowId);
+    const { parseNotesClient } = await import('../utils/parseNotesClient');
+
+    // Update local cache
+    const conceptNotes = (window as any).conceptNotes;
+    if (conceptNotes && markdown.trim()) conceptNotes[noteKey] = markdown;
+    else if (conceptNotes) delete conceptNotes[noteKey];
+
+    // Parse the markdown
+    const notesHtml = markdown.trim() ? parseNotesClient(markdown) : '';
+
+    // Update conceptData
+    const conceptData = (window as any).conceptData || {};
+    if (!conceptData[topicId]) conceptData[topicId] = {};
+    if (!conceptData[topicId][conceptName]) conceptData[topicId][conceptName] = {};
+
+    const existing = conceptData[topicId][conceptName];
+
+    if (isCustomConcept) {
+      // Custom concept: replace entire content
+      existing.notesHtml = notesHtml ? `<div class="concept-notes-user">${notesHtml}</div>` : '';
+    } else {
+      // Official concept: store original, show user notes on top
+      if (!existing.originalHtml && existing.notesHtml) {
+        existing.originalHtml = existing.notesHtml;
       }
-      
-      // Update or remove the note
-      if (markdown.trim()) {
-        content.conceptNotes[noteKey] = markdown;
+      const originalHtml = existing.originalHtml || '';
+
+      if (notesHtml && originalHtml) {
+        existing.notesHtml = `<div class="concept-notes-user">${notesHtml}</div><hr class="concept-notes-divider">${originalHtml}`;
+      } else if (notesHtml) {
+        existing.notesHtml = `<div class="concept-notes-user">${notesHtml}</div>`;
       } else {
-        delete content.conceptNotes[noteKey];
-      }
-      
-      // Save to Supabase
-      const success = await saveCustomContent(content);
-      
-      if (!success) {
-        showToast('Failed to save. Are you signed in?', 'error');
-        if (saveBtn) {
-          saveBtn.disabled = false;
-          saveBtn.textContent = 'Save';
-        }
-        return;
-      }
-      
-      // Update local cache
-      const conceptNotes = (window as any).conceptNotes || {};
-      if (markdown.trim()) {
-        conceptNotes[noteKey] = markdown;
-      } else {
-        delete conceptNotes[noteKey];
-      }
-      (window as any).conceptNotes = conceptNotes;
-      
-      // Parse the markdown
-      const notesHtml = markdown.trim() ? parseNotesClient(markdown) : '';
-      
-      // Update conceptData
-      const conceptData = (window as any).conceptData || {};
-      if (!conceptData[topicId]) conceptData[topicId] = {};
-      if (!conceptData[topicId][conceptName]) conceptData[topicId][conceptName] = {};
-      
-      const existing = conceptData[topicId][conceptName];
-      
-      if (isCustomConcept) {
-        // Custom concept: replace entire content
-        existing.notesHtml = notesHtml ? `<div class="concept-notes-user">${notesHtml}</div>` : '';
-      } else {
-        // Official concept: store original, show user notes on top
-        if (!existing.originalHtml && existing.notesHtml) {
-          existing.originalHtml = existing.notesHtml;
-        }
-        const originalHtml = existing.originalHtml || '';
-        
-        if (notesHtml && originalHtml) {
-          existing.notesHtml = `<div class="concept-notes-user">${notesHtml}</div><hr class="concept-notes-divider">${originalHtml}`;
-        } else if (notesHtml) {
-          existing.notesHtml = `<div class="concept-notes-user">${notesHtml}</div>`;
-        } else {
-          existing.notesHtml = originalHtml;
-        }
-      }
-      
-      (window as any).conceptData = conceptData;
-      
-      // Re-render window body
-      renderWindowBody(bodyEl, existing.notesHtml, isCustomConcept);
-      
-    } catch (err) {
-      console.error('Failed to save concept notes:', err);
-      const { showToast } = await import('../utils/toast');
-      showToast('Failed to save notes.', 'error');
-      if (saveBtn) {
-        saveBtn.disabled = false;
-        saveBtn.textContent = 'Save';
+        existing.notesHtml = originalHtml;
       }
     }
+
+    (window as any).conceptData = conceptData;
+
+    // Re-render window body
+    renderWindowBody(bodyEl, existing.notesHtml, isCustomConcept);
   }
   
   // Render window body content
@@ -2244,24 +2335,30 @@ Supports: **bold**, *italic*, LaTeX: $E = mc^2$`;
     }
   }
 
+  // Load the saved notes once. If that fails, leave them unset so the next window tries again.
+  async function loadNotes() {
+    if ((window as any).conceptNotes) return;
+    const { loadCustomContent, isContentLoaded } = await import('../lib/sync');
+    const content = await loadCustomContent();
+    if (isContentLoaded(content)) (window as any).conceptNotes ??= content.conceptNotes || {};
+  }
+
   // Load user notes and render window content
   async function renderWindowContent(bodyEl: Element, topicId: string, conceptName: string, originalHtml: string) {
     const trackSlug = (window as any).trackSlug || 'unknown';
     const noteKey = `${trackSlug}/${topicId}/${conceptName}`;
     
-    // Load conceptNotes if not already loaded
     if (!(window as any).conceptNotes) {
-      try {
-        const { loadCustomContent } = await import('../lib/sync');
-        const content = await loadCustomContent();
-        (window as any).conceptNotes = content.conceptNotes || {};
-      } catch {
-        (window as any).conceptNotes = {};
-      }
+      // Show the official text at once: the window's size is measured from it
+      if (originalHtml) bodyEl.innerHTML = `<div class="concept-window-notes">${originalHtml}</div>`;
+      await loadNotes();
     }
-    
+
+    // The user may have opened the editor while the notes were loading
+    if (bodyEl.querySelector('.concept-notes-editor')) return;
+
     const conceptNotes = (window as any).conceptNotes || {};
-    const userMarkdown = conceptNotes[noteKey] || '';
+    const userMarkdown = readNote(conceptNotes, noteKey);
     
     if (userMarkdown) {
       await renderWindowBodyWithUserNotes(bodyEl, originalHtml, userMarkdown);
@@ -2299,6 +2396,7 @@ Supports: **bold**, *italic*, LaTeX: $E = mc^2$`;
     try {
       const { parseNotesClient } = await import('../utils/parseNotesClient');
       const userHtml = parseNotesClient(userMarkdown);
+      if (bodyEl.querySelector('.concept-notes-editor')) return;
       
       if (originalHtml) {
         // User notes on TOP, original below
@@ -2328,6 +2426,7 @@ Supports: **bold**, *italic*, LaTeX: $E = mc^2$`;
 
   initResizeHandler();
   restoreOpenWindows();
+  window.addEventListener('load', () => { setTimeout(() => { void announceDrafts(); }, 500); });
   initTaskbarActions();
   initSettingsEvents();
 

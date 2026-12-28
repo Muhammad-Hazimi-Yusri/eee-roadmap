@@ -1,0 +1,493 @@
+// What someone types must survive a closed tab, a second tab, a second device and a full storage.
+// Two browser contexts stand for two devices; both talk to one fake Supabase row, through the real client.
+import { test, expect, type Browser, type BrowserContext, type Page, type Route } from '@playwright/test';
+
+const API = 'https://fakeproject.supabase.co';
+const KEY = 'fundamentals/algebra-trig/Complex numbers';
+
+type Row = { user_id?: string; custom_content?: any; progress?: any; updated_at?: string } | null;
+
+class Cloud {
+  row: Row = null;
+  offline = false;
+  /** Runs once, just before the next write arrives */
+  beforeWrite: (() => void) | null = null;
+  private clock = 0;
+
+  write(values: Record<string, unknown>) {
+    this.row = { ...(this.row ?? {}), ...structuredClone(values), updated_at: `2026-01-01T00:00:00.${String(++this.clock).padStart(6, '0')}+00:00` };
+  }
+  setNote(key: string, text: string) {
+    const content = this.row?.custom_content ?? { tracks: {}, concepts: {} };
+    this.write({ custom_content: { ...content, conceptNotes: { ...content.conceptNotes, [key]: text } } });
+  }
+  setTrack(slug: string, track: unknown) {
+    const content = this.row?.custom_content ?? { concepts: {}, conceptNotes: {} };
+    this.write({ custom_content: { ...content, tracks: { ...content.tracks, [slug]: track } } });
+  }
+  get notes() { return this.row?.custom_content?.conceptNotes ?? {}; }
+  get tracks() { return this.row?.custom_content?.tracks ?? {}; }
+
+  // The part of PostgREST the site uses
+  answer = async (route: Route) => {
+    const request = route.request();
+    const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
+    const reply = (status: number, body: unknown) =>
+      route.fulfill({ status, headers, contentType: 'application/json', body: JSON.stringify(body) });
+    if (this.offline) return route.abort('internetdisconnected');
+    if (request.method() === 'OPTIONS') return reply(200, {});
+    if (request.method() === 'GET') {
+      return this.row ? reply(200, this.row) : reply(406, { code: 'PGRST116', message: 'no rows', details: '', hint: null });
+    }
+    const interrupt = this.beforeWrite;
+    this.beforeWrite = null;
+    interrupt?.();
+    const values = request.postDataJSON();
+    if (request.method() === 'PATCH') {
+      const wanted = new URL(request.url()).searchParams.get('updated_at');
+      if (wanted !== `eq.${this.row?.updated_at}`) return reply(200, []);
+      this.write(values);
+      return reply(200, [{ user_id: 'u1' }]);
+    }
+    const isUpsert = (await request.headerValue('prefer'))?.includes('merge-duplicates');
+    if (this.row && !isUpsert) return reply(409, { code: '23505', message: 'exists', details: '', hint: null });
+    this.write(values);
+    return reply(201, null);
+  };
+}
+
+/** A browser of its own, signed in to the fake account */
+async function device(browser: Browser, cloud: Cloud | null): Promise<BrowserContext> {
+  const context = await browser.newContext();
+  if (!cloud) return context;
+  await context.route('**/src/lib/supabase.ts*', async route => {
+    const response = await route.fetch();
+    const body = (await response.text())
+      .replaceAll('import.meta.env.PUBLIC_SUPABASE_URL', JSON.stringify(API))
+      .replaceAll('import.meta.env.PUBLIC_SUPABASE_ANON_KEY', '"anon"');
+    await route.fulfill({ response, body });
+  });
+  await context.route(`${API}/**`, route => route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
+  await context.route(`${API}/rest/v1/user_progress*`, cloud.answer);
+  await context.addInitScript(() => {
+    if (!location.origin.startsWith('http')) return;
+    localStorage.setItem('sb-fakeproject-auth-token', JSON.stringify({
+      access_token: 'a.b.c', refresh_token: 'r', token_type: 'bearer', expires_in: 360000,
+      expires_at: Math.floor(Date.now() / 1000) + 360000, user: { id: 'u1', email: 'user@example.com' },
+    }));
+  });
+  return context;
+}
+
+async function openConcept(context: BrowserContext, name = 'Complex numbers'): Promise<Page> {
+  const page = await context.newPage();
+  await page.goto('/roadmaps/fundamentals/');
+  await page.waitForFunction(() => !!(window as any).conceptModal && !!(window as any).conceptData);
+  await page.evaluate(n => (window as any).conceptModal.open('algebra-trig', n), name);
+  await expect(page.locator('.concept-window')).toBeVisible();
+  return page;
+}
+async function editNote(context: BrowserContext): Promise<Page> {
+  const page = await openConcept(context);
+  await page.locator('.concept-window-edit').click();
+  await expect(page.locator('.concept-notes-textarea')).toBeVisible();
+  return page;
+}
+const box = (page: Page) => page.locator('.concept-notes-textarea');
+const save = (page: Page) => page.locator('.concept-notes-save').click();
+const saved = (page: Page) => expect(page.locator('.concept-notes-textarea')).toHaveCount(0);
+const draftCount = (page: Page) => page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('eee-draft:')).length);
+
+const track = (title: string, extra: Record<string, unknown> = {}) => ({
+  meta: { title, description: 'About it', icon: 'book', featured: false, category: 'custom', order: 999 },
+  sections: [
+    { id: 'one', title: 'One', items: [{ id: 'ohm', title: 'Ohm', description: '', concepts: [{ type: 'custom', name: 'Law' }] }] },
+    { id: 'two', title: 'Two', items: [] },
+  ],
+  ...extra,
+});
+
+test.describe('notes', () => {
+  test('closing the tab mid-word keeps the text, and saving clears the draft', async ({ browser }) => {
+    const cloud = new Cloud();
+    const context = await device(browser, cloud);
+    let page = await editNote(context);
+    await box(page).pressSequentially('Impedance is a compl');
+    await page.close();
+
+    page = await openConcept(context);
+    await expect(page.locator('.draft-bar')).toContainText('Unsaved draft from');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(box(page)).toHaveValue('Impedance is a compl');
+    await box(page).press('End');
+    await box(page).pressSequentially('ex number');
+    await save(page);
+    await saved(page);
+    expect(cloud.notes[KEY]).toBe('Impedance is a complex number');
+    expect(await draftCount(page)).toBe(0);
+    await expect(page.locator('.draft-bar')).toHaveCount(0);
+    await context.close();
+  });
+
+  test('Cancel, the window\'s X and a reload keep the text too', async ({ browser }) => {
+    const context = await device(browser, new Cloud());
+    const page = await editNote(context);
+    await box(page).fill('one');
+    await page.locator('.concept-notes-cancel').click();
+    await expect(page.locator('.draft-bar')).toBeInViewport();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(box(page)).toHaveValue('one');
+    await box(page).fill('one two');
+    await page.locator('.concept-window-close').click();
+    await page.evaluate(() => (window as any).conceptModal.open('algebra-trig', 'Complex numbers'));
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(box(page)).toHaveValue('one two');
+    await box(page).fill('one two three');
+    await page.reload();
+    await page.locator('.draft-bar').getByRole('button', { name: 'Continue' }).click();
+    await expect(box(page)).toHaveValue('one two three');
+    await context.close();
+  });
+
+  test('a draft whose window was closed is pointed out on the next visit', async ({ browser }) => {
+    const context = await device(browser, new Cloud());
+    let page = await editNote(context);
+    await box(page).fill('half a thought');
+    await page.locator('.concept-window-close').click();
+    await page.close();
+    page = await context.newPage();
+    await page.goto('/roadmaps/fundamentals/');
+    await expect(page.locator('#app-toast')).toContainText('Unsaved note: Complex numbers');
+    await context.close();
+  });
+
+  test('signed out: the text is kept, and says so', async ({ browser }) => {
+    const context = await device(browser, null);
+    let page = await editNote(context);
+    await box(page).fill('typed signed out');
+    await save(page);
+    await expect(page.locator('#app-toast')).toContainText('kept on this device');
+    await page.close();
+    page = await openConcept(context);
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(box(page)).toHaveValue('typed signed out');
+    await context.close();
+  });
+
+  test('two tabs: neither overwrites the other, and the second save asks', async ({ browser }) => {
+    const cloud = new Cloud();
+    const context = await device(browser, cloud);
+    const one = await editNote(context);
+    const two = await editNote(context);
+    await box(one).fill('from tab one');
+    await box(two).fill('from tab two');
+    expect(await draftCount(one)).toBe(2);
+
+    await save(one);
+    await saved(one);
+    await save(two);
+    await expect(two.getByRole('alertdialog')).toContainText('newer saved version');
+    expect(cloud.notes[KEY]).toBe('from tab one');
+    await two.getByRole('button', { name: 'Keep both' }).click();
+    await saved(two);
+    expect(cloud.notes[KEY]).toBe('from tab two\n\n---\n\nfrom tab one');
+    expect(await draftCount(two)).toBe(0);
+    await context.close();
+  });
+
+  test('two devices: an old draft is offered, not put over the newer note', async ({ browser }) => {
+    const cloud = new Cloud();
+    cloud.setNote(KEY, 'version 1');
+    const laptop = await device(browser, cloud);
+    const phone = await device(browser, cloud);
+    let page = await editNote(laptop);
+    await expect(box(page)).toHaveValue('version 1');
+    await box(page).fill('version 1, laptop');
+    await page.close();
+
+    const other = await editNote(phone);
+    await box(other).fill('version 2, phone');
+    await save(other);
+    await saved(other);
+
+    page = await editNote(laptop);
+    await expect(box(page)).toHaveValue('version 2, phone');
+    await expect(page.locator('.draft-bar')).toContainText('started from an older version');
+    await page.locator('.draft-bar').getByRole('button', { name: 'Open' }).click();
+    await expect(box(page)).toHaveValue('version 1, laptop');
+    await save(page);
+    await page.getByRole('button', { name: 'Go back' }).click();
+    expect(cloud.notes[KEY]).toBe('version 2, phone');
+    await save(page);
+    await page.getByRole('button', { name: 'Use mine' }).click();
+    await saved(page);
+    expect(cloud.notes[KEY]).toBe('version 1, laptop');
+
+    // The replaced version can still be found
+    await page.locator('.concept-window-edit').click();
+    await expect(page.locator('.draft-bar')).toContainText('Version you replaced');
+    await page.locator('.draft-bar').getByRole('button', { name: 'Open' }).click();
+    await expect(box(page)).toHaveValue('version 2, phone');
+    await laptop.close();
+    await phone.close();
+  });
+
+  test('two devices saving different notes in the same moment keep both', async ({ browser }) => {
+    const cloud = new Cloud();
+    cloud.setNote('x/y/Old', 'old');
+    const context = await device(browser, cloud);
+    const page = await editNote(context);
+    await box(page).fill('mine');
+    cloud.beforeWrite = () => cloud.setNote('x/y/Other', 'saved a moment earlier');
+    await save(page);
+    await saved(page);
+    expect(cloud.notes).toEqual({ 'x/y/Old': 'old', 'x/y/Other': 'saved a moment earlier', [KEY]: 'mine' });
+    await context.close();
+  });
+
+  test('a save that fails keeps the editor and the draft', async ({ browser }) => {
+    const cloud = new Cloud();
+    const context = await device(browser, cloud);
+    const page = await editNote(context);
+    await box(page).fill('typed on a train');
+    cloud.offline = true;
+    await save(page);
+    await expect(page.locator('#app-toast')).toContainText('Could not reach your account');
+    await expect(box(page)).toHaveValue('typed on a train');
+    await expect(box(page)).toBeEditable();
+    expect(await draftCount(page)).toBe(1);
+    cloud.offline = false;
+    await save(page);
+    await saved(page);
+    expect(cloud.notes[KEY]).toBe('typed on a train');
+    await context.close();
+  });
+
+  test('a full storage warns, asks before closing, and recovers', async ({ browser }) => {
+    const context = await device(browser, new Cloud());
+    const page = await editNote(context);
+    await box(page).pressSequentially('kept');
+    await expect(page.locator('.draft-status')).toContainText('Draft kept on this device');
+    await page.evaluate(() => {
+      let size = 1024 * 1024;
+      for (let i = 0; size >= 1; i++) {
+        try { localStorage.setItem(`filler-${i}`, 'x'.repeat(size)); } catch { size = Math.floor(size / 2); }
+      }
+    });
+    await box(page).pressSequentially(' and this is too much');
+    await expect(page.locator('.draft-status')).toContainText('Not kept');
+
+    let asked = 0;
+    page.on('dialog', dialog => { asked++; void dialog.dismiss(); });
+    await page.close({ runBeforeUnload: true });
+    await expect.poll(() => asked).toBe(1);
+
+    await page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('filler')).forEach(k => localStorage.removeItem(k)));
+    await box(page).pressSequentially('!');
+    await expect(page.locator('.draft-status')).toContainText('Draft kept on this device');
+    await page.close();
+    const again = await openConcept(context);
+    await again.getByRole('button', { name: 'Continue' }).click();
+    await expect(box(again)).toHaveValue('kept and this is too much!');
+    await context.close();
+  });
+
+  test('a note with HTML in it comes back unchanged', async ({ browser }) => {
+    const text = 'a < b &amp; c </textarea> "quoted"';
+    const cloud = new Cloud();
+    cloud.setNote(KEY, text);
+    const context = await device(browser, cloud);
+    const page = await editNote(context);
+    await expect(box(page)).toHaveValue(text);
+    await context.close();
+  });
+
+  test('the window still opens at the size of its text', async ({ browser }) => {
+    for (const cloud of [null, new Cloud()]) {
+      const context = await device(browser, cloud);
+      const page = await openConcept(context);
+      const size = await page.locator('.concept-window').boundingBox();
+      expect(size!.height).toBeGreaterThan(300);
+      await context.close();
+    }
+  });
+
+  test('discarding takes two clicks and brings back the saved note', async ({ browser }) => {
+    const cloud = new Cloud();
+    cloud.setNote(KEY, 'saved');
+    const context = await device(browser, cloud);
+    let page = await editNote(context);
+    await box(page).fill('not wanted');
+    await page.close();
+    page = await editNote(context);
+    await expect(box(page)).toHaveValue('not wanted');
+    await page.getByRole('button', { name: 'Discard draft' }).click();
+    expect(await draftCount(page)).toBe(1);
+    await page.getByRole('button', { name: 'Click again to discard' }).click();
+    await expect(box(page)).toHaveValue('saved');
+    expect(await draftCount(page)).toBe(0);
+    await context.close();
+  });
+});
+
+test.describe('custom tracks', () => {
+  const open = async (context: BrowserContext, query: string) => {
+    const page = await context.newPage();
+    await page.goto(`/roadmaps/custom/${query}`);
+    return page;
+  };
+  const title = (page: Page) => page.locator('#track-title');
+  const sectionTitle = (page: Page, i: number) => page.locator('.editor-section-title').nth(i);
+
+  test('a new track survives a closed tab and is offered on the roadmaps page', async ({ browser }) => {
+    const cloud = new Cloud();
+    const context = await device(browser, cloud);
+    let page = await open(context, '?new=true');
+    await title(page).pressSequentially('Power "Elec"');
+    await page.locator('#track-description').fill('About switching');
+    await page.locator('#add-section-btn').click();
+    await sectionTitle(page, 0).pressSequentially('Conver');
+    await page.close();
+
+    page = await context.newPage();
+    await page.goto('/roadmaps/');
+    const card = page.locator('.custom-track-card', { hasText: 'DRAFT' });
+    await expect(card).toContainText('Power "Elec"');
+    await card.click();
+    await expect(title(page)).toHaveValue('Power "Elec"');
+    await expect(sectionTitle(page, 0)).toHaveValue('Conver');
+    await page.locator('#save-track-btn').click();
+    await page.waitForURL(/track=power-elec$/);
+    expect(cloud.tracks['power-elec'].sections[0].title).toBe('Conver');
+    expect(await draftCount(page)).toBe(0);
+    await context.close();
+  });
+
+  test('a reload brings back everything, also what was half-typed', async ({ browser }) => {
+    const cloud = new Cloud();
+    cloud.setTrack('mine', track('Mine'));
+    const context = await device(browser, cloud);
+    const page = await open(context, '?track=mine&edit=true');
+    await page.locator('.editor-concept-pill').first().click();
+    await page.locator('.concept-notes-textarea').pressSequentially('V equals I');
+    await page.locator('.editor-concept-input').first().pressSequentially('Kirchh');
+    await page.locator('.editor-resource-label').first().pressSequentially('Book');
+    await page.locator('#track-order').fill('7');
+    await page.locator('.add-topic-btn').first().click(); // draws the whole form again
+    await expect(page.locator('.editor-concept-input').first()).toHaveValue('Kirchh');
+    await page.reload();
+    await expect(page.locator('.editor-concept-input').first()).toHaveValue('Kirchh');
+    await expect(page.locator('.editor-resource-label').first()).toHaveValue('Book');
+    await expect(page.locator('#track-order')).toHaveValue('7');
+    await expect(page.locator('.editor-topic')).toHaveCount(2);
+    await page.locator('.editor-concept-pill').first().click();
+    await expect(page.locator('.concept-notes-textarea')).toHaveValue('V equals I');
+    expect(cloud.tracks.mine.meta.order).toBe(999);
+    await context.close();
+  });
+
+  test('Cancel keeps the changes and the track page offers them', async ({ browser }) => {
+    const cloud = new Cloud();
+    cloud.setTrack('mine', track('Mine'));
+    const context = await device(browser, cloud);
+    const page = await open(context, '?track=mine&edit=true');
+    await sectionTitle(page, 0).fill('Changed');
+    await page.locator('#cancel-edit-btn').click();
+    await page.waitForURL(/track=mine$/);
+    await page.getByRole('button', { name: 'Continue editing' }).click();
+    await expect(sectionTitle(page, 0)).toHaveValue('Changed');
+    await context.close();
+  });
+
+  test('two devices: the older edit does not overwrite the newer track', async ({ browser }) => {
+    const cloud = new Cloud();
+    cloud.setTrack('mine', track('Mine'));
+    cloud.setNote('mine/ohm/Law', 'a note');
+    const context = await device(browser, cloud);
+    const page = await open(context, '?track=mine&edit=true');
+    await sectionTitle(page, 0).fill('From the laptop');
+    cloud.setTrack('mine', track('Mine', { sections: [{ id: 'one', title: 'From the phone', items: [] }] }));
+    await page.locator('#save-track-btn').click();
+    await expect(page.getByRole('alertdialog')).toContainText('newer saved version');
+    expect(cloud.tracks.mine.sections[0].title).toBe('From the phone');
+    await page.getByRole('button', { name: 'Keep both' }).click();
+    await page.waitForURL(/track=mine-my-copy$/);
+    expect(cloud.tracks.mine.sections[0].title).toBe('From the phone');
+    expect(cloud.tracks['mine-my-copy'].sections[0].title).toBe('From the laptop');
+    expect(cloud.notes).toMatchObject({ 'mine/ohm/Law': 'a note', 'mine-my-copy/ohm/Law': 'a note' });
+    await context.close();
+  });
+
+  test('offline, an unsaved edit can still be opened', async ({ browser }) => {
+    const cloud = new Cloud();
+    cloud.setTrack('mine', track('Mine'));
+    const context = await device(browser, cloud);
+    let page = await open(context, '?track=mine&edit=true');
+    await sectionTitle(page, 0).fill('Before the tunnel');
+    await page.close();
+    cloud.offline = true;
+    page = await open(context, '?track=mine&edit=true');
+    await expect(sectionTitle(page, 0)).toHaveValue('Before the tunnel');
+    await page.locator('#save-track-btn').click();
+    await expect(page.locator('#app-toast')).toContainText('Could not reach your account');
+    cloud.offline = false;
+    await page.locator('#save-track-btn').click();
+    await page.waitForURL(/track=mine$/);
+    expect(cloud.tracks.mine.sections[0].title).toBe('Before the tunnel');
+    await context.close();
+  });
+
+  test('new titles keep the notes: the address and the topic ids stay', async ({ browser }) => {
+    const cloud = new Cloud();
+    cloud.setTrack('mine', track('Mine'));
+    cloud.setNote('mine/ohm/Law', 'a note');
+    const context = await device(browser, cloud);
+    const page = await open(context, '?track=mine&edit=true');
+    await title(page).fill('A better name');
+    await page.locator('.editor-topic-title').first().fill('Resistance');
+    await page.locator('#save-track-btn').click();
+    await page.waitForURL(/track=mine$/);
+    expect(cloud.tracks.mine.meta.title).toBe('A better name');
+    expect(cloud.tracks.mine.sections[0].items[0]).toMatchObject({ id: 'ohm', title: 'Resistance' });
+    await expect(page.locator('#track-header')).toContainText('A better name');
+    await context.close();
+  });
+
+  test('after dragging a section, typing changes the section you type in', async ({ browser }) => {
+    const cloud = new Cloud();
+    cloud.setTrack('mine', track('Mine'));
+    const context = await device(browser, cloud);
+    const page = await open(context, '?track=mine&edit=true');
+    await page.setViewportSize({ width: 1280, height: 1800 });
+    const handle = await page.locator('.editor-section-header .drag-handle').first().boundingBox();
+    const last = await page.locator('.editor-section').nth(1).boundingBox();
+    await page.mouse.move(handle!.x + 5, handle!.y + 5);
+    await page.mouse.down();
+    await page.mouse.move(handle!.x + 5, handle!.y + 40, { steps: 5 });
+    await page.mouse.move(handle!.x + 5, last!.y + last!.height - 5, { steps: 15 });
+    await page.mouse.up();
+    await expect(sectionTitle(page, 0)).toHaveValue('Two');
+    await sectionTitle(page, 0).fill('Two, edited');
+    await page.reload();
+    await expect(sectionTitle(page, 0)).toHaveValue('Two, edited');
+    await expect(sectionTitle(page, 1)).toHaveValue('One');
+    await context.close();
+  });
+
+  test('an imported file survives a reload before it is saved', async ({ browser }) => {
+    const cloud = new Cloud();
+    const context = await device(browser, cloud);
+    const page = await context.newPage();
+    await page.goto('/roadmaps/');
+    await page.evaluate(data => sessionStorage.setItem('eee-import-track', JSON.stringify(data)),
+      { ...track('From a file'), conceptNotes: { 'elsewhere/ohm/Law': 'came along' } });
+    await page.goto('/roadmaps/custom/?import=true');
+    await expect(title(page)).toHaveValue('From a file');
+    await page.reload();
+    await expect(title(page)).toHaveValue('From a file');
+    await page.locator('#save-track-btn').click();
+    await page.waitForURL(/track=from-a-file$/);
+    expect(cloud.notes).toEqual({ 'from-a-file/ohm/Law': 'came along' });
+    await context.close();
+  });
+});
