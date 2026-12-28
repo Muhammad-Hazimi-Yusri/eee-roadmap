@@ -886,6 +886,7 @@
 </style>
 
 <script>
+  import { RENAMED } from '../utils/progressKeys';
   interface ConceptData {
     notesHtml?: string;
   }
@@ -2042,15 +2043,27 @@
     return `${(window as any).trackSlug || 'unknown'}/${topicId}/${conceptName}`;
   }
 
-  // A saved note. Notes on names with a colon used to be stored under the part before it.
+  // A saved note. Notes on names with a colon used to be stored under the part before it, and a concept may have been
+  // renamed on the site since the note was written.
   function readNote(notes: Record<string, string>, noteKey: string): string {
-    return notes[noteKey] ?? notes[noteKey.split(':')[0]] ?? '';
+    const saved = notes[noteKey] ?? notes[noteKey.split(':')[0]];
+    if (saved !== undefined || (window as any).isCustomTrack) return saved ?? '';
+    const [track, topicId, ...name] = noteKey.split('/');
+    const before = Object.keys(RENAMED).filter(old => RENAMED[old] === `${topicId}:${name.join('/')}`);
+    return before.map(old => notes[`${track}/${old.replace(':', '/')}`]).find(note => note) ?? '';
+  }
+
+  function writeNote(notes: Record<string, string>, noteKey: string, text: string): void {
+    delete notes[noteKey];
+    // An empty text is stored only where the note would otherwise come back from under its older name
+    if (text.trim() || readNote(notes, noteKey)) notes[noteKey] = text.trim() ? text : '';
   }
 
   // Drafts of one note that hold something the saved note doesn't, newest first
   async function getNoteDrafts(noteKey: string) {
-    const { listDrafts } = await import('../utils/drafts');
+    const { listDrafts, restoreDrafts } = await import('../utils/drafts');
     const { getCurrentUserId } = await import('../lib/sync');
+    await restoreDrafts();
     const saved = readNote((window as any).conceptNotes || {}, noteKey);
     return listDrafts<string>('note', await getCurrentUserId(), target => target === noteKey)
       .filter(draft => draft.value !== saved);
@@ -2073,9 +2086,10 @@
 
   // Once per visit: point out drafts on this page whose window is not open
   async function announceDrafts() {
-    const { listDrafts, hasLockedDrafts } = await import('../utils/drafts');
+    const { listDrafts, hasLockedDrafts, restoreDrafts } = await import('../utils/drafts');
     const { getCurrentUserId } = await import('../lib/sync');
     const { showToast } = await import('../utils/toast');
+    await restoreDrafts();
     const track = `${(window as any).trackSlug}/`;
     const isHere = (target: string) => target.startsWith(track);
     const owner = await getCurrentUserId();
@@ -2223,19 +2237,20 @@ Supports: **bold**, *italic*, LaTeX: $E = mc^2$`;
   ): Promise<boolean> {
     const { updateCustomContent } = await import('../lib/sync');
     const { fingerprint, keepReplaced } = await import('../utils/drafts');
-    const { askWhichVersion } = await import('../utils/draftUi');
+    const { askWhichVersion, NO_ROOM_TO_REPLACE } = await import('../utils/draftUi');
     const { showToast } = await import('../utils/toast');
+    const { tidyContent } = await import('../utils/trackNotes');
 
     for (;;) {
       const text = textarea.value;
       let theirs = '';
       const result = await updateCustomContent(content => {
+        if ((window as any).isCustomTrack) tidyContent(content, (window as any).trackSlug);
         const notes = (content.conceptNotes ??= {});
         theirs = readNote(notes, noteKey);
         // Someone saved another version after this text was started: ask first
         if (theirs && theirs !== text && fingerprint(theirs) !== base) return false;
-        if (text.trim()) notes[noteKey] = text;
-        else delete notes[noteKey];
+        writeNote(notes, noteKey, text);
       });
       if (result === 'saved') return true;
       if (result === 'failed') {
@@ -2251,7 +2266,10 @@ Supports: **bold**, *italic*, LaTeX: $E = mc^2$`;
         textarea.value = `${text}\n\n---\n\n${theirs}`;
         keep();
       } else {
-        keepReplaced({ kind: 'note', target: noteKey, label, value: theirs, base: fingerprint(text), owner });
+        if (!keepReplaced({ kind: 'note', target: noteKey, label, value: theirs, base: fingerprint(text), owner })) {
+          showToast(NO_ROOM_TO_REPLACE, 'error', 8000);
+          return false;
+        }
       }
       base = fingerprint(theirs);
     }
@@ -2265,8 +2283,7 @@ Supports: **bold**, *italic*, LaTeX: $E = mc^2$`;
 
     // Update local cache
     const conceptNotes = (window as any).conceptNotes;
-    if (conceptNotes && markdown.trim()) conceptNotes[noteKey] = markdown;
-    else if (conceptNotes) delete conceptNotes[noteKey];
+    if (conceptNotes) writeNote(conceptNotes, noteKey, markdown);
 
     // Parse the markdown
     const notesHtml = markdown.trim() ? parseNotesClient(markdown) : '';

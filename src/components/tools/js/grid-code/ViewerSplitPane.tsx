@@ -281,7 +281,14 @@ export default function ViewerSplitPane(props: Props) {
   }
 
   // ── Local-copy actions ─────────────────────────────────────────────────────
+  const [askRemove, setAskRemove] = useState(false);
+  useEffect(() => { setAskRemove(false); }, [doc.id]);
   async function onRemoveLocal() {
+    if (!askRemove) {
+      setAskRemove(true);
+      return;
+    }
+    setAskRemove(false);
     await removeLocalPdf(doc.id);
     setLocalPdf(null);
     props.onUploadsChanged?.();
@@ -408,7 +415,7 @@ export default function ViewerSplitPane(props: Props) {
                         {reindexing ? 'Re-indexing…' : 'Re-index'}
                       </button>
                       <button type="button" className="vsp-foot-action" onClick={onRemoveLocal}>
-                        Remove
+                        {askRemove ? 'Click again to remove your PDF' : 'Remove'}
                       </button>
                     </span>
                   </>

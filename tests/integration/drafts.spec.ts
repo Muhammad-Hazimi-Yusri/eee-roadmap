@@ -490,4 +490,200 @@ test.describe('custom tracks', () => {
     expect(cloud.notes).toEqual({ 'from-a-file/ohm/Law': 'came along' });
     await context.close();
   });
+
+  const saveTrack = async (page: Page, slug: string) => {
+    await page.locator('#save-track-btn').click();
+    await page.waitForURL(new RegExp(`track=${slug}$`));
+  };
+  const openWindow = async (page: Page, topic: string, concept: string) => {
+    await page.waitForFunction(() => !!(window as any).conceptModal && !!(window as any).trackSlug);
+    await page.evaluate(([t, c]) => (window as any).conceptModal.open(t, c), [topic, concept]);
+    await expect(page.locator('.concept-window')).toBeVisible();
+  };
+
+  test('a track called like an official one gets its own address, and deleting either way spares the official notes', async ({ browser }) => {
+    const cloud = new Cloud();
+    cloud.setNote(KEY, 'a month of notes');
+    const context = await device(browser, cloud);
+    const page = await open(context, '?new=true');
+    await title(page).fill('Fundamentals');
+    await page.locator('#track-description').fill('Mine');
+    await saveTrack(page, 'fundamentals-2');
+    await page.locator('#delete-track-btn').press('Enter');
+    await page.locator('.delete-confirm').press('Enter');
+    await page.waitForURL(/roadmaps\/$/);
+    expect(cloud.tracks).toEqual({});
+    expect(cloud.notes).toEqual({ [KEY]: 'a month of notes' });
+
+    // One that an earlier version saved under the official address
+    cloud.setTrack('fundamentals', track('Fundamentals'));
+    cloud.setNote('fundamentals/ohm/Law', 'own');
+    await page.goto('/roadmaps/custom/?track=fundamentals');
+    await page.locator('#delete-track-btn').press('Enter');
+    await page.locator('.delete-confirm').press('Enter');
+    await page.waitForURL(/roadmaps\/$/);
+    expect(cloud.notes).toEqual({ [KEY]: 'a month of notes' });
+    await context.close();
+  });
+
+  test('two topics with the same title have a note each', async ({ browser }) => {
+    const cloud = new Cloud();
+    const context = await device(browser, cloud);
+    const page = await open(context, '?new=true');
+    await title(page).fill('Circuits');
+    await page.locator('#track-description').fill('About');
+    for (const [i, name] of ['DC', 'AC'].entries()) {
+      await page.locator('#add-section-btn').click();
+      await sectionTitle(page, i).fill(name);
+      await page.locator('.add-topic-btn').nth(i).click();
+      await page.locator('.editor-topic-title').nth(i).fill('Exercises');
+      await page.locator('.editor-concept-input').nth(i).fill('Results');
+      await page.locator('.editor-concept-input').nth(i).press('Enter');
+      await page.locator('.editor-concept-pill').nth(i).click();
+      await box(page).fill(`${name} results`);
+      await page.locator('.concept-notes-save').click();
+    }
+    await saveTrack(page, 'circuits');
+    const topics = cloud.tracks.circuits.sections.map((s: any) => s.items[0]);
+    expect(topics.map((t: any) => [t.id, t.concepts])).toEqual([
+      ['exercises', [{ name: 'Results' }]], ['exercises-2', [{ name: 'Results' }]],
+    ]);
+    expect(cloud.notes).toEqual({ 'circuits/exercises/Results': 'DC results', 'circuits/exercises-2/Results': 'AC results' });
+    await context.close();
+  });
+
+  test('a note from the track editor is in the window\'s edit box, and the other way round', async ({ browser }) => {
+    const cloud = new Cloud();
+    cloud.setTrack('mine', track('Mine'));
+    const context = await device(browser, cloud);
+    const page = await open(context, '?track=mine&edit=true');
+    await page.locator('.editor-concept-pill').first().click();
+    await box(page).fill('written in the editor');
+    await page.locator('.concept-notes-save').press('Enter');
+    await saveTrack(page, 'mine');
+
+    await openWindow(page, 'ohm', 'Law');
+    await page.locator('.concept-window-edit').press('Enter');
+    await expect(page.locator('.concept-window .concept-notes-textarea')).toHaveValue('written in the editor');
+    await page.locator('.concept-window .concept-notes-textarea').fill('written in the editor, and more in the window');
+    await page.locator('.concept-window .concept-notes-save').press('Enter');
+    await expect(page.locator('.concept-window .concept-notes-textarea')).toHaveCount(0);
+
+    await page.goto('/roadmaps/custom/?track=mine&edit=true');
+    await page.locator('.editor-concept-pill').first().click();
+    await expect(page.locator('#editor-form .concept-notes-textarea')).toHaveValue('written in the editor, and more in the window');
+    await context.close();
+  });
+
+  test('notes from the Preview of a new track stay with that track, also one still being typed', async ({ browser }) => {
+    const cloud = new Cloud();
+    const context = await device(browser, cloud);
+    const start = async (name: string, topic: string) => {
+      const page = await open(context, '?new=true');
+      await title(page).fill(name);
+      await page.locator('#track-description').fill('About');
+      await page.locator('#add-section-btn').click();
+      await page.locator('.add-topic-btn').click();
+      await page.locator('.editor-topic-title').fill(topic);
+      await page.locator('.editor-concept-input').fill('Series');
+      await page.locator('.editor-concept-input').press('Enter');
+      return page;
+    };
+    const signals = await start('Signals', 'Fourier');
+    await signals.locator('#preview-toggle-btn').click();
+    await openWindow(signals, 'fourier', 'Series');
+    await signals.locator('.concept-window-edit').click();
+    await box(signals).fill('about Fourier');
+    await save(signals);
+    await saved(signals);
+
+    const other = await start('Shopping', 'Fourier');
+    await saveTrack(other, 'shopping');
+    expect(Object.keys(cloud.notes).filter(key => key.startsWith('shopping/'))).toEqual([]);
+
+    await signals.locator('.concept-window-edit').click();
+    await box(signals).fill('about Fourier, half a sent');
+    await signals.locator('#edit-toggle-btn').click();
+    await signals.locator('.editor-topic-title').fill('Fourier analysis');
+    await saveTrack(signals, 'signals');
+    expect(cloud.notes).toEqual({ 'signals/fourier/Series': 'about Fourier' });
+    await openWindow(signals, 'fourier', 'Series');
+    await expect(signals.locator('.draft-bar')).toContainText('Unsaved draft from');
+    await context.close();
+  });
+
+  test('what a cross took out can be put back, also after a reload', async ({ browser }) => {
+    const cloud = new Cloud();
+    cloud.setTrack('mine', track('Mine'));
+    const context = await device(browser, cloud);
+    const page = await open(context, '?track=mine&edit=true');
+    await page.locator('.remove-section-btn').first().press('Enter');
+    await expect(sectionTitle(page, 0)).toHaveValue('Two');
+    await page.locator('#app-toast').getByRole('button', { name: 'Undo' }).press('Enter');
+    await expect(sectionTitle(page, 0)).toHaveValue('One');
+
+    await page.locator('.remove-concept-btn').first().press('Enter');
+    await page.locator('.remove-topic-btn').first().press('Enter');
+    await page.locator('.remove-section-btn').first().press('Enter');
+    await page.reload();
+    for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Put back' }).press('Enter');
+    await expect(page.getByRole('button', { name: 'Put back' })).toHaveCount(0);
+    await saveTrack(page, 'mine');
+    expect(cloud.tracks.mine).toEqual(track('Mine'));
+    await context.close();
+  });
+
+  test('Cancel in the note box asks before it drops a change', async ({ browser }) => {
+    const cloud = new Cloud();
+    cloud.setTrack('mine', track('Mine'));
+    const context = await device(browser, cloud);
+    const page = await open(context, '?track=mine&edit=true');
+    await page.locator('.editor-concept-pill').first().click();
+    await box(page).fill('long text');
+    await page.locator('.concept-notes-cancel').press('Enter');
+    await expect(box(page)).toHaveValue('long text');
+    await page.locator('.concept-notes-cancel').press('Enter');
+    await expect(box(page)).toHaveCount(0);
+    await context.close();
+  });
+
+  test('Save takes what was typed but not added, and stops at half a link', async ({ browser }) => {
+    const cloud = new Cloud();
+    cloud.setTrack('mine', track('Mine'));
+    const context = await device(browser, cloud);
+    const page = await open(context, '?track=mine&edit=true');
+    await page.locator('.editor-concept-input').first().fill('Kirchhoff');
+    await page.locator('.editor-resource-label').first().fill('Lecture 3');
+    await page.locator('#save-track-btn').click();
+    await expect(page.locator('#app-toast')).toContainText('needs both');
+    await page.locator('.editor-resource-url').first().fill('https://example.org/3');
+    await saveTrack(page, 'mine');
+    const topic = cloud.tracks.mine.sections[0].items[0];
+    expect(topic.concepts.map((c: { name: string }) => c.name)).toEqual(['Law', 'Kirchhoff']);
+    expect(topic.resources).toEqual([{ label: 'Lecture 3', url: 'https://example.org/3' }]);
+    await context.close();
+  });
+
+  test('each track has its own ticks, starting from the ones it showed before', async ({ browser }) => {
+    const cloud = new Cloud();
+    cloud.setTrack('one', track('One'));
+    cloud.setTrack('two', track('Two'));
+    const context = await device(browser, cloud);
+    await context.addInitScript(() => {
+      if (location.origin.startsWith('http') && !localStorage.getItem('eee-progress-v2')) {
+        localStorage.setItem('eee-progress-v2', JSON.stringify({ complete: ['ohm:Law'], important: [] }));
+      }
+    });
+    const pill = (page: Page) => page.locator('.concept-pill[data-concept="Law"]');
+    const one = await open(context, '?track=one');
+    await expect(pill(one)).toHaveClass(/concept-pill--completed/);
+    const two = await open(context, '?track=two');
+    await expect(pill(two)).toHaveClass(/concept-pill--completed/);
+    await two.locator('.node-button').first().click();
+    await pill(two).dblclick();
+    await expect(pill(two)).not.toHaveClass(/concept-pill--completed/);
+    await one.reload();
+    await expect(pill(one)).toHaveClass(/concept-pill--completed/);
+    await context.close();
+  });
 });

@@ -67,6 +67,8 @@ export function draftBar(rows: { text: string; actions: DraftBarAction[] }[]): H
   return bar;
 }
 
+export const NO_ROOM_TO_REPLACE = 'This browser has no room to keep the other version, so nothing was replaced. Use "Keep both", or make room first.';
+
 /** The saved version changed since this text was started. Nothing is written until the user has chosen. */
 export function askWhichVersion(what: string, keepBoth: string): Promise<'both' | 'mine' | 'cancel'> {
   return new Promise((resolve) => {

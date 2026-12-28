@@ -223,3 +223,96 @@ describe('custom tracks and notes are never lost', () => {
     expect(row!.custom_content.conceptNotes).toEqual({ new: 'text' });
   });
 });
+
+describe('two people, one browser', () => {
+  const rows: Record<string, Row> = {};
+  let user: string | null;
+  beforeEach(() => {
+    for (const id of Object.keys(rows)) delete rows[id];
+    user = 'ann';
+    mockSupabase.supabase = {
+      auth: { getSession: async () => ({ data: { session: user ? { user: { id: user } } : null } }) },
+      from: () => ({
+        select: () => ({ eq: (_: string, id: string) => ({ single: async () => {
+          const seen = structuredClone(rows[id] ?? null);
+          return seen ? { data: seen, error: null } : { data: null, error: { code: 'PGRST116', message: 'no rows' } };
+        } }) }),
+        upsert: async (v: any) => {
+          if (writeFails) return { error: { message: 'network' } };
+          rows[v.user_id] = { ...rows[v.user_id], ...structuredClone(v) };
+          return { error: null };
+        },
+      }),
+    };
+  });
+  /** A page load: the module starts anew, as it does in a browser */
+  const page = async () => { vi.resetModules(); return import('./sync'); };
+  const done = (id: string) => [...(rows[id]?.progress?.complete ?? [])].sort();
+
+  it('the next person gets none of the ticks, and cannot take any away', async () => {
+    const laptop = device();
+    use(laptop);
+    store().setComplete('a'); store().setComplete('b');
+    let sync = await page();
+    await sync.syncOnLogin();
+    await sync.finishBeforeSignOut();
+    user = null;
+    expect(store().getProgress().complete).toEqual([]);
+
+    user = 'ben';
+    sync = await page();
+    await sync.syncOnLogin();
+    store().setComplete('a'); store().toggleComplete('a'); store().setComplete('c');
+    await sync.finishBeforeSignOut();
+    expect(done('ben')).toEqual(['c']);
+
+    user = 'ann';
+    await (await page()).syncOnLogin();
+    expect(done('ann')).toEqual(['a', 'b']);
+    expect(store().getProgress().complete.sort()).toEqual(['a', 'b']);
+  });
+
+  it('also when the first sign-in simply ran out', async () => {
+    use(device());
+    store().setComplete('a');
+    await (await page()).syncOnLogin();
+    user = null;
+    store().setComplete('typed after it ran out');
+    user = 'ben';
+    await (await page()).syncOnLogin();
+    expect(done('ben')).toEqual([]);
+    user = 'ann';
+    await (await page()).syncOnLogin();
+    expect(done('ann')).toEqual(['a', 'typed after it ran out']);
+  });
+
+  it('ticks made while signed out go to whoever signs in', async () => {
+    use(device());
+    store().setComplete('a');
+    user = 'ben';
+    await (await page()).syncOnLogin();
+    expect(done('ben')).toEqual(['a']);
+  });
+
+  it('signing out sends the last tick first; if that fails it says so and the tick waits here', async () => {
+    use(device());
+    let sync = await page();
+    await sync.syncOnLogin();
+    store().setComplete('a');
+    sync.queueSync();
+    expect(await sync.finishBeforeSignOut()).toBe(true);
+    expect(done('ann')).toEqual(['a']);
+
+    sync = await page();
+    await sync.syncOnLogin();
+    store().setComplete('b');
+    writeFails = true;
+    expect(await sync.finishBeforeSignOut()).toBe(false);
+    writeFails = false;
+    user = null;
+    expect(store().getProgress().complete).toEqual([]);
+    user = 'ann';
+    await (await page()).syncOnLogin();
+    expect(done('ann')).toEqual(['a', 'b']);
+  });
+});

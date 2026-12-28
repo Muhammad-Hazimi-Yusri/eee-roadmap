@@ -7,11 +7,15 @@
  * - A draft goes away only when it was saved, when the user discards it, or as the oldest beyond MAX_DRAFTS
  *   or MAX_CHARS. The size limit leaves room for the rest of the site, such as the user's progress.
  * - A draft remembers which saved version it started from, so an old draft is never put over a newer version.
+ * - localStorage reaches the disk late, so each draft also has a copy in IndexedDB (see draftBackup.ts).
  */
+import { backUpDraft, readBackup } from './draftBackup';
 
 export const MAX_DRAFTS = 30;
 export const MAX_CHARS = 2_000_000;
 const PREFIX = 'eee-draft:';
+/** When a draft was last written or removed here. A copy in IndexedDB that is newer never reached localStorage. */
+const LAST_CHANGE = 'eee-drafts-changed';
 
 export type DraftKind = 'note' | 'track';
 
@@ -121,45 +125,99 @@ export function removeDraft(id: string): void {
   if (!storage) return;
   const all = readAll(storage);
   let draft = all.find(d => d.id === id);
+  noteChange(storage, Date.now());
   while (draft) {
-    storage.removeItem(PREFIX + draft.id);
+    forget(storage, draft.id);
     const from: Draft['from'] = draft.from;
     draft = from && all.find(d => d.id === from.id && d.saved === from.saved);
   }
+}
+
+function forget(storage: Storage, id: string): void {
+  storage.removeItem(PREFIX + id);
+  backUpDraft(id, null);
+}
+
+function noteChange(storage: Storage, at: number): void {
+  try {
+    storage.setItem(LAST_CHANGE, String(Math.max(at, Number(storage.getItem(LAST_CHANGE)) || 0)));
+  } catch { /* full: at worst a draft that was finished is offered once more */ }
 }
 
 function write(storage: Storage, draft: Draft): boolean {
   const key = PREFIX + draft.id;
   const text = JSON.stringify(draft);
   const others = () => readAll(storage).filter(d => d.id !== draft.id);
+  const store = () => {
+    storage.setItem(key, text);
+    noteChange(storage, draft.saved);
+    backUpDraft(draft.id, text);
+    return true;
+  };
   try {
     if (storage.getItem(key) === null) {
       let count = 1;
       let size = text.length;
-      for (const other of others()) {
+      // Drafts the user can still open come first. Older copies of a draft that was continued get the room that is
+      // left, so coming back to one draft many times never pushes out another.
+      const all = others();
+      const spent = continued([...all, draft]);
+      for (const other of [...all.filter(d => !spent.has(d)), ...all.filter(d => spent.has(d))]) {
         size += storage.getItem(PREFIX + other.id)?.length ?? 0;
-        if (++count > MAX_DRAFTS || size > MAX_CHARS) storage.removeItem(PREFIX + other.id);
+        if (++count > MAX_DRAFTS || size > MAX_CHARS) forget(storage, other.id);
       }
     }
-    storage.setItem(key, text);
-    return true;
+    return store();
   } catch { /* full: make room below */ }
   // Only drafts whose text lives on in a newer one may go. A failed write leaves the previous text in place.
   try {
-    for (const old of continued([...others(), draft])) storage.removeItem(PREFIX + old.id);
-    storage.setItem(key, text);
-    return true;
+    for (const old of continued([...others(), draft])) forget(storage, old.id);
+    return store();
   } catch {
     return false;
   }
 }
 
+/**
+ * Bring back drafts that localStorage lost because the browser was killed before it wrote them to the disk.
+ * Wait for this before listing drafts.
+ */
+export function restoreDrafts(): Promise<void> {
+  return (restored ??= bringBack());
+}
+let restored: Promise<void> | null = null;
+
+async function bringBack(): Promise<void> {
+  const storage = getStorage();
+  if (!storage) return;
+  const lastChange = Number(storage.getItem(LAST_CHANGE)) || 0;
+  for (const text of await readBackup()) {
+    try {
+      const draft = JSON.parse(text) as Draft;
+      const here = storage.getItem(PREFIX + draft.id);
+      const known = here ? (JSON.parse(here) as Draft).saved : lastChange;
+      if (draft.saved > known) storage.setItem(PREFIX + draft.id, text);
+      else if (!here) backUpDraft(draft.id, null); // finished or discarded since
+    } catch { /* unreadable, or no room: the copy stays where it is */ }
+  }
+}
+
 const newId = (): string => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 
-/** Keep a saved version that the user chose to replace */
-export function keepReplaced(draft: NewDraft & { value: unknown }): void {
+/** Keep a saved version that the user chose to replace. Returns false if this device refused: then don't replace it. */
+export function keepReplaced(draft: NewDraft & { value: unknown }): boolean {
   const storage = getStorage();
-  if (storage) write(storage, { ...draft, id: newId(), saved: Date.now(), replaced: true });
+  return !!storage && write(storage, { ...draft, id: newId(), saved: Date.now(), replaced: true });
+}
+
+/** What the drafts of one kind belong to got another name: file them under the new one */
+export function renameDraftTargets(kind: DraftKind, rename: (target: string) => string): void {
+  const storage = getStorage();
+  if (!storage) return;
+  for (const draft of readAll(storage)) {
+    const target = draft.kind === kind ? rename(draft.target) : draft.target;
+    if (target !== draft.target) write(storage, { ...draft, target });
+  }
 }
 
 /** Start an editor. Nothing is stored until the first change. Pass `from` to continue a draft. */

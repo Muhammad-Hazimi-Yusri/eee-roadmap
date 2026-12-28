@@ -1,6 +1,7 @@
 // BulkPerUnit.tsx — convert a CSV / pasted list of values between physical and per-unit.
 
 import { useCallback, useState } from 'react';
+import { useKept } from '../../../utils/useKept';
 import Papa from 'papaparse';
 import {
   bulkConvert, physicalUnit,
@@ -58,13 +59,17 @@ const EXAMPLES: BulkPerUnitExample[] = [
   },
 ];
 
+const FIRST_LIST = '132\n130.5\n128.0\n125.7';
+
 export default function BulkPerUnit() {
   const [direction, setDirection] = useState<PuDirection>('to-pu');
   const [quantity,  setQuantity]  = useState<PuQuantity>('voltage');
   const [phase,     setPhase]     = useState<PuPhase>('3ph');
   const [baseMVA,   setBaseMVA]   = useState<number>(100);
   const [baseKV,    setBaseKV]    = useState<number>(132);
-  const [pasted,    setPasted]    = useState<string>('132\n130.5\n128.0\n125.7');
+  const [pasted,    setPasted]    = useKept<string>('per-unit-list', FIRST_LIST);
+  /** The user's own list, when an example has replaced it */
+  const [ownList,   setOwnList]   = useKept<string>('per-unit-list-before-example', '');
   const [outputs,   setOutputs]   = useState<ToolOutput[]>([]);
 
   const parseInput = useCallback((): number[] => {
@@ -78,6 +83,7 @@ export default function BulkPerUnit() {
   }, [pasted]);
 
   const loadExample = useCallback((ex: BulkPerUnitExample) => {
+    if (pasted.trim() && pasted !== FIRST_LIST && !EXAMPLES.some(e => e.pasted === pasted)) setOwnList(pasted);
     setDirection(ex.direction);
     setQuantity(ex.quantity);
     setPhase(ex.phase);
@@ -85,7 +91,7 @@ export default function BulkPerUnit() {
     setBaseKV(ex.baseKV);
     setPasted(ex.pasted);
     setOutputs([]);
-  }, []);
+  }, [pasted, setPasted, setOwnList]);
 
   const run = useCallback(() => {
     const values = parseInput();
@@ -186,6 +192,11 @@ export default function BulkPerUnit() {
       />
 
       <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
+        {ownList && ownList !== pasted && (
+          <button onClick={() => { setPasted(ownList); setOwnList(''); }} style={btnPrimary(true)}>
+            ↩ Bring back my list
+          </button>
+        )}
         <button onClick={run} disabled={previewRows.length === 0} style={btnPrimary(previewRows.length > 0)}>
           ⚡ Convert and download CSV
         </button>

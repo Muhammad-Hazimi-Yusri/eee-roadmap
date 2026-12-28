@@ -3,6 +3,7 @@
 import type { CustomConcept } from '../types/custom-content';
 import { isContentLoaded, loadCustomContent } from '../lib/sync';
 import { showToast } from './toast';
+import { removeTrack } from './trackNotes';
 
 /**
  * Injects custom concepts into existing topics on the current roadmap page.
@@ -205,8 +206,9 @@ export async function injectCustomTracks(): Promise<void> {
   const userId = await getCurrentUserId();
   
   // Tracks that were being written but never saved, on this device
-  const { hasLockedDrafts, listDrafts } = await import('./drafts');
+  const { hasLockedDrafts, listDrafts, restoreDrafts } = await import('./drafts');
   const { draftTime } = await import('./draftUi');
+  await restoreDrafts();
   const drafts = listDrafts<{ track: unknown }>('track', userId).filter(d => !d.replaced);
 
   if (hasLockedDrafts('track', userId)) showToast('You have an unsaved track here. Sign in to see it.', 'info', 7000);
@@ -346,19 +348,11 @@ export async function loadConceptNotes(): Promise<void> {
 }
 
 /**
- * Deletes a custom track and all associated data (concepts, conceptNotes).
+ * Deletes a custom track with the notes on its own topics.
  */
 export async function deleteCustomTrack(slug: string): Promise<boolean> {
   const { updateCustomContent } = await import('../lib/sync');
-  const prefix = `${slug}/`;
-  const withoutTrack = <V>(map: Record<string, V> = {}): Record<string, V> =>
-    Object.fromEntries(Object.entries(map).filter(([key]) => !key.startsWith(prefix)));
-
-  const result = await updateCustomContent(content => {
-    if (content.tracks) delete content.tracks[slug];
-    content.concepts = withoutTrack(content.concepts);
-    content.conceptNotes = withoutTrack(content.conceptNotes);
-  });
+  const result = await updateCustomContent(content => removeTrack(content, slug));
   return result === 'saved';
 }
 

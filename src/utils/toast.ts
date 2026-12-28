@@ -11,7 +11,8 @@ const FADE_OUT_MS = 300;
 export function showToast(
   message: string,
   type: ToastType = 'info',
-  durationMs: number = DEFAULT_DURATION_MS
+  durationMs: number = DEFAULT_DURATION_MS,
+  action?: { label: string; run: () => void }
 ): void {
   if (typeof document === 'undefined') return;
 
@@ -23,6 +24,17 @@ export function showToast(
   toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
   toast.setAttribute('aria-live', type === 'error' ? 'assertive' : 'polite');
   toast.textContent = message;
+  if (action) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'app-toast__action';
+    button.textContent = action.label;
+    button.addEventListener('click', () => {
+      toast.remove();
+      action.run();
+    });
+    toast.append(' ', button);
+  }
   document.body.appendChild(toast);
 
   requestAnimationFrame(() => {

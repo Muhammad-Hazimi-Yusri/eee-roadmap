@@ -128,6 +128,7 @@ const tracksData = getAllTracks().map(({ slug, meta }) => {
   import { createIcons, icons } from 'lucide';
   import { supabase, isSupabaseConfigured } from '../lib/supabase';
   import { queueSync, getLocalProgress, saveLocalProgress } from '../lib/sync';
+  import { showToast } from '../utils/toast';
   import { addProgress, asProgress, replaceProgress, type ProgressState } from '../utils/progressState';
 
   const tracksData = (window as any).__tracksData;
@@ -324,7 +325,11 @@ const tracksData = getAllTracks().map(({ slug, meta }) => {
   // Replace: overwrite completely
   importReplaceBtn?.addEventListener('click', () => {
     if (!pendingImportData) return;
-    applyImport(replaceProgress(getProgress(), pendingImportData), 'replaced');
+    const before = getProgress();
+    applyImport(replaceProgress(before, pendingImportData), 'replaced');
+    showToast('Your progress was replaced by the file.', 'info', 15000, {
+      label: 'Undo', run: () => applyImport(replaceProgress(getProgress(), before), 'put back'),
+    });
   });
 
   // Cancel

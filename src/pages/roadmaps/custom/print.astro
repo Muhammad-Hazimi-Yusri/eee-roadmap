@@ -147,7 +147,9 @@ import PrintLayout from '../../../layouts/PrintLayout.astro';
 </PrintLayout>
 
 <script>
-  import { loadCustomContent } from '../../../lib/sync';
+  import { adoptLocalProgress, loadCustomContent } from '../../../lib/sync';
+  import { tickMoves, tidyContent } from '../../../utils/trackNotes';
+  import { conceptKey } from '../../../utils/progressKeys';
   import { initPrintCheckboxes, initFieldToggles, initHighContrastToggle, initSectionBreaksToggle, initLayoutMode, initProgressFilters, initPdfQrCodes, initResourceQrCodes, initQrDisplayOptions } from '../../../utils/printUtils';
   import { marked } from 'marked';
   import { preprocessMath } from '../../../utils/preprocessMath';
@@ -191,12 +193,14 @@ import PrintLayout from '../../../layouts/PrintLayout.astro';
 
     try {
       const content = await loadCustomContent();
+      const split = tidyContent(content, slug);
       const track = content.tracks?.[slug];
 
       if (!track) {
         showError();
         return;
       }
+      adoptLocalProgress(() => tickMoves(track, slug, split));
 
       // Clean up null items
       track.sections = (track.sections || []).map((section: any) => ({
@@ -273,7 +277,7 @@ import PrintLayout from '../../../layouts/PrintLayout.astro';
                     ${item.concepts.map((c: any) => `
                       <label class="print-tree-item print-tree-item--concept">
                         <input type="checkbox"
-                          data-concept-check="${escapeHtml(item.id)}:${escapeHtml(c.name)}"
+                          data-concept-check="${escapeHtml(conceptKey(item.id, c.name, slug))}"
                           data-parent-topic="${escapeHtml(item.id)}"
                           data-parent-section="${escapeHtml(section.id)}"
                         />
@@ -328,7 +332,7 @@ import PrintLayout from '../../../layouts/PrintLayout.astro';
                 ${item.concepts && item.concepts.length > 0 ? `
                   <div class="print-concepts-area" data-print-field="concepts">
                     ${item.concepts.map((c: any) => `
-                      <div class="print-concept" data-print-concept="${escapeHtml(item.id)}:${escapeHtml(c.name)}" hidden>
+                      <div class="print-concept" data-print-concept="${escapeHtml(conceptKey(item.id, c.name, slug))}" hidden>
                         <span class="print-concept-name">${escapeHtml(c.name)}</span>
                         ${conceptNotesMap[item.id]?.[c.name] ? `
                           <div class="print-concept-notes">${conceptNotesMap[item.id][c.name]}</div>

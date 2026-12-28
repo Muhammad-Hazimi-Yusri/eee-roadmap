@@ -1,5 +1,14 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { MAX_CHARS, MAX_DRAFTS, fingerprint, getDraft, hasLockedDrafts, keepReplaced, listDrafts, removeDraft, startDraft } from './drafts';
+import {
+  MAX_CHARS, MAX_DRAFTS, fingerprint, getDraft, hasLockedDrafts, keepReplaced, listDrafts, removeDraft, renameDraftTargets, startDraft,
+} from './drafts';
+
+// The copy in IndexedDB, as another run of the browser would find it
+const backup = vi.hoisted(() => new Map<string, string>());
+vi.mock('./draftBackup', () => ({
+  backUpDraft: (id: string, text: string | null) => { if (text === null) backup.delete(id); else backup.set(id, text); },
+  readBackup: async () => [...backup.values()],
+}));
 
 let store: Map<string, string>;
 let room: number;
@@ -8,6 +17,7 @@ beforeEach(() => {
   vi.useFakeTimers();
   vi.setSystemTime(new Date('2026-01-01T10:00:00Z'));
   store = new Map();
+  backup.clear();
   room = Infinity;
   const storage = {
     getItem: (k: string) => store.get(k) ?? null,
@@ -25,15 +35,16 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers(); });
 
 const note = { kind: 'note' as const, target: 't/topic/Name', label: 'Name', base: fingerprint(''), owner: 'u1' };
+const entries = () => [...store.keys()].filter(key => key.startsWith('eee-draft:')).length;
 const texts = (owner: string | null = 'u1') => listDrafts<string>('note', owner).map(d => d.value);
 
 describe('drafts', () => {
   it('stores nothing until something is typed, then every change', () => {
     const s = startDraft<string>(note);
-    expect(store.size).toBe(0);
+    expect(entries()).toBe(0);
     s.save('H'); s.save('He'); s.save('Hel');
     expect(texts()).toEqual(['Hel']);
-    expect(store.size).toBe(1);
+    expect(entries()).toBe(1);
   });
 
   it('two tabs on one note keep two drafts', () => {
@@ -48,9 +59,9 @@ describe('drafts', () => {
     const s = startDraft<string>(note, listDrafts<string>('note', 'u1')[0]);
     s.save('first half, second half');
     expect(texts()).toEqual(['first half, second half']);
-    expect(store.size).toBe(2);
+    expect(entries()).toBe(2);
     s.finish();
-    expect(store.size).toBe(0);
+    expect(entries()).toBe(0);
   });
 
   it('a draft that another tab is still typing in survives when its continuation is saved', () => {
@@ -66,7 +77,7 @@ describe('drafts', () => {
   it('a late keystroke after the save does not bring the draft back', () => {
     const s = startDraft<string>(note);
     s.save('a'); s.finish(); s.save('ab');
-    expect(store.size).toBe(0);
+    expect(entries()).toBe(0);
   });
 
   it('a full storage keeps the previous text and says so', () => {
@@ -100,6 +111,26 @@ describe('drafts', () => {
     expect(texts()).toHaveLength(MAX_DRAFTS);
     expect(texts()).not.toContain('text 0');
     expect(texts()).toContain('text 1');
+  });
+
+  it('coming back to one draft many times never pushes out another', () => {
+    startDraft<string>({ ...note, target: 'only copy' }).save('the only copy of another note');
+    for (let visit = 0; visit < 3 * MAX_DRAFTS; visit++) {
+      vi.advanceTimersByTime(1000);
+      startDraft<string>(note, listDrafts<string>('note', 'u1', target => target === note.target)[0]).save(`visit ${visit}`);
+    }
+    expect(texts()).toEqual([`visit ${3 * MAX_DRAFTS - 1}`, 'the only copy of another note']);
+    expect(entries()).toBeLessThanOrEqual(MAX_DRAFTS);
+  });
+
+  it('nor does a large draft with its own older copies', () => {
+    startDraft<string>({ ...note, target: 'only copy' }).save('the only copy of another note');
+    for (let visit = 0; visit < 12; visit++) {
+      vi.advanceTimersByTime(1000);
+      startDraft<string>(note, listDrafts<string>('note', 'u1', target => target === note.target)[0]).save(`${visit}`.padEnd(MAX_CHARS / 4, '.'));
+    }
+    expect(texts()).toContain('the only copy of another note');
+    expect(texts()).toHaveLength(2);
   });
 
   it('drafts leave room for progress: the oldest go when all together are too large', () => {
@@ -136,6 +167,21 @@ describe('drafts', () => {
     expect(listDrafts('note', 'u1')[0]).toMatchObject({ replaced: true, value: 'the other version' });
   });
 
+  it('says so when there is no room to keep a replaced version', () => {
+    room = 100;
+    expect(keepReplaced({ ...note, value: 'theirs'.repeat(100) })).toBe(false);
+    room = Infinity;
+    expect(keepReplaced({ ...note, value: 'theirs' })).toBe(true);
+  });
+
+  it('follows a track to its new name, and leaves the drafts of other tracks', () => {
+    startDraft<string>({ ...note, target: 'new-1/intro/One' }).save('mine');
+    startDraft<string>({ ...note, target: 'new-10/intro/One' }).save('another track');
+    renameDraftTargets('note', target => target.replace(/^new-1\//, 'signals/'));
+    expect(listDrafts('note', 'u1', target => target === 'signals/intro/One').map(d => d.value)).toEqual(['mine']);
+    expect(listDrafts('note', 'u1', target => target === 'new-10/intro/One').map(d => d.value)).toEqual(['another track']);
+  });
+
   it('discards one draft and not the others', () => {
     startDraft<string>(note).save('a');
     const b = startDraft<string>(note);
@@ -154,5 +200,37 @@ describe('fingerprint', () => {
     expect(fingerprint('a')).not.toBe(fingerprint('b'));
     expect(fingerprint([1, 2])).not.toBe(fingerprint([2, 1]));
     expect(fingerprint(undefined)).not.toBe(fingerprint({}));
+  });
+});
+
+describe('the browser was killed before localStorage reached the disk', () => {
+  const nextStart = async () => {
+    vi.resetModules();
+    const again = await import('./drafts');
+    await again.restoreDrafts();
+  };
+
+  it('brings back a draft that is missing, and the newer text of one that is behind', async () => {
+    const one = startDraft<string>(note);
+    one.save('Old text');
+    const onDisk = new Map(store);
+    vi.advanceTimersByTime(30_000);
+    one.save('Old text, and half a minute more');
+    startDraft<string>({ ...note, target: 'another' }).save('never reached the disk');
+    store.clear();
+    onDisk.forEach((value, key) => store.set(key, value));
+    await nextStart();
+    expect(texts().sort()).toEqual(['Old text, and half a minute more', 'never reached the disk']);
+  });
+
+  it('does not bring back a draft that was saved or discarded', async () => {
+    const one = startDraft<string>(note);
+    one.save('text');
+    const copy = new Map(backup);
+    one.finish();
+    copy.forEach((value, key) => backup.set(key, value)); // the page left before the copy was removed
+    await nextStart();
+    expect(texts()).toEqual([]);
+    expect(backup.size).toBe(0);
   });
 });

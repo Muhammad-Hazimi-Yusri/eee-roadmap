@@ -27,6 +27,7 @@ import {
 } from '../utils/tools';
 
 import { queueSync } from '../lib/sync';
+import { keyOnPage } from './progressKeys';
 
 export function initRoadmapInteractions(): void {
   // Debug: mark that JS initialized
@@ -165,7 +166,7 @@ export function initRoadmapInteractions(): void {
     
     return Array.from(pills).every(pill => {
       const concept = pill.getAttribute('data-concept');
-      return isComplete(`${topicId}:${concept}`);
+      return isComplete(keyOnPage(topicId, concept));
     });
   }
 
@@ -212,7 +213,7 @@ export function initRoadmapInteractions(): void {
       const concept = pill.getAttribute('data-concept');
       if (!topicId || !concept) return;
       
-      const key = `${topicId}:${concept}`;
+      const key = keyOnPage(topicId, concept);
       
       // Set initial state
       if (isComplete(key)) {
@@ -435,7 +436,7 @@ export function initRoadmapInteractions(): void {
       document.querySelectorAll('.concept-pill').forEach(pill => {
         const topicId = pill.getAttribute('data-topic-id');
         const concept = pill.getAttribute('data-concept');
-        const key = `${topicId}:${concept}`;
+        const key = keyOnPage(topicId ?? '', concept);
 
         let matches = false;
 
@@ -469,7 +470,7 @@ export function initRoadmapInteractions(): void {
       document.querySelectorAll('.concept-pill').forEach(pill => {
         const topicId = pill.getAttribute('data-topic-id');
         const concept = pill.getAttribute('data-concept');
-        const key = `${topicId}:${concept}`;
+        const key = keyOnPage(topicId ?? '', concept);
 
         let matches = false;
         if (filter === 'incomplete') {
@@ -676,7 +677,7 @@ export function initRoadmapInteractions(): void {
       const concept = pill.getAttribute('data-concept');
       if (!topicId || !concept) return;
       
-      const key = `${topicId}:${concept}`;
+      const key = keyOnPage(topicId, concept);
       
       // Mouse enter while dragging = swipe action
       pill.addEventListener('mouseenter', () => {
@@ -784,7 +785,7 @@ export function initRoadmapInteractions(): void {
         const concept = element.getAttribute('data-concept');
         if (!topicId || !concept) return;
         
-        const key = `${topicId}:${concept}`;
+        const key = keyOnPage(topicId ?? '', concept);
         if (!swipedPills.has(key)) {
           swipedPills.add(key);
           element.classList.add('concept-pill--swiping');
@@ -928,7 +929,7 @@ export function initRoadmapInteractions(): void {
       const concept = pill.getAttribute('data-concept');
       if (!topicId || !concept) return;
 
-      const key = `${topicId}:${concept}`;
+      const key = keyOnPage(topicId, concept);
 
       // Set initial state
       if (isComplete(key)) {
