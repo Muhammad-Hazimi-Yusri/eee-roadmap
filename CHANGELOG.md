@@ -11,6 +11,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.41.1] - 2026-12-29
+
+### Fixed
+
+- **Four links to EirGrid led to "Access denied".** EirGrid has closed those pages to the public. The planning, operating security and power quality standards now open the PDF itself, and the ten-year statement leads to the Utility Regulator's page with the 2024 edition.
+
 ## [0.41.0] - 2026-12-29
 
 ### Added

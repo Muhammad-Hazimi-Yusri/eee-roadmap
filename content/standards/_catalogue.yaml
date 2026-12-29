@@ -810,7 +810,7 @@ documents:
     version: "2022 (superseded)"
     date: "2023-10-12"
     pdfUrl: "https://cms.eirgrid.ie/sites/default/files/publications/All%20Island%20Ten%20Year%20Transmission%20Statement-2022.pdf"
-    landingUrl: "https://cms.eirgrid.ie/all-island-ten-year-transmission-forecast-statement-2024"
+    landingUrl: "https://www.uregni.gov.uk/publications/2024-all-island-ten-year-transmission-forecast-statement"
     license: link-only
     projectTypes: [G99-D, BESS, Synch, SynCon, PPM, HVDC, Demand]
     studyTypes: [LoadFlow, FaultLevel, Protection]
@@ -840,7 +840,7 @@ documents:
     version: "May 2016"
     date: "2016-05-25"
     pdfUrl: "https://cms.eirgrid.ie/sites/default/files/publications/EirGrid-Transmission-System-Security-and-Planning-Standards-TSSPS-Final-May-2016-APPROVED.pdf"
-    landingUrl: "https://cms.eirgrid.ie/eirgrid-transmission-system-security-and-planning-standards-final-may-2016"
+    landingUrl: "https://cms.eirgrid.ie/sites/default/files/publications/EirGrid-Transmission-System-Security-and-Planning-Standards-TSSPS-Final-May-2016-APPROVED.pdf"
     license: link-only
     projectTypes: [Synch, PPM, HVDC, Demand]
     studyTypes: [LoadFlow, FaultLevel]
@@ -857,7 +857,7 @@ documents:
     version: "Version 3.0"
     date: "2025-04-07"
     pdfUrl: "https://cms.eirgrid.ie/sites/default/files/publications/Operating-Security-Standards-Version-3.0-April-2025.pdf"
-    landingUrl: "https://cms.eirgrid.ie/eirgrid-operating-security-standards"
+    landingUrl: "https://cms.eirgrid.ie/sites/default/files/publications/Operating-Security-Standards-Version-3.0-April-2025.pdf"
     license: link-only
     projectTypes: [Synch, SynCon, PPM, HVDC, Demand]
     studyTypes: [LoadFlow, SSO]
@@ -904,7 +904,7 @@ documents:
     version: "Revision 1.0"
     date: "2015-09-01"
     pdfUrl: "https://cms.eirgrid.ie/sites/default/files/publications/Power-Quality-Requirements-for-Connection-to-the-Transmission-System-v1.0.pdf"
-    landingUrl: "https://cms.eirgrid.ie/power-quality-requirements-connection-transmission-system-v10"
+    landingUrl: "https://cms.eirgrid.ie/sites/default/files/publications/Power-Quality-Requirements-for-Connection-to-the-Transmission-System-v1.0.pdf"
     license: link-only
     projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
     studyTypes: [Harmonics, Flicker, EMT]
