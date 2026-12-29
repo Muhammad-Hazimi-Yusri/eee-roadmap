@@ -11,6 +11,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.41.2] - 2026-12-29
+
+### Fixed
+
+- **Screen readers can name the small arrow next to "Sign in".** It was announced only as "button". A new test checks the sign-in button in every state, which the browser tests never saw before.
+
 ## [0.41.1] - 2026-12-29
 
 ### Fixed
