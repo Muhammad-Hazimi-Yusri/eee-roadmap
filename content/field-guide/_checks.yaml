@@ -736,6 +736,22 @@ checks:
         clause: C.7.8
         page: 441
         note: Controller models are verified by study, then validated against test results.
+  landscape/matrix/dynamic-model-requirements/IE:
+    hash: 5e13ae67e6
+    date: 2026-12-29
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PC.A8.2
+        page: 74
+        note: All connected or applying Users; RMS always, EMT and harmonic where specified.
+      - doc: eirgrid-grid-code
+        clause: PC.A8.3
+        page: 75
+        note: Users are obliged to provide RMS and three-phase EMT models.
+      - doc: eirgrid-scu-emt-spec
+        clause: "1.1"
+        page: 5
+        note: Says EMT models are required of all Users connected or applying.
   landscape/matrix/dynamic-model-requirements/NI:
     hash: 099ab170c7
     date: 2026-12-25
@@ -1193,6 +1209,22 @@ checks:
         clause: Table A5
         page: 15
         note: Lists PC.A8 as applying to condensers, with a variation for PC.A8.2.
+  inertia-syncons/study/the-emt-model:
+    hash: ef567e8ccd
+    date: 2026-12-29
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PC.A8.3
+        page: 75
+        note: Users are obliged to provide both a balanced RMS model and a three-phase EMT model.
+      - doc: eirgrid-grid-code
+        clause: PC.A8.2
+        page: 74
+        note: Model capability text asks for EMT and harmonic studies only where specified.
+      - doc: eirgrid-scu-emt-spec
+        clause: 3.1-3.3
+        page: 8
+        note: Lists the electrical, control and protection parts a condenser EMT model must include.
   inertia-syncons/study/typical-scu-study-set:
     hash: 4dfbda9a44
     date: 2026-12-25
@@ -1378,13 +1410,33 @@ checks:
         page: 433
         note: 0.9 pu to 1.05 at 400 kV, 1.114 at 220 kV, 1.118 at 110 kV, unlimited.
   inertia-syncons/matrix/continuous-voltage-range/NI:
-    hash: 30d19c72b3
-    date: 2026-12-25
+    hash: 1d8f85c59c
+    date: 2026-12-29
     evidence:
       - doc: soni-grid-code
-        clause: CC.S4.1.3.2(f)
+        clause: CC.S4.1.3.2(f)(i)
         page: 245
-        note: Table matches, including 15 minutes at 275 kV.
+        note: 110 kV 0.9-1.1; 275 kV 0.9-1.09, 1.1 for 15 minutes; 400 kV 0.9-1.05.
+      - doc: soni-grid-code
+        clause: CC.S4.1.3.2(e)(ii)
+        page: 245
+        note: Condensers stay connected while voltage is within the limits specified in CC5.
+      - doc: soni-grid-code
+        clause: CC.S4.1.3.2(a)
+        page: 243
+        note: Reactive figure reaches 1.1 pu at 110 and 275 kV; at 400 kV it stops at 1.05 (page 244).
+      - doc: soni-grid-code
+        clause: CC5.4.1
+        page: 129
+        note: No marker. Transmission voltage normally within ±10% of nominal, or as otherwise agreed.
+      - doc: soni-oss
+        clause: Table 5.2
+        page: 10
+        note: "275 kV: up to 302.5 kV (110%) accepted in steady state; no 400 kV row."
+      - doc: soni-tssps
+        clause: Table 6.1 note 1
+        page: 22
+        note: 400 kV planned to 410 kV; 420 kV (+5%) for 15 minutes only.
   inertia-syncons/matrix/frequency-range-and-stay-on-times/IE:
     hash: 01e9bf3723
     date: 2026-12-25
@@ -1858,6 +1910,26 @@ checks:
         clause: CC.S2.1.3.9(d)
         page: 206
         note: "Non-RfG: 10 s average no higher than before; exporters draw none."
+  fault-ride-through/study/the-frt-study:
+    hash: 9b53293701
+    date: 2026-12-29
+    evidence:
+      - doc: grid-code
+        clause: ECP.A.3.5.1
+        page: 0
+        note: 140 ms at full MW, maximum leading, minimum fault level; long PPM dips 0.384, 0.71, 2.5, 180 s.
+      - doc: grid-code
+        clause: ECP.A.3.5.3, ECP.A.3.5.4
+        page: 0
+        note: PPMs repeat studies for outage arrangements, and with 50% of units from 100 MW.
+      - doc: erec-g99
+        clause: C.7.5
+        page: 438
+        note: Only 140 ms three-phase and unbalanced faults are required, Types C and D.
+      - doc: erec-g99
+        clause: B.4.4
+        page: 371
+        note: Same 140 ms-only set for Type B.
   fault-ride-through/study/the-frt-test:
     hash: cfaee83fb3
     date: 2026-12-25
@@ -1875,14 +1947,46 @@ checks:
         page: 561
         note: Manufacturer's Data and Performance Report.
   fault-ride-through/matrix/deepest-dip-to-ride-through/GB:
-    hash: 2dcb05856d
-    date: 2026-12-25
+    hash: 786b4c2e31
+    date: 2026-12-29
     spot: The first number a client asks for.
     evidence:
       - doc: grid-code
-        clause: Tables ECC.6.3.15.5, .6
+        clause: ECC.6.3.15.1.1
+        page: 405
+        note: The section covers Types B, C and D only.
+      - doc: grid-code
+        clause: Table ECC.6.3.15.5
         page: 408
-        note: 0.10 pu below 110 kV and 0 pu for Type D at 110 kV, both to 0.14 s.
+        note: "Types B, C, D park modules below 110 kV: 0.10 pu until 0.14 s."
+      - doc: grid-code
+        clause: Table ECC.6.3.15.6
+        page: 408
+        note: "Type D park modules at or above 110 kV: 0 pu until 0.14 s."
+  fault-ride-through/matrix/deepest-dip-to-ride-through/G99:
+    hash: 630d294880
+    date: 2026-12-29
+    evidence:
+      - doc: erec-g99
+        clause: 12.3.1.6, Table 12.2
+        page: 153
+        note: "Type B park modules: 0.1 pu until 0.14 s (figure on page 152)."
+      - doc: erec-g99
+        clause: 13.3.1.8, Table 13.5
+        page: 174
+        note: "Types C and D park modules below 110 kV: 0.1 pu until 0.14 s."
+      - doc: erec-g99
+        clause: 13.3.1.10, Table 13.6
+        page: 175
+        note: "Type D park modules at or above 110 kV: 0 pu until 0.14 s."
+      - doc: erec-g99
+        clause: 11.3.1
+        page: 143
+        note: Type A withstand only where the DNO and generator agree the site supports network security.
+      - doc: erec-g99
+        clause: A.4.2.1, A.4.2.2
+        page: 311
+        note: Storage commissioned before 1 September 2022 exempt, Types B to D; not an inverter DC coupled with generation.
   fault-ride-through/matrix/deepest-dip-to-ride-through/IE:
     hash: 18239f46e1
     date: 2026-12-25
@@ -1896,25 +2000,33 @@ checks:
         page: 383
         note: "Non-RfG: 15% to 625 ms."
   fault-ride-through/matrix/deepest-dip-to-ride-through/NI:
-    hash: 0fb35186bb
-    date: 2026-12-25
+    hash: 7e0d973af1
+    date: 2026-12-29
     evidence:
       - doc: soni-grid-code
         clause: CC.S2.1.4
         page: 207
-        note: "RfG marker, transmission: 0 pu to 0.15 s, then a ramp to 0.85 pu at 2.9 s."
+        note: RfG marker. 0 pu until 0.15 s.
       - doc: soni-grid-code
         clause: CC.S2.2.3.4
         page: 221
-        note: "RfG marker, distribution, 5 MW or more: 0.15 pu to 0.25 s."
+        note: RfG marker, 5 MW or more. 0.15 pu until 0.25 s.
       - doc: soni-grid-code
-        clause: CC.S2.1.3.9, CC.S2.2.3.3
+        clause: CC.S2.1.3.9(a), (b)
         page: 205
-        note: "Non-RfG marker: 15% for 625 ms, PPMs first connected from 1 April 2005; earlier ones are exempt."
+        note: "Non-RfG, transmission: 15% to 625 ms, connected from 1 April 2005."
       - doc: soni-grid-code
-        clause: CC3.1(a), CC.S2.1.12.2, CC.S2.2.7.2
+        clause: CC.S2.2.3.3(a), (b)
+        page: 219
+        note: "Non-RfG, distribution: same curve and same date."
+      - doc: soni-grid-code
+        clause: CC3.1(a)
         page: 127
-        note: On distribution only CDGUs and 5 MW-plus PPMs are bound; both parts extend all requirements to storage.
+        note: Distribution scope is CDGUs and Controllable PPMs, hence 5 MW.
+      - doc: soni-grid-code
+        clause: CC.S2.1.12.2
+        page: 215
+        note: No marker. All Part I requirements apply to Energy Storage Power Stations.
   fault-ride-through/matrix/deepest-dip-to-ride-through/RfG:
     hash: dcf0d122db
     date: 2026-12-25
@@ -2096,13 +2208,21 @@ checks:
         page: 23
         note: Profile with four voltages and four times, at the connection point.
   fault-ride-through/matrix/synchronous-generators/GB:
-    hash: 3c3e9a7d6a
-    date: 2026-12-25
+    hash: 1d8b182642
+    date: 2026-12-29
     evidence:
       - doc: grid-code
         clause: Table ECC.6.3.15.4
         page: 407
-        note: 0 pu to 0.14 s, 0.25 pu, 0.5 pu at 0.25 to 0.45 s, 0.9 pu at 1.5 s.
+        note: 0 pu to 0.14 s; 0.25 at 0.14; 0.5 at 0.25, held to 0.45; 0.9 at 1.5 s.
+      - doc: grid-code
+        clause: Table ECC.6.3.15.3
+        page: 406
+        note: "Types C, D below 110 kV: 0.1 pu to 0.14 s; 0.7 to 0.45 s; 0.9 at 1.5 s."
+      - doc: grid-code
+        clause: Table ECC.6.3.15.2
+        page: 406
+        note: "Type B: 0.3 pu to 0.14 s; 0.7 to 0.45 s; 0.9 at 1.5 s."
   fault-ride-through/matrix/synchronous-generators/G99:
     hash: 1cc5733aec
     date: 2026-12-25
@@ -2316,6 +2436,38 @@ checks:
         clause: CC.S2.1.12.2
         page: 215
         note: "Unmarked: says all Schedule 2 Part I requirements apply to storage over its full operating range."
+  fault-ride-through/matrix/fast-fault-current-how-much/GB:
+    hash: fd505b3dcb
+    date: 2026-12-29
+    evidence:
+      - doc: grid-code
+        clause: ECC.6.3.16.1.2, Figure ECC.6.3.16(a)
+        page: 415
+        note: Line reaches 1.0 pu reactive current at 0.5 pu voltage; nothing beyond 1.0 pu required. Types B to D.
+      - doc: grid-code
+        clause: ECC.6.3.16.1.7
+        page: 0
+        note: Rated MW at 0.95 pf gives the base; unit share is less the reactive compensation contribution.
+      - doc: grid-code
+        clause: ECC.6.3.16.1.13
+        page: 0
+        note: "Unbalanced: at least increase with the voltage fall, up to maximum, within transient rating."
+  fault-ride-through/matrix/fast-fault-current-how-much/G99:
+    hash: 9060797b52
+    date: 2026-12-29
+    evidence:
+      - doc: erec-g99
+        clause: 12.6.2, Figure 12.7
+        page: 157
+        note: "Figure read as image: line reaches 1.0 pu at 0.5 pu voltage; nothing required beyond 1.0 pu."
+      - doc: erec-g99
+        clause: 12.6.2(d), (h)
+        page: 158
+        note: "Base: current at Registered Capacity, 0.95 pf, 1.0 pu volts. Unbalanced: maximum within transient rating."
+      - doc: erec-g99
+        clause: 13.6.2(d)
+        page: 185
+        note: Types C and D, same rules; 10 MW example gives 10.53 MVA.
   fault-ride-through/matrix/fast-fault-current-how-much/IE:
     hash: f8e3cae0bd
     date: 2026-12-25
@@ -2836,21 +2988,45 @@ checks:
         page: 405
         note: Non-RfG marker covers PPMs and storage; both must stay continuously connected.
   reactive-voltage/matrix/voltage-range-the-plant-must-stay-connected-for/NI:
-    hash: d7e82ccb53
-    date: 2026-12-25
+    hash: 97af2a8c49
+    date: 2026-12-29
     evidence:
       - doc: soni-grid-code
-        clause: CC.S2.1.3.5
+        clause: CC.S2.1.3.5(i)
         page: 204
-        note: RfG table.
+        note: 110 kV 0.9-1.1; 275 kV 0.9-1.09, 1.1 for 15 minutes; 400 kV 0.9-1.05.
+      - doc: soni-grid-code
+        clause: CC.S2.1.3.4(ii)
+        page: 204
+        note: "RfG box: stay connected while voltage is within the CC5 limits."
+      - doc: soni-grid-code
+        clause: CC5.2, CC3.1(a)
+        page: 128
+        note: Binds every User; CC3.1(a) on page 127 lists Generators on transmission.
+      - doc: soni-grid-code
+        clause: CC5.4.1
+        page: 129
+        note: No marker. Transmission voltage normally within ±10% of nominal, or as otherwise agreed.
+      - doc: soni-grid-code
+        clause: CC.S2.1.3.3(a)
+        page: 202
+        note: Reactive figure reaches 1.1 pu at 110 and 275 kV; at 400 kV it stops at 1.05 (page 203).
+      - doc: soni-oss
+        clause: Table 5.2
+        page: 10
+        note: "275 kV: up to 302.5 kV (110%) accepted in steady state; no 400 kV row."
+      - doc: soni-tssps
+        clause: Table 6.1 note 1
+        page: 22
+        note: 400 kV planned to 410 kV; 420 kV (+5%) for 15 minutes only.
       - doc: soni-grid-code
         clause: CC.S2.1.3.9(f)
         page: 206
-        note: Non-RfG overvoltage steps.
+        note: "Non-RfG, transmission: 90-110% continuous, 110-115% 10 s, 115-120% 2 s."
       - doc: soni-grid-code
         clause: CC.S2.2.3.3(e)
-        page: 219
-        note: Same on distribution.
+        page: 220
+        note: "Non-RfG, distribution: same table."
   reactive-voltage/matrix/voltage-range-the-plant-must-stay-connected-for/RfG:
     hash: 7003ac4b7b
     date: 2026-12-25
@@ -2908,21 +3084,45 @@ checks:
         page: 77
         note: High-voltage ride-through among model checks.
   reactive-voltage/matrix/staying-on-through-overvoltage/NI:
-    hash: 6ea7ab0b00
-    date: 2026-12-25
+    hash: 146b36e7f5
+    date: 2026-12-29
     evidence:
       - doc: soni-grid-code
         clause: CC.S2.1.3.9(f)
         page: 206
-        note: 10 s and 2 s steps.
+        note: "Non-RfG, transmission: 90-110% continuous, 110-115% 10 s, 115-120% 2 s."
       - doc: soni-grid-code
         clause: CC.S2.2.3.3(e)
-        page: 219
-        note: Same on distribution.
+        page: 220
+        note: "Non-RfG, distribution: same table."
       - doc: soni-grid-code
-        clause: CC.S2.1.3.5
+        clause: CC.S2.1.3.5(i)
         page: 204
-        note: RfG upper limits.
+        note: 110 kV 0.9-1.1; 275 kV 0.9-1.09, 1.1 for 15 minutes; 400 kV 0.9-1.05.
+      - doc: soni-grid-code
+        clause: CC.S2.1.3.4(ii)
+        page: 204
+        note: "RfG box: stay connected while voltage is within the CC5 limits."
+      - doc: soni-grid-code
+        clause: CC5.2, CC3.1(a)
+        page: 128
+        note: Binds every User; CC3.1(a) on page 127 lists Generators on transmission.
+      - doc: soni-grid-code
+        clause: CC5.4.1
+        page: 129
+        note: No marker. Transmission voltage normally within ±10% of nominal, or as otherwise agreed.
+      - doc: soni-grid-code
+        clause: CC.S2.1.3.3(a)
+        page: 202
+        note: Reactive figure reaches 1.1 pu at 110 and 275 kV; at 400 kV it stops at 1.05 (page 203).
+      - doc: soni-oss
+        clause: Table 5.2
+        page: 10
+        note: "275 kV: up to 302.5 kV (110%) accepted in steady state; no 400 kV row."
+      - doc: soni-tssps
+        clause: Table 6.1 note 1
+        page: 22
+        note: 400 kV planned to 410 kV; 420 kV (+5%) for 15 minutes only.
   reactive-voltage/matrix/base-for-q-p/GB:
     hash: aa48dfb68c
     date: 2026-12-25
@@ -3284,10 +3484,62 @@ checks:
         page: 389
         note: Threshold 50.4 Hz; 10% is the weakest droop accepted, 2% of base per 0.1 Hz.
   frequency-response/idea/high-frequency-who-must-cut-output-and-from-wher:
-    hash: ""
-    date: ""
+    hash: 31288118b4
+    date: 2026-12-29
     spot: "Corrected on 24 December: the NI duty above 50.2 Hz also reaches batteries and older wind farms."
-    evidence: []
+    evidence:
+      - doc: grid-code
+        clause: ECC.6.3.7.1.1, .1.2
+        page: 0
+        note: Every module above 50.4 Hz, 50.5 Hz in FSM; droop 10% or less, not below 2%.
+      - doc: eirgrid-grid-code
+        clause: PPM1.5.3.6, .7
+        page: 396
+        note: Non-RfG PPM and storage settings are specified by the TSO, over-frequency trigger 50 to 50.5 Hz.
+      - doc: eirgrid-grid-code
+        clause: OC.4.3.4.1.7
+        page: 205
+        note: CDGUs must have responded at 50.2 Hz. No marker, so any age.
+      - doc: eirgrid-grid-code
+        clause: PPM1.3.2
+        page: 382
+        note: Controllable PPMs, storage included, are excluded from OC.4.3.4, so synchronous units only.
+      - doc: soni-grid-code
+        clause: SDC3.6.1
+        page: 456
+        note: At 50.2 Hz, CDGUs and Controllable PPMs have cut 2 to 5% per 0.1 Hz from target.
+      - doc: soni-grid-code
+        clause: Glossary, Controllable PPM
+        page: 24
+        note: 5 MW or more, first connected on or after 1 April 2005.
+  frequency-response/idea/lfsm-u-type-c-and-up-with-a-storage-exception:
+    hash: c61b13e142
+    date: 2026-12-29
+    evidence:
+      - doc: grid-code
+        clause: ECC.6.3.7.2.1 to .2.3.1
+        page: 0
+        note: C and D below 49.5 Hz, 10% droop, headroom only; importing storage 0.6 to 1.2% unless The Company agrees otherwise.
+      - doc: grid-code
+        clause: GD, EU Code User (j)
+        page: 33
+        note: Storage connected from 20 May 2020 with purchase contracts from 20 May 2019.
+      - doc: erec-g99
+        clause: "2"
+        page: 20
+        note: Storage import rules apply to modules first connected on or after 1 March 2026.
+      - doc: erec-g99
+        clause: 11.2.3.3.3, 12.2.3.3.3, 13.2.5.2.3
+        page: 167
+        note: Exporting storage below 49.5 Hz must follow the same storage clauses.
+      - doc: eirgrid-grid-code
+        clause: PPM1.5.3.12
+        page: 399
+        note: 49.5 Hz, droop 2 to 12%, default 4%.
+      - doc: soni-grid-code
+        clause: CC8.8.7.2
+        page: 147
+        note: Below 49.5 Hz, default 4%, settable 2 to 12%.
   frequency-response/idea/fsm-the-tso-picks-inside-rfg-s-ranges:
     hash: 49a91e70a7
     date: 2026-12-25
@@ -3369,29 +3621,33 @@ checks:
         page: 399
         note: Ramps start from zero at 50.2 Hz and 49.5 Hz (page 400).
   frequency-response/idea/ni-non-rfg-ppms-batteries-included-a-wide-range-:
-    hash: 65f9cbe32a
-    date: 2026-12-25
+    hash: 90770562ec
+    date: 2026-12-29
     evidence:
       - doc: soni-grid-code
         clause: CC.S2.1.7.2
         page: 211
-        note: "Non-RfG, transmission: droop 2-20%, deadband edges 49-50 and 50-51 Hz, constrained running at 50-100%."
+        note: Non-RfG marker. Droop 2-20%, edges 49-50 and 50-51 Hz, constrained running at least 50-100%.
       - doc: soni-grid-code
         clause: CC.S2.2.5.2
         page: 225
-        note: "Non-RfG, distribution: the same governor, deadband and constrained-running rules."
+        note: Same governor duties on distribution, also Non-RfG marked.
       - doc: soni-grid-code
-        clause: CC8.8.7.3.2
-        page: 149
-        note: "RfG Controllable PPMs: droop settable 2-12%, default 4%."
+        clause: Glossary, Controllable PPM
+        page: 24
+        note: PPM first connected on or after 1 April 2005, Registered Capacity 5 MW or more.
+      - doc: soni-grid-code
+        clause: Glossary, Non-RfG Generation Unit (e)(iii)
+        page: 49
+        note: Energy Storage Units other than pumped storage are Non-RfG, whatever their date.
+      - doc: soni-grid-code
+        clause: CC8.8.7
+        page: 145
+        note: RfG marker. Droop settable 2-12%, default 4%, for CDGUs and Controllable PPMs.
       - doc: soni-grid-code
         clause: CC11.1.1
         page: 158
-        note: Says CC8.8 applies only to the DNO, so distribution RfG PPMs are left unsettled.
-      - doc: soni-grid-code
-        clause: "Glossary: Controllable PPM"
-        page: 24
-        note: PPM of 5 MW or more first connected on or after 1 April 2005.
+        note: Distribution users follow CC8 except CC8.8, so which RfG rule binds there is indeed unsettled.
   frequency-response/pitfall/droop-on-the-wrong-base:
     hash: a86b5fa4a0
     date: 2026-12-25
@@ -3445,6 +3701,26 @@ checks:
         clause: ECC.6.3.7.2.1, ECC.6.3.7.2.2
         page: 391
         note: No headroom, no LFSM-U duty; delivery also depends on primary energy.
+  frequency-response/pitfall/storage-has-its-own-rules:
+    hash: ee7ab8ef72
+    date: 2026-12-29
+    evidence:
+      - doc: grid-code
+        clause: ECC.6.3.7.2.3.1
+        page: 393
+        note: Import falls from 49.5 Hz at 0.6 to 1.2% droop; instantaneous trip if still importing at 48.9 Hz.
+      - doc: erec-g99
+        clause: 2; 11.2.3.3.1
+        page: 140
+        note: Same rules, for storage first connected on or after 1 March 2026.
+      - doc: eirgrid-grid-code
+        clause: OC.5.5.8 to OC.5.5.11
+        page: 236
+        note: Below 49.5 Hz for over a minute, within 150 ms, at TSO direction, only while demand.
+      - doc: soni-grid-code
+        clause: CC.S2.1.11.4, CC.S2.2.5.4
+        page: 215
+        note: Same rule on transmission, and on distribution at PDF page 225.
   frequency-response/pitfall/50-2-hz-is-not-ireland-s-default-deadband:
     hash: 1f902656e0
     date: 2026-12-25
@@ -3689,6 +3965,58 @@ checks:
         clause: ECC.6.3.7.1.1
         page: 389
         note: 50.4 Hz for every module; 50.5 Hz when in frequency sensitive mode.
+  frequency-response/matrix/lfsm-o-threshold/G99:
+    hash: 17a039cd0b
+    date: 2026-12-29
+    evidence:
+      - doc: erec-g99
+        clause: 11.2.4.1
+        page: 141
+        note: "Type A: above 50.4 Hz, or 50.5 Hz if contracted for FSM."
+      - doc: erec-g99
+        clause: 12.2.4.1
+        page: 149
+        note: "Type B: same thresholds."
+      - doc: erec-g99
+        clause: 13.2.4.1
+        page: 162
+        note: "Types C and D: same, finishing on page 163. Storage before September 2022 is exempt under A.4.2."
+  frequency-response/matrix/lfsm-o-threshold/IE:
+    hash: 60709a67bb
+    date: 2026-12-29
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.5.3.11
+        page: 398
+        note: "RfG-marked: response at or above 50.2 Hz. Synchronous twin is OC.4.3.4.1.8, page 205."
+      - doc: eirgrid-grid-code
+        clause: OC.4.3.4.1.7
+        page: 205
+        note: "Unmarked: CDGUs must have responded once frequency reaches 50.2 Hz."
+      - doc: eirgrid-grid-code
+        clause: PPM1.3.2
+        page: 382
+        note: PPMs are excluded from OC.4.3.4, so synchronous units is the right scope.
+  frequency-response/matrix/lfsm-o-threshold/NI:
+    hash: 23d0739ba3
+    date: 2026-12-29
+    evidence:
+      - doc: soni-grid-code
+        clause: CC8.8.7.1
+        page: 145
+        note: RfG marker. CDGUs and Controllable PPMs respond at or above 50.2 Hz.
+      - doc: soni-grid-code
+        clause: SDC3.6.1
+        page: 456
+        note: No marker. At 50.2 Hz every CDGU and Controllable PPM must have responded by reducing output.
+      - doc: soni-grid-code
+        clause: SDC3.3
+        page: 454
+        note: Reaches distribution CDGUs and Controllable PPMs too.
+      - doc: soni-grid-code
+        clause: Glossary, Controllable PPM
+        page: 24
+        note: PPM first connected on or after 1 April 2005, Registered Capacity 5 MW or more.
   frequency-response/matrix/lfsm-o-threshold/RfG:
     hash: "7486903366"
     date: 2026-12-25
@@ -3729,6 +4057,22 @@ checks:
         clause: PPM1.5.3.11
         page: 398
         note: "RfG-marked: LFSM-O from 50.2 Hz, droop 2% to 12%, default 4%."
+  frequency-response/matrix/lfsm-o-droop/NI:
+    hash: 03e8a0debf
+    date: 2026-12-29
+    evidence:
+      - doc: soni-grid-code
+        clause: CC8.8.7.1(a)
+        page: 145
+        note: Default 5% of output per 0.1 Hz above 50.2 Hz, a 4% droop; settable 2-12%.
+      - doc: soni-grid-code
+        clause: SDC3.6.1
+        page: 456
+        note: Cut of at least 2% and at most 5% of output per 0.1 Hz from target frequency.
+      - doc: soni-grid-code
+        clause: Glossary, Controllable PPM
+        page: 24
+        note: PPM first connected on or after 1 April 2005, Registered Capacity 5 MW or more.
   frequency-response/matrix/lfsm-o-speed/GB:
     hash: c7a56dd7a3
     date: 2026-12-25
@@ -3757,6 +4101,22 @@ checks:
         clause: 12.2.4.1(b) to (d)
         page: 150
         note: "Type B: identical figures."
+  frequency-response/matrix/lfsm-u/GB:
+    hash: 1831a6446c
+    date: 2026-12-29
+    evidence:
+      - doc: grid-code
+        clause: ECC.6.3.7.2.1, .2.2
+        page: 0
+        note: Types C and D below 49.5 Hz at a droop of 10% or less.
+      - doc: grid-code
+        clause: ECC.6.3.7.2.3.1
+        page: 0
+        note: "Importing storage, no Type limit: droop between 0.6 and 1.2%."
+      - doc: grid-code
+        clause: GD, EU Code User (j)
+        page: 33
+        note: Connected from 20 May 2020, bought from 20 May 2019.
   frequency-response/matrix/lfsm-u/G99:
     hash: 5eb7ea3742
     date: 2026-12-25
@@ -4025,6 +4385,22 @@ checks:
         clause: Article 15, Table 5
         page: 31
         note: Initial delay 2 s with inertia, TSO's choice without; full activation within 30 s.
+  frequency-response/matrix/battery-charging-frequency-at-48-8-hz/GB:
+    hash: 072b12e888
+    date: 2026-12-29
+    evidence:
+      - doc: grid-code
+        clause: Figure ECC.6.3.7.2.3(a)
+        page: 393
+        note: "Slow edge: full import at 49.5 to zero at 48.9 Hz, 16.7% per 0.1 Hz."
+      - doc: theory
+        clause: droop arithmetic
+        page: 0
+        note: 0.6% of 50 Hz is 0.3 Hz, so 33% per 0.1 Hz; 1.2% gives 17%.
+      - doc: grid-code
+        clause: ECC.6.3.7.2.3.1(e), (f)
+        page: 393
+        note: 20 s from 49.2 Hz or import to zero; trip at 48.9 Hz; reconnect only when instructed.
   frequency-response/matrix/battery-charging-frequency-at-48-8-hz/G99:
     hash: b7eae67ff7
     date: 2026-12-25
@@ -4210,25 +4586,37 @@ checks:
         page: 101
         note: Same for synchronous units.
   frequency-response/matrix/stay-on-at-47-5-49-hz/NI:
-    hash: f866751fef
-    date: 2026-12-25
+    hash: e2a0a731d0
+    date: 2026-12-29
     evidence:
       - doc: soni-grid-code
         clause: CC8.8.6.1
         page: 144
-        note: "RfG CDGUs and Controllable PPMs: 90 min at 47.5-48.5 Hz and 90 min at 48.5-49 Hz."
+        note: RfG marker. 47.5-48.5 Hz 90 min; 48.5-49.0 Hz 90 min.
       - doc: soni-grid-code
         clause: CC.S2.1.11.2(a)
         page: 214
-        note: "Non-RfG PPMs, transmission, any size: 60 min at 47.5-49.5 and 50.5-52 Hz, continuous between."
+        note: "Each Non-RfG PPM on transmission: 47.5-49.5 Hz 60 min."
       - doc: soni-grid-code
         clause: CC.S2.2.6.2(a)
         page: 226
-        note: "Non-RfG Controllable and Dispatchable PPMs, distribution: the same table, so 5 MW or more."
+        note: Same table for Controllable and Dispatchable PPMs on distribution.
+      - doc: soni-grid-code
+        clause: CC.S2.2.1(c)
+        page: 217
+        note: Controllable PPM rules leave out distribution PPMs connected before 1 April 2005, unless materially modified.
+      - doc: soni-grid-code
+        clause: Glossary, Controllable PPM
+        page: 24
+        note: PPM first connected on or after 1 April 2005, Registered Capacity 5 MW or more.
       - doc: soni-grid-code
         clause: CC8.8.4.1
         page: 143
-        note: "Non-RfG Independent Generating Plant from 100 kW: 49.5-52 Hz continuous, 48-49.5 one hour, 47-48 five minutes."
+        note: "From 100 kW: 48-49.5 Hz up to one hour, 47-48 Hz up to 5 minutes."
+      - doc: soni-grid-code
+        clause: Glossary, Independent Generating Plant
+        page: 39
+        note: Power Station neither centrally dispatched nor a Controllable PPM.
   frequency-response/matrix/stay-on-at-47-5-49-hz/RfG:
     hash: 1cdf755b01
     date: 2026-12-25
@@ -4274,25 +4662,37 @@ checks:
         page: 387
         note: Non-RfG continuous 49.5 to 50.5 Hz, 60 min within 47.5 to 52 Hz; RfG unlimited 49 to 51 Hz.
   frequency-response/matrix/stay-on-at-49-51-hz/NI:
-    hash: a3fa20ca20
-    date: 2026-12-25
+    hash: 393bf92893
+    date: 2026-12-29
     evidence:
       - doc: soni-grid-code
         clause: CC8.8.6.1
         page: 144
-        note: "RfG CDGUs and Controllable PPMs: unlimited at 49-51 Hz."
+        note: RfG marker. 49.0-51.0 Hz unlimited.
       - doc: soni-grid-code
         clause: CC.S2.1.11.2(a)
         page: 214
-        note: "Non-RfG PPMs, transmission, any size: 60 min at 47.5-49.5 and 50.5-52 Hz, continuous between."
+        note: "Non-RfG PPMs: 49.5-50.5 Hz continuous; 47.5-49.5 and 50.5-52 Hz 60 min each."
       - doc: soni-grid-code
         clause: CC.S2.2.6.2(a)
         page: 226
-        note: "Non-RfG Controllable and Dispatchable PPMs, distribution: the same table, so 5 MW or more."
+        note: Same table for Controllable and Dispatchable PPMs on distribution.
+      - doc: soni-grid-code
+        clause: CC.S2.2.1(c)
+        page: 217
+        note: Controllable PPM rules leave out distribution PPMs connected before 1 April 2005, unless materially modified.
+      - doc: soni-grid-code
+        clause: Glossary, Controllable PPM
+        page: 24
+        note: PPM first connected on or after 1 April 2005, Registered Capacity 5 MW or more.
       - doc: soni-grid-code
         clause: CC8.8.4.1
         page: 143
-        note: "Non-RfG Independent Generating Plant from 100 kW: 49.5-52 Hz continuous, 48-49.5 one hour, 47-48 five minutes."
+        note: "From 100 kW: 49.5-52 Hz continuous, 48-49.5 Hz up to one hour."
+      - doc: soni-grid-code
+        clause: Glossary, Independent Generating Plant
+        page: 39
+        note: Power Station neither centrally dispatched nor a Controllable PPM.
   frequency-response/matrix/stay-on-at-49-51-hz/RfG:
     hash: a30e385efc
     date: 2026-12-25
@@ -4325,6 +4725,46 @@ checks:
         clause: Table PPM1.5.1(e), PPM1.5.1(b)
         page: 389
         note: RfG 90 minutes; Non-RfG inside the single 60 minutes.
+  frequency-response/matrix/stay-on-at-51-51-5-hz/NI:
+    hash: 761b02dbad
+    date: 2026-12-29
+    evidence:
+      - doc: soni-grid-code
+        clause: CC8.8.6.1
+        page: 144
+        note: RfG marker. 51.0-51.5 Hz 90 min.
+      - doc: soni-grid-code
+        clause: CC.S2.1.11.2(a)
+        page: 214
+        note: "Non-RfG PPMs: 50.5-52 Hz 60 min."
+      - doc: soni-grid-code
+        clause: CC.S2.2.6.2(a)
+        page: 226
+        note: Same table for Controllable and Dispatchable PPMs on distribution.
+      - doc: soni-grid-code
+        clause: CC.S2.1.7.2(a)
+        page: 211
+        note: High-frequency trip settable 51.0 to 52.0 Hz in 0.1 Hz steps.
+      - doc: soni-grid-code
+        clause: CC.S2.2.5.2(a)
+        page: 225
+        note: Same trip range on distribution.
+      - doc: soni-grid-code
+        clause: CC.S2.2.1(c)
+        page: 217
+        note: Controllable PPM rules leave out distribution PPMs connected before 1 April 2005, unless materially modified.
+      - doc: soni-grid-code
+        clause: Glossary, Controllable PPM
+        page: 24
+        note: PPM first connected on or after 1 April 2005, Registered Capacity 5 MW or more.
+      - doc: soni-grid-code
+        clause: CC8.8.4.1
+        page: 143
+        note: "From 100 kW: 49.5-52 Hz continuous, to be written into the Distribution Code."
+      - doc: soni-grid-code
+        clause: Glossary, Independent Generating Plant
+        page: 39
+        note: Power Station neither centrally dispatched nor a Controllable PPM.
   frequency-response/matrix/stay-on-at-51-51-5-hz/RfG:
     hash: 7d652a9376
     date: 2026-12-25
@@ -4357,6 +4797,46 @@ checks:
         clause: Table PPM1.5.1(e), PPM1.5.1(b)
         page: 389
         note: RfG 60 minutes; Non-RfG inside the single 60 minutes.
+  frequency-response/matrix/stay-on-at-51-5-52-hz/NI:
+    hash: 62a7124f1a
+    date: 2026-12-29
+    evidence:
+      - doc: soni-grid-code
+        clause: CC8.8.6.1
+        page: 145
+        note: RfG marker. 51.5-52 Hz 60 min.
+      - doc: soni-grid-code
+        clause: CC.S2.1.11.2(a)
+        page: 214
+        note: "Non-RfG PPMs: 50.5-52 Hz 60 min."
+      - doc: soni-grid-code
+        clause: CC.S2.2.6.2(a)
+        page: 226
+        note: Same table for Controllable and Dispatchable PPMs on distribution.
+      - doc: soni-grid-code
+        clause: CC.S2.1.7.2(a)
+        page: 211
+        note: High-frequency trip settable 51.0 to 52.0 Hz in 0.1 Hz steps.
+      - doc: soni-grid-code
+        clause: CC.S2.2.5.2(a)
+        page: 225
+        note: Same trip range on distribution.
+      - doc: soni-grid-code
+        clause: CC.S2.2.1(c)
+        page: 217
+        note: Controllable PPM rules leave out distribution PPMs connected before 1 April 2005, unless materially modified.
+      - doc: soni-grid-code
+        clause: Glossary, Controllable PPM
+        page: 24
+        note: PPM first connected on or after 1 April 2005, Registered Capacity 5 MW or more.
+      - doc: soni-grid-code
+        clause: CC8.8.4.1
+        page: 143
+        note: "From 100 kW: 49.5-52 Hz continuous, to be written into the Distribution Code."
+      - doc: soni-grid-code
+        clause: Glossary, Independent Generating Plant
+        page: 39
+        note: Power Station neither centrally dispatched nor a Controllable PPM.
   frequency-response/matrix/stay-on-at-51-5-52-hz/RfG:
     hash: a74a929dd4
     date: 2026-12-25
@@ -4962,6 +5442,26 @@ checks:
         clause: E.1.2(i)
         page: 241
         note: Make duty typically about 2.5 times break duty.
+  fault-level/example/add-a-syncon:
+    hash: aa2e3af80e
+    date: 2026-12-29
+    evidence:
+      - doc: theory
+        clause: fault-level arithmetic
+        page: 0
+        note: 100/0.27 = 370; 3370 MVA; 15.75 and 17.69 kA; 100/0.37 = 270; 100/0.15 = 667.
+      - doc: tytfs-2022
+        clause: E.1.1
+        page: 241
+        note: Sub-transient current decays to transient within about 0.1 s.
+      - doc: eirgrid-grid-code
+        clause: PC.A10.4
+        page: 85
+        note: Users submit sub-transient and transient reactances for condensers.
+      - doc: grid-code
+        clause: ECC.6.3.16.1.5
+        page: 0
+        note: Converter plant need not exceed its 1.0 pu rating.
   fault-level/example/break-current-two-ways:
     hash: 047b61ea58
     date: 2026-12-25
@@ -6147,6 +6647,18 @@ checks:
         clause: "1.1"
         page: 5
         note: "July 2025: all Users to provide EMT models."
+  models-compliance/matrix/emt-model/NI:
+    hash: dff2501441
+    date: 2026-12-29
+    evidence:
+      - doc: soni-grid-code
+        clause: PC.D3
+        page: 120
+        note: "All Users: models represent plant in RMS, three-phase EMT and harmonic studies."
+      - doc: soni-grid-code
+        clause: PC.D2.1
+        page: 119
+        note: Defines Users for Appendix D; distribution plant only if CDGU or Controllable PPM.
   models-compliance/matrix/emt-model/RfG:
     hash: c4faf4841f
     date: 2026-12-25
@@ -6347,6 +6859,22 @@ checks:
         clause: 8.2, SYNC_MAI_4 and 5
         page: 20
         note: Preliminary 12 months, final 3 months before first energisation.
+  models-compliance/matrix/model-due/NI:
+    hash: 0947b81712
+    date: 2026-12-29
+    evidence:
+      - doc: soni-grid-code
+        clause: PC.D6
+        page: 123
+        note: Models are Standard Planning Data; in any case six months before energisation.
+      - doc: soni-grid-code
+        clause: PC7.1
+        page: 80
+        note: Application includes Standard Planning Data; Controllable PPMs below 10 MW are excepted.
+      - doc: soni-grid-code
+        clause: PC.A2.1.4
+        page: 84
+        note: Modelling data sits in Part 1; PC.B2.1.3 on page 104 mirrors it for distribution.
   models-compliance/matrix/compliance-studies/GB:
     hash: e37ca9cbd4
     date: 2026-12-25
@@ -7791,6 +8319,18 @@ checks:
         clause: 2, Table 1
         page: 7
         note: Contingency list with thermal, voltage and stability criteria.
+  planning-standards/big-picture:
+    hash: bbaabe4462
+    date: 2026-12-29
+    evidence:
+      - doc: eirgrid-tssps
+        clause: 2.1.1
+        page: 4
+        note: Defines N-1, N-G-1 with an infeed already off, and N-1-1 with adjustment between.
+      - doc: theory
+        clause: Load flow
+        page: 0
+        note: PV, PQ and slack bus roles and P-angle, Q-voltage coupling are standard.
   planning-standards/idea/secured-event-a-trip-the-rest-must-survive:
     hash: e8bf58d489
     date: 2026-12-25
@@ -8311,6 +8851,18 @@ checks:
         clause: 12.1.5, 11.1.7
         page: 145
         note: Same text for Types B and A (page 137).
+  planning-standards/matrix/trip-during-a-planned-outage-n-1-1/IE:
+    hash: b14019a1b3
+    date: 2026-12-29
+    evidence:
+      - doc: eirgrid-tssps
+        clause: 2.1.1
+        page: 5
+        note: Outage-season scenarios only; redispatch allowed between first and second outage; some load loss allowed.
+      - doc: eirgrid-tssps
+        clause: 2.2 Table 1
+        page: 7
+        note: 15 MW load shed appears under N-1-1 only; N-G-1 actions list none.
   planning-standards/matrix/trip-during-a-planned-outage-n-1-1/NI:
     hash: 37852cf6f0
     date: 2026-12-25
@@ -9433,6 +9985,14 @@ checks:
         clause: 13.6.1, 13.6.2
         page: 182
         note: Same for Types C and D.
+  protection/matrix/fault-current-asked-of-converters/IE:
+    hash: 5b110e9093
+    date: 2026-12-29
+    evidence:
+      - doc: eirgrid-grid-code
+        clause: PPM1.4.2(c)
+        page: 384
+        note: Active power response always has priority; reactive current at least proportional to dip, within PPM rating.
   protection/matrix/fault-current-asked-of-converters/NI:
     hash: 632d8f039e
     date: 2026-12-25
@@ -9533,6 +10093,22 @@ checks:
         clause: CC.7.2.5.3 to CC.7.2.5.5
         page: 99
         note: "110 and 220 kV: users are advised so; TSO decides. 400 kV solidly earthed (page 100)."
+  protection/matrix/hv-neutral-earthing/NI:
+    hash: 4b23838317
+    date: 2026-12-29
+    evidence:
+      - doc: soni-grid-code
+        clause: CC6.8.2
+        page: 138
+        note: HV windings of transmission-connected Users' transformers in star, star point earthed.
+      - doc: soni-grid-code
+        clause: CC.S1.1.8.1
+        page: 190
+        note: "Generating Units: winding and earthing agreed with TSO, otherwise TSO determines."
+      - doc: soni-grid-code
+        clause: CC.S2.1.10.1
+        page: 213
+        note: Same rule for PPMs.
   protection/matrix/who-signs-off-settings/GB:
     hash: 186a692ce4
     date: 2026-12-25
@@ -9809,6 +10385,30 @@ checks:
         clause: ECC.6.3.13.2
         page: 404
         note: 1 Hz/s over a rolling 500 ms; grid forming modules 2 Hz/s, which the sheet excludes.
+  plants/battery-gb-transmission/number/frequency-high:
+    hash: e32b22972b
+    date: 2026-12-29
+    evidence:
+      - doc: grid-code
+        clause: ECC.6.3.7.1.1
+        page: 389
+        note: Every Power Generating Module responds above 50.4 Hz; above 50.5 Hz when in FSM.
+      - doc: grid-code
+        clause: ECC.6.3.7.1.2
+        page: 389
+        note: 2% per 0.1 Hz minimum; most within 10 s, residue within 3 minutes; item (vi) relaxes A and B.
+      - doc: grid-code
+        clause: Figure ECC.6.3.7.1
+        page: 390
+        note: Figure defines Pref as Maximum Capacity, allowing for units out of service.
+      - doc: grid-code
+        clause: ECP.A.3.6.7
+        page: 0
+        note: Storage studies start at zero output and must reach Maximum Import Power.
+      - doc: gn-storage
+        clause: LFSM-O
+        page: 27
+        note: Storage expected to meet LFSM-O in both export and import mode.
   plants/battery-gb-transmission/number/frequency-low-while-charging:
     hash: 5dd25aa4bf
     date: 2026-12-25
@@ -11041,6 +11641,26 @@ checks:
         clause: 11.3.1
         page: 143
         note: Type A only where DNO and generator agree the site supports network security.
+  plants/wind-solar-gb-dno/number/when-ride-through-is-not-required:
+    hash: f6ce31788c
+    date: 2026-12-29
+    evidence:
+      - doc: erec-g99
+        clause: 12.3.4(a), 13.3.4(a)
+        page: 154
+        note: PPMs below 5% of Registered Capacity are excused; same words on page 177.
+      - doc: erec-g99
+        clause: 12.3.1, 13.3.1
+        page: 151
+        note: Ride-through section covers disturbances up to 140 ms only.
+      - doc: grid-code
+        clause: ECC.3.3.2
+        page: 0
+        note: Medium stations without a Bilateral Agreement must meet ECC.6.3.15.
+      - doc: grid-code
+        clause: ECC.6.3.15.10(i), ECC.6.3.15.9.2.1(b)
+        page: 412
+        note: 5% relief removes only ECC.6.3.15.9, whose curve runs to three minutes.
   plants/wind-solar-gb-dno/number/power-back-after-a-fault:
     hash: 8d46ab45e3
     date: 2026-12-25
@@ -13009,6 +13629,38 @@ checks:
         clause: PC7.2.3
         page: 81
         note: Within 28 days of accepting the offer, or longer if agreed; Part 2 of Appendix A or Appendix B.
+  plants/battery-ni/owe/rms-and-emt-models:
+    hash: 252951e4fd
+    date: 2026-12-29
+    evidence:
+      - doc: soni-grid-code
+        clause: PC7.1(b)
+        page: 80
+        note: Application includes Standard Planning Data; Controllable PPMs below 10 MW are outside this clause.
+      - doc: soni-grid-code
+        clause: PC.D6
+        page: 123
+        note: Models are Standard Planning Data, in any case at least six months before energisation.
+      - doc: soni-grid-code
+        clause: PC.D2.1
+        page: 119
+        note: Covers transmission generators, and distribution CDGUs and Controllable PPMs.
+      - doc: soni-grid-code
+        clause: PC.D3
+        page: 120
+        note: Both balanced RMS and three-phase electromagnetic transient models.
+      - doc: soni-grid-code
+        clause: PC.D4
+        page: 122
+        note: Full description, and controller functionality at all levels of control.
+      - doc: soni-grid-code
+        clause: PC.D7
+        page: 123
+        note: Type test results before energisation, where appropriate.
+      - doc: soni-grid-code
+        clause: PC.D8
+        page: 124
+        note: Every model comes with a sample case.
   plants/battery-ni/owe/readiness-to-connect:
     hash: f61de83a3b
     date: 2026-12-25
@@ -13342,13 +13994,37 @@ checks:
         page: 203
         note: "400 kV: 0.875 to 1.05 pu."
   plants/wind-solar-ni/number/voltage-range-to-stay-on:
-    hash: 0d6cf200e3
-    date: 2026-12-25
+    hash: baa99eaca1
+    date: 2026-12-29
     evidence:
       - doc: soni-grid-code
         clause: CC.S2.1.3.5(i)
         page: 204
-        note: "Plain circle table: 110 kV 0.9-1.1, 275 kV 0.9-1.09, 400 kV 0.9-1.05, unlimited; 275 kV 1.1 for 15 minutes."
+        note: 110 kV 0.9-1.1; 275 kV 0.9-1.09, 1.1 for 15 minutes; 400 kV 0.9-1.05.
+      - doc: soni-grid-code
+        clause: CC.S2.1.3.4(ii)
+        page: 204
+        note: "RfG box: stay connected while voltage is within the CC5 limits."
+      - doc: soni-grid-code
+        clause: CC5.2, CC3.1(a)
+        page: 128
+        note: Binds every User; CC3.1(a) on page 127 lists Generators on transmission.
+      - doc: soni-grid-code
+        clause: CC5.4.1
+        page: 129
+        note: No marker. Transmission voltage normally within ±10% of nominal, or as otherwise agreed.
+      - doc: soni-grid-code
+        clause: CC.S2.1.3.3(a)
+        page: 202
+        note: Reactive figure reaches 1.1 pu at 110 and 275 kV; at 400 kV it stops at 1.05 (page 203).
+      - doc: soni-oss
+        clause: Table 5.2
+        page: 10
+        note: "275 kV: up to 302.5 kV (110%) accepted in steady state; no 400 kV row."
+      - doc: soni-tssps
+        clause: Table 6.1 note 1
+        page: 22
+        note: 400 kV planned to 410 kV; 420 kV (+5%) for 15 minutes only.
   plants/wind-solar-ni/number/frequency-range-to-stay-on:
     hash: ee434a3caa
     date: 2026-12-25
@@ -13493,6 +14169,34 @@ checks:
         clause: PC7.2.3
         page: 81
         note: Within 28 days of accepting the offer, or longer if agreed; Part 2 of Appendix A or Appendix B.
+  plants/wind-solar-ni/owe/rms-and-emt-models:
+    hash: 7d68d651fd
+    date: 2026-12-29
+    evidence:
+      - doc: soni-grid-code
+        clause: PC.D2.1
+        page: 119
+        note: Covers transmission Generating Units, and distribution CDGUs and Controllable PPMs.
+      - doc: soni-grid-code
+        clause: PC.D3.1
+        page: 120
+        note: Sub-models include protection, PPM converters, minimum and maximum short-circuit contribution in MVA.
+      - doc: soni-grid-code
+        clause: PC.D4
+        page: 122
+        note: Both RMS and EMT models, with full documentation.
+      - doc: soni-grid-code
+        clause: PC.D6
+        page: 123
+        note: At least six months before energisation.
+      - doc: soni-grid-code
+        clause: PC.D8
+        page: 124
+        note: Sample case with every model.
+      - doc: soni-grid-code
+        clause: PC7.1(b)
+        page: 80
+        note: Application carries Standard Planning Data; Controllable PPMs below 10 MW excepted.
   plants/wind-solar-ni/owe/mvar-at-low-output:
     hash: 5ce3c3259e
     date: 2026-12-25
@@ -13786,13 +14490,33 @@ checks:
         page: 244
         note: "400 kV chart: 0.875 to 1.05 pu."
   plants/syncon-ni/number/voltage-range-to-stay-on:
-    hash: ef7d4656e8
-    date: 2026-12-25
+    hash: f1fcbe45fa
+    date: 2026-12-29
     evidence:
       - doc: soni-grid-code
         clause: CC.S4.1.3.2(f)(i)
         page: 245
-        note: Same three bands, unlimited; 275 kV to 1.1 pu for no longer than 15 minutes.
+        note: 110 kV 0.9-1.1; 275 kV 0.9-1.09, 1.1 for 15 minutes; 400 kV 0.9-1.05.
+      - doc: soni-grid-code
+        clause: CC.S4.1.3.2(e)(ii)
+        page: 245
+        note: Condensers stay connected while voltage is within the limits specified in CC5.
+      - doc: soni-grid-code
+        clause: CC.S4.1.3.2(a)
+        page: 243
+        note: Reactive figure reaches 1.1 pu at 110 and 275 kV; at 400 kV it stops at 1.05 (page 244).
+      - doc: soni-grid-code
+        clause: CC5.4.1
+        page: 129
+        note: No marker. Transmission voltage normally within ±10% of nominal, or as otherwise agreed.
+      - doc: soni-oss
+        clause: Table 5.2
+        page: 10
+        note: "275 kV: up to 302.5 kV (110%) accepted in steady state; no 400 kV row."
+      - doc: soni-tssps
+        clause: Table 6.1 note 1
+        page: 22
+        note: 400 kV planned to 410 kV; 420 kV (+5%) for 15 minutes only.
   plants/syncon-ni/number/frequency-range-to-stay-on:
     hash: 08c3fd8f0b
     date: 2026-12-25
@@ -13937,6 +14661,22 @@ checks:
         clause: PC.A3.5.3 to PC.A3.5.5
         page: 102
         note: Reactances, time constants, saturation curve, transformer impedance at three taps, excitation and limiters; pages 102 to 104.
+  plants/syncon-ni/owe/rms-and-emt-models:
+    hash: a62a939a99
+    date: 2026-12-29
+    evidence:
+      - doc: soni-grid-code
+        clause: PC.D3.3
+        page: 121
+        note: Speed control, voltage control, protection, minimum and maximum short-circuit contribution; ends on page 122.
+      - doc: soni-grid-code
+        clause: PC.D4, PC.D8
+        page: 122
+        note: Both models with full documentation; sample case is on page 124.
+      - doc: soni-grid-code
+        clause: PC.D6
+        page: 123
+        note: Standard Planning Data, at least six months before energisation.
   plants/syncon-ni/owe/avr-and-stability-agreements:
     hash: db8b703dc1
     date: 2026-12-25

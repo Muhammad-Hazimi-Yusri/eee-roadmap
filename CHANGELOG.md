@@ -11,6 +11,16 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.41.5] - 2026-12-29
+
+### Fixed
+
+- **Tightenings from a second reading of the corrected statements.**
+  - The row for the deepest dip is for wind, solar and batteries (PPMs). The row for synchronous machines now gives the GB values below 110 kV too: 0.30 pu for Type B, 0.10 pu for C and D.
+  - Northern Ireland: the frequency times of CC8.8.6 are for transmission connections. The high-frequency duty covers wind, solar and batteries of 5 MW or more connected since April 2005.
+  - Northern Ireland, distribution: the rules for frequency, voltage and ride-through that start at 5 MW cover plant connected since April 2005.
+  - Northern Ireland, 275 and 400 kV: the ride-on table ends at 1.09 and 1.05 pu, but CC5.4.1 asks every user to run within ±10%. The guide now says so, and advises 1.10 pu at 275 kV and a question to SONI at 400 kV.
+
 ## [0.41.4] - 2026-12-29
 
 ### Fixed
