@@ -142,7 +142,7 @@ const sheets = Object.fromEntries(guide.plants.map(p => [p.id, p.title]));
 
   .pp :global(dl) {
     display: grid;
-    grid-template-columns: max-content 1fr;
+    grid-template-columns: max-content minmax(0, 1fr);
     gap: 0.3rem 0.9rem;
     margin: 0.9rem 0 0;
     font-size: 0.92rem;
@@ -156,7 +156,15 @@ const sheets = Object.fromEntries(guide.plants.map(p => [p.id, p.title]));
     padding-top: 0.15rem;
   }
   .pp :global(dd) { margin: 0; }
-  .pp :global(dd a) { font-family: var(--font-mono); font-size: 0.72rem; white-space: nowrap; }
+
+  /* A short clause stays on one line; one longer than the column wraps, so it
+     can't push the page wider than a phone screen. */
+  .pp :global(dd a) { display: inline-block; max-width: 100%; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: 0.72rem; }
   .pp__sheet { display: inline-block; margin-top: 0.8rem; font-weight: 600; }
   .pp__sheet[hidden] { display: none; }
+
+  @media (width <= 480px) {
+    .pp :global(dl) { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .pp :global(dd) { margin-bottom: 0.6rem; }
+  }
 </style>

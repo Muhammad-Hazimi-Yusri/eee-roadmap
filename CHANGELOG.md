@@ -11,6 +11,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.40.10] - 2026-12-29
+
+### Fixed
+
+- **The field guide's front page and plant list fit a phone screen again.** Long clause names in the plant picker's answer pushed the page up to 146 px wider than the screen. They wrap now, and on phones each label stands above its answer. A new browser test tries every plant and place.
+
 ## [0.40.9] - 2026-12-29
 
 ### Fixed
