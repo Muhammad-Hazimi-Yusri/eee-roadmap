@@ -13,13 +13,13 @@ concepts:
       MCUs work in digital, but the real world is analog. ADC bridges that gap,
       converting continuous voltages to discrete numbers.
 
-      ![SAR ADC Block Diagram](https://upload.wikimedia.org/wikipedia/commons/6/61/Sar_adc.svg)
+      ![SAR ADC Block Diagram](https://upload.wikimedia.org/wikipedia/commons/6/61/SA_ADC_block_diagram.png)
 
       ### SAR ADC (Successive Approximation Register)
 
       Most common type in MCUs. Uses binary search algorithm:
 
-      ![SAR ADC Process](https://upload.wikimedia.org/wikipedia/commons/4/45/Successive-approximation_ADC_example_Setup.svg)
+      ![SAR ADC Process](https://upload.wikimedia.org/wikipedia/commons/f/fb/Successive-approximation_ADC_example_Setup.svg)
 
       1. Compare input to DAC output (start at mid-scale)
       2. If input > DAC: keep MSB = 1, else MSB = 0
@@ -71,7 +71,7 @@ concepts:
       $$Sum = A \oplus B$$
       $$Carry = A \cdot B$$
 
-      ![Half adder circuit](https://upload.wikimedia.org/wikipedia/commons/d/d9/Half-adder.svg)
+      ![Half adder circuit](https://upload.wikimedia.org/wikipedia/commons/1/14/Half-adder.svg)
 
       **Full Adder:**
       Adds three 1-bit numbers (A, B, and Carry-in).
@@ -84,13 +84,13 @@ concepts:
       **Ripple Carry Adder:**
       Chain full adders together — carry ripples from LSB to MSB.
 
-      ![Ripple carry adder](https://upload.wikimedia.org/wikipedia/commons/5/5d/Full_Adder_Modules.svg)
+      ![Ripple carry adder](https://upload.wikimedia.org/wikipedia/commons/d/d4/Full_Adder_Modules.svg)
 
       **The Propagation Delay Problem:**
       For n-bit addition, worst case is n × (full adder delay).
       A 32-bit ripple adder is slow!
 
-      ![Full adder propagation delay](https://upload.wikimedia.org/wikipedia/commons/d/d5/Full-Adder_Propagation_Delay.svg)
+      ![Full adder propagation delay](https://upload.wikimedia.org/wikipedia/commons/a/a6/Full-Adder_Propagation_Delay.svg)
 
       **Faster Adders:**
       - **Carry Lookahead (CLA):** Compute carries in parallel using
@@ -127,7 +127,7 @@ concepts:
 
       ### Core Components
 
-      ![8051 Block Diagram](https://upload.wikimedia.org/wikipedia/commons/7/79/Microcontroller_8051.gif)
+      ![8051 Block Diagram](https://upload.wikimedia.org/wikipedia/commons/e/ee/Microcontroller_8051.gif)
 
       | Component | Function |
       |-----------|----------|
@@ -280,7 +280,7 @@ concepts:
       **Synchronous Counter:**
       All flip-flops share the same clock. Faster, more reliable.
 
-      ![Synchronous up counter](https://upload.wikimedia.org/wikipedia/commons/8/86/3_bit_up_synchronous_counter.svg)
+      ![Synchronous up counter](https://upload.wikimedia.org/wikipedia/commons/a/ad/3_bit_up_synchronous_counter.svg)
 
       **Binary Up Counter Design:**
       - LSB (Q₀) toggles every clock
@@ -292,7 +292,7 @@ concepts:
       Counts from 0 to N-1, then wraps. A mod-10 counter counts 0-9.
       Use additional logic to detect N and reset.
 
-      ![Synchronous down counter](https://upload.wikimedia.org/wikipedia/commons/9/91/3_bit_down_synchronous_counter.svg)
+      ![Synchronous down counter](https://upload.wikimedia.org/wikipedia/commons/c/ce/3_bit_down_synchronous_counter.svg)
 
       **Up/Down Counter:**
       Direction control input selects counting direction.
@@ -324,7 +324,7 @@ concepts:
       - NOT(OR) = AND of NOTs → "break the bar, change the sign"
       - NOT(AND) = OR of NOTs
 
-      ![De Morgan gate equivalents](https://upload.wikimedia.org/wikipedia/commons/e/e1/DeMorgan_Logic_Circuit_diagram_DIN.svg)
+      ![De Morgan gate equivalents](https://upload.wikimedia.org/wikipedia/commons/d/db/DeMorgan_Logic_Circuit_diagram_DIN.svg)
 
       **Bubble Pushing:**
       A visual technique using De Morgan's theorems:
@@ -368,7 +368,7 @@ concepts:
       | 1  | 0  | 0  | 1  | 0  | 0   |
       | 1  | 1  | 1  | 0  | 0  | 0   |
 
-      ![Decoder circuit](https://upload.wikimedia.org/wikipedia/commons/c/c6/Decoder_Example.svg)
+      ![Decoder circuit](https://upload.wikimedia.org/wikipedia/commons/f/fc/Decoder_Example.svg)
 
       **7-Segment Decoder:**
       Converts 4-bit BCD to 7 outputs for display segments.
@@ -396,7 +396,7 @@ concepts:
       | 1 | 0 | 1  | Set |
       | 1 | 1 | ?  | **Forbidden** |
 
-      ![SR flip-flop using NOR gates](https://upload.wikimedia.org/wikipedia/commons/c/c6/RS_Flip-flop_%28NOR%29.svg)
+      ![SR flip-flop using NOR gates](https://upload.wikimedia.org/wikipedia/commons/5/53/RS_Flip-flop_%28NOR%29.svg)
 
       **D (Data) Flip-Flop:**
       The most commonly used type. Output follows input on clock edge.
@@ -417,14 +417,14 @@ concepts:
       | 1 | 0 | 1  | Set |
       | 1 | 1 | Q̄  | Toggle |
 
-      ![JK flip-flop](https://upload.wikimedia.org/wikipedia/commons/1/1c/JK_Flip-flop.svg)
+      ![JK flip-flop](https://upload.wikimedia.org/wikipedia/commons/6/69/JK_Flip-flop.svg)
 
       **T (Toggle) Flip-Flop:**
       Toggles on each clock when T=1. Perfect for counters.
 
       $$Q^+ = T \oplus Q$$
 
-      ![T flip-flop](https://upload.wikimedia.org/wikipedia/commons/e/e2/T-Type_Flip-flop.svg)
+      ![T flip-flop](https://upload.wikimedia.org/wikipedia/commons/a/a9/T-Type_Flip-flop.svg)
 
       **Edge Triggering:**
       Modern flip-flops are edge-triggered (positive or negative edge),
@@ -445,7 +445,7 @@ concepts:
 
       ### Port Registers (AVR Example)
 
-      ![Port Register Structure](https://upload.wikimedia.org/wikipedia/commons/d/d6/MFrey_Port_1_MCS-51.svg)
+      ![Port Register Structure](https://upload.wikimedia.org/wikipedia/commons/8/8c/MFrey_Port_1_MCS-51.svg)
 
       Each I/O port typically has three registers:
 
@@ -523,7 +523,7 @@ concepts:
       - R/W = 0: Master writes to slave
       - R/W = 1: Master reads from slave
 
-      ![I2C Data Transfer](https://upload.wikimedia.org/wikipedia/commons/3/3b/I2C_data_transfer.svg)
+      ![I2C Data Transfer](https://upload.wikimedia.org/wikipedia/commons/6/64/I2C_data_transfer.svg)
 
       ### Speed Modes
 
@@ -541,7 +541,7 @@ concepts:
       3. **Data**: 8 bits each, ACK after each byte
       4. **STOP**: SDA goes HIGH while SCL HIGH
 
-      ![I2C Start Condition](https://upload.wikimedia.org/wikipedia/commons/4/48/I2C_START.svg)
+      ![I2C Start Condition](https://upload.wikimedia.org/wikipedia/commons/e/e8/I2C_START.svg)
 
       ### Arduino Example
       ```c
@@ -584,7 +584,7 @@ concepts:
 
       ### Interrupt Vector Table
 
-      ![Interrupt Vector Table](https://upload.wikimedia.org/wikipedia/commons/6/67/X86_Interrupt_Vector_Table.svg)
+      ![Interrupt Vector Table](https://upload.wikimedia.org/wikipedia/commons/2/26/X86_Interrupt_Vector_Table.svg)
 
       Each interrupt source has a fixed address (vector) containing a jump
       to its handler (ISR - Interrupt Service Routine).
@@ -653,7 +653,7 @@ concepts:
 
       Note the Gray code ordering: 00, 01, 11, 10 (only one bit changes).
 
-      ![K-map with groupings](https://upload.wikimedia.org/wikipedia/commons/2/2c/Karnaugh_map_KV_Venn_Diagramm.svg)
+      ![K-map with groupings](https://upload.wikimedia.org/wikipedia/commons/b/b7/K-map_6,8,9,10,11,12,13,14.svg)
 
       **Simplification Rules:**
       1. Group adjacent 1s in powers of 2 (1, 2, 4, 8...)
@@ -668,7 +668,7 @@ concepts:
 
       A group of $2^k$ cells eliminates $k$ variables.
 
-      ![K-map torus topology](https://upload.wikimedia.org/wikipedia/commons/f/fb/Karnaugh_map_torus.svg)
+      ![K-map torus topology](https://upload.wikimedia.org/wikipedia/commons/3/33/Karnaugh_map_torus.svg)
 
       **Don't Cares (X):**
       Can be treated as 0 or 1 — choose whichever gives larger groups.
@@ -681,7 +681,7 @@ concepts:
       MCUs organize memory into distinct regions with different characteristics
       and access methods.
 
-      ![MCS-51 Memory Map](https://upload.wikimedia.org/wikipedia/commons/5/54/Mcs-51_pamet.png)
+      ![MCS-51 memory map (labels in Czech)](https://upload.wikimedia.org/wikipedia/commons/4/47/Mcs-51_pamet.png)
 
       ### Memory Types
 
@@ -707,7 +707,7 @@ concepts:
 
       ### Special Sections
 
-      ![Internal RAM Organization](https://upload.wikimedia.org/wikipedia/commons/8/82/MFrey_Internal_RAM_MCS-51-DE.svg)
+      ![Internal RAM organisation of the MCS-51 (labels in German)](https://upload.wikimedia.org/wikipedia/commons/4/4f/MFrey_Internal_RAM_MCS-51-DE.svg)
 
       - **.text**: Program code (in Flash)
       - **.data**: Initialized global variables (Flash → SRAM at startup)
@@ -800,14 +800,14 @@ concepts:
 
       When S=0, Y=I₀. When S=1, Y=I₁.
 
-      ![2-to-1 MUX](https://upload.wikimedia.org/wikipedia/commons/e/e0/Multiplexer_2-to-1.svg)
+      ![2-to-1 MUX](https://upload.wikimedia.org/wikipedia/commons/3/39/Multiplexer_2-to-1.svg)
 
       **General MUX:**
       - $n$ select lines → $2^n$ data inputs
       - 4:1 MUX has 2 select lines, 4 data inputs
       - 8:1 MUX has 3 select lines, 8 data inputs
 
-      ![4-to-1 MUX](https://upload.wikimedia.org/wikipedia/commons/7/75/4-to-1_multiplexer.svg)
+      ![4-to-1 MUX](https://upload.wikimedia.org/wikipedia/commons/4/46/4-to-1_multiplexer.svg)
 
       **MUX as Universal Logic:**
       Any n-variable function can be implemented with a $2^n$:1 MUX:
@@ -833,13 +833,13 @@ concepts:
       PWM creates "analog-like" output using digital pins. By rapidly switching
       between HIGH and LOW, the average voltage can be controlled.
 
-      ![PWM Signal](https://upload.wikimedia.org/wikipedia/commons/8/8e/Pwm_signal.png)
+      ![PWM Signal](https://upload.wikimedia.org/wikipedia/commons/1/1c/Pwm_signal.png)
 
       ### Duty Cycle
 
       $$\text{Duty Cycle} = \frac{T_{ON}}{T_{period}} \times 100\%$$
 
-      ![Duty Cycle Examples](https://upload.wikimedia.org/wikipedia/commons/4/49/Duty_Cycle_Examples.png)
+      ![Duty Cycle Examples](https://upload.wikimedia.org/wikipedia/commons/b/b8/Duty_Cycle_Examples.png)
 
       | Duty Cycle | Average Voltage (5V) |
       |------------|---------------------|
@@ -959,7 +959,7 @@ concepts:
 
       ### Clock Modes
 
-      ![SPI Timing Diagram](https://upload.wikimedia.org/wikipedia/commons/6/6b/SPI_timing_diagram.svg)
+      ![SPI Timing Diagram](https://upload.wikimedia.org/wikipedia/commons/b/b6/SPI_timing_diagram.svg)
 
       | Mode | CPOL | CPHA | Description |
       |------|------|------|-------------|
@@ -999,13 +999,13 @@ concepts:
       Outputs depend only on current state.
       More stable outputs (change only on clock edges).
 
-      ![Moore machine example](https://upload.wikimedia.org/wikipedia/commons/a/ab/FSM_mooreModel_doorCtrl.png)
+      ![Moore machine example: a door](https://upload.wikimedia.org/wikipedia/commons/c/cf/Finite_state_machine_example_with_comments.svg)
 
       **Mealy Machine:**
       Outputs depend on current state AND inputs.
       Faster response but outputs can glitch.
 
-      ![Mealy machine example](https://upload.wikimedia.org/wikipedia/commons/f/f3/FSM_Mealy_model_doorCtrl.png)
+      ![Mealy machine example: input / output on each arrow](https://upload.wikimedia.org/wikipedia/commons/b/bc/Mealymachine_jaredwf.png)
 
       **FSM Design Process:**
       1. Define states and state diagram
@@ -1015,7 +1015,7 @@ concepts:
       5. Derive output logic
       6. Implement with flip-flops and gates
 
-      ![FSM block diagram](https://upload.wikimedia.org/wikipedia/commons/8/80/Finite_State_Machine_Logic.svg)
+      ![FSM block diagram](https://upload.wikimedia.org/wikipedia/commons/6/64/Finite_State_Machine_Logic.svg)
 
       **State Encoding:**
       - **Binary:** Minimum flip-flops, complex logic
@@ -1046,7 +1046,7 @@ concepts:
       | 1 | 0 |  0  | 1  |  1   |  0  |  1  |  0   |
       | 1 | 1 |  1  | 1  |  0   |  0  |  0  |  1   |
 
-      ![Logic gate symbols](https://upload.wikimedia.org/wikipedia/commons/0/0f/LogicGates.svg)
+      ![Logic gate symbols](https://upload.wikimedia.org/wikipedia/commons/c/c1/LogicGates.svg)
 
       **Boolean Expressions from Truth Tables:**
       1. Find all rows where output = 1
@@ -1071,7 +1071,7 @@ concepts:
       UART is the simplest serial protocol — no clock line, just two data wires.
       Both devices must agree on baud rate beforehand.
 
-      ![UART Frame Format](https://upload.wikimedia.org/wikipedia/commons/2/24/UART_Frame.svg)
+      ![UART Frame Format](https://upload.wikimedia.org/wikipedia/commons/4/47/UART_Frame.svg)
 
       ### Frame Structure
 
@@ -1134,7 +1134,7 @@ concepts:
 
       **Building Blocks from NAND:**
 
-      ![NOT from NAND](https://upload.wikimedia.org/wikipedia/commons/f/f9/NOT_from_NAND.svg)
+      ![NOT from NAND](https://upload.wikimedia.org/wikipedia/commons/3/3f/NOT_from_NAND.svg)
 
       - **NOT:** Connect both inputs together: $\bar{A} = \overline{A \cdot A}$
       - **AND:** NAND followed by NOT: $AB = \overline{\overline{AB}}$
@@ -1150,7 +1150,7 @@ concepts:
       - **OR:** NOR followed by NOT
       - **AND:** NOT inputs, then NOR
 
-      ![AND from NOR](https://upload.wikimedia.org/wikipedia/commons/9/9e/AND_from_NOR.svg)
+      ![AND from NOR](https://upload.wikimedia.org/wikipedia/commons/f/f4/AND_from_NOR.svg)
 
       **Why NAND Dominates:**
       In CMOS, NAND gates are faster and smaller than NOR gates because

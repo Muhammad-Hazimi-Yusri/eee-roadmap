@@ -11,6 +11,14 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.40.8] - 2026-12-29
+
+### Fixed
+
+- **Every correction of 0.40.7 checked a second time, without knowing which text was new.** Of the 125 outside the safety notes, the corrected text was preferred in 119 and six were ties. The checkers' improvements are in: 59 more precise sentences, such as what happens when transformers with different clock numbers are paralleled, and how far below $Z_1$ the zero-sequence impedance changes the order of fault currents.
+- **13 safety notes rewritten** the way they are in 0.28.4: solar shutdown, arc flash, RCDs, earthing, cable damage, mains spacing and oscilloscope probes. The cautious choice is the default and each note names its country.
+- **87 pictures had an address that can't load.** They are corrected, and nine that showed something else or had labels in another language are replaced or described better.
+
 ## [0.40.7] - 2026-12-29
 
 ### Fixed

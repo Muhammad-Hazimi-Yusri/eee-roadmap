@@ -430,7 +430,7 @@ concepts:
       | Bandwidth | Lower (~20 MHz) | Higher (~200+ MHz) |
       | Input capacitance | ~100 pF | ~10–15 pF |
       | Input impedance | 1 MΩ | 10 MΩ |
-      | Best for | Low frequency, small signals | General purpose |
+      | Best for | Low frequency, small signals. Never mains: many are rated only 150 V at 1× | General purpose, within the voltage rating marked on the probe |
 
       **Why 10× Is Usually Better**
 
@@ -454,7 +454,7 @@ concepts:
       - Creates ringing on fast edges
       - For high-speed signals, use probe tip adapter with ground ring
 
-      **Safety:** the ground clip is joined to mains earth through the scope. Clip it only to a point at earth potential, or use a differential probe.
+      **Safety:** the ground clip is joined to mains earth through the scope. Clip it only to a point at earth potential (mains neutral is not one), or use a differential probe rated for the voltage. Never disconnect the scope's own earth to get round this: its metal parts can then become live.
 
       **Active Probes**
 
@@ -466,7 +466,7 @@ concepts:
 
       **Current Probes**
 
-      - Clamp around wire
+      - Clamp around one insulated wire, within the probe's voltage rating. Never around bare live metal
       - Measures current via magnetic field
       - Outputs proportional voltage to scope
       - Available for AC only or AC+DC
@@ -475,7 +475,7 @@ concepts:
 
       - Measures voltage between two non-ground points
       - Required for floating measurements
-      - Essential for power electronics (half-bridge, motor drives)
+      - Essential for power electronics (half-bridge, motor drives). Check its rating both between the inputs and from each input to earth
   prototyping-workflow:
     name: Prototyping workflow
     notes: |

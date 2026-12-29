@@ -33,12 +33,12 @@ concepts:
       - **Voltage divider bias**: Most common, provides good stability
       - **Emitter feedback**: Resistor $R_E$ stabilizes against $\beta$ variations
 
-      ![Voltage divider bias circuit](https://upload.wikimedia.org/wikipedia/commons/8/81/Voltage_divider_bias.svg)
+      ![Voltage divider bias circuit](https://upload.wikimedia.org/wikipedia/commons/9/94/Voltage_divider_bias.svg)
 
       The load line on the I-V characteristic shows all possible operating points.
       Where the load line intersects the base current curve determines the Q-point.
 
-      ![BJT I-V characteristics](https://upload.wikimedia.org/wikipedia/commons/6/6d/Output_characteristic_common-emitter_silicon_transistor-en.svg)
+      ![BJT I-V characteristics](https://upload.wikimedia.org/wikipedia/commons/9/9f/Output_characteristic_common-emitter_silicon_transistor-en.svg)
 
       **Design Rule of Thumb:** For voltage divider bias, make the divider current
       at least 10× the base current to minimize loading effects.
@@ -60,7 +60,7 @@ concepts:
 
       $$\angle H(j\omega) = \arctan\left(\frac{\text{Im}(H)}{\text{Re}(H)}\right)$$
 
-      ![Bode plot example](https://upload.wikimedia.org/wikipedia/commons/1/1a/Bode-PT1.svg)
+      ![Bode plot example](https://upload.wikimedia.org/wikipedia/commons/a/a8/Bode-PT1.svg)
 
       **Sketching Rules (1st Order):**
       - Below $f_c$: flat at 0 dB
@@ -96,7 +96,7 @@ concepts:
       - Ripple in stopband
       - Sharp roll-off
 
-      ![Butterworth Bode plot](https://upload.wikimedia.org/wikipedia/commons/6/6b/Butterworth_filter_bode_plot.svg)
+      ![Butterworth Bode plot](https://upload.wikimedia.org/wikipedia/commons/a/a8/Butterworth_filter_bode_plot.svg)
 
       **Selection Guide:**
       - Need flat passband? → Butterworth
@@ -283,13 +283,13 @@ concepts:
       Noise near the threshold causes rapid oscillation (chatter) as the input
       crosses back and forth.
 
-      ![Schmitt trigger](https://upload.wikimedia.org/wikipedia/commons/e/e4/Op-Amp_Schmitt_Trigger.svg)
+      ![Schmitt trigger](https://upload.wikimedia.org/wikipedia/commons/6/64/Op-Amp_Schmitt_Trigger.svg)
 
       **Schmitt Trigger (Comparator with Hysteresis):**
       Positive feedback creates two different thresholds — one for rising
       inputs, one for falling.
 
-      ![Hysteresis curve](https://upload.wikimedia.org/wikipedia/commons/7/7a/Hysteresis_sharp_curve.svg)
+      ![Hysteresis curve](https://upload.wikimedia.org/wikipedia/commons/a/aa/Hysteresis_sharp_curve.svg)
 
       **Hysteresis Thresholds** ($R_2$ from the reference to the + input, $R_1$ from the output to the + input, signal on the − input, output swinging ±$V_{sat}$):
 
@@ -539,7 +539,7 @@ concepts:
       - Reduced output impedance
       - Reduced sensitivity to component variations
 
-      ![Feedback block diagram](https://upload.wikimedia.org/wikipedia/commons/b/b5/Ideal_feedback_model.svg)
+      ![Feedback block diagram](https://upload.wikimedia.org/wikipedia/commons/e/ed/Ideal_feedback_model.svg)
 
       **Closed-Loop Gain:**
 
@@ -582,7 +582,7 @@ concepts:
       where $A_0$ is DC open-loop gain (often 100,000+) and $f_p$ is the dominant
       pole frequency (often just a few Hz).
 
-      ![Gain-bandwidth product](https://upload.wikimedia.org/wikipedia/commons/1/1e/Gain-bandwidth_product.svg)
+      ![Gain-bandwidth product](https://upload.wikimedia.org/wikipedia/commons/a/a3/Gain-bandwidth_product.svg)
 
       **The GBW Relationship:**
 
@@ -745,7 +745,7 @@ concepts:
 
       where $\lambda$ is the channel-length modulation parameter.
 
-      ![MOSFET I-V characteristics](https://upload.wikimedia.org/wikipedia/commons/1/1d/IvsV_mosfet.svg)
+      ![MOSFET I-V characteristics](https://upload.wikimedia.org/wikipedia/commons/1/18/IvsV_mosfet.svg)
 
       **Enhancement vs Depletion:**
       - Enhancement mode (most common): Channel forms when $V_{GS} > V_{th}$
@@ -947,7 +947,7 @@ concepts:
 
       $$V_{DS} = V_{GS} - V_{th} \text{ (edge of saturation)}$$
 
-      ![Operating regions on I-V curve](https://upload.wikimedia.org/wikipedia/commons/1/1d/IvsV_mosfet.svg)
+      ![Operating regions on I-V curve](https://upload.wikimedia.org/wikipedia/commons/1/18/IvsV_mosfet.svg)
 
       **Practical Implications:**
       - **Amplifiers**: Bias in active/saturation region with margin
@@ -962,7 +962,7 @@ concepts:
 
       **The Hybrid-Pi Model (BJT):**
 
-      ![BJT hybrid-pi model](https://upload.wikimedia.org/wikipedia/commons/d/dd/NPN_BJT_Hybrid_Pi_model_common-emitter_high_frequency.svg)
+      ![BJT hybrid-pi model](https://upload.wikimedia.org/wikipedia/commons/a/ae/NPN_BJT_Hybrid_Pi_model_common-emitter_high_frequency.svg)
 
       Key parameters:
 
@@ -976,7 +976,7 @@ concepts:
 
       **MOSFET Small-Signal Model:**
 
-      ![MOSFET small-signal model](https://upload.wikimedia.org/wikipedia/commons/7/7e/MOSFET_small_signal.svg)
+      ![MOSFET small-signal model](https://upload.wikimedia.org/wikipedia/commons/1/17/MOSFET_small_signal.svg)
 
       $$g_m = \frac{2I_D}{V_{GS} - V_{th}} = \sqrt{2\mu_n C_{ox} \frac{W}{L} I_D}$$
 
@@ -1031,7 +1031,7 @@ concepts:
 
       $$A_v = -\frac{R_f}{R_{in}}$$
 
-      ![Unity gain buffer](https://upload.wikimedia.org/wikipedia/commons/a/a8/Op-Amp_Unity-Gain_Buffer.svg)
+      ![Unity gain buffer](https://upload.wikimedia.org/wikipedia/commons/f/f7/Op-Amp_Unity-Gain_Buffer.svg)
 
       **The Buffer (Voltage Follower):**
       $A_v = 1$, but provides high input impedance and low output impedance.

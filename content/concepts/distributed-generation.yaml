@@ -39,9 +39,9 @@ concepts:
 
       The inverter deliberately pushes frequency slightly:
 
-      $$f_{target} = f_{measured} + k \cdot (f_{measured} - f_{nom})$$
+      $$f_{target} = f_{measured} + \Delta f_0 + k \cdot (f_{measured} - f_{nom})$$
 
-      Where $k$ = positive feedback gain (typically 0.01-0.05).
+      Where $\Delta f_0$ = small fixed drift and $k$ = positive feedback gain (typically 0.01-0.05).
 
       - **Grid connected**: Grid holds frequency stable
       - **Islanded**: Frequency drifts until U/OFP trips
@@ -76,13 +76,13 @@ concepts:
       | Impedance | Small, but larger with several inverters | Slight distortion | High |
       | Q variation | Small | Minor flicker | Medium |
 
-      Modern inverters combine multiple methods for robust detection across all scenarios.
+      Modern inverters combine several methods to shrink the zone. None removes it in every case.
   arc-fault-detection:
     name: Arc fault detection
     notes: |
       ## Arc Fault Detection
 
-      DC arc faults in PV systems cause fires. Arc Fault Circuit Interrupters (AFCIs) detect and interrupt arcs before damage occurs.
+      DC arc faults in PV systems cause fires. Arc Fault Circuit Interrupters (AFCIs) detect arcs and cut the current, which stops most series arcs early.
 
       ### Arc Fault Causes
 
@@ -108,9 +108,9 @@ concepts:
                ⚡ arc
       PV- ─────┘
       ```
-      - Current is limited to about the string's short-circuit current, so fuses and breakers may not see it
+      - Current is limited to about the string's short-circuit current, so fuses and breakers may not see it, and it burns for as long as there is daylight
       - Higher only where several strings feed the fault
-      - Often causes immediate failure
+      - Switching off the inverter or tripping an AFCI may not put it out, and can make it stronger. If you see arcing or smoke, keep away and call the fire service
 
       ### Arc Signatures
 
@@ -136,12 +136,12 @@ concepts:
       | Module | At each module | Individual module |
       | Inverter | Integrated | Entire array |
 
-      US NEC 690.11 requires it for PV circuits of 80 V or more on or in buildings. The UK does not mandate it for PV.
+      US NEC 690.11 requires it for PV circuits of 80 V or more on or in buildings, with exceptions that depend on the edition in force. In the UK it is decided by risk assessment.
 
       ### Limitations
 
-      - **False positives**: Inverter switching, poor connections
-      - **Nuisance trips**: During commissioning, testing
+      - **False positives**: Inverter switching noise. Never assume a trip is false: have the string's connections checked before a restart
+      - **Nuisance trips**: More likely during commissioning, but check each one
       - **Cost**: Adds £50-200 per string
       - **Compatibility**: Must work with specific inverter
 
@@ -149,7 +149,7 @@ concepts:
 
       Prevent arcs through good installation:
       - Torque all connections to specification
-      - Use matched MC4 connectors only
+      - Use the same make and model of connector on both halves. "MC4-compatible" is not a match
       - Protect cables from mechanical damage
       - Regular thermographic inspection
   battery-energy-storage:
@@ -160,10 +160,10 @@ concepts:
       | Chemistry | Voltage | Energy Density | Cycle Life |
       |-----------|---------|----------------|------------|
       | **Lithium-ion (NMC)** | 3.6-3.7V | 150-250 Wh/kg | 1000-2000 |
-      | **LiFePO4 (LFP)** | 3.2V | 120-190 Wh/kg (cell) | 3000-10000 |
+      | **LiFePO4 (LFP)** | 3.2V | 120-190 Wh/kg (cell) | 2000-10000, by depth of discharge and temperature |
       | **Lead-acid** | 2.0V | 30-50 Wh/kg | 500-1000 |
 
-      ![Battery Energy Storage System](https://upload.wikimedia.org/wikipedia/commons/3/3b/BESS_%28battery_energy_storage_system%29.svg)
+      ![Battery Energy Storage System](https://upload.wikimedia.org/wikipedia/commons/a/ac/BESS_%28battery_energy_storage_system%29.svg)
 
       ## Capacity Calculations
 
@@ -344,7 +344,7 @@ concepts:
       | Performance analysis | 5+ years |
       | Research/benchmarking | Indefinite |
 
-      ![Data center](https://upload.wikimedia.org/wikipedia/commons/d/d7/CERN_Server_02.jpg)
+      ![Data center](https://upload.wikimedia.org/wikipedia/commons/4/49/CERN_Server_02.jpg)
   dc-isolation:
     name: DC isolation
     notes: |
@@ -364,12 +364,12 @@ concepts:
 
       ### Isolation Requirements
 
-      BS 7671 requires the inverter to be isolated on both its DC and AC sides. Usual devices:
+      BS 7671 requires the inverter to be isolated on both its DC and AC sides. Amendment 4 (2026) changed its solar rules, so check the current edition. Usual devices:
 
       | Location | Isolation Device |
       |----------|-----------------|
-      | Array (roof) | None required. Never open plug connectors under load |
-      | String entry | Fused disconnect (if multiple strings) |
+      | Array (roof) | No separate one required in Great Britain. Ireland's SEAI grant code requires automatic isolation close to the panels. Never open plug connectors under load |
+      | String entry | String fuses (usually from 3 strings up). Never pull a fuse under load |
       | Inverter input | DC isolator (often integral) |
       | Inverter output | AC isolator |
 
@@ -380,40 +380,43 @@ concepts:
       | Parameter | Typical Requirement |
       |-----------|---------------------|
       | Voltage | 1.2 × string $V_{OC}$ at STC (the 1.2 allows for cold weather) |
-      | Current | 1.25 × $I_{SC}$ |
-      | Utilisation category | DC-PV1 or DC-PV2 |
+      | Current | 1.25 × $I_{SC}$ × number of strings through the isolator |
+      | Utilisation category | DC-PV1 for a single string, DC-PV2 for parallel strings. Never DC-PV0, which can't break load current |
       | IP rating | IP65+ for outdoor |
 
       **Warning**: Standard AC isolators will fail catastrophically on DC!
 
       ### Firefighter Safety Switch
 
-      Rapid shutdown is a US rule (NEC 690.12) for arrays on buildings. The UK does not require it:
+      Rapid shutdown is a US rule (NEC 690.12) for arrays on buildings. UK homes don't need it, though a client or insurer may ask for a fire service switch. The US rule:
       - Conductors outside the array boundary fall to 30V or less, those inside it to 80V or less
       - The modules themselves are not made safe
-      - Triggered by AC disconnect
+      - Triggered by the service disconnect, the PV disconnect or a listed rapid shutdown switch
       - Module-level or string-level shutdown
 
       $$V_{outside} \leq 30V, \quad V_{inside} \leq 80V, \quad \text{both within } 30 \text{ s}$$
 
       ### Isolation Sequence
 
-      **Safe shutdown procedure**:
-      1. Switch off AC isolator (stops current flow)
-      2. Switch off DC isolator
-      3. Wait at least 5 minutes, or the time in the inverter manual (capacitor discharge). Waiting before step 2 does nothing: the panels keep the capacitors charged
-      4. Verify with multimeter before touching
+      **Before you start:** if anything looks burnt, wet or damaged, don't touch the isolators. Keep away and call a qualified electrician, or the fire service if there is smoke or fire.
 
-      **Never disconnect DC under load!** Open-circuit voltage always present when illuminated.
+      **Typical shutdown order.** The inverter manual comes first if it differs. Working on the DC side is a job for a qualified electrician with PV training:
+      1. If there is a battery or a backup output, first stop the inverter as its manual says, because it may keep running without the mains. Then switch off and lock the AC isolator. A plain grid-tied inverter stops by itself, so little DC current is left to break
+      2. Switch off and lock the DC isolator
+      3. If there is a battery or a backup output, isolate and lock it too, as its manual says
+      4. **Only now** wait for the capacitors to discharge: the time in the inverter manual (some need 10 minutes), and never less than 5 minutes. Waiting sooner does nothing: the panels or the battery keep the capacitors charged
+      5. Prove dead at the point of work with a two-pole voltage detector rated for DC at the string voltage, not a multimeter or a non-contact tester. Test the detector on a known source before and after
 
-      ### Testing
+      **Never disconnect DC under load!** The cables from the panels to the DC isolator **stay live in daylight** even after all these steps.
+
+      ### Testing (IEC 62446-1)
 
       | Test | Method | Requirement |
       |------|--------|-------------|
-      | Insulation | 500V DC for systems up to 500V (1.25 × $V_{OC}$), 1000V DC above | > 1MΩ |
-      | Polarity | Multimeter | Correct at all points |
-      | $V_{OC}$ | Multimeter | Within ±5% of expected |
-      | $I_{SC}$ | Clamp meter | Within ±10% of expected |
+      | Insulation (inverter and surge protection disconnected, everyone clear of the array) | 250V DC below 120V, 500V DC from 120V to 500V, 1000V DC from 500V to 1000V, 1500V DC above that (system voltage = 1.25 × string $V_{OC}$) | ≥ 0.5MΩ at 250V, otherwise ≥ 1MΩ |
+      | Polarity (**do this test first**, before any switch is closed or string fuse fitted) | Multimeter and leads rated for the string's highest DC voltage | Correct at all points |
+      | $V_{OC}$ | Same meter | Within ±5% of expected |
+      | $I_{SC}$ | PV tester, or a switched short-circuit box rated for the string's DC. Never short or open a string by hand | Within ±10% of expected |
 
   dno-notification:
     name: DNO notification
@@ -422,7 +425,7 @@ concepts:
 
       Distribution Network Operators (DNOs) manage the electricity network and must be informed of all generation connections.
 
-      ### GB DNOs (Northern Ireland: NIE Networks, with G98/NI and G99/NI)
+      ### GB DNOs (Northern Ireland: NIE Networks, with G98/NI, G99/NI and 30 days instead of 28)
 
       | Region | DNO |
       |--------|-----|
@@ -432,6 +435,8 @@ concepts:
       | North East/Yorkshire | Northern Powergrid |
       | Central/Southern Scotland, Merseyside, North Wales | SP Energy Networks |
       | North Scotland, central Southern England | SSEN Distribution |
+
+      New estates may have an independent operator. Check with the ENA [postcode search](https://www.energynetworks.org/customers/find-my-network-operator).
 
       ### G98 Notification (Simple)
 
@@ -510,7 +515,7 @@ concepts:
       P_{min} & V > V_2
       \end{cases}$$
 
-      Typical settings: $V_1 = 106\%$, $V_2 = 110\%$, $P_{min} = 20\%$
+      Typical US settings (IEEE 1547): $V_1 = 106\%$, $V_2 = 110\%$, $P_{min} = 20\%$
 
       ### Frequency-Watt Response
 
@@ -538,7 +543,7 @@ concepts:
 
       Lost revenue from curtailment:
 
-      $$\text{Loss} = E_{export} \times \text{Export tariff} + E_{own\,use} \times \text{Import price}$$
+      $$\text{Loss} = E_{lost\,export} \times \text{Export tariff} + E_{lost\,own\,use} \times \text{Import price}$$
 
       Each curtailed kWh counts once: it would have been either exported or used on site.
 
@@ -567,12 +572,12 @@ concepts:
 
       **Characteristics**:
       - Low impedance earth path
-      - Earth potential can rise during faults
+      - If the combined conductor breaks, earthed metalwork can become live, outdoors above all. If you feel tingles from taps or metalwork, keep off and call the network operator: 105 in Great Britain, 03457 643 643 (NIE Networks) in Northern Ireland, 1800 372 999 (ESB Networks) in Ireland
       - Restrictions on earthing in some zones
 
       **PV considerations**:
       - Additional earth electrode may be required
-      - PME earthing restrictions for outdoor equipment
+      - A PME earth is not allowed for caravans, boats or fuel stations, and other outdoor equipment may need its own arrangement
 
       ### TN-S (Separate Earth)
 
@@ -589,8 +594,8 @@ concepts:
       ```
 
       **Characteristics**:
-      - True earth reference
-      - No neutral/earth rise issues
+      - Separate earth back to the substation, if the network has never been altered
+      - Many have since been repaired with combined cable, so treat it as TN-C-S until the network operator confirms
       - Often found in older installations
 
       ### TT (Terra-Terra)
@@ -606,17 +611,19 @@ concepts:
       ```
 
       **Characteristics**:
-      - Higher earth impedance (aim for below 200Ω, as higher values may be unstable; the limit with a 30mA RCD is 1,667Ω)
+      - Higher earth impedance (aim for below 200Ω, as higher values may be unstable; the UK limit is 1,667Ω with a 30mA RCD but only 167Ω with a 300mA one)
       - RCD protection mandatory
       - Suitable for PV installations
 
       ### Comparison Table
 
+      This is for the UK. Don't guess the arrangement from how the cable looks: ask the network operator, and have a qualified electrician measure it. RCDs are needed in more places than the two in the table, such as bathrooms and cables hidden in walls.
+
       | Arrangement | External impedance Ze, usual maximum | RCD Required? | PV Suitability |
       |-------------|------------|---------------|----------------|
       | TN-C-S (PME) | 0.35Ω | Yes, for sockets up to 32A and home lighting | Restrictions apply |
       | TN-S | 0.8Ω | Yes, for sockets up to 32A and home lighting | Good |
-      | TT | 20-200Ω | Mandatory | Excellent |
+      | TT | 21Ω for the network side, plus your own electrode | Mandatory | Excellent |
 
       ![TN-C-S earthing](https://commons.wikimedia.org/wiki/Special:FilePath/TN-C-S-earthing.svg)
   export-limiting:
@@ -651,7 +658,7 @@ concepts:
       ### Implementation Methods
 
       **Fixed export limit**:
-      - Inverter output held to the export limit agreed with the DNO. A larger system held to 3.68kW still needs a G99 application first, because G98 counts installed capacity
+      - Inverter output held to the export limit agreed with the DNO. Limiting export to 3.68kW does not bring a larger system under G98. Apply under G99 before installing, unless the DNO confirms that its install-and-notify route (SGI-1) applies
       - Simple but may curtail unnecessarily
 
       **Dynamic export limiting**:
@@ -663,8 +670,8 @@ concepts:
 
       | Connection Type | Limit |
       |-----------------|---------------------|
-      | G98 (single-phase) | 3.68 kW installed, not just exported |
-      | G98 (three-phase) | 11.04 kW installed, not just exported |
+      | G98 (single-phase) | 3.68 kW total inverter rating, batteries included, not just export |
+      | G98 (three-phase) | 11.04 kW total inverter rating, batteries included, not just export |
       | G99 | Per DNO agreement |
 
       Some DNOs offer "flexible connections" with lower limits but faster approval.
@@ -675,7 +682,7 @@ concepts:
 
       A feed-in tariff is a policy mechanism offering long-term contracts to renewable energy producers, typically based on cost of generation.
 
-      ![Electricity grid schematic](https://upload.wikimedia.org/wikipedia/commons/7/77/Electricity_Grid_Schematic_English.svg)
+      ![Electricity grid schematic](https://upload.wikimedia.org/wikipedia/commons/9/90/Electricity_Grid_Schematic_English.svg)
 
       **Three key provisions:**
       1. Guaranteed grid access
@@ -707,7 +714,7 @@ concepts:
       Replaced FIT for new installations from January 2020:
       - Suppliers with 150,000+ customers must offer SEG
       - Rate must be greater than zero
-      - Requires MCS or equivalent certification, DNO notification, and a meter that records half-hourly export
+      - Requires MCS or equivalent certification (solar, wind and micro-CHP up to 50 kW), DNO notification (G98) or approval before installation (G99), and a meter that can record half-hourly export
 
       ## Economic Analysis
 
@@ -813,7 +820,7 @@ concepts:
       ### Notification Process
 
       1. **Install**: Complete installation per BS 7671
-      2. **Commission**: Inverter self-tests on first power-up
+      2. **Commission**: the installer inspects and tests to BS 7671, powers up, then cuts the mains supply and checks that the inverter stops
       3. **Notify**: Submit notification to DNO within 28 days of commissioning
       4. **Confirm**: DNO may inspect (rarely for G98)
 
@@ -823,7 +830,7 @@ concepts:
 
       Unlike G99, a single G98 installation **does not require prior DNO approval**. The installer notifies after completion. Several installations in a close area, or more than 16 A per phase in one premises, do need an application first.
 
-      ![Smart meter](https://upload.wikimedia.org/wikipedia/commons/8/87/Intelligenter_zaehler-_Smart_meter.jpg)
+      ![Smart meter](https://upload.wikimedia.org/wikipedia/commons/9/9a/Intelligenter_zaehler-_Smart_meter.jpg)
   g99-formerly-g59:
     name: G99 (formerly G59)
     notes: |
@@ -965,7 +972,7 @@ concepts:
       - 3D modelling (PVsyst, SketchUp)
       - On-site horizon measurement
 
-      ![Solar irradiance map](https://upload.wikimedia.org/wikipedia/commons/c/c6/Europe_sunshine_hours_map.png)
+      ![Sunshine hours per year in Europe](https://upload.wikimedia.org/wikipedia/commons/f/f8/Europe_sunshine_hours_map.png)
   grid-following-inverter:
     name: Grid-following inverter
     notes: |
@@ -1324,7 +1331,7 @@ concepts:
 
       **Load shifting potential**: Moving flexible loads to solar generation hours increases self-consumption significantly.
 
-      ![Smart meter](https://upload.wikimedia.org/wikipedia/commons/1/16/Intelligenter_zaehler-_Smart_meter.jpg)
+      ![Smart meter](https://upload.wikimedia.org/wikipedia/commons/9/9a/Intelligenter_zaehler-_Smart_meter.jpg)
   loss-of-mains-lom:
     name: Loss of mains (LoM)
     notes: |
@@ -1383,11 +1390,11 @@ concepts:
 
       | Classification | AC Voltage (RMS) | DC Voltage |
       |---------------|------------------|------------|
-      | **Extra-Low Voltage (ELV)** | < 50V | < 120V |
+      | **Extra-Low Voltage (ELV)**, not automatically safe to touch | ≤ 50V | ≤ 120V (ripple-free) |
       | **Low Voltage (LV)** | 50V – 1000V | 120V – 1500V |
       | **High Voltage (HV)** | > 1000V | > 1500V |
 
-      ![World map of mains voltages](https://upload.wikimedia.org/wikipedia/commons/4/45/World_Map_of_Mains_Voltages_and_Frequencies%2C_Detailed.svg)
+      ![World map of mains voltages](https://upload.wikimedia.org/wikipedia/commons/7/70/World_Map_of_Mains_Voltages_and_Frequencies,_Detailed.svg)
 
       ## Extra-Low Voltage Categories
 
@@ -1566,7 +1573,7 @@ concepts:
 
       $$f_{min} < f_{measured} < f_{max}$$
 
-      | Stage | Threshold | Trip Time |
+      | Stage | Threshold | Delay setting (GB, G99) |
       |-------|-----------|-----------|
       | UF2 | < 47.0 Hz | 0.5s delay |
       | UF1 | < 47.5 Hz | 20s delay: must not trip sooner |
@@ -1600,7 +1607,7 @@ concepts:
       - High-Q resonant loads
       - Multiple inverters on same island
 
-      This is why inverters often add an active method. G99 accepts passive methods, active ones or a mix.
+      This is why inverters often add an active method. G99 accepts passive methods, active ones or a mix, but the inverter must still pass the BS EN 62116 islanding test with nearly balanced load.
 
   performance-metrics:
     name: Performance metrics
@@ -1695,13 +1702,13 @@ concepts:
     notes: |
       ## Definition
 
-      The Point of Common Coupling (PCC) is the point on the public network, electrically nearest the customer's installation, where other customers are or may be connected. It is often upstream of the site's own connection point. It's the electrical location where:
+      The Point of Common Coupling (PCC) is the point on the public network, electrically nearest the customer's installation, where other customers are or may be connected (EREC G99, G5). It is often upstream of the site's own connection point. IEEE 1547 (US) uses PCC for the connection point itself. It's the electrical location where:
       - Power quality measurements are taken
-      - Interconnection requirements are enforced
+      - Interconnection requirements are enforced (US practice; in Great Britain most G99 requirements apply at the connection point)
       - Protection coordination is established
       - Multiple customers may share the connection
 
-      ![Electricity grid schematic](https://upload.wikimedia.org/wikipedia/commons/7/77/Electricity_Grid_Schematic_English.svg)
+      ![Electricity grid schematic](https://upload.wikimedia.org/wikipedia/commons/9/90/Electricity_Grid_Schematic_English.svg)
 
       ## Why PCC Matters for Distributed Generation
 
@@ -1715,7 +1722,7 @@ concepts:
 
       ## Protection Coordination at PCC
 
-      IEEE 1547-2018 (US) default voltage trip settings. UK sites use G99 instead:
+      IEEE 1547-2018 (US) default voltage trip settings, for use only where the utility sets no others. Great Britain uses G99 instead, Northern Ireland G99/NI:
 
       | Function | Category II | Category III |
       |-----------|---------------|---------------|
@@ -1788,7 +1795,7 @@ concepts:
 
       | Condition | G98/G99 Requirement |
       |-----------|---------------------|
-      | Set point | Agreed with the DNO, often unity |
+      | Set point (G99) | Agreed with the DNO, recorded in the Connection Agreement |
       | Capability at Registered Capacity | 0.95 lagging to 0.95 leading |
       | DNO request | Adjustable setpoint |
 
@@ -1812,7 +1819,7 @@ concepts:
     notes: |
       ## RCD Protection
 
-      Residual Current Devices detect earth leakage and disconnect before dangerous shock or fire can occur. Essential for PV installations.
+      Residual Current Devices detect earth leakage and cut the supply quickly, which makes a fatal shock or a fire less likely. A shock can still kill, and an RCD on the AC side does not protect the DC side of a PV system.
 
       ### Operating Principle
 
@@ -1824,26 +1831,26 @@ concepts:
 
       If current leaks to earth: $I_{residual} = I_{fault}$
 
-      The RCD trips when $I_{residual} > I_{\Delta n}$ (rated sensitivity).
+      The RCD must trip by the time $I_{residual}$ reaches $I_{\Delta n}$ (rated sensitivity), and may trip from about half of it.
 
       ### RCD Types
 
       | Type | Detects | Application |
       |------|---------|-------------|
-      | AC | Sinusoidal AC only | Basic circuits |
+      | AC | Sinusoidal AC only | Only where no DC fault current is possible, such as immersion heaters |
       | A | AC + pulsating DC | Most equipment |
       | F | As type A, plus mixed frequencies | Single-phase variable speed drives (heat pumps, washing machines) |
       | B | AC + smooth DC | PV, EV chargers |
 
-      **Where an RCD is needed on a PV supply cable, it must be Type B** unless the inverter gives simple separation or its maker states that it cannot feed DC fault current into the AC side.
+      **In the UK and Ireland, where an RCD is needed on a PV supply cable, it must be Type B** unless the inverter gives simple separation or its maker states that it cannot feed DC fault current into the AC side. If you can't find that statement, assume Type B.
 
       ### Sensitivity Ratings
 
       | Rating | Trip Current | Purpose |
       |--------|--------------|---------|
       | 30mA | 15-30mA | Personal protection |
-      | 100mA | 50-100mA | Fire protection |
-      | 300mA | 150-300mA | Fire protection, often time-delayed at the origin |
+      | 100mA | 50-100mA | Fire protection, too high for personal protection |
+      | 300mA | 150-300mA | Fire protection only, often time-delayed at the origin |
 
       For shock protection, trip time at 5× $I_{\Delta n}$:
       - 30mA RCD: < 40ms at 150mA
@@ -1858,10 +1865,10 @@ concepts:
 
       ### PV-Specific Requirements
 
-      BS 7671 doesn't ask for an RCD on every inverter circuit. One is needed, for example, with TT earthing, or for a cable hidden in a wall without other protection. The rule above then says which type.
+      BS 7671 doesn't ask for an RCD on every inverter circuit. One is needed, for example, with TT earthing, or for a cable hidden in a wall without other protection. The rule above then says which type. It must also be suitable for current in both directions. These are UK rules (check Amendment 4 of 2026), and an RCD doesn't make live work safe. Have a qualified electrician choose and test it.
 
       **Nuisance tripping**: High-frequency leakage from long DC cables can cause unwanted trips. Solutions:
-      - A higher-rated or time-delayed RCD where shock protection allows
+      - Give the inverter its own circuit, not one shared through a 30mA RCD. Never swap a 30mA RCD that protects people for a higher-rated or time-delayed one
       - Keep array capacitance to earth low (transformerless inverters leak through it)
       - Quality inverter with internal filtering
 
@@ -1876,7 +1883,7 @@ concepts:
       - **Neutral (N):** Return path, connected to earth at transformer star point
       - **Earth (E/PE):** Safety conductor for fault current
 
-      ![Single-phase wiring diagram](https://upload.wikimedia.org/wikipedia/commons/9/92/Wiring_diagram_of_single_phase_electrical_panel_for_apartment.JPG)
+      ![Single-phase wiring diagram](https://upload.wikimedia.org/wikipedia/commons/5/5d/Wiring_diagram_of_single_phase_electrical_panel_for_apartment.JPG)
 
       ## Voltage Waveform
 
@@ -2041,7 +2048,7 @@ concepts:
       | In-home display (IHD) | Real-time | Instantaneous |
       | Supplier app | Daily | 30-minute |
       | Consumer Access Device | Real-time | 10-second |
-      | DCC Other User | On request, with consent | Up to 13 months of half-hourly data |
+      | DCC Other User | On request, with consent | About 13 months of half-hourly import, 3 months of export |
 
       Third-party apps (Loop, Hildebrand) can access data via CAD or DCC.
 
@@ -2052,9 +2059,9 @@ concepts:
       - Renewable Energy Guarantees of Origin (REGOs)
       - Some export tariffs
 
-      A meter used for payment must be of an approved type (MID or UK national approval).
+      A meter used for payment must be an approved meter: MID/MIR marked, or an older one with UK national approval.
 
-      ![Smart meter display](https://upload.wikimedia.org/wikipedia/commons/8/86/Electrical_meter.jpg)
+      ![Smart meter](https://upload.wikimedia.org/wikipedia/commons/9/9a/Intelligenter_zaehler-_Smart_meter.jpg)
   solar-pv-systems:
     name: Solar PV systems
     notes: |
@@ -2062,7 +2069,7 @@ concepts:
 
       Solar photovoltaic (PV) systems convert sunlight directly into electricity using semiconductor materials. When photons strike a PV cell, they excite electrons in the semiconductor material, creating electron-hole pairs. The built-in electric field of the p-n junction separates these charge carriers, producing direct current.
 
-      ![Photovoltaic cell schematic](https://upload.wikimedia.org/wikipedia/commons/e/e4/Photovoltaic_cell.svg)
+      ![Photovoltaic cell schematic](https://upload.wikimedia.org/wikipedia/commons/b/b6/Photovoltaic_cell.svg)
 
       ## Cell Types and Characteristics
 
@@ -2070,7 +2077,7 @@ concepts:
       |-----------|------------|-----------------|
       | **Monocrystalline** | 20-25% (older modules 17-20%) | Uniform dark appearance, highest efficiency |
       | **Polycrystalline** | 15-18% | Blue speckled appearance, good value |
-      | **Thin-film** | 10-19% | Mostly glass (cadmium telluride); some flexible types at the low end |
+      | **Thin-film** | 10-20% | Mostly glass (cadmium telluride); some flexible types at the low end |
 
       ## Series and Parallel Configurations
 
@@ -2127,7 +2134,7 @@ concepts:
       **Practical rule**: Battery capacity = 50-100% of daily excess.
 
       **Example**:
-      - 4 kWp system: ~11 kWh/day (average over the year; about 16 in June)
+      - 4 kWp system: ~11 kWh/day (yearly average on a good southern roof; about 16 in June)
       - Daytime consumption: 4 kWh
       - Excess: 7 kWh
       - Suggested battery: 5-7 kWh usable
@@ -2183,7 +2190,7 @@ concepts:
       | 15 kWh | 78% | +8% |
       | 20 kWh | 82% | +4% |
 
-      **Sweet spot**: Usually 0.5-1 × daily excess, as in the rule above.
+      **Rule of thumb**: 0.5-1 × daily excess, as above. The best size depends on the tariff.
 
       ### Backup Considerations
 
@@ -2202,7 +2209,7 @@ concepts:
       $$V_B = V_m\sin(\omega t - 120°)$$
       $$V_C = V_m\sin(\omega t + 120°)$$
 
-      ![Three-phase AC waveform](https://upload.wikimedia.org/wikipedia/commons/4/48/3_phase_AC_waveform.svg)
+      ![Three-phase AC waveform](https://upload.wikimedia.org/wikipedia/commons/c/cc/3_phase_AC_waveform.svg)
 
       ## The √3 Factor
 
@@ -2375,7 +2382,7 @@ concepts:
 
       Many inverters offer Volt-VAr and Volt-Watt curves. G98 and G99 do not require them, so agree their use with the DNO.
 
-      ![Distribution network](https://upload.wikimedia.org/wikipedia/commons/c/c5/Electricity_grid_simple-_North_America.svg)
+      ![Distribution network](https://upload.wikimedia.org/wikipedia/commons/4/41/Electricity_grid_simple-_North_America.svg)
   zero-export:
     name: Zero export
     notes: |
@@ -2431,4 +2438,4 @@ concepts:
       - **Rapid response needed**: Fast communication essential
       - **Partial self-consumption**: May not use all available solar
 
-      ![Electricity meter](https://upload.wikimedia.org/wikipedia/commons/8/86/Electrical_meter.jpg)
+      ![Electricity meter](https://upload.wikimedia.org/wikipedia/commons/d/d4/Electrical_meter.jpg)

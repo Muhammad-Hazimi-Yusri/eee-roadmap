@@ -14,7 +14,7 @@ sections:
     items:
       - id: iec-60909-methodology
         title: IEC 60909 Methodology
-        description: The IEC 60909-0 standard (third edition, 2026) for calculating short-circuit  currents in three-phase AC systems. Covers voltage factors,  impedance corrections, and the distinct current quantities  needed for equipment rating and protection coordination.
+        description: The IEC 60909-0:2026 standard (third edition; check which edition your network operator uses) for calculating short-circuit  currents in three-phase AC systems. Covers voltage factors,  impedance corrections, and the distinct current quantities  needed for equipment rating and protection coordination.
         prerequisites:
           - power-system-fundamentals/per-unit-system/Per-Unit System
           - power-system-fundamentals/why-fault-analysis/Why Fault Analysis Matters
@@ -81,7 +81,7 @@ sections:
         prerequisites:
           - advanced-power-system-analysis/arc-flash-fundamentals/Arc Flash Hazard Fundamentals
         outcomes:
-          - Choose PPE from the NFPA 70E category tables or from an incident energy study, never by mixing the two
+          - Choose PPE (US practice) from the NFPA 70E category tables or from an incident energy study, never by mixing the two
           - Calculate arc flash boundary distance
           - Explain NEC 240.87 arc energy reduction requirements
           - Identify when engineering controls are required over PPE

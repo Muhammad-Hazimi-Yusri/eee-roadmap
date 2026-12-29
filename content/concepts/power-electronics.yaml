@@ -10,7 +10,7 @@ concepts:
     notes: |
       The boost converter steps voltage UP. Essential for battery-powered devices that need higher voltages than a single cell provides (e.g., 3.7V Li-ion to 5V USB).
 
-      ![Boost converter topology](https://upload.wikimedia.org/wikipedia/commons/0/09/Boost_converter.svg)
+      ![Boost converter topology](https://upload.wikimedia.org/wikipedia/commons/e/e9/Boost_converter.svg)
 
       ## Operating Principle
 
@@ -40,7 +40,7 @@ concepts:
     notes: |
       Bridge rectifiers convert AC to DC using four diodes arranged so current always flows the same direction through the load, regardless of AC polarity.
 
-      ![Full-wave bridge rectifier](https://upload.wikimedia.org/wikipedia/commons/c/c9/Full-wave-bridge-rectifier.svg)
+      ![Full-wave bridge rectifier](https://upload.wikimedia.org/wikipedia/commons/d/d4/Full-wave-bridge-rectifier.svg)
 
       ## Half-Wave vs Full-Wave
 
@@ -80,7 +80,7 @@ concepts:
     notes: |
       The buck converter steps voltage DOWN. It's the most common DC-DC topology, found in everything from phone chargers to CPU voltage regulators.
 
-      ![Buck converter topology](https://upload.wikimedia.org/wikipedia/commons/0/09/Buck_converter.svg)
+      ![Buck converter topology](https://upload.wikimedia.org/wikipedia/commons/f/f1/Buck_converter.svg)
 
       ## Operating Principle
 
@@ -171,7 +171,7 @@ concepts:
       **Vector groups** (IEC notation): Dy11 means delta HV, star LV, with the LV at 11 o'clock when the HV is at 12: the LV **leads** by 30°. In Yd1 the LV lags by 30°.
 
       **Grounding considerations:**
-      - Wye: Neutral can be grounded. Solidly, earth faults draw a high current and are easy to detect; through an impedance, the current is limited
+      - Wye: Neutral can be grounded. Solidly, most earth faults draw a high current and are easy to detect, but a line fallen on dry ground may not trip and can stay live; through an impedance, the current is limited
       - Delta: Ungrounded or corner-grounded
       - Zig-zag: Creates neutral for grounding ungrounded delta
 
@@ -345,7 +345,7 @@ concepts:
     notes: |
       The Insulated Gate Bipolar Transistor combines MOSFET gate drive simplicity with BJT-like low conduction losses at high voltage. Dominant in high-power applications.
 
-      ![IGBT cross section](https://upload.wikimedia.org/wikipedia/commons/1/1c/IGBT_cross_section.svg)
+      ![IGBT cross section](https://upload.wikimedia.org/wikipedia/commons/8/8b/IGBT_cross_section.svg)
 
       ## Structure
 
@@ -382,7 +382,7 @@ concepts:
     notes: |
       Power MOSFETs are voltage-controlled switches optimized for high-current, fast-switching applications. Dominant in low-to-medium voltage (< 600V) power electronics.
 
-      ![MOSFET structure](https://upload.wikimedia.org/wikipedia/commons/a/a5/MOSFET_Structure.svg)
+      ![MOSFET structure](https://upload.wikimedia.org/wikipedia/commons/1/1c/MOSFET_Structure.svg)
 
       ## Key Parameters
 
@@ -419,7 +419,7 @@ concepts:
 
       **Steam turbines** (coal, nuclear, gas combined cycle):
       - High power (100 MW - 1.5 GW)
-      - High speed (3000/3600 RPM) → 2-pole generators. Most large nuclear units run at half that speed with 4 poles
+      - High speed (3000/3600 RPM) → 2-pole generators. Most large nuclear units worldwide run at half that speed with 4 poles
       - Efficiency: 33-45% (higher with combined cycle)
 
       **Gas turbines** (peaking plants):
@@ -437,7 +437,7 @@ concepts:
       - Variable speed → power electronics interface
       - Doubly-fed induction generator (DFIG) common
       - Direct-drive permanent magnet becoming popular
-      - Typical: 2-7 MW onshore, up to about 15 MW offshore in Europe and 20 MW in China
+      - Typical: 2-7 MW onshore, up to about 15 MW offshore (single units of 20 MW and more are running in China, 2026)
 
       **Efficiency comparison** (not capacity factor, which says how much of the year a plant runs):
       | Type | Typical Efficiency |
@@ -523,7 +523,7 @@ concepts:
 
       | Symbol | Meaning |
       |--------|---------|
-      | ─□─ (ANSI), × on a switch contact (IEC) | Circuit breaker |
+      | ─□─ (ANSI, medium and high voltage), × on a switch contact (IEC) | Circuit breaker |
       | ─/─ | Disconnect switch |
       | ─┬─ | Bus bar |
       | ⏚ | Ground |

@@ -92,11 +92,6 @@
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "page": "https://commons.wikimedia.org/wiki/File:BESS_(battery_energy_storage_system).svg"
   },
-  "Bode plot template.svg": {
-    "author": "Mik81",
-    "licence": "Public domain",
-    "page": "https://commons.wikimedia.org/wiki/File:Bode_plot_template.svg"
-  },
   "Bode-PT1.svg": {
     "author": "Chris828",
     "licence": "CC0",
@@ -328,6 +323,11 @@
     "licence": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:Fi-rele2.gif"
   },
+  "Finite state machine example with comments.svg": {
+    "author": "1st Macguy314, reworked by Perhelion / German translation by Babakus",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Finite_state_machine_example_with_comments.svg"
+  },
   "Finite State Machine Logic.svg": {
     "author": "jjbeard; improved and German added by Perhelion",
     "licence": "Public domain",
@@ -359,18 +359,6 @@
     "author": "Rfassbind",
     "licence": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:From_a_solar_cell_to_a_PV_system.svg"
-  },
-  "FSM Mealy model doorCtrl.png": {
-    "author": "Melan",
-    "licence": "CC BY-SA 3.0",
-    "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:FSM_Mealy_model_doorCtrl.png"
-  },
-  "FSM mooreModel doorCtrl.png": {
-    "author": "Melan",
-    "licence": "CC BY-SA 3.0",
-    "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:FSM_mooreModel_doorCtrl.png"
   },
   "Full Adder Modules.svg": {
     "author": "inductiveload",
@@ -491,10 +479,11 @@
     "licence": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:JK_Flip-flop.svg"
   },
-  "Karnaugh map KV Venn Diagramm.svg": {
-    "author": "RosarioVanTulpe",
-    "licence": "Public domain",
-    "page": "https://commons.wikimedia.org/wiki/File:Karnaugh_map_KV_Venn_Diagramm.svg"
+  "K-map 6,8,9,10,11,12,13,14.svg": {
+    "author": "Cburnett",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:K-map_6,8,9,10,11,12,13,14.svg"
   },
   "Karnaugh map torus.svg": {
     "author": "Cmglee",
@@ -548,6 +537,11 @@
     "licence": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:Mcs-51_pamet.png"
   },
+  "Mealymachine jaredwf.png": {
+    "author": "Maximaximax",
+    "licence": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Mealymachine_jaredwf.png"
+  },
   "MFrey Internal RAM MCS-51-DE.svg": {
     "author": "MichaelFrey",
     "licence": "CC BY 2.5",
@@ -576,12 +570,6 @@
     "licence": "CC BY-SA 3.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "page": "https://commons.wikimedia.org/wiki/File:MOSFET_Structure.svg"
-  },
-  "Motor internals.JPG": {
-    "author": "Jfer91",
-    "licence": "CC BY-SA 3.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Motor_internals.JPG"
   },
   "Multipath propagation diagram en.svg": {
     "author": "Original image: Lithium57 / English translation: MichaelBillington",
@@ -779,10 +767,11 @@
     "licence": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:RS_Flip-flop_(NOR).svg"
   },
-  "Sar adc.svg": {
-    "author": "Kirilly Miklós",
-    "licence": "Public domain",
-    "page": "https://commons.wikimedia.org/wiki/File:Sar_adc.svg"
+  "SA ADC block diagram.png": {
+    "author": "White Flye",
+    "licence": "CC BY-SA 2.5",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "page": "https://commons.wikimedia.org/wiki/File:SA_ADC_block_diagram.png"
   },
   "Series RC capacitor voltage.svg": {
     "author": "Ktims",

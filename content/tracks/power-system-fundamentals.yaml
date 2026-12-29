@@ -532,7 +532,7 @@ sections:
           - ref: g100-export-limiting
             override:
               notes_replace: |
-                **G100** sets the technical requirements for a customer's own export or import limiter, which lets a site connect where network capacity is limited.
+                **G100** sets the technical requirements for a customer's own export or import limiter, which can let a site connect where network capacity is limited, if the DNO agrees.
 
                 ANM, below, is a different option. The DNO runs it, under the connection agreement and not under G100.
 

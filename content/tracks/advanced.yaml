@@ -53,7 +53,7 @@ sections:
               notes_replace: |
                 Pulse Width Modulation creates an average voltage by rapidly switching between two levels. The duty cycle determines the average.
 
-                ![PWM principle](https://upload.wikimedia.org/wikipedia/commons/8/8e/Pwm.svg)
+                ![PWM principle](https://upload.wikimedia.org/wikipedia/commons/7/72/Pwm.svg)
 
                 ## Sinusoidal PWM (SPWM)
 
@@ -314,7 +314,7 @@ sections:
     items:
       - id: power-generation
         title: Power Generation
-        description: How electricity gets made. Synchronous generators convert mechanical energy to electrical, whether the shaft is turned by steam, gas or water. Most wind turbines connect through power electronics instead. Understanding generation basics matters for grid integration.
+        description: How electricity gets made. Synchronous generators convert mechanical energy to electrical, whether the shaft is turned by steam, gas or water. Most wind turbines connect partly or fully through power electronics instead. Understanding generation basics matters for grid integration.
         prerequisites:
           - fundamentals/ac-circuits/AC Circuits
           - fundamentals/magnetic-fields/Electromagnetism
@@ -334,7 +334,7 @@ sections:
 
                 **Four conditions for paralleling:**
                 1. **Voltage magnitude**: Generator equal to the grid or up to 5% above it
-                2. **Frequency**: Generator ≈ grid (within about 0.1 Hz; IEEE C50.12 and C50.13 limit large machines to 0.067 Hz)
+                2. **Frequency**: Generator ≈ grid, slightly fast (large machines: no more than 0.067 Hz apart, IEEE C50.12 and C50.13)
                 3. **Phase angle**: In phase (0° difference)
                 4. **Phase sequence**: Same rotation (ABC = ABC)
 

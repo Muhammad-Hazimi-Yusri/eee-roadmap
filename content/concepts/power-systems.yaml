@@ -60,7 +60,7 @@ concepts:
   applicability-limits:
     name: Applicability Limits
     notes: |
-      IEEE 1584-2018 is valid for:
+      IEEE 1584-2018 (USA) covers three-phase AC at 50 or 60 Hz, not DC or single-phase, within these limits:
 
       | Parameter | Low Voltage | Medium Voltage |
       |-----------|------------|----------------|
@@ -69,7 +69,7 @@ concepts:
       | Gap between conductors | 6.35 – 76.2 mm | 19.05 – 254 mm |
       | Working distance | ≥ 305 mm | ≥ 305 mm |
 
-      Outside these limits, use a method validated for that voltage and gap. Above 15 kV don't use the Lee method: its results there are unrealistically high. OSHA lists the methods it accepts in 29 CFR 1910.269, Appendix E.
+      Outside these limits, use a method validated for that voltage and gap. Above 15 kV don't use the Lee method: its results there are unrealistically high. OSHA (USA) lists methods it considers reasonable in 29 CFR 1910.269, Appendix E. If no validated method fits, don't work on the equipment live.
   applications:
     name: Applications
     notes: |
@@ -81,15 +81,15 @@ concepts:
   arc-energy-reduction-nec-240-87:
     name: Arc Energy Reduction (NEC 240.87)
     notes: |
-      NEC 240.87 mandates arc energy reduction for circuit breakers **≥1200 A**. Approved methods:
+      NEC 240.87 (USA) mandates arc energy reduction for circuit breakers rated, or adjustable up to, **1200 A or more**. Approved methods:
 
       1. **Zone-selective interlocking (ZSI):** Upstream device trips without its delay, unless a downstream device signals that it sees the fault too
       2. **Differential relaying:** Compares current in/out of protected zone
-      3. **Energy-reducing maintenance switch:** Temporarily reduces trip delay for maintenance
-      4. **Arc flash relays:** Detect arc light + overcurrent, initiate rapid trip (<50 ms)
+      3. **Energy-reducing maintenance switch:** Temporarily reduces trip delay for maintenance. It must be switched on before the work, and it does not protect the line side of its own breaker
+      4. **Arc flash relays:** Detect arc light + overcurrent and signal the breaker to trip within a few milliseconds
       5. **Instantaneous trip** setting or override that operates below the available arcing current
 
-      Arc flash relays are increasingly popular — they detect visible light from the arc and can reduce clearing time to **<35 ms**, dramatically cutting incident energy.
+      Arc flash relays are increasingly popular: they detect visible light from the arc within a few milliseconds. The breaker still has to open, often 35-80 ms more, so use the total clearing time of the real breaker in the study.
   arc-flash-boundary-afb:
     name: Arc Flash Boundary (AFB)
     notes: |
@@ -114,15 +114,17 @@ concepts:
 
       A higher fault level means more energy per second, but a **lower** one can be worse if the protection then trips more slowly. Check both the maximum and the minimum fault level.
 
-      **IEEE 1584-2018** gives the full equations. They use the arcing current, which is lower than the bolted fault current, so a fault study comes first.
+      **IEEE 1584-2018** (USA) gives the full equations. They use the arcing current, which is lower than the bolted fault current, so a fault study comes first.
+
+      This note explains the idea. It is not enough to choose PPE or to approve live work: plan to work dead, and use the arc flash study for that piece of equipment.
   arcing-current-calculation:
     name: Arcing Current Calculation
     notes: |
-      Arcing current is derived from bolted fault current using empirically fitted polynomials:
+      IEEE 1584-2018 (USA) derives the arcing current from the bolted fault current using empirically fitted polynomials:
 
       $$I_{arc} = 10^{\,k_1 + k_2 \lg I_{bf} + k_3 \lg G}\,\left(k_4 I_{bf}^6 + k_5 I_{bf}^5 + \cdots + k_9 I_{bf} + k_{10}\right)$$
 
-      Currents are in kA and $G$ is the gap between the conductors in mm. The coefficients depend on the electrode configuration and the voltage level.
+      Currents are in kA and $G$ is the gap between the conductors in mm. The coefficients depend on the electrode configuration and the voltage level. The result is the current at 600, 2700 or 14 300 V: the standard then corrects it to the actual voltage, so don't use it directly.
 
       A critical improvement: the **variable arc current variation factor** replaces the fixed 15% reduction from the 2002 edition. Lower arcing currents at reduced voltage can cause:
 
@@ -291,6 +293,8 @@ concepts:
       | 11kV 185mm² | 0.164 | 0.090 | 1.8 |
       | 33kV 300mm² copper (the others are aluminium) | 0.060 | 0.110 | 0.5 |
 
+      R is the DC value at 20°C. At 90°C it is about 28% higher.
+
       High R/X ratio means **voltage drop dominated by real power** at LV.
   capability-curve:
     name: Capability Curve
@@ -323,7 +327,7 @@ concepts:
       |--------|-----------|
       | Circle with ~ | Generator |
       | Two coils | Transformer |
-      | × on a switch contact (IEC), plain square (ANSI) | Circuit breaker |
+      | × on a switch contact (IEC), plain square or, at low voltage, an arc (ANSI) | Circuit breaker |
       | Heavy horizontal line | Busbar |
   connection-equipment:
     name: Connection Equipment
@@ -348,7 +352,7 @@ concepts:
       5. **Design:** Detailed design and approval
       6. **Construction:** Install equipment
       7. **Energisation and commissioning:** Witness tests, settings verification
-      8. **Permission to operate:** Type A: once the tests are passed and the Installation Document is with the DNO. Types B to D: a Final Operational Notification (FON), once the evidence is accepted. Type D plant also needs an EON to energise and an ION to run while testing
+      8. **Permission to operate:** Type A: once the tests are passed (and witnessed if the DNO asks) and the Installation Document is with the DNO. Types B to D: a Final Operational Notification (FON), once the evidence is accepted. Type D plant also needs an EON to energise and an ION to run while testing
 
       **Typical timescales:** 3-18 months depending on complexity
   connection-voltage-selection:
@@ -467,6 +471,8 @@ concepts:
           ierr = psspy.fnsl()
           if ierr == 0 and psspy.solved() == 0:  # the call ran, and the case converged
               results[scenario] = extract_results()
+          else:
+              results[scenario] = None  # not solved: investigate
       ```
 
       **Critical best practices:**
@@ -583,13 +589,13 @@ concepts:
 
       **Cable damage curve:**
       $$I^2 t = k^2 S^2$$
-      Where S is the conductor area (mm²) and k depends on conductor material and insulation (copper: 115 for PVC, 143 for XLPE)
+      Where S is the conductor area (mm²) and k depends on conductor material and insulation (IEC and BS 7671 values for copper: 115 for 70 °C PVC up to 300 mm², 143 for XLPE). It holds for faults of up to 5 s. Below 0.1 s, compare $k^2 S^2$ with the let-through energy given by the device maker
 
       **Transformer:** Inrush point and thermal damage
 
       **Motor:** Starting current and locked rotor time
 
-      **Rule:** Protective device curve must be **left of** damage curve (faster operation).
+      **Rule:** Protective device curve must be **left of and below** the damage curve (faster operation), but **right of and above** the transformer inrush point and the motor starting curve.
   dc-power-flow-screening:
     name: DC Power Flow Screening
     notes: |
@@ -790,7 +796,7 @@ concepts:
       2. Add grading margins progressively toward source
       3. Set distance Zone 1 to 80–85% of each line
       4. Set Zone 2 to cover full line with time delay
-      5. Check that Zone 2 does not reach beyond Zone 1 of the shortest adjacent line (a common limit is 50% of that line)
+      5. Check that Zone 2 does not reach beyond Zone 1 of the shortest adjacent line (a common limit is 50% of that line). If that leaves less than 120% of the protected line, keep 120% and lengthen the Zone 2 delay
       6. Set Zone 3 for remote backup with adequate delay
       7. Verify all settings under maximum and minimum fault conditions
       8. Check performance with and without infeed sources
@@ -847,7 +853,7 @@ concepts:
   electrode-configurations:
     name: Electrode Configurations
     notes: |
-      The 2018 revision introduced **five electrode configurations** based on over 1,800 arc flash tests (vs ~300 in 2002):
+      The 2018 revision of IEEE 1584 (USA) introduced **five electrode configurations** based on over 1,800 arc flash tests (vs ~300 in 2002):
 
       | Config | Description | Relative Energy |
       |--------|-------------|-----------------|
@@ -855,9 +861,9 @@ concepts:
       | VCBB | Vertical with insulating barrier | Often higher than VCB at low voltage |
       | HCB | Horizontal in box | Usually highest |
       | VOA | Vertical open air | Lower |
-      | HOA | Horizontal open air | Moderate |
+      | HOA | Horizontal open air | About the same as VCB at low voltage |
 
-      **HCB is usually the worst case** because the arc plasma is directed toward the worker. It is not guaranteed: calculate every configuration the equipment can present.
+      **HCB is usually the worst case** because the arc plasma is directed toward the worker. It is not guaranteed: calculate every configuration the equipment can present. Take the highest energy and the largest arc flash boundary separately, because they can come from different configurations.
 
       ![Electric arc welding diagram](https://commons.wikimedia.org/wiki/Special:FilePath/Welding-electric-arc.svg)
 
@@ -872,7 +878,7 @@ concepts:
       - Power quality (P-series)
       - Design and planning (various)
 
-      **Status varies.** G5, G98, G99, P2, P28 and P29 are in Annex 1 of the Distribution Code and form part of it, so they are mandatory. Others are guidance, applied through connection agreements.
+      **Status varies.** Those in Annex 1 of Great Britain's Distribution Code (G5, G59, G83, G98, G99, P2, P24, P28 and P29) form part of it, so they are mandatory. Others are mainly guidance, unless a licence, code or connection agreement makes them binding.
   equal-area-criterion:
     name: Equal Area Criterion
     notes: |
@@ -952,7 +958,7 @@ concepts:
 
       $$I_f = \frac{E}{X_d}$$ (steady-state, if fault sustained)
 
-      **Typical contribution:** 4-10× rated current initially ($1/X''_d$)
+      **Typical contribution:** 4-12× rated current initially ($1/X''_d$, symmetrical RMS, synchronous machines only). Use the maker's $X''_d$.
   fault-level-definition:
     name: Fault Level Definition
     notes: |
@@ -966,13 +972,15 @@ concepts:
   fault-severity-ranking:
     name: Fault Severity Ranking
     notes: |
-      For **solidly earthed** systems (UK: LV, and 132 kV and above) it depends on the zero-sequence impedance. Taking $Z_1 = Z_2$ and the highest phase current:
+      For **solidly earthed** systems (UK: LV, and 132 kV and above) it depends on the zero-sequence impedance. Taking $Z_1 = Z_2$, the same X/R ratio for all, and the highest phase current:
 
       $$Z_0 > Z_1: \quad I_{3\phi} > I_{LLG} > I_{SLG}$$
 
       $$Z_0 < Z_1: \quad I_{SLG} > I_{LLG} > I_{3\phi}$$
 
-      $I_{LL}$ is always 0.87 of $I_{3\phi}$.
+      Below about $0.23 Z_1$, $I_{LLG}$ is the highest.
+
+      $I_{LL}$ is 0.87 of $I_{3\phi}$ when $Z_1 = Z_2$.
 
       For **impedance earthed** systems (typical UK 11 kV and 33 kV):
 
@@ -1020,7 +1028,7 @@ concepts:
     notes: |
       **G100:** Technical requirements for customers' own **export and import** limitation schemes
 
-      Three ways to connect where network capacity is limited. G100 covers the second; the other two follow the DNO's own terms:
+      Three common ways to connect where network capacity is limited. G100 covers the second; the other two follow the DNO's own terms:
       - **ANM (Active Network Management):** Real-time curtailment by the DNO
       - **Export limiting:** Fixed maximum export
       - **Timed connections:** Export only at certain times
@@ -1073,7 +1081,7 @@ concepts:
 
       Aligns UK with EU Requirements for Generators (RfG).
 
-      Applies in Great Britain to new generation connecting to distribution networks (up to 132kV). Type tested units of up to 16 A per phase use **EREC G98** instead.
+      Applies in Great Britain to new generation connecting to distribution networks (up to 132kV). Fully type tested generation totalling up to 16 A per phase at one site uses **EREC G98** instead.
 
       **Key document:** ENA Engineering Recommendation G99
   gauss-seidel-method:
@@ -1169,7 +1177,7 @@ concepts:
 
       **Cables:**
       - Skin effect increases AC resistance at harmonic
-        frequencies: at the 5th the rise is about 6% for a 95 mm² copper cable and 40% for 300 mm². Only very thick conductors come near $R_{dc} \times \sqrt{h}$
+        frequencies: at the 5th the rise is about 5% for a 95 mm² copper cable and 40% for 300 mm² (at 20 °C, less when hot). Only very thick conductors come near $R_{dc} \times \sqrt{h}$
       - Proximity effect further increases losses
       - Triplen harmonics (3rd, 9th, 15th) add in neutral
         conductor — neutral may carry **up to 1.73× phase
@@ -1204,7 +1212,7 @@ concepts:
       |---|---|
       | Inductor | $X_{L,h} = h \times X_{L,1}$ |
       | Capacitor | $X_{C,h} = X_{C,1} / h$ |
-      | Resistance (skin effect) | From conductor data. $R_1 \times \sqrt{h}$ is only an upper value; in ordinary cables it adds false damping |
+      | Resistance (skin effect) | From conductor data. $R_1 \times \sqrt{h}$ overstates skin effect in ordinary cables and adds false damping |
       | Transformer | Leakage reactance × $h$, with frequency-dependent losses |
 
       **Transformer winding connections** affect harmonic
@@ -1360,7 +1368,7 @@ concepts:
 
       $$K_G = \frac{U_n}{U_{rG}} \times \frac{c_{max}}{1 + x''_d \times \sin\varphi_{rG}}$$
 
-      These corrections move the result by only a few percent, up or down. IEC results are usually higher than ANSI ones mainly because of the voltage factor $c_{max}$ (up to 1.10). Don't mix ratings and results from the two methods.
+      These corrections usually change the result by less than about 10%, up or down. IEC results are usually higher than ANSI ones mainly because of the voltage factor $c_{max}$ (up to 1.10). Don't mix ratings and results from the two methods.
   incident-energy-and-arc-duration:
     name: Incident Energy and Arc Duration
     notes: |
@@ -1454,7 +1462,7 @@ concepts:
       **Frequency response:**
       - LFSM-O (all types): reduce output above 50.4Hz
       - LFSM-U (Type C and D): raise output below 49.5Hz if there is headroom
-      - Storage of any type, first connected from 1 March 2026: cut import below 49.5Hz
+      - Storage of any type, first connected from 1 March 2026: below 49.5Hz cut import, then export if able; trip if still importing at 48.9Hz
       - FSM (Type C and D): follow frequency continuously on a droop
       - Stay connected from 47Hz to 52Hz for the set times
 
@@ -1692,16 +1700,22 @@ concepts:
   nfpa-70e-ppe-categories:
     name: NFPA 70E PPE Categories
     notes: |
-      NFPA 70E (USA) defines PPE categories by minimum arc rating. The table method and an IEEE 1584 incident energy study are **alternatives**: pick one, do not use a calculated energy to choose a category.
+      NFPA 70E (USA) defines PPE categories by minimum arc rating. The table method and an IEEE 1584 incident energy study are **alternatives**: never use a calculated energy to choose a category. The table method applies only within the fault current, clearing time and working distance limits printed in the tables. Outside them, a study is required.
 
       | Category | Minimum arc rating | Typical PPE |
       |----------|-------------------|-------------|
-      | 1 | 4 cal/cm² | Arc-rated shirt + pants, arc-rated face shield or hood, hard hat, safety glasses, gloves |
-      | 2 | 8 cal/cm² | Arc-rated shirt + pants or coverall, arc-rated hood, or face shield with balaclava |
+      | 1 | 4 cal/cm² | Arc-rated shirt + pants or coverall, arc-rated face shield or hood |
+      | 2 | 8 cal/cm² | Arc-rated shirt + pants or coverall, and an arc-rated hood, or an arc-rated face shield with an arc-rated balaclava |
       | 3 | 25 cal/cm² | Arc flash suit, hood |
-      | 4 | 40 cal/cm² | Multi-layer arc flash suit |
+      | 4 | 40 cal/cm² | Multi-layer arc flash suit, arc-rated hood |
       
-      Above 40 cal/cm² there is no PPE category, so de-energise, operate remotely or cut the arc energy. The number says nothing about blast: pressure follows the fault current and can be dangerous at lower energies too. De-energising comes first at any level.
+      Every category also needs a hard hat, safety glasses, hearing protection, leather footwear, and nothing underneath that can melt, such as polyester or nylon. Gloves: heavy-duty leather or arc-rated for categories 1 and 2, arc-rated for 3 and 4, where plain leather is not enough. **This kit is for arc flash only:** shock protection, such as insulating gloves, is chosen separately.
+
+      Above 40 cal/cm² there is no PPE category, so de-energise, operate remotely or cut the arc energy. The number says nothing about blast, which can injure at lower energies too. De-energising comes first at any level.
+
+      **This is US practice**, and the edition in force decides. In Great Britain, regulation 14 of the Electricity at Work Regulations 1989 allows work on or near live parts only when all three tests are met: it is unreasonable to make them dead, it is reasonable to work on them live, and suitable precautions are taken. PPE is the last line of defence.
+
+      If the equipment label, the study and this table disagree, don't open or work on the equipment: ask the competent person in charge of the site.
 
       ![Electrical substation equipment](https://commons.wikimedia.org/wiki/Special:FilePath/Electrical_Substation.JPG)
 
@@ -1807,11 +1821,11 @@ concepts:
     notes: |
       Transformers in parallel must have:
 
-      1. **Same phase shift (clock number)**, for example Dy1 with Yd1
+      1. **Same phase shift (clock number)**, for example Dy1 with Yd1 (check the neutral earthing)
       2. **Same voltage ratio** (within tap range)
       3. **Similar impedance** (within 10% for load sharing)
 
-      Mismatched vector groups → circulating currents → overheating
+      Different clock numbers → near short-circuit current as soon as they are connected: about 5 times rated for two 5% transformers 30° apart. Prove the phasing before closing.
   passive-detection-methods:
     name: Passive Detection Methods
     notes: |
@@ -1853,7 +1867,7 @@ concepts:
 
       **Advantages:**
       - Transformer impedances same on both sides
-      - Values on the equipment's own rating fall in a narrow, familiar range (for transformers about 0.04-0.15 pu)
+      - Values on the equipment's own rating fall in a narrow, familiar range (for transformers about 0.04-0.15 pu, higher for some British primary transformers)
       - Simplifies hand calculations
   per-unit-conversion:
     name: Per-Unit Conversion
@@ -1971,7 +1985,8 @@ concepts:
       ```python
       import powerfactory as pf
       app = pf.GetApplication()
-      app.ActivateProject('MyProject')  # returns a status code
+      if app.ActivateProject('MyProject') != 0:  # 0 = activated
+          raise RuntimeError('Project not activated')
       project = app.GetActiveProject()
       ldf = app.GetFromStudyCase('ComLdf')
       ldf.Execute()  # run load flow
@@ -2386,7 +2401,7 @@ concepts:
 
       **Variable Frequency Drives (VFDs):**
       - Starting current typically **only 100–150% FLA**
-      - **Full torque down to zero speed** with vector control and an encoder
+      - **Full torque down to zero speed** with vector control and an encoder. To hold it, the motor needs separate cooling
       - Simple V/Hz control keeps flux about constant, but torque falls off at very low speed
       - Most sophisticated and expensive solution
       - Additional benefits: energy savings at partial load, precise speed control
@@ -2445,7 +2460,7 @@ concepts:
       5. **Assess stability criteria:**
          - Rotor angle separation < 180° (or returns toward equilibrium)
          - Voltage recovery > 0.8 pu within 1 second of fault clearing
-         - Steady-state frequency within 49.5–50.5 Hz (GB). The SQSS tolerates rare, short excursions outside it
+         - Steady-state frequency within 49.5–50.5 Hz (GB). The SQSS tolerates only rare, short and limited excursions outside it
          - Damping ratio of oscillations > 5%
 
       6. **Determine CCT** for each contingency — binary search
@@ -2695,7 +2710,7 @@ concepts:
 
       **Physical interpretation:**
       - When $P_m > P_e$: rotor accelerates. From steady state, $\delta$ starts to increase
-      - When $P_e > P_m$: rotor decelerates. $\delta$ keeps increasing until the speed is back to synchronous, then falls
+      - When $P_e > P_m$: rotor decelerates. If it was running above synchronous speed, $\delta$ keeps increasing until the speed is back to synchronous, then falls
       - Steady state: $P_m = P_e$, $\delta$ constant
   the-three-sequences:
     name: The Three Sequences
@@ -2970,7 +2985,7 @@ concepts:
   voltage-classifications:
     name: Voltage Classifications
     notes: |
-      These are common international bands. British network operators call 1 to 22 kV HV and anything above 22 kV EHV.
+      These are common international bands. British network operators usually call 1 kV up to about 22 kV HV, and 22 kV up to 132 kV EHV. For safety, treat everything above 1 kV AC as high voltage.
 
       | Classification | Voltage Range | Application |
       |----------------|---------------|-------------|
@@ -3034,7 +3049,7 @@ concepts:
       | Voltage Level | $c_{max}$ | $c_{min}$ |
       |---------------|-----------|-----------|
       | LV, tolerance ±6% | 1.05 | 0.95 |
-      | LV, tolerance up to +10% (UK) | 1.10 | 0.90 (0.95 in the 2001 edition) |
+      | LV, tolerance up to +10% (UK) | 1.10 | 0.90 (0.95 in the 2001 edition, and in BS 7671 for Zs) |
       | MV/HV (>1 kV) | 1.10 | 1.00 |
 
       - $c_{max}$: equipment rating (maximum fault current)
@@ -3205,4 +3220,4 @@ concepts:
                 CT(B)  CB  CT(A)
       ```
 
-      Each zone ends at the CT on the far side of the breaker, so a fault at the CB is seen by both zones - both may trip (acceptable for reliability).
+      With CTs on both sides, each zone ends at the CT on the far side of the breaker, so a fault at the CB is seen by both zones - both may trip (acceptable for reliability).
