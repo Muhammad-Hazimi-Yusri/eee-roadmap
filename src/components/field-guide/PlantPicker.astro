@@ -121,6 +121,7 @@ const sheets = Object.fromEntries(guide.plants.map(p => [p.id, p.title]));
 
   .pp label {
     display: grid;
+    max-width: 100%;
     gap: 0.2rem;
     font-family: var(--font-mono);
     font-size: 0.72rem;
@@ -130,6 +131,7 @@ const sheets = Object.fromEntries(guide.plants.map(p => [p.id, p.title]));
 
   .pp select,
   .pp input {
+    min-width: 0;
     font: inherit;
     font-size: 0.9rem;
     padding: 0.35rem 0.5rem;

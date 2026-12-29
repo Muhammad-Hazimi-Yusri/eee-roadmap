@@ -11,6 +11,13 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.40.11] - 2026-12-29
+
+### Fixed
+
+- **Tools start on a phone without scrolling first.** The new "field guide" menu entry adds a row to the header on phones, which pushed the Grid Code viewer just below the first screen, where it waited at "Loading standards catalogue…". Browser tools now start 400 px before they come into view.
+- **The plant picker fits the smallest phones (320 px) too.** Its longest list was 19 px too wide.
+
 ## [0.40.10] - 2026-12-29
 
 ### Fixed
