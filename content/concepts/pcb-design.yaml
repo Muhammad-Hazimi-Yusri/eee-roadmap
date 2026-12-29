@@ -284,7 +284,7 @@ concepts:
       | Rule | Typical Value | Purpose |
       |------|--------------|---------|
       | Min trace width | 0.127 mm (5 mil) | Prevents trace underetch |
-      | Min clearance | 0.127 mm (5 mil) | Prevents solder bridges / shorts |
+      | Min clearance | 0.127 mm (5 mil), only up to about 30 V: mains needs several millimetres and its own net class | Prevents solder bridges / shorts |
       | Min annular ring | 0.1 mm | Ensures via barrel survives drill tolerance |
       | Soldermask expansion | 0.05 mm | Ensures mask doesn't cover pad edges |
       | Silkscreen on pad | 0 overlap | Prevents poor soldering |
@@ -336,7 +336,7 @@ concepts:
       - Reduces PCB cost at some fabs (less copper etching needed)
 
       **Design Considerations:**
-      - Set a **clearance** (0.2–0.5 mm) from all non-connected pads
+      - Set a **clearance** (0.2–0.5 mm) from all non-connected pads on circuits up to about 30 V. Mains pads need several millimetres: take the value from the product safety standard
       - Avoid **copper islands** (isolated poured copper not connected to any net) —
         they can act as antennas and worsen EMI
       - On two-layer boards: pour GND on the bottom layer to provide a pseudo-reference plane

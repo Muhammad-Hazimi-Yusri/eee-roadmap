@@ -11,6 +11,13 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.40.9] - 2026-12-29
+
+### Fixed
+
+- **The safety warnings of 0.28.4 are in this version too**, so that a later merge can't bring back the old text: 30 bench notes (measuring, soldering, capacitors, converters, circuit boards) and 39 notes on power systems, solar and batteries. Several earlier safety notes got a last repair as well.
+  - Where this version already had the more exact wording, it stays, and only the warning is added. Examples are the order of the fault currents, the voltage factors and the phase shift of transformers.
+
 ## [0.40.8] - 2026-12-29
 
 ### Fixed

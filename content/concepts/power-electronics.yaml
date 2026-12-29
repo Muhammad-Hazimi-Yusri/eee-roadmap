@@ -22,7 +22,7 @@ concepts:
 
       $$V_{out} = \frac{V_{in}}{1-D}$$
 
-      As $D \to 1$, $V_{out} \to \infty$ (theoretically). Practical limit is about 4-5x boost due to losses.
+      As $D \to 1$, $V_{out} \to \infty$ (theoretically). Practical limit under load is about 4-5x boost due to losses. With no load and no feedback the output can keep rising until a part fails or bursts, so never run one without voltage feedback and over-voltage protection.
 
       Inductor current (average):
 
@@ -34,7 +34,7 @@ concepts:
 
       The boost has right-half-plane zero, making it harder to stabilize than the buck. Input current is continuous (good for batteries), but output current is pulsed (need larger output cap).
 
-      Boost converters cannot limit inrush current at startup — consider soft-start or pre-charge circuits.
+      Boost converters cannot limit inrush current at startup — consider soft-start or pre-charge circuits. A basic boost can't stop a shorted output either, so fit a DC-rated fuse at the input. If you run it from lithium cells, use ones with a protection circuit: a shorted cell can catch fire.
   bridge-rectifier:
     name: Bridge rectifier
     notes: |
@@ -72,13 +72,15 @@ concepts:
 
       Larger C = lower ripple, but higher inrush current and worse power factor.
 
+      **Straight from mains this circuit can kill.** 230 V becomes about 325 V DC on the capacitor, which can stay there after unplugging, and without an isolating transformer every part is live. Practise only on the output of an enclosed plug-in safety isolating transformer giving 25 V AC or less, and never clip a scope's earth to a circuit fed straight from mains.
+
       ## Diode Selection
 
-      PIV (Peak Inverse Voltage) rating must exceed $V_m$ for half-wave, $2V_m$ for center-tap, or $V_m$ for bridge. Current rating must handle peak and average currents including capacitor charging spikes.
+      PIV (Peak Inverse Voltage) rating must exceed $V_m$ for bridge, $2V_m$ for center-tap, and $2V_m$ for half-wave with a filter capacitor ($V_m$ without one). Current rating must handle peak and average currents including capacitor charging spikes.
   buck-converter:
     name: Buck converter
     notes: |
-      The buck converter steps voltage DOWN. It's the most common DC-DC topology, found in everything from phone chargers to CPU voltage regulators.
+      The buck converter steps voltage DOWN. It's the most common DC-DC topology, found in everything from car USB adapters to CPU voltage regulators. It gives no isolation, so never build a mains charger this way: the output would be live.
 
       ![Buck converter topology](https://upload.wikimedia.org/wikipedia/commons/f/f1/Buck_converter.svg)
 
@@ -190,8 +192,8 @@ concepts:
       | Topology | Voltage Relationship | D Range |
       |----------|---------------------|---------|
       | Buck | $V_{out} = D \cdot V_{in}$ | 0 to 1 |
-      | Boost | $V_{out} = V_{in}/(1-D)$ | 0 to 1 |
-      | Buck-Boost | $V_{out} = -D \cdot V_{in}/(1-D)$ | 0 to 1 |
+      | Boost | $V_{out} = V_{in}/(1-D)$ | 0 to below 1 (at 1 the switch shorts the supply through the inductor) |
+      | Buck-Boost | $V_{out} = -D \cdot V_{in}/(1-D)$ | 0 to below 1 (same reason) |
 
       ## Practical Limits
 
@@ -205,7 +207,7 @@ concepts:
 
       Voltage-mode control: PWM comparator compares error amplifier output to sawtooth ramp.
 
-      Current-mode control: Inner current loop sets duty cycle based on inductor current, outer voltage loop sets current reference. Provides inherent overcurrent protection and better transient response.
+      Current-mode control: Inner current loop sets duty cycle based on inductor current, outer voltage loop sets current reference. Limits the switch current in every cycle and gives better transient response, but in a boost it can't stop a shorted output: fit an input fuse.
   excitation:
     name: Excitation
     notes: |
@@ -244,7 +246,7 @@ concepts:
       **Grounding (earthing)** provides safety and defines system behavior during faults.
 
       **Two distinct concepts:**
-      - **Equipment grounding**: Metal enclosures bonded to earth (safety)
+      - **Equipment grounding**: Metal enclosures bonded to earth (safety). An earth rod alone is not enough: it usually passes too little current to trip a fuse or breaker, so an RCD is needed too (UK and Ireland: TT systems)
       - **System grounding**: Neutral connection to earth (fault behavior)
 
       **System grounding types:**
@@ -274,7 +276,7 @@ concepts:
       - Step: Voltage between feet during ground fault
       - Grounding grid design limits these during faults
 
-      **Ground resistance testing**: Fall-of-potential method measures electrode resistance. Target: <5Ω for most systems, <1Ω for substations.
+      **Ground resistance testing**: Fall-of-potential method measures electrode resistance. Before you disconnect an earth to test it, switch off and isolate every supply to the installation (solar, battery and generator too), and reconnect the earth before switching on again. Never disconnect the earth of a live substation. Target: <5Ω for most systems, <1Ω for substations.
   h-bridge:
     name: H-bridge
     notes: |
@@ -290,7 +292,7 @@ concepts:
       | Reverse | OFF | ON | ON | OFF | -Vdc |
       | Brake (high) | ON | OFF | ON | OFF | 0 (shorted) |
       | Brake (low) | OFF | ON | OFF | ON | 0 (shorted) |
-      | Coast | OFF | OFF | OFF | OFF | 0 (open) |
+      | Coast | OFF | OFF | OFF | OFF | Undriven (open), but not isolated: the terminals can still be live |
 
       ## Shoot-Through Protection
 
@@ -697,6 +699,8 @@ concepts:
       | Thermal pad | 1-6 W/m·K | Easy assembly |
       | Phase change | 3-5 W/m·K | Better conformity |
       | Solder/direct bond | 20-400 W/m·K | Lowest resistance |
+
+      The metal tab of a standard TO-220 or TO-247 transistor is joined to its drain or collector. At dangerous voltages use an insulating pad and screw bush rated for the voltage, and earth the heatsink, or the heatsink itself can be live.
 
       ## Heatsink Selection
 

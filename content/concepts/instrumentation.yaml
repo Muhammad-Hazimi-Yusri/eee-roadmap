@@ -8,7 +8,7 @@ concepts:
   breadboard-layout:
     name: Breadboard layout
     notes: |
-      Understanding breadboard internal connections is essential for building circuits correctly.
+      Understanding breadboard internal connections is essential for building circuits correctly. Low voltage only: a typical board is rated for about 36 V and 1 to 2 A, so never put mains on one.
 
       ![Breadboard internal connections](https://commons.wikimedia.org/wiki/Special:FilePath/Breadboard_scheme.svg)
 
@@ -71,7 +71,7 @@ concepts:
 
       *Oxidized contacts:*
       - Old breadboards develop resistance
-      - Solution: Clean holes with contact cleaner, or replace board
+      - Solution: Clean holes with contact cleaner (many catch fire easily: power off, soldering iron cold, window open, let it dry), or replace board
 
       **Component Issues**
 
@@ -93,7 +93,7 @@ concepts:
 
       *Ground loops:*
       - Multiple ground paths cause noise
-      - Solution: Star grounding from single point
+      - Solution: Star grounding from single point. Never disconnect the mains earth to stop noise: a fault could then make a metal case live
 
       *Crosstalk:*
       - Signals couple between adjacent wires
@@ -112,6 +112,13 @@ concepts:
     notes: |
       Measuring current requires breaking the circuit — meter goes **in series**.
 
+      **Critical Safety Notes**
+
+      - **Never connect in parallel** — creates short circuit, blows fuse (or worse)
+      - Always start with highest range, then decrease
+      - 10A jack often **unfused**: then never use it on a car battery or a lithium battery. Never use it on mains, fused or not. One mistake can make the leads or the meter burn or burst
+      - Check fuse if meter shows 0 when current should flow
+
       **Procedure**
 
       1. **Turn off power** to the circuit
@@ -120,12 +127,12 @@ concepts:
       4. Break the circuit at measurement point
       5. Insert meter **in series** — current flows through the meter
       6. Turn on power and read value
-      7. Restore circuit when done
+      7. Turn off power, restore the circuit, then **move the red lead back to the voltage jack**. If it stays in the current jack, the next voltage measurement is a short circuit
 
       **DC vs AC Current**
 
       - DC (A⎓): For batteries, DC power supplies
-      - AC (A~): For low-voltage AC circuits (shows RMS). On mains, use a clamp meter instead of breaking the circuit
+      - AC (A~): For low-voltage AC circuits (shows RMS). Never break into a mains circuit or cut open a mains cable: use a plug-in power meter, or a clamp meter if you are trained
 
       **Current Ranges**
 
@@ -133,29 +140,22 @@ concepts:
       |-------|--------------|------|
       | μA | mA/μA | Small fuse |
       | mA | mA/μA | Small fuse (200–500 mA) |
-      | A | 10A or 20A | Large fuse (10–20A) |
-
-      **Critical Safety Notes**
-
-      - **Never connect in parallel** — creates short circuit, blows fuse (or worse)
-      - Always start with highest range, then decrease
-      - 10A jack often **unfused** — be careful!
-      - Check fuse if meter shows 0 when current should flow
+      | A | 10A or 20A | Large fuse (10–20A), or **none** |
 
       **The Fuse Problem**
 
-      Most common multimeter issue: blown current fuse from accidental parallel connection or over-range measurement. Keep spare fuses!
+      Most common multimeter issue: blown current fuse from accidental parallel connection or over-range measurement. Keep spare fuses of the exact type in the meter's manual: a wrong fuse can burst.
 
       **Alternative: Clamp Meter**
 
       - Measures current without breaking circuit
-      - Clamps around wire, senses magnetic field
+      - Clamps around one insulated wire (around a whole cable it reads about zero), senses magnetic field. It shows current, not voltage: a live wire with no load also reads zero, so never use it to decide that a wire is dead
       - Works for AC; DC clamp meters available but pricier
       - Great for high currents and installed wiring
   desoldering:
     name: Desoldering
     notes: |
-      Mistakes happen — knowing how to remove solder cleanly is essential.
+      Mistakes happen — knowing how to remove solder cleanly is essential. First unplug the equipment, remove batteries, discharge large capacitors through a resistor with insulated leads (100 to 500 Ω for each volt printed on the capacitor, 5 W, rated for that voltage), not a screwdriver, and check with a voltmeter that they read near 0 V. Wear eye protection, because solder can spit.
 
       **Solder Wick (Desoldering Braid)**
 
@@ -197,7 +197,7 @@ concepts:
       **Component Removal Tips**
 
       *Through-hole:*
-      - Heat joint, pull component gently
+      - Heat joint, pull component gently with pliers (it is hot)
       - Don't force — damages board
       - Cut leads if component is sacrificial
 
@@ -219,7 +219,7 @@ concepts:
   diode-and-continuity:
     name: Diode and continuity
     notes: |
-      Special modes for testing semiconductors and checking connections.
+      Special modes for testing semiconductors and checking connections. **First unplug it or turn off the power, discharge the capacitors through a resistor with insulated leads (100 to 500 Ω for each volt printed on the capacitor, 5 W, rated for that voltage) and check with the voltmeter that no voltage is left.**
 
       **Diode Test Mode**
 
@@ -263,7 +263,7 @@ concepts:
       - Beeps when low resistance detected
       - Threshold typically 20–50Ω
       - Response faster than resistance mode
-      - Perfect for tracing wires and checking solder joints
+      - Perfect for tracing wires and checking solder joints, with the power off. It can't tell you whether a wire is live
 
       **Pro Tips**
 
@@ -273,7 +273,7 @@ concepts:
   flux:
     name: Flux
     notes: |
-      Flux removes oxides and enables solder to flow — the secret to good joints.
+      Flux removes oxides and enables solder to flow — the secret to good joints. Rosin flux fume can cause permanent asthma: use fume extraction and keep your face out of the smoke.
 
       **What Flux Does**
 
@@ -310,7 +310,7 @@ concepts:
       **Cleaning Flux Residue**
 
       - No-clean: Leave it (designed to be safe)
-      - Rosin: IPA (isopropyl alcohol) + brush
+      - Rosin: IPA (isopropyl alcohol) + brush, with the iron cold, the power off and a window open: its vapour catches fire easily. Let it dry before you switch on
       - Water-soluble: Warm water, then dry thoroughly
 
       **Pro tip**: If solder balls up instead of flowing, add flux. If still not working, surface is too oxidized or contaminated.
@@ -342,7 +342,7 @@ concepts:
       | Leaded (Sn63/Pb37) | 300–350°C (570–660°F) |
       | Lead-free (SAC305) | 350–400°C (660–750°F) |
 
-      Start lower, increase if solder doesn't flow quickly.
+      Start lower, increase if solder doesn't flow quickly. Leaded solder leaves lead on your fingers: don't eat or drink at the bench, and wash your hands with soap afterwards.
 
       **Tip Maintenance**
 
@@ -358,7 +358,7 @@ concepts:
       - Solder won't wet the tip
       - Heat transfer is poor
 
-      Prevention: Don't leave iron on at high temp when not in use. Turn down or off during breaks.
+      Prevention: Don't leave iron on at high temp when not in use. Always rest it in its stand, and switch it off whenever you leave it: a hot iron can start a fire.
   measurements:
     name: Measurements
     notes: |
@@ -490,7 +490,7 @@ concepts:
 
       **Building the Circuit**
 
-      1. **Start with power rails** — connect supply wires
+      1. **Start with power rails** — connect supply wires, with the supply off until testing
       2. **Add ICs first** — establishes structure
       3. **Connect power to ICs** — Vcc and GND pins
       4. **Add bypass capacitors** — 0.1 μF at each IC
@@ -501,8 +501,8 @@ concepts:
 
       1. **Visual inspection** before applying power
       2. **Check power supply** voltage with no circuit connected
-      3. **Apply power** and check for:
-         - Smoke or heat (immediate power off!)
+      3. **Set a low current limit, then apply power** and check for:
+         - Smoke or heat (immediate power off!). Keep your face back: a reversed electrolytic capacitor can burst
          - Expected LED behavior
          - Correct voltage at IC power pins
       4. **Test stage by stage** — inject test signal, verify output
@@ -548,7 +548,7 @@ concepts:
       **Procedure**
 
       1. **Disconnect power** from circuit (critical!)
-      2. **Isolate component** if possible (discharge capacitors first)
+      2. **Discharge capacitors** through a suitable resistor with insulated clips, not a screwdriver, and check with the voltmeter that they read near 0 V. Then **isolate component** if possible
       3. Set meter to resistance (Ω) range
       4. Touch probes to component leads
       5. Read value
@@ -588,7 +588,7 @@ concepts:
       | Short wire | <1 Ω |
       | Good fuse | <1 Ω |
       | Blown fuse | OL (open) |
-      | Human body | 1 kΩ – 100 kΩ |
+      | Human body (dry skin, low voltage; 1 kΩ or less when wet or at mains voltage) | 1 kΩ – 100 kΩ |
       | Open switch | OL |
       | Closed switch | <1 Ω |
   smd-basics:
@@ -665,7 +665,7 @@ concepts:
       - QFN with large ground pad
       - Very fine pitch (<0.4mm)
 
-      These need reflow oven, hot air, or hot plate.
+      These need reflow oven, hot air, or hot plate. Never cook food again in an oven or on a hot plate used for soldering.
   time-domain-basics:
     name: Time domain basics
     notes: |
@@ -712,7 +712,7 @@ concepts:
       **AC vs DC Coupling**
 
       - **DC coupling**: Shows signal including DC offset
-      - **AC coupling**: Blocks DC, shows only AC component (centers around 0V)
+      - **AC coupling**: Blocks DC, shows only AC component (centers around 0V). The DC is still there and still counts towards the voltage limits of the probe and the scope, so 0V on screen doesn't mean safe
       - Use AC coupling when DC offset would push signal off screen
   voltage-measurement:
     name: Voltage measurement
@@ -721,21 +721,21 @@ concepts:
 
       **DC Voltage (V⎓ or VDC)**
 
-      1. Set meter to DC voltage range (or auto-range)
+      1. Check that the red lead is in the voltage jack. In a current jack the meter is a short circuit across whatever you touch. Then set the meter to DC voltage range (or auto-range)
       2. Connect **in parallel** with component or across two points
       3. Red lead to higher potential, black to lower
       4. Read value — negative means polarity is reversed
 
       **AC Voltage (V~ or VAC)**
 
-      1. Set meter to AC voltage range
+      1. Check that the red lead is in the voltage jack, not a current jack, then set the meter to AC voltage range
       2. Connect in parallel (polarity doesn't matter)
       3. Most meters show **RMS** value
       4. Only accurate for sinusoidal signals!
 
       **Important Notes**
 
-      - **Never exceed rated voltage** — can damage meter or cause injury
+      - **Never exceed the rated voltage** of the meter **or its leads** — can damage meter or cause injury
       - High input impedance (~10 MΩ) means minimal circuit loading
       - For high-impedance circuits, even 10 MΩ can affect readings
 
@@ -755,6 +755,8 @@ concepts:
       | Car battery | 12.6V (charged), <12V (low) |
       | Wall outlet (US) | 120V RMS |
       | Wall outlet (UK/EU) | 230V RMS |
+
+      The outlet values are for reference, not an exercise: **mains can kill**. Only someone trained should measure it, with a meter and finger-guarded leads rated for mains (CAT III, 300 V or more).
   wiring-techniques:
     name: Wiring techniques
     notes: |
@@ -768,6 +770,7 @@ concepts:
         - Red: Positive supply
         - Black: Ground
         - Other colors: Signals
+      - These colors are for low-voltage DC only. In UK, Irish and US mains wiring a black wire can be live, and so can a wire of any other color: never go by color
 
       **Wiring Best Practices**
 
@@ -786,7 +789,7 @@ concepts:
 
       **Power Distribution**
 
-      - Connect power rails to supply first
+      - Wire the power rails first, with the supply off
       - Add 0.1 μF decoupling capacitor near each IC
       - Use short, direct ground connections
       - Consider separate analog and digital grounds
