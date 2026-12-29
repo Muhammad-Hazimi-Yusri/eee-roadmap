@@ -184,7 +184,7 @@ concepts:
       Configure rules in your EDA tool before layout:
       ```
       Minimum trace width:     0.2mm (8 mil)
-      Minimum clearance:       0.2mm (8 mil)
+      Minimum clearance:       0.2mm (8 mil), logic-level circuits only: give mains and any other high voltage its own net class
       Minimum via drill:       0.3mm (12 mil)
       Minimum annular ring:    0.15mm (6 mil)
       Board edge clearance:    0.5mm (20 mil)
@@ -208,7 +208,7 @@ concepts:
       2. Run DRC before generating Gerbers
       3. Fix all errors (yellow = warning, red = error)
       4. Re-run until clean
-      5. Document any intentional rule violations
+      5. Document any intentional rule violations, but never waive a mains spacing rule
 
       See TI application notes for advanced guidelines:
       - [PCB EMI Guidelines](https://www.ti.com/lit/pdf/szza009)

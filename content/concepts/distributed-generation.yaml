@@ -84,7 +84,7 @@ concepts:
     notes: |
       ## Arc Fault Detection
 
-      DC arc faults in PV systems cause fires. Arc Fault Circuit Interrupters (AFCIs) detect and interrupt arcs before damage occurs.
+      DC arc faults in PV systems cause fires. Arc Fault Circuit Interrupters (AFCIs) detect arcs and cut the current, which stops most series arcs early.
 
       ### Arc Fault Causes
 
@@ -112,7 +112,7 @@ concepts:
       ```
       - Current is limited to about the string's short-circuit current, so fuses and breakers may not see it, and it burns for as long as there is daylight
       - Higher only where several strings feed the fault
-      - Often causes immediate failure
+      - Switching off the inverter or tripping an AFCI may not put it out, and can make it stronger. If you see arcing or smoke, keep away and call the fire service
 
       ### Arc Signatures
 
@@ -138,12 +138,12 @@ concepts:
       | Module | At each module | Individual module |
       | Inverter | Integrated | Entire array |
 
-      US NEC 690.11 requires it for PV circuits of 80 V or more on or in buildings. The UK does not mandate it for PV.
+      US NEC 690.11 requires it for PV circuits of 80 V or more on or in buildings, with exceptions that depend on the edition in force. In the UK it is decided by risk assessment.
 
       ### Limitations
 
-      - **False positives**: Inverter switching, poor connections
-      - **Nuisance trips**: During commissioning, testing
+      - **False positives**: Inverter switching noise. Never assume a trip is false: have the string's connections checked before a restart
+      - **Nuisance trips**: More likely during commissioning, but check each one
       - **Cost**: Adds £50-200 per string
       - **Compatibility**: Must work with specific inverter
 
@@ -151,7 +151,7 @@ concepts:
 
       Prevent arcs through good installation:
       - Torque all connections to specification
-      - Use matched MC4 connectors only
+      - Use the same make and model of connector on both halves. "MC4-compatible" is not a match
       - Protect cables from mechanical damage
       - Regular thermographic inspection
   battery-energy-storage:
@@ -366,12 +366,12 @@ concepts:
 
       ### Isolation Requirements
 
-      BS 7671 requires the inverter to be isolated on both its DC and AC sides. Usual devices:
+      BS 7671 requires the inverter to be isolated on both its DC and AC sides. Amendment 4 (2026) changed its solar rules, so check the current edition. Usual devices:
 
       | Location | Isolation Device |
       |----------|-----------------|
-      | Array (roof) | No separate one required in Great Britain. Never open plug connectors under load |
-      | String entry | Fused disconnect (if multiple strings) |
+      | Array (roof) | No separate one required in Great Britain. Ireland's SEAI grant code requires automatic isolation close to the panels. Never open plug connectors under load |
+      | String entry | String fuses (usually from 3 strings up). Never pull a fuse under load |
       | Inverter input | DC isolator (often integral) |
       | Inverter output | AC isolator |
 
@@ -382,43 +382,43 @@ concepts:
       | Parameter | Typical Requirement |
       |-----------|---------------------|
       | Voltage | 1.2 × string $V_{OC}$ at STC (the 1.2 allows for cold weather) |
-      | Current | 1.25 × $I_{SC}$ |
-      | Utilisation category | DC-PV1 or DC-PV2 |
+      | Current | 1.25 × $I_{SC}$ × number of strings through the isolator |
+      | Utilisation category | DC-PV1 for a single string, DC-PV2 for parallel strings. Never DC-PV0, which can't break load current |
       | IP rating | IP65+ for outdoor |
 
       **Warning**: Standard AC isolators will fail catastrophically on DC!
 
       ### Firefighter Safety Switch
 
-      Rapid shutdown is a US rule (NEC 690.12) for arrays on buildings. The UK does not require it:
+      Rapid shutdown is a US rule (NEC 690.12) for arrays on buildings. UK homes don't need it, though a client or insurer may ask for a fire service switch. The US rule:
       - Conductors outside the array boundary fall to 30V or less, those inside it to 80V or less
       - The modules themselves are not made safe
-      - Triggered by AC disconnect
+      - Triggered by the service disconnect, the PV disconnect or a listed rapid shutdown switch
       - Module-level or string-level shutdown
 
       $$V_{outside} \leq 30V, \quad V_{inside} \leq 80V, \quad \text{both within } 30 \text{ s}$$
 
       ### Isolation Sequence
 
+      **Before you start:** if anything looks burnt, wet or damaged, don't touch the isolators. Keep away and call a qualified electrician, or the fire service if there is smoke or fire.
+
       **Typical shutdown order.** The inverter manual comes first if it differs. Working on the DC side is a job for a qualified electrician with PV training:
-      1. Switch off AC isolator (the inverter stops, so little DC current is left to break)
-      2. Switch off DC isolator
-      3. Wait at least 5 minutes, or the time in the inverter manual (capacitor discharge). Waiting before step 2 does nothing: the panels keep the capacitors charged
-      4. If there is a battery or a backup output, isolate it too, as its manual says
-      5. Lock the isolators off, then prove dead at the point of work with a voltage detector rated for the string voltage. Test the detector on a known source before and after
+      1. If there is a battery or a backup output, first stop the inverter as its manual says, because it may keep running without the mains. Then switch off and lock the AC isolator. A plain grid-tied inverter stops by itself, so little DC current is left to break
+      2. Switch off and lock the DC isolator
+      3. If there is a battery or a backup output, isolate and lock it too, as its manual says
+      4. **Only now** wait for the capacitors to discharge: the time in the inverter manual (some need 10 minutes), and never less than 5 minutes. Waiting sooner does nothing: the panels or the battery keep the capacitors charged
+      5. Prove dead at the point of work with a two-pole voltage detector rated for DC at the string voltage, not a multimeter or a non-contact tester. Test the detector on a known source before and after
 
       **Never disconnect DC under load!** The cables from the panels to the DC isolator **stay live in daylight** even after all these steps.
 
-      If anything looks burnt, wet or damaged, don't touch the isolators. Keep away and call a qualified electrician, or the fire service if there is smoke or fire.
-
-      ### Testing
+      ### Testing (IEC 62446-1)
 
       | Test | Method | Requirement |
       |------|--------|-------------|
-      | Insulation | 250V DC below 120V, 500V DC from 120V to 500V, 1000V DC above that (system voltage = 1.25 × string $V_{OC}$) | > 0.5MΩ at 250V, otherwise > 1MΩ |
-      | Polarity | Multimeter | Correct at all points |
-      | $V_{OC}$ | Multimeter | Within ±5% of expected |
-      | $I_{SC}$ | Clamp meter | Within ±10% of expected |
+      | Insulation (inverter and surge protection disconnected, everyone clear of the array) | 250V DC below 120V, 500V DC from 120V to 500V, 1000V DC from 500V to 1000V, 1500V DC above that (system voltage = 1.25 × string $V_{OC}$) | ≥ 0.5MΩ at 250V, otherwise ≥ 1MΩ |
+      | Polarity (**do this test first**, before any switch is closed or string fuse fitted) | Multimeter and leads rated for the string's highest DC voltage | Correct at all points |
+      | $V_{OC}$ | Same meter | Within ±5% of expected |
+      | $I_{SC}$ | PV tester, or a switched short-circuit box rated for the string's DC. Never short or open a string by hand | Within ±10% of expected |
   dno-notification:
     name: DNO notification
     notes: |
@@ -577,12 +577,12 @@ concepts:
 
       **Characteristics**:
       - Low impedance earth path
-      - Earth potential can rise during faults
+      - If the combined conductor breaks, earthed metalwork can become live, outdoors above all. If you feel tingles from taps or metalwork, keep off and call the network operator: 105 in Great Britain, 03457 643 643 (NIE Networks) in Northern Ireland, 1800 372 999 (ESB Networks) in Ireland
       - Restrictions on earthing in some zones
 
       **PV considerations**:
       - Additional earth electrode may be required
-      - PME earthing restrictions for outdoor equipment
+      - A PME earth is not allowed for caravans, boats or fuel stations, and other outdoor equipment may need its own arrangement
 
       ### TN-S (Separate Earth)
 
@@ -599,8 +599,8 @@ concepts:
       ```
 
       **Characteristics**:
-      - True earth reference
-      - No neutral/earth rise issues
+      - Separate earth back to the substation, if the network has never been altered
+      - Many have since been repaired with combined cable, so treat it as TN-C-S until the network operator confirms
       - Often found in older installations
 
       ### TT (Terra-Terra)
@@ -616,7 +616,7 @@ concepts:
       ```
 
       **Characteristics**:
-      - Higher earth impedance (aim for below 200Ω, as higher values may be unstable; the limit with a 30mA RCD is 1,667Ω)
+      - Higher earth impedance (aim for below 200Ω, as higher values may be unstable; the UK limit is 1,667Ω with a 30mA RCD but only 167Ω with a 300mA one)
       - RCD protection mandatory
       - Suitable for PV installations
 
@@ -628,7 +628,7 @@ concepts:
       |-------------|------------|---------------|----------------|
       | TN-C-S (PME) | 0.35Ω | Yes, for sockets up to 32A and home lighting | Restrictions apply |
       | TN-S | 0.8Ω | Yes, for sockets up to 32A and home lighting | Good |
-      | TT | 20-200Ω | Mandatory | Excellent |
+      | TT | 21Ω for the network side, plus your own electrode | Mandatory | Excellent |
 
       ![TN-C-S earthing](https://commons.wikimedia.org/wiki/Special:FilePath/TN-C-S-earthing.svg)
   export-limiting:
@@ -1828,7 +1828,7 @@ concepts:
     notes: |
       ## RCD Protection
 
-      Residual Current Devices detect earth leakage and disconnect before dangerous shock or fire can occur. Essential for PV installations.
+      Residual Current Devices detect earth leakage and cut the supply quickly, which makes a fatal shock or a fire less likely. A shock can still kill, and an RCD on the AC side does not protect the DC side of a PV system.
 
       ### Operating Principle
 
@@ -1840,26 +1840,26 @@ concepts:
 
       If current leaks to earth: $I_{residual} = I_{fault}$
 
-      The RCD trips when $I_{residual} > I_{\Delta n}$ (rated sensitivity).
+      The RCD must trip by the time $I_{residual}$ reaches $I_{\Delta n}$ (rated sensitivity), and may trip from about half of it.
 
       ### RCD Types
 
       | Type | Detects | Application |
       |------|---------|-------------|
-      | AC | Sinusoidal AC only | Basic circuits |
+      | AC | Sinusoidal AC only | Only where no DC fault current is possible, such as immersion heaters |
       | A | AC + pulsating DC | Most equipment |
       | F | As type A, plus mixed frequencies | Single-phase variable speed drives (heat pumps, washing machines) |
       | B | AC + smooth DC | PV, EV chargers |
 
-      **Where an RCD is needed on a PV supply cable, it must be Type B** unless the inverter gives simple separation or its maker states that it cannot feed DC fault current into the AC side. If you can't find that statement, assume Type B.
+      **In the UK and Ireland, where an RCD is needed on a PV supply cable, it must be Type B** unless the inverter gives simple separation or its maker states that it cannot feed DC fault current into the AC side. If you can't find that statement, assume Type B.
 
       ### Sensitivity Ratings
 
       | Rating | Trip Current | Purpose |
       |--------|--------------|---------|
       | 30mA | 15-30mA | Personal protection |
-      | 100mA | 50-100mA | Fire protection |
-      | 300mA | 150-300mA | Fire protection, often time-delayed at the origin |
+      | 100mA | 50-100mA | Fire protection, too high for personal protection |
+      | 300mA | 150-300mA | Fire protection only, often time-delayed at the origin |
 
       For shock protection, trip time at 5× $I_{\Delta n}$:
       - 30mA RCD: < 40ms at 150mA
@@ -1874,10 +1874,10 @@ concepts:
 
       ### PV-Specific Requirements
 
-      BS 7671 doesn't ask for an RCD on every inverter circuit. One is needed, for example, with TT earthing, or for a cable hidden in a wall without other protection. The rule above then says which type. These are UK rules, and an RCD doesn't make live work safe. Have a qualified electrician choose and test it.
+      BS 7671 doesn't ask for an RCD on every inverter circuit. One is needed, for example, with TT earthing, or for a cable hidden in a wall without other protection. The rule above then says which type. It must also be suitable for current in both directions. These are UK rules (check Amendment 4 of 2026), and an RCD doesn't make live work safe. Have a qualified electrician choose and test it.
 
       **Nuisance tripping**: High-frequency leakage from long DC cables can cause unwanted trips. Solutions:
-      - A higher-rated or time-delayed RCD where shock protection allows
+      - Give the inverter its own circuit, not one shared through a 30mA RCD. Never swap a 30mA RCD that protects people for a higher-rated or time-delayed one
       - Keep array capacitance to earth low (transformerless inverters leak through it)
       - Quality inverter with internal filtering
 

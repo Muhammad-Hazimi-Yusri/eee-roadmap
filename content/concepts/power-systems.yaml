@@ -60,7 +60,7 @@ concepts:
   applicability-limits:
     name: Applicability Limits
     notes: |
-      IEEE 1584-2018 covers three-phase AC at 50 or 60 Hz, not DC or single-phase, within these limits:
+      IEEE 1584-2018 (USA) covers three-phase AC at 50 or 60 Hz, not DC or single-phase, within these limits:
 
       | Parameter | Low Voltage | Medium Voltage |
       |-----------|------------|----------------|
@@ -114,13 +114,13 @@ concepts:
 
       A higher fault level means more energy per second, but a **lower** one can be worse if the protection then trips more slowly. Check both the maximum and the minimum fault level.
 
-      **IEEE 1584-2018** gives the full equations. They use the arcing current, which is lower than the bolted fault current, so a fault study comes first.
+      **IEEE 1584-2018** (USA) gives the full equations. They use the arcing current, which is lower than the bolted fault current, so a fault study comes first.
 
       This note explains the idea. It is not enough to choose PPE or to approve live work: plan to work dead, and use the arc flash study for that piece of equipment.
   arcing-current-calculation:
     name: Arcing Current Calculation
     notes: |
-      Arcing current is derived from bolted fault current using empirically fitted polynomials:
+      IEEE 1584-2018 (USA) derives the arcing current from the bolted fault current using empirically fitted polynomials:
 
       $$I_{arc} = 10^{\,k_1 + k_2 \lg I_{bf} + k_3 \lg G}\,\left(k_4 I_{bf}^6 + k_5 I_{bf}^5 + \cdots + k_9 I_{bf} + k_{10}\right)$$
 
@@ -585,7 +585,7 @@ concepts:
 
       **Cable damage curve:**
       $$I^2 t = k^2 S^2$$
-      Where S is the conductor area (mm²) and k depends on conductor material and insulation (IEC and BS 7671 values for copper: 115 for PVC up to 300 mm², 143 for XLPE). It holds for faults of up to 5 s. Below 0.1 s, compare $k^2 S^2$ with the let-through energy given by the device maker
+      Where S is the conductor area (mm²) and k depends on conductor material and insulation (IEC and BS 7671 values for copper: 115 for 70 °C PVC up to 300 mm², 143 for XLPE). It holds for faults of up to 5 s. Below 0.1 s, compare $k^2 S^2$ with the let-through energy given by the device maker
 
       **Transformer:** Inrush point and thermal damage
 
@@ -849,7 +849,7 @@ concepts:
   electrode-configurations:
     name: Electrode Configurations
     notes: |
-      The 2018 revision introduced **five electrode configurations** based on over 1,800 arc flash tests (vs ~300 in 2002):
+      The 2018 revision of IEEE 1584 (USA) introduced **five electrode configurations** based on over 1,800 arc flash tests (vs ~300 in 2002):
 
       | Config | Description | Relative Energy |
       |--------|-------------|-----------------|
@@ -859,7 +859,7 @@ concepts:
       | VOA | Vertical open air | Lower |
       | HOA | Horizontal open air | About the same as VCB at low voltage |
 
-      **HCB is usually the worst case** because the arc plasma is directed toward the worker. It is not guaranteed: calculate every configuration the equipment can present, and use the highest result.
+      **HCB is usually the worst case** because the arc plasma is directed toward the worker. It is not guaranteed: calculate every configuration the equipment can present. Take the highest energy and the largest arc flash boundary separately, because they can come from different configurations.
 
       ![Electric arc welding diagram](https://commons.wikimedia.org/wiki/Special:FilePath/Welding-electric-arc.svg)
 
@@ -1683,11 +1683,11 @@ concepts:
       | Category | Minimum arc rating | Typical PPE |
       |----------|-------------------|-------------|
       | 1 | 4 cal/cm² | Arc-rated shirt + pants or coverall, arc-rated face shield or hood |
-      | 2 | 8 cal/cm² | Arc-rated shirt + pants or coverall, arc-rated hood, or face shield with balaclava |
+      | 2 | 8 cal/cm² | Arc-rated shirt + pants or coverall, and an arc-rated hood, or an arc-rated face shield with an arc-rated balaclava |
       | 3 | 25 cal/cm² | Arc flash suit, hood |
-      | 4 | 40 cal/cm² | Multi-layer arc flash suit |
+      | 4 | 40 cal/cm² | Multi-layer arc flash suit, arc-rated hood |
       
-      Every category also needs a hard hat, safety glasses, hearing protection, and leather or arc-rated gloves. **This kit is for arc flash only:** shock protection, such as insulating gloves, is chosen separately.
+      Every category also needs a hard hat, safety glasses, hearing protection, leather footwear, and nothing underneath that can melt, such as polyester or nylon. Gloves: heavy-duty leather or arc-rated for categories 1 and 2, arc-rated for 3 and 4, where plain leather is not enough. **This kit is for arc flash only:** shock protection, such as insulating gloves, is chosen separately.
 
       Above 40 cal/cm² there is no PPE category, so de-energise, operate remotely or cut the arc energy. The number says nothing about blast, which can injure at lower energies too. De-energising comes first at any level.
 

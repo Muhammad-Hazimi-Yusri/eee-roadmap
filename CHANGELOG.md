@@ -15,11 +15,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
-- **Safety notes that could have led somebody into danger.** Each was checked against official guidance, and the notes now say which country's rules they describe.
-  - **Solar:** the shutdown order said to wait for the capacitors before opening the DC isolator, while the panels still keep them charged. The note now also says that the cables from the panels stay live in daylight.
-  - **Arc flash:** face and head protection was missing from PPE categories 1 and 2. The method for choosing PPE, the arcing current formula and the advice above 15 kV were wrong.
-  - **Shock:** RCDs for sockets and home lighting are required on every UK supply type, not just recommended.
-  - **Mains on a circuit board:** a formula gave spacings far too small for mains. The oscilloscope note now warns about the earth clip.
+- **13 safety notes that could have led somebody into danger.** Each was checked again without knowing which text was new, against official guidance and makers' manuals. The notes now name the country whose rules they describe, and take the cautious choice where there is doubt.
+  - **Solar:** the shutdown order said to wait for the capacitors before opening the DC isolator, while the panels still keep them charged. A battery does the same, so it is isolated before the wait too. The cables from the panels stay live in daylight.
+  - **Arc flash:** face, head and hand protection was missing or incomplete, and the note chose PPE in a way NFPA 70E doesn't allow. The arcing current formula and the advice above 15 kV were wrong.
+  - **Shock:** RCDs for sockets and home lighting are required on every UK supply type, not just recommended. The earthing note now warns about a broken neutral-earth conductor.
+  - **Mains on a circuit board:** a formula gave spacings far too small for mains. The oscilloscope note now warns about the earth clip and probe ratings.
   - **Cable damage:** the formula left out the size of the conductor.
 - **103 pictures that never showed.** 88 had a wrong address. 15 don't exist: ten are replaced, five removed. Pictures that showed something other than their description are replaced too.
 
