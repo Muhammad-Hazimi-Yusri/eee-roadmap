@@ -183,6 +183,8 @@ export interface Guide {
   claims: Claim[];
   topics: Topic[];
   plants: PlantSheet[];
+  /** Every document that a statement refers to, for the credits page */
+  documents: { id: string; title: string; publisher: string; href: string }[];
   cited: (ClauseRef & { topics: string[] })[];
   sources: Source[];
 }

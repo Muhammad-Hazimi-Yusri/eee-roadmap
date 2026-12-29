@@ -11,6 +11,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.41.3] - 2026-12-29
+
+### Fixed
+
+- **The documents on the credits page are links again.** 32 names had lost their address, so they couldn't be clicked. A test now checks that each has one.
+
 ## [0.41.2] - 2026-12-29
 
 ### Fixed

@@ -341,6 +341,8 @@ export function buildFieldGuide(inputs, { generatedAt = new Date().toISOString()
     jurisdictions: JURISDICTIONS,
     topics: out,
     plants: sheets,
+    documents: [...new Set(claims.flatMap(c => c.refs).filter(r => r.kind !== 'source').map(r => r.doc.id))]
+      .map(id => docById.get(id)).map(doc => ({ id: doc.id, title: doc.title, publisher: doc.publisher, href: docHref(doc, 0) })),
     cited: [...cited.values()].sort((a, b) => a.ref.localeCompare(b.ref)),
     sources: Object.entries(sources).map(([id, s]) => ({
       id, kind: s.kind, authors: s.authors, title: s.title, edition: s.edition ?? '',
