@@ -20,7 +20,7 @@ concepts:
       Distance between first zeros of the spectrum.
 
       **Equivalent Noise Bandwidth:**
-      Width of rectangular filter with same area under the curve.
+      Width of the ideal rectangular filter that has the same peak gain and passes the same white-noise power (the same area under $|H|^2$).
 
       **Time-Bandwidth Product:**
       A fundamental tradeoff — you can't have both short duration AND
@@ -80,7 +80,7 @@ concepts:
       - Sampled: discrete time, continuous amplitude (theoretical)
 
       **Why Discrete Matters:**
-      All modern signal processing is digital. Understanding both domains
+      Most modern signal processing is digital. Understanding both domains
       and how they relate is essential.
   convolution:
     name: Convolution
@@ -398,7 +398,8 @@ concepts:
       |---------------|-----------------|
       | Left half-plane (LHP) | Decaying exponential — STABLE |
       | Right half-plane (RHP) | Growing exponential — UNSTABLE |
-      | On imaginary axis | Sustained oscillation — MARGINALLY STABLE |
+      | On imaginary axis (single poles) | Sustained oscillation — MARGINALLY STABLE, not BIBO stable |
+      | Repeated on imaginary axis | Growing — UNSTABLE |
 
       ## Why Poles Determine Stability
 

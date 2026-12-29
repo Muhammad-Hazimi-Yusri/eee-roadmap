@@ -6,21 +6,21 @@ _meta:
 
     Conventions:
       id            unique slug, lowercase, hyphen-separated
-      publisher     NESO | ENA | DCode | EU | UKGov | IEEE | IEC | VDE | AEMC | CIGRE
+      publisher     NESO | ENA | DCode | EU | UKGov | EirGrid | SONI | IEEE | IEC | VDE | AEMC | CIGRE
       license       link-only | hostable-eu | paywalled
                       - link-only  : do not host the PDF, deep-link to publisher URL
                       - hostable-eu: legally hostable under Decision 2011/833/EU or OGL v3
                       - paywalled  : metadata only, user provides their own copy
-      projectTypes  subset of: G98, G99-A, G99-B, G99-C, G99-D, BESS, Synch, PPM,
+      projectTypes  subset of: G98, G99-A, G99-B, G99-C, G99-D, BESS, Synch, SynCon, PPM,
                                 HVDC, OFTO, Demand
       studyTypes    subset of: LoadFlow, FaultLevel, Reactive, FRT, FreqResp, AVR,
                                 PSS, POD, Harmonics, Flicker, Unbalance, Protection,
                                 LoM, EMT, BlackStart, SSO, FFCI
-      jurisdiction  GB | EU | Scotland | Offshore | US | DE | AU
+      jurisdiction  GB | IE | NI | EU | Scotland | Offshore | US | DE | AU
       pdfUrl        canonical publisher URL (kept current with publisher updates)
       sizeMb        approx file size — informational only
       pages         approx page count — informational only
-      formId        (clauses only) related submission artefact, e.g. "G99 Form A.2-2"
+      formId        (clauses only) related submission artefact, e.g. "G99 Form A2-2"
 
 documents:
 
@@ -29,17 +29,17 @@ documents:
   - id: grid-code
     title: The Grid Code
     publisher: NESO
-    version: "Issue 6 Rev 39"
-    date: "2026-05-07"
-    pdfUrl: "https://www.neso.energy/document/381586/download"
+    version: "Issue 6 Rev 47 (full text)"
+    date: "2026-10-29"
+    pdfUrl: "https://www.neso.energy/document/389341/download"
     landingUrl: "https://www.neso.energy/industry-information/codes/grid-code-gc/grid-code-documents"
     license: link-only
     projectTypes: [G99-B, G99-C, G99-D, BESS, Synch, PPM, HVDC, OFTO, Demand]
     studyTypes:   [LoadFlow, FaultLevel, Reactive, FRT, FreqResp, AVR, PSS, POD, Harmonics, Flicker, Unbalance, Protection, BlackStart, SSO, FFCI]
     jurisdiction: GB
-    sizeMb: 12
-    pages: 700
-    summary: "The umbrella code for the GB transmission system. Contains CC (Connection), ECC (European Connection), BC (Balancing), OC (Operating), PC (Planning), CP (Compliance Process) sections."
+    sizeMb: 23
+    pages: 1173
+    summary: "The umbrella code for the GB transmission system. Contains CC (Connection), ECC (European Connection), BC (Balancing), OC (Operating), PC (Planning), CP (Compliance Process) sections. NESO issues most revisions as packs holding only the changed sections; this link is the last full-text PDF. Rev 48 (3 Nov 2026) changed the General Conditions only."
 
   - id: digitalised-grid-code
     title: Digitalised Grid Code (online HTML)
@@ -119,8 +119,8 @@ documents:
   - id: gn-grid-forming
     title: Grid Forming Best Practice Guide
     publisher: NESO
-    version: "Issue 3"
-    date: "2025-09-16"
+    version: "Issue 4"
+    date: "2026-05-13"
     pdfUrl: "https://www.neso.energy/document/289921/download"
     landingUrl: "https://www.neso.energy/industry-information/codes/grid-code-gc"
     license: link-only
@@ -128,7 +128,7 @@ documents:
     studyTypes: [FRT, EMT, SSO, FFCI, BlackStart]
     jurisdiction: GB
     sizeMb: 3
-    pages: 100
+    pages: 61
     summary: "GBGF best practice — informs ECC.6.3.19 compliance for inverter-based resources providing grid-forming services."
 
   - id: gn-colocation
@@ -158,7 +158,7 @@ documents:
     studyTypes: [EMT, SSO]
     jurisdiction: GB
     sizeMb: 3
-    pages: 120
+    pages: 31
     summary: "Modelling requirements under GC0141 — RMS and EMT model submission, encrypted 3rd-party model workflow."
 
   - id: gn-phase-jump
@@ -173,7 +173,7 @@ documents:
     studyTypes: [EMT, SSO]
     jurisdiction: GB
     sizeMb: 1
-    pages: 40
+    pages: 5
     summary: "Phase angle jump performance specification for grid-forming inverter-based resources (GBGF-I)."
 
   - id: gn-oscillation
@@ -188,7 +188,7 @@ documents:
     studyTypes: [EMT, SSO]
     jurisdiction: GB
     sizeMb: 2
-    pages: 60
+    pages: 18
     summary: "Methodology for assessing low-frequency oscillation risk from inverter-based resources."
 
   - id: gn-lfsm
@@ -392,7 +392,7 @@ documents:
     jurisdiction: GB
     sizeMb: 2
     pages: 0
-    summary: "Hub for all G99 submission forms — A1 (Type A install), A2 (Type B/C/D), A3 (commissioning), B2, C2."
+    summary: "Every G99 submission form. Type A: A2-1, A2-2 or A2-3 (A2-4 for site protection tests), then A3-1 or A3-2. Type B: B2-1, B2-2, B3. Types C and D: C2-1, C2-2, C3."
 
   - id: erec-g55
     title: EREC G5/5 — Harmonics
@@ -407,7 +407,7 @@ documents:
     studyTypes: [Harmonics]
     jurisdiction: GB
     sizeMb: 4
-    pages: 180
+    pages: 104
     summary: "Planning limits for harmonic distortion at LV/MV/HV/EHV — Stages 1, 2, 3 assessment methodology."
 
   - id: erec-g100
@@ -438,7 +438,7 @@ documents:
     studyTypes: [Flicker]
     jurisdiction: GB
     sizeMb: 3
-    pages: 120
+    pages: 82
     summary: "Planning limits for voltage fluctuation and flicker — Stages 1, 2, 3 assessment."
 
   - id: erec-p29
@@ -477,9 +477,9 @@ documents:
   - id: dcode
     title: GB Distribution Code
     publisher: DCode
-    version: "Issue 59"
-    date: "2026-04-24"
-    pdfUrl: "https://dcode.org.uk/assets/2026/dcode-v59.pdf"
+    version: "Issue 62"
+    date: "2026-08-27"
+    pdfUrl: "https://dcode.org.uk/assets/2026/dcode-v62.pdf"
     landingUrl: "https://dcode.org.uk/"
     license: link-only
     iframeable: true
@@ -490,14 +490,97 @@ documents:
     pages: 280
     summary: "GB Distribution Code — governs the distribution network and its connections (≤132 kV)."
 
+  # ──────────────────── Ireland & Northern Ireland (EirGrid / SONI) ─────────────
+  # Neither TSO states an open licence for its publications, so these are
+  # link-only. Clause pageStart values are PDF page indices of these exact PDFs.
+
+  - id: eirgrid-grid-code
+    title: EirGrid Grid Code (Ireland)
+    publisher: EirGrid
+    version: "Version 18"
+    date: "2026-10-27"
+    pdfUrl: "https://cms.eirgrid.ie/sites/default/files/publications/GridCodeVersion18.pdf"
+    landingUrl: "https://www.eirgrid.ie/grid/grid-codes-and-compliance/grid-code"
+    license: link-only
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [LoadFlow, FaultLevel, Reactive, FRT, FreqResp, AVR, PSS, Protection, EMT, FFCI]
+    jurisdiction: IE
+    sizeMb: 5
+    pages: 498
+    summary: "Ireland's transmission grid code. Generator rules sit in CC.7 (synchronous), PPM1 (power park modules) and SCU1 (synchronous condensers); PC.A8 sets the dynamic-model requirements. A circle marker against a clause flags RfG units, a struck circle non-RfG units."
+
+  - id: soni-grid-code
+    title: SONI Grid Code (Northern Ireland)
+    publisher: SONI
+    version: "1 November 2026"
+    date: "2026-11-01"
+    pdfUrl: "https://cms.soni.ltd.uk//sites/default/files/2026-11/SONI_Grid_Code%2016%20Nov_0.pdf"
+    landingUrl: "https://www.soni.ltd.uk/industry/grid-codes-and-compliance/grid-code"
+    license: link-only
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes:   [LoadFlow, FaultLevel, Reactive, FRT, FreqResp, AVR, PSS, Protection, EMT, FFCI]
+    jurisdiction: NI
+    sizeMb: 5.6
+    pages: 631
+    summary: "Northern Ireland's transmission grid code. Plant-specific rules are in CC schedules: Schedule 1 synchronous units, Schedule 2 Part I power park modules, Schedule 4 Part I synchronous condenser units. PC Appendix D sets model requirements."
+
+  - id: eirgrid-scu-impl-note
+    title: Synchronous Condenser Grid Code Implementation Note
+    publisher: EirGrid
+    version: "v1.0"
+    date: "2022-10-01"
+    pdfUrl: "https://cms.eirgrid.ie/sites/default/files/publications/Synchronous-Condenser-Implementation-Note.pdf"
+    landingUrl: "https://www.eirgrid.ie/grid/grid-codes-and-compliance/grid-code"
+    license: link-only
+    projectTypes: [SynCon]
+    studyTypes:   [FRT, Reactive, AVR, EMT]
+    jurisdiction: IE
+    sizeMb: 0.7
+    pages: 29
+    summary: "Joint EirGrid/SONI note on how existing grid code clauses apply to synchronous condenser units while the SCU-specific sections bed in. Its tables map each clause (including all of PC.A8 modelling) to SCUs."
+
+  - id: eirgrid-scu-emt-spec
+    title: EMT Model Specification — Synchronous Condenser Units
+    publisher: EirGrid
+    version: "v1.0"
+    date: "2025-07-01"
+    pdfUrl: "https://cms.eirgrid.ie/sites/default/files/publications/EirGrid-EMT-model-specification-Synchronous-Condenser-Units_v1.0.pdf"
+    landingUrl: "https://www.eirgrid.ie/grid/grid-codes-and-compliance/grid-code"
+    license: link-only
+    projectTypes: [SynCon]
+    studyTypes:   [EMT]
+    jurisdiction: IE
+    sizeMb: 0.4
+    pages: 25
+    summary: "EirGrid's specification for the electromagnetic-transient (EMT) model a synchronous condenser unit owner must submit."
+
+  - id: ie-rfg-banding
+    title: RfG Banding Thresholds — Ireland (TSO final position)
+    publisher: EirGrid
+    version: "Final position"
+    date: "2018-05-15"
+    pdfUrl: "https://www.entsoe.eu/Documents/al/Ireland/proposal-for-rfg-banding-thresholds-final-position-ireland.pdf"
+    landingUrl: "https://www.entsoe.eu/network_codes/rfg/"
+    license: link-only
+    projectTypes: [BESS, Synch, PPM]
+    studyTypes:   []
+    jurisdiction: IE
+    sizeMb: 0.2
+    pages: 9
+    summary: "EirGrid's final proposal (submitted for CRU approval) for the RfG Type A/B/C/D thresholds in Ireland: B from 100 kW, C from 5 MW, D from 10 MW or 110 kV. Records that SONI proposed the identical position for Northern Ireland."
+
   # ──────────────────── EU Network Codes (HOSTABLE) ─────────────────────────────
+  # pdfUrl is the text as originally adopted, from legislation.gov.uk (OGL v3).
+  # EUR-Lex answers scripted requests with a bot challenge, so it cannot be fetched
+  # at build time; landingUrl still points at EUR-Lex, the authoritative source.
+  # Clause pageStart values are pages of these legislation.gov.uk PDFs.
 
   - id: nc-rfg
     title: Network Code on Requirements for Generators (NC RfG)
     publisher: EU
     version: "Reg (EU) 2016/631"
     date: "2016-04-14"
-    pdfUrl: "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32016R0631"
+    pdfUrl: "https://www.legislation.gov.uk/eur/2016/631/adopted/data.pdf"
     landingUrl: "https://eur-lex.europa.eu/eli/reg/2016/631"
     license: hostable-eu
     projectTypes: [G99-A, G99-B, G99-C, G99-D, BESS, Synch, PPM]
@@ -512,7 +595,7 @@ documents:
     publisher: EU
     version: "Reg (EU) 2016/1388"
     date: "2016-08-17"
-    pdfUrl: "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32016R1388"
+    pdfUrl: "https://www.legislation.gov.uk/eur/2016/1388/adopted/data.pdf"
     landingUrl: "https://eur-lex.europa.eu/eli/reg/2016/1388"
     license: hostable-eu
     projectTypes: [Demand]
@@ -527,7 +610,7 @@ documents:
     publisher: EU
     version: "Reg (EU) 2016/1447"
     date: "2016-08-26"
-    pdfUrl: "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32016R1447"
+    pdfUrl: "https://www.legislation.gov.uk/eur/2016/1447/adopted/data.pdf"
     landingUrl: "https://eur-lex.europa.eu/eli/reg/2016/1447"
     license: hostable-eu
     projectTypes: [HVDC, OFTO]
@@ -542,7 +625,7 @@ documents:
     publisher: EU
     version: "Reg (EU) 2017/1485"
     date: "2017-08-02"
-    pdfUrl: "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32017R1485"
+    pdfUrl: "https://www.legislation.gov.uk/eur/2017/1485/adopted/data.pdf"
     landingUrl: "https://eur-lex.europa.eu/eli/reg/2017/1485"
     license: hostable-eu
     projectTypes: [Synch, PPM, HVDC, BESS]
@@ -557,7 +640,7 @@ documents:
     publisher: EU
     version: "Reg (EU) 2017/2196"
     date: "2017-11-24"
-    pdfUrl: "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32017R2196"
+    pdfUrl: "https://www.legislation.gov.uk/eur/2017/2196/adopted/data.pdf"
     landingUrl: "https://eur-lex.europa.eu/eli/reg/2017/2196"
     license: hostable-eu
     projectTypes: [Synch, BESS, PPM]
@@ -703,3 +786,221 @@ documents:
     sizeMb: 30
     pages: 3000
     summary: "Australian National Electricity Rules — S5.2 Generator Performance Standards. Multi-tier AAS/MAS/NAS access standards."
+
+  # ─── Added with the fault-level topic ───
+
+  - id: etys-appendix-d
+    title: "ETYS Appendix D — Fault level narrative"
+    publisher: NESO
+    version: "ETYS 2025"
+    date: "2026-06-30"
+    pdfUrl: "https://www.neso.energy/document/383966/download"
+    landingUrl: "https://www.neso.energy/publications/electricity-ten-year-statement-etys/etys-documents-and-appendices"
+    license: link-only
+    projectTypes: [G99-D, BESS, Synch, SynCon, PPM, HVDC, OFTO, Demand]
+    studyTypes: [FaultLevel, Protection]
+    jurisdiction: GB
+    sizeMb: 1
+    pages: 9
+    summary: "NESO's explanation of the fault level tables in the Electricity Ten Year Statement: terms, assumptions and how the peak and minimum cases are built. The tables themselves are separate spreadsheets on the landing page."
+
+  - id: tytfs-2022
+    title: "All-Island Ten-Year Transmission Forecast Statement 2022"
+    publisher: EirGrid
+    version: "2022 (superseded)"
+    date: "2023-10-12"
+    pdfUrl: "https://cms.eirgrid.ie/sites/default/files/publications/All%20Island%20Ten%20Year%20Transmission%20Statement-2022.pdf"
+    landingUrl: "https://www.uregni.gov.uk/publications/2024-all-island-ten-year-transmission-forecast-statement"
+    license: link-only
+    projectTypes: [G99-D, BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes: [LoadFlow, FaultLevel, Protection]
+    jurisdiction: IE
+    sizeMb: 11
+    pages: 336
+    summary: "Joint EirGrid/SONI statement for Ireland and Northern Ireland. Appendix E gives the short-circuit method, equations and station results. A 2024 edition exists: use that for values. This 2022 edition is cited here for the method."
+
+  - id: sqss
+    title: "National Electricity Transmission System Security and Quality of Supply Standard (SQSS)"
+    publisher: NESO
+    version: "Version 2.14"
+    date: "2026-10-16"
+    pdfUrl: "https://www.neso.energy/document/388871/download"
+    landingUrl: "https://www.neso.energy/industry-information/codes/security-and-quality-supply-standard-sqss/sqss-code-documents"
+    license: link-only
+    projectTypes: [Synch, PPM, HVDC, OFTO, Demand]
+    studyTypes: [LoadFlow, FaultLevel]
+    jurisdiction: GB
+    sizeMb: 1.2
+    pages: 111
+    summary: "The GB transmission planning and operating standard. It sets security criteria and voltage limits; it gives no kA limit for short-circuit current."
+
+  - id: eirgrid-tssps
+    title: "EirGrid Transmission System Security and Planning Standards"
+    publisher: EirGrid
+    version: "May 2016"
+    date: "2016-05-25"
+    pdfUrl: "https://cms.eirgrid.ie/sites/default/files/publications/EirGrid-Transmission-System-Security-and-Planning-Standards-TSSPS-Final-May-2016-APPROVED.pdf"
+    landingUrl: "https://cms.eirgrid.ie/sites/default/files/publications/EirGrid-Transmission-System-Security-and-Planning-Standards-TSSPS-Final-May-2016-APPROVED.pdf"
+    license: link-only
+    projectTypes: [Synch, PPM, HVDC, Demand]
+    studyTypes: [LoadFlow, FaultLevel]
+    jurisdiction: IE
+    sizeMb: 0.7
+    pages: 16
+    summary: "The planning standard for Ireland's 400, 220 and 110 kV system, including the 90% short-circuit planning margin (section 2.3.1)."
+
+  # ─── Added with the grid-strength topic ───
+
+  - id: eirgrid-oss
+    title: "EirGrid Operating Security Standards"
+    publisher: EirGrid
+    version: "Version 3.0"
+    date: "2025-04-07"
+    pdfUrl: "https://cms.eirgrid.ie/sites/default/files/publications/Operating-Security-Standards-Version-3.0-April-2025.pdf"
+    landingUrl: "https://cms.eirgrid.ie/sites/default/files/publications/Operating-Security-Standards-Version-3.0-April-2025.pdf"
+    license: link-only
+    projectTypes: [Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes: [LoadFlow, SSO]
+    jurisdiction: IE
+    sizeMb: 0.2
+    pages: 13
+    summary: "The standard EirGrid operates the Irish transmission system to: contingencies, current and voltage limits, and dynamic stability criteria (section 8)."
+
+  - id: soni-oss
+    title: "SONI Operating Security Standards"
+    publisher: SONI
+    version: "Version 2"
+    date: "2026-03-01"
+    pdfUrl: "https://cms.soni.ltd.uk/sites/default/files/publications/SONI%20Operating%20Security%20Standards%20v2.pdf"
+    landingUrl: "https://www.soni.ltd.uk/"
+    license: link-only
+    projectTypes: [Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes: [LoadFlow, SSO]
+    jurisdiction: NI
+    sizeMb: 0.5
+    pages: 16
+    summary: "The standard SONI operates the Northern Ireland transmission system to. Section 6 lists the stability categories in line with the 2021 IEEE definitions, including converter-driven and resonance stability."
+
+  # ─── Added with the power-quality topic ───
+
+  - id: eirgrid-harmonics-policy
+    title: "EirGrid Policy on Harmonics"
+    publisher: EirGrid
+    version: "Issue 3"
+    date: "2021-08-16"
+    pdfUrl: "https://cms.eirgrid.ie/sites/default/files/publications/EirGrid-Policy-on-Harmonics-2021.pdf"
+    landingUrl: "https://cms.eirgrid.ie/sites/default/files/publications/EirGrid-Policy-on-Harmonics-2021.pdf"
+    license: link-only
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes: [Harmonics]
+    jurisdiction: IE
+    sizeMb: 1
+    pages: 4
+    summary: "Four pages: the harmonic planning levels EirGrid uses on the Irish transmission system and how it allocates a share of the headroom to each new user. Replaces Issue 2 (December 2013), which is still printed at the back of the 2015 power quality requirements."
+
+  - id: eirgrid-pq-req
+    title: "EirGrid Power Quality Requirements for Connection to the Transmission System"
+    publisher: EirGrid
+    version: "Revision 1.0"
+    date: "2015-09-01"
+    pdfUrl: "https://cms.eirgrid.ie/sites/default/files/publications/Power-Quality-Requirements-for-Connection-to-the-Transmission-System-v1.0.pdf"
+    landingUrl: "https://cms.eirgrid.ie/sites/default/files/publications/Power-Quality-Requirements-for-Connection-to-the-Transmission-System-v1.0.pdf"
+    license: link-only
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes: [Harmonics, Flicker, EMT]
+    jurisdiction: IE
+    sizeMb: 1.5
+    pages: 32
+    summary: "What EirGrid gives a new transmission customer, what the customer's power quality report must contain and when, and a suggested harmonic, flicker and rapid voltage change method. Its appendix is an old issue of the harmonics policy."
+
+  - id: soni-tssps
+    title: "Northern Ireland Transmission System Security and Planning Standards"
+    publisher: SONI
+    version: "September 2015 (a June 2023 edition exists)"
+    date: "2015-09-01"
+    pdfUrl: "https://cms.soni.ltd.uk/sites/default/files/media/Northern-Ireland-TSSPS-September-2015.pdf"
+    landingUrl: "https://consult.soni.ltd.uk/consultation/transmission-system-security-and-planning-standards-review"
+    license: link-only
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes: [LoadFlow, FaultLevel, Harmonics, Flicker, Unbalance]
+    jurisdiction: NI
+    sizeMb: 1
+    pages: 56
+    summary: "The planning standard for the Northern Ireland transmission system. The September 2015 edition is the one cited here. SONI's consultation page attaches a June 2023 edition with updated voltage step criteria, which has not been read for this site."
+
+  - id: soni-tssps-review-2023
+    title: "Review of the Northern Ireland TSSPS — voltage step consultation"
+    publisher: SONI
+    version: "Consultation, April 2023"
+    date: "2023-04-21"
+    pdfUrl: "https://cms.soni.ltd.uk/sites/default/files/media/documents/TSSPS-Review-consultation-paper.pdf"
+    landingUrl: "https://consult.soni.ltd.uk/consultation/transmission-system-security-and-planning-standards-review"
+    license: link-only
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes: [Flicker]
+    jurisdiction: NI
+    sizeMb: 0.3
+    pages: 9
+    summary: "SONI's proposal to replace P28 with P28/2 in Table 6.2 of the planning standard, to match the distribution standards. A proposal, not the adopted text."
+
+  # ─── Added with the protection topic ───
+
+  - id: iec-60255-151
+    title: "IEC 60255-151 — Over/under current protection"
+    publisher: IEC
+    version: "Edition 1.0"
+    date: "2009-08-28"
+    pdfUrl: ""
+    landingUrl: "https://webstore.iec.ch/en/publication/1166"
+    license: paywalled
+    projectTypes: [G99-B, G99-C, G99-D, BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes: [Protection]
+    jurisdiction: EU
+    sizeMb: 0
+    pages: 63
+    summary: "Requirements for overcurrent and undercurrent relays, including the inverse-time curves. The standard has not been read for this site; the standard inverse constants used here (0.14 and 0.02) are the ones relay makers publish."
+
+  - id: eirgrid-modelling-page
+    title: "Simulation Studies and Modelling Requirements (web page)"
+    publisher: EirGrid
+    version: "Read 24 December 2026"
+    date: "2026-12-24"
+    pdfUrl: ""
+    landingUrl: "https://www.eirgrid.ie/grid/grid-codes-and-compliance-overview/simulation-studies-and-modelling-requirements"
+    license: link-only
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes: [EMT, FRT, Harmonics]
+    jurisdiction: IE
+    sizeMb: 0
+    pages: 0
+    summary: "Lists EirGrid's EMT model specifications by plant (battery, solar, HVDC, wind, synchronous generator, condenser, converter-based reactive support, data centre). For transmission generation it asks for power quality and fault ride-through reports with models at least 12 months before energisation, and WECC model parameters at least 3 months before. The page names no simulation package."
+
+  - id: soni-modelling-page
+    title: "Simulation Studies and Modelling Requirements (web page)"
+    publisher: SONI
+    version: "Read 24 December 2026"
+    date: "2026-12-24"
+    pdfUrl: ""
+    landingUrl: "https://www.soni.ltd.uk/industry/grid-codes-and-compliance/Simulation-Studies-and-Modelling-Requirements"
+    license: link-only
+    projectTypes: [BESS, Synch, SynCon, PPM, HVDC, Demand]
+    studyTypes: [EMT]
+    jurisdiction: NI
+    sizeMb: 0
+    pages: 0
+    summary: "Lists SONI's EMT model specifications by plant, the same range as EirGrid's. Wind, solar and battery stations also send WECC model parameters at least 6 months before energisation: all transmission customers, and distribution customers of 5 MW or more. The page names no simulation package."
+
+  - id: eirgrid-ppm-testing-page
+    title: "Power Park Modules: Grid Code compliance testing (web page)"
+    publisher: EirGrid
+    version: "Read 24 December 2026"
+    date: "2026-12-24"
+    pdfUrl: ""
+    landingUrl: "https://www.eirgrid.ie/grid/grid-codes-and-compliance-overview/grid-code-compliance-testing/power-park-modules-ppm"
+    license: link-only
+    projectTypes: [BESS, PPM]
+    studyTypes: []
+    jurisdiction: IE
+    sizeMb: 0
+    pages: 0
+    summary: "States that battery storage stations are non-RfG units and lists separate signal lists and schedules of tests for non-RfG wind and solar, RfG wind and solar, and batteries."

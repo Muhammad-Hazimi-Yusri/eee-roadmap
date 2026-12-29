@@ -18,7 +18,7 @@
       },
       {
         "instruction": "The 'Min. Trace Width Violation' means a trace is too narrow to be reliably etched. Very thin traces also have higher resistance, limiting the current they can carry.",
-        "hint": "Use the IPC-2221 trace width calculator: for 1A current with 10°C rise, external trace needs ~0.33 mm width in 1oz copper."
+        "hint": "Use the IPC-2221 trace width calculator: for 1A current with 10°C rise, external trace needs ~0.30 mm width in 1oz copper."
       },
       {
         "instruction": "The 'Annular Ring' violation means the copper ring around a drilled hole is too small. If the drill machine mis-locates by its tolerance (±0.05–0.15 mm), it can drill through the ring and break the connection.",

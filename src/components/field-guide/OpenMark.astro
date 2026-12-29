@@ -1,0 +1,29 @@
+---
+// Shown only on a statement whose present wording no second reviewer has passed.
+// A checked statement carries no mark, so a finished page stays quiet.
+import type { Claim } from '../../lib/field-guide/types';
+
+interface Props {
+  claim: Claim | undefined;
+}
+
+const { claim } = Astro.props;
+const open = claim && (claim.status === 'unchecked' || claim.status === 'stale');
+---
+
+{open && (
+  <span class="fg-open" title="No second reviewer has checked this wording yet. Open the clause before you rely on it.">not yet checked</span>
+)}
+
+<style>
+  .fg-open {
+    display: inline-block;
+    margin-top: 0.35rem;
+    padding: 0 0.4rem;
+    border: 1px dashed var(--color-text-muted);
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--color-text-muted);
+  }
+</style>

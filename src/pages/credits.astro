@@ -1,9 +1,31 @@
 ---
-// What the site is built on: hosted documents, software, pictures.
+// What the site is built on: documents, pictures, software.
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import images from '../../content/image-credits.json';
+import guideJson from '../data/field-guide/guide.json';
+import type { Guide } from '../lib/field-guide/types';
+import { internalHref } from '../utils/url';
+
+const guide = guideJson as unknown as Guide;
+/** Catalogue publisher codes, spelled out for a reader. */
+const FULL_NAME: Record<string, string> = {
+  DCode: 'Distribution Code Review Panel (GB)',
+  ENA: 'Energy Networks Association (ENA)',
+  EU: 'European Union',
+  NESO: 'National Energy System Operator (NESO)',
+};
+const publishers = new Map<string, Map<string, string>>();
+for (const c of guide.claims) for (const r of c.refs) {
+  if (r.kind === 'source') continue;
+  const by = FULL_NAME[r.doc.publisher] ?? r.doc.publisher;
+  const docs = publishers.get(by) ?? new Map<string, string>();
+  docs.set(r.doc.title, r.doc.landingUrl);
+  publishers.set(by, docs);
+}
+const byPublisher = [...publishers].sort(([a], [b]) => a.localeCompare(b))
+  .map(([name, docs]) => ({ name, docs: [...docs].sort(([a], [b]) => a.localeCompare(b)) }));
 
 const pictures = Object.entries(images as Record<string, { author: string; licence: string; licenceUrl?: string; page: string }>)
   .map(([file, c]) => ({ file: file.replace(/\.\w+$/, ''), ...c }));
@@ -26,13 +48,27 @@ const software = [
   <main id="main-content" class="container credits">
     <h1>Credits</h1>
     <p class="credits__lead">
-      This site hosts other people's documents, shows other people's pictures and runs on other people's software. Here they are.
+      This site explains other people's rules, uses other people's pictures and runs on other people's software. Here they are.
     </p>
 
-    <h2 id="documents">Hosted documents</h2>
+    <h2 id="documents">Codes, standards and guides</h2>
+    <p>
+      The <a href={internalHref('field-guide')}>field guide</a> describes these documents in its own words and links to the publisher's copy.
+      They belong to their publishers, who have not reviewed or endorsed this site. The published document always wins.
+    </p>
+    <dl class="credits__docs">
+      {byPublisher.map(p => (
+        <div>
+          <dt>{p.name}</dt>
+          <dd>{p.docs.map(([title, url], i) => <>{i > 0 && ', '}<a href={url} rel="noopener">{title}</a></>)}</dd>
+        </div>
+      ))}
+    </dl>
     <p>
       The EU network codes hosted here are © European Union, re-used under Commission Decision 2011/833/EU. The copies come from
-      <a href="https://eur-lex.europa.eu" rel="noopener">EUR-Lex</a>. Only the versions published in the Official Journal are authentic.
+      <a href="https://www.legislation.gov.uk" rel="noopener">legislation.gov.uk</a>, which contains public sector information licensed under the
+      <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="noopener">Open Government Licence v3.0</a>.
+      Textbooks and papers are listed at the foot of each field-guide topic.
     </p>
 
     <h2 id="software">Software</h2>
@@ -91,6 +127,18 @@ const software = [
 
   .credits__lead {
     color: var(--color-text-muted);
+  }
+
+  .credits__docs {
+    display: grid;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .credits__docs dt {
+    font-weight: 700;
   }
 
   .credits__list {

@@ -1,0 +1,478 @@
+id: frequency-response
+title: "Frequency response (FSM, LFSM, droop)"
+kicker: "How much power to add or shed per hertz, and when"
+order: 5
+checked: "2026-12-24"
+
+asks:
+  - "What's the difference between FSM, LFSM-O and LFSM-U?"
+  - "What does a 4% droop mean in MW for my plant?"
+  - "Why does LFSM-O start at 50.4 Hz in GB but 50.2 Hz in Ireland?"
+  - "Is the droop on Registered Capacity or on current output?"
+
+summary: >-
+  After a loss, inertia sets the first-second RoCoF; then plant changes
+  output in proportion to the frequency error — the droop. FSM is that
+  control running all the time around 50 Hz. LFSM-O and LFSM-U are
+  emergency-only versions that wake up beyond a threshold.
+
+bigPicture: |
+  - **The timeline.** Inertia acts instantly; proportional (droop) response
+    acts over seconds and arrests the fall; slower reserves and re-dispatch
+    then bring frequency back to 50 Hz over tens of seconds to minutes.
+  - **Droop in one line.** $s = \dfrac{\Delta f/f_0}{\Delta P/P_{base}}$, so
+    $\dfrac{\Delta P}{P_{base}} = \dfrac{\Delta f/f_0}{s}$. A 10% droop gives
+    2% of the base per 0.1 Hz; a 4% droop gives 5%.
+  - **Three modes.** *FSM*: continuous, small deadband, both directions.
+    *LFSM-O*: cuts output above a high threshold. *LFSM-U*: adds output, if
+    there is headroom, below a low threshold.
+  - **Why Ireland and NI ask for more.** The all-island system is small, so the
+    same loss moves frequency further and faster. For RfG units LFSM-O starts
+    lower (50.2 Hz against 50.4 Hz) and the default droop is steeper (4%, where
+    GB accepts up to 10%).
+
+visuals: [droop-explorer, frequency-timeline]
+
+keyIdeas:
+  - title: "High frequency: who must cut output, and from where"
+    body: >-
+      GB: every Type, above 50.4 Hz (50.5 Hz in FSM), at 10% droop or steeper.
+      Ireland and NI, RfG units: LFSM-O from 50.2 Hz, 4% by default. Irish
+      Non-RfG PPMs and batteries follow the settings EirGrid gives them. NI goes
+      further: at 50.2 Hz and above, every PPM of 5 MW or more connected since
+      April 2005 must have cut 2–5% of output for each 0.1 Hz away from target
+      frequency, normally 50 Hz.
+    refs:
+      - { clause: "nc-rfg/Art.13", pin: "13(2)" }
+      - "grid-code/ECC.6.3.7.1"
+      - "eirgrid-grid-code/PPM1.5.3.11"
+      - "eirgrid-grid-code/PPM1.5.3"
+      - "soni-grid-code/CC8.8.7"
+      - "soni-grid-code/SDC3.6.1"
+      - "soni-grid-code/Glossary.Controllable-PPM"
+  - title: "LFSM-U: Type C and up, with a storage exception"
+    body: >-
+      Below 49.5 Hz in all three codes, within the headroom available. GB,
+      Type C/D: 10% droop or steeper. Ireland and NI, RfG units: 4% default.
+      GB storage of any Type must cut import below 49.5 Hz at 0.6–1.2% droop.
+      Under G99 that starts with storage connected from 1 March 2026, and
+      covers exporting too.
+    refs:
+      - { clause: "nc-rfg/Art.15", pin: "15(2)(c)" }
+      - { clause: "grid-code/ECC.6.3.7.2", pin: "ECC.6.3.7.2.2, .2.3" }
+      - "erec-g99/2"
+      - "eirgrid-grid-code/PPM1.5.3.12"
+      - "soni-grid-code/CC8.8.7"
+  - title: "FSM: the TSO picks inside RfG's ranges"
+    body: >-
+      RfG allows droop 2–12%, deadband 0–500 mHz, insensitivity 10–30 mHz and a
+      response range of 1.5–10% of Pmax, delivered in full within 30 s. GB picked
+      droop 3–5%, no deadband, ±15 mHz insensitivity, a 10% range, and full
+      response within 10 s, starting within 2 s (1 s for plant without inertia).
+    refs:
+      - { clause: "nc-rfg/Art.15", pin: "15(2)(d), Tables 4 and 5" }
+      - { clause: "grid-code/ECC.6.3.7.3", pin: "Tables 6.3.7.3.3(a), (b)" }
+  - title: "Small plant: who needs FSM?"
+    body: >-
+      GB and G99: Type B does not need FSM, nor does Type A; it starts at Type
+      C (10 MW), or at any size from 110 kV up (Type D). The Irish and NI grid
+      codes do not use RfG's Types. Ireland, on transmission: every RfG PPM,
+      and Non-RfG wind and solar when in Active Power Control Mode; batteries
+      use EirGrid's Modes 1–5. NI: every PPM of 5 MW or more, batteries
+      included. Smaller NI plant and Irish distribution plant follow
+      distribution rules we have not read.
+    refs:
+      - { clause: "grid-code/ECC.6.3.7.3", pin: "ECC.6.3.7.3.1" }
+      - { clause: "erec-g99/13.2", pin: "13.2.6.1" }
+      - "grid-code/GD.PGM-Types"
+      - "soni-grid-code/SDC3.4.1.1"
+      - "soni-grid-code/Glossary.Controllable-PPM"
+      - "eirgrid-grid-code/PPM1.5.3.13"
+      - { clause: "eirgrid-grid-code/PPM1.5.3", pin: "PPM1.5.3.2, PDF page 393" }
+      - "eirgrid-grid-code/PPM1.3.1"
+      - "soni-grid-code/CC8.8.4.2"
+  - title: "Ireland: which mode is my plant in?"
+    body: >-
+      Wind and solar run in Resource Following Mode unless EirGrid sends a MW
+      set-point. That puts them in Active Power Control Mode, where Non-RfG
+      plant must run FSM. RfG plant also switches between FSM, LFSM-O and LFSM-U
+      on EirGrid's signal. Batteries have no Resource Following Mode: they
+      follow the MW set-point plus one of five response modes. EirGrid picks in
+      every case.
+    refs:
+      - "eirgrid-grid-code/Glossary.Modes"
+      - "eirgrid-grid-code/PPM1.5.2"
+      - { clause: "eirgrid-grid-code/PPM1.5.3", pin: "PPM1.5.3.2" }
+      - "eirgrid-grid-code/PPM1.5.3.14"
+      - "eirgrid-grid-code/PPM1.7.2"
+  - title: "Ireland: droop on Registered Capacity, not MEC"
+    body: >-
+      For wind and solar the code names Registered Capacity, never MEC or
+      present output; the default is 4%. Batteries differ: their droop is on the
+      active mode's own settings. In Resource Following Mode the deviation is
+      counted from 50 Hz, so output steps at the deadband edge. LFSM starts from
+      zero at 50.2 and 49.5 Hz.
+    refs:
+      - { clause: "eirgrid-grid-code/PPM1.5.3", pin: "PPM1.5.3.1 and figure note" }
+      - "eirgrid-grid-code/Glossary.Governor-Droop"
+      - "eirgrid-grid-code/PPM1.5.3-storage"
+      - "eirgrid-grid-code/PPM1.5.3.11"
+      - "eirgrid-grid-code/PPM1.5.3.12"
+  - title: "NI Non-RfG PPMs, batteries included: a wide-range governor"
+    body: >-
+      For PPMs of 5 MW or more: a fast proportional governor with droop
+      settable 2–20%, adjustable deadband edges, and curtailed running at
+      50–100% of available output to hold reserve, on transmission or
+      distribution. Transmission-connected RfG PPMs follow CC8.8.7 instead:
+      2–12%, default 4%. For RfG PPMs on distribution the code does not settle
+      which rules bind: see the pitfall on this page.
+    refs: ["soni-grid-code/CC.S2.1.7.2", "soni-grid-code/CC.S2.2.5.2", "soni-grid-code/CC8.8.7", "soni-grid-code/Glossary.Controllable-PPM"]
+
+matrix:
+  caption: "Frequency response settings and how long to stay connected. NI entries for RfG plant are for transmission connections; on distribution the code contradicts itself (see the pitfall below). HVDC and DC-connected plant have their own tables"
+  rows:
+    - param: "Normal running mode"
+      cells:
+        GB:  { text: "LFSM, unless NESO instructs FSM", ref: { clause: "grid-code/BC3", pin: "BC3.5.2, BC3.5.4" } }
+        G99: { text: "Types C and D: LFSM, unless contracted for FSM", ref: { clause: "erec-g99/13.2", pin: "13.2.6.1" } }
+        IE:  { text: "Synchronous generators: on the governor at all times, unless EirGrid says otherwise. Wind, solar: Resource Following Mode. Battery: EirGrid's MW set-point plus one of Modes 1–5; if set-point control is switched off, it ramps to 0 MW", refs: [{ clause: "eirgrid-grid-code/OC.4.3.4", pin: "OC.4.3.4.1.2, PDF page 204" }, "eirgrid-grid-code/Glossary.Modes", "eirgrid-grid-code/PPM1.5.2", "eirgrid-grid-code/PPM1.5.3.14"] }
+        NI:  { text: "By the code, FSM at all times unless SONI relieves it: CDGUs and every PPM of 5 MW or more, batteries included. Ask SONI which mode your site gets", refs: ["soni-grid-code/SDC3.4.1.1", "soni-grid-code/Glossary.Controllable-PPM"] }
+    - param: "Is FSM needed?"
+      cells:
+        GB:  { text: "Types C and D only. Type A or B: no", ref: { clause: "grid-code/ECC.6.3.7.3", pin: "ECC.6.3.7.3.1" } }
+        G99: { text: "Types C and D only. Type A or B: no, unless it takes a contract", refs: [{ clause: "erec-g99/13.2", pin: "13.2.6.1" }, { clause: "erec-g99/12.2", pin: "12.2.4.1" }, { clause: "erec-g99/11", pin: "11.2.4.1" }] }
+        IE:  { text: "Transmission: every RfG PPM, no size limit. Non-RfG PPMs except storage: when in Active Power Control Mode. Storage: Modes 1–5 instead", refs: ["eirgrid-grid-code/PPM1.5.3.13", { clause: "eirgrid-grid-code/PPM1.5.3", pin: "PPM1.5.3.2" }, "eirgrid-grid-code/PPM1.5.3-storage"] }
+        NI:  { text: "CDGUs and every PPM of 5 MW or more first connected from 1 April 2005: always on unless SONI relieves them. On distribution, PPMs must also meet the relevant Engineering Recommendations; CC.S2.2.1 names only G59/1/NI or its successor, for protection", refs: ["soni-grid-code/SDC3.4.1.1", "soni-grid-code/Glossary.Controllable-PPM", { clause: "soni-grid-code/CC.S2.2.1", pin: "item (d), PDF page 217" }] }
+        RfG: { text: "Type C and up", ref: { clause: "nc-rfg/Art.15", pin: "15(2)(d)" } }
+    - param: "LFSM-O threshold"
+      cells:
+        GB:  { text: "50.4 Hz (50.5 Hz if in FSM), every Type", ref: "grid-code/ECC.6.3.7.1" }
+        G99: { text: "50.4 Hz, every Type (11.2.4, 12.2.4, 13.2.4)", refs: ["erec-g99/11", "erec-g99/12.2", "erec-g99/13.2"] }
+        IE:  { text: "RfG units: 50.2 Hz", ref: "eirgrid-grid-code/PPM1.5.3.11" }
+        NI:  { text: "RfG units: 50.2 Hz. Non-RfG PPMs of 5 MW or more, batteries included, must also have cut output by 50.2 Hz", refs: ["soni-grid-code/CC8.8.7", "soni-grid-code/SDC3.6.1", "soni-grid-code/Glossary.Controllable-PPM"] }
+        RfG: { text: "50.2–50.5 Hz, TSO picks. Type A may be allowed to trip and reconnect instead", ref: { clause: "nc-rfg/Art.13", pin: "13(2)" } }
+    - param: "LFSM-O droop"
+      cells:
+        GB:  { text: "10% or steeper, down to 2% (at least 2% of Maximum Capacity in service per 0.1 Hz)", ref: "grid-code/ECC.6.3.7.1" }
+        G99: { text: "Every Type: 10% or steeper, down to 2% (at least 2% of Registered Capacity in service per 0.1 Hz). Storage commissioned before 1 September 2022: exempt", refs: [{ clause: "erec-g99/11", pin: "11.2.4.1(a), Figure 11.4" }, { clause: "erec-g99/12.2", pin: "12.2.4.1(a), Figure 12.4" }, { clause: "erec-g99/13.2", pin: "13.2.4.1(a), Figure 13.2" }, { clause: "erec-g99/A.4.2", pin: "A.4.2.1" }] }
+        IE:  { text: "2–12%, default 4%", ref: "eirgrid-grid-code/PPM1.5.3.11" }
+        NI:  { text: "RfG units: 2–12%, default 4% (5% per 0.1 Hz). Every PPM of 5 MW or more: 2–5% of output per 0.1 Hz, counted from target frequency", refs: ["soni-grid-code/CC8.8.7", "soni-grid-code/SDC3.6.1"] }
+    - param: "LFSM-O speed"
+      cells:
+        GB:
+          text: "Every Type: start within 2 s unless justified. The clock starts at 50.4 Hz. C and D: as much of the cut as possible within 10 s, the rest within 3 min. A and B: at least half within 10 s up to 50.9 Hz; beyond it, over 0.5% of initial output per second"
+          refs: [{ clause: "grid-code/ECC.6.3.7.1", pin: "ECC.6.3.7.1.2(iii), (iv), (vi), PDF pages 389 and 390" }]
+        G99:
+          text: "Every Type: start within 2 s unless justified. The clock starts at 50.4 Hz. C and D: as much of the cut as possible within 10 s. A and B: at least half within 10 s up to 50.9 Hz; beyond it, over 0.5% of initial output per second"
+          refs: [{ clause: "erec-g99/13.2", pin: "13.2.4.1(c), PDF page 163" }, { clause: "erec-g99/11", pin: "11.2.4.1(c), (d)" }, { clause: "erec-g99/12.2", pin: "12.2.4.1" }]
+    - param: "LFSM-U"
+      cells:
+        GB:  { text: "Type C/D: below 49.5 Hz, 10% or steeper. Importing storage, any Type: 0.6–1.2%", ref: "grid-code/ECC.6.3.7.2" }
+        G99: { text: "Type C/D: below 49.5 Hz, 10% or steeper, if there is headroom; storage commissioned before 1 September 2022 exempt. Storage of any Type first connected from 1 March 2026: 0.6–1.2%. Other Type A and B plant: none", refs: [{ clause: "erec-g99/13.2", pin: "13.2.5.1, 13.2.5.2, PDF pages 164 to 167" }, { clause: "erec-g99/11", pin: "11.2.3.3" }, { clause: "erec-g99/12.2", pin: "12.2.3.3" }, "erec-g99/2", { clause: "erec-g99/A.4.2", pin: "A.4.2.1" }] }
+        IE:  { text: "RfG units: below 49.5 Hz, default 4%", ref: "eirgrid-grid-code/PPM1.5.3.12" }
+        NI:  { text: "RfG units: below 49.5 Hz, default 4%", ref: "soni-grid-code/CC8.8.7" }
+        RfG: { text: "Type C and up", ref: { clause: "nc-rfg/Art.15", pin: "15(2)(c)" } }
+    - param: "FSM droop"
+      cells:
+        GB:  { text: "3–5% (Type C/D)", ref: "grid-code/ECC.6.3.7.3" }
+        G99: { text: "3–5% (Type C/D). Storage commissioned before 1 September 2022: exempt", refs: [{ clause: "erec-g99/13.2", pin: "Table 13.1, PDF page 168" }, { clause: "erec-g99/A.4.2", pin: "A.4.2.1" }] }
+        IE:  { text: "Synchronous RfG units and RfG PPMs: 2–12%, default 4%. Non-RfG PPMs except storage: 2–10%, default 4%. Synchronous Non-RfG units: no figure printed; the droop you declare to EirGrid counts", refs: [{ clause: "eirgrid-grid-code/OC.4.3.4", pin: "OC.4.3.4.1.10(b), PDF page 208" }, { clause: "eirgrid-grid-code/PPM1.5.3", pin: "PPM1.5.3.1, PDF page 393" }] }
+        NI:  { text: "RfG plant: 2–12%, default 4%. Non-RfG PPMs, incl. storage: settable 2–20%", refs: ["soni-grid-code/CC8.8.7", "soni-grid-code/CC.S2.1.7.2"] }
+        RfG: { text: "2–12%", ref: { clause: "nc-rfg/Art.15", pin: "Table 4" } }
+    - param: "Droop is a percentage of"
+      cells:
+        GB:  { text: "Maximum Capacity, less units out of service", ref: "grid-code/ECC.6.3.7.1" }
+        G99: { text: "Registered Capacity, less units out of service", refs: [{ clause: "erec-g99/12.2", pin: "Figure 12.4" }, { clause: "erec-g99/13.2", pin: "Figure 13.3" }] }
+        IE:  { text: "Registered Capacity, not MEC. Storage: the active mode's own settings", refs: [{ clause: "eirgrid-grid-code/PPM1.5.3", pin: "PPM1.5.3.1" }, "eirgrid-grid-code/Glossary.Governor-Droop"] }
+        NI:  { text: "RfG plant: Registered Capacity. A PPM with Registered Capacity above MEC shows compliance at the MEC. Storage: its clause gives no base; the Glossary counts droop on Full Load, so confirm with SONI", refs: ["soni-grid-code/CC8.8.7", { clause: "soni-grid-code/CC.S2.1.1", pin: "item (e)" }, "soni-grid-code/CC.S2.1.7.2", "soni-grid-code/Glossary.Governor-Droop"] }
+    - param: "Deadband and insensitivity"
+      cells:
+        GB:  { text: "FSM: deadband 0; insensitivity ±15 mHz", ref: "grid-code/ECC.6.3.7.3" }
+        G99: { text: "FSM: deadband 0; insensitivity ±15 mHz", ref: { clause: "erec-g99/13.2", pin: "Table 13.1" } }
+        IE:  { text: "Synchronous: deadband up to ±15 mHz, agreed with EirGrid; for RfG units that includes insensitivity. PPMs: ±15 mHz in FSM (RfG) and Active Power Control Mode (Non-RfG). Resource Following Mode and storage: no default, EirGrid sets edges within 49.5–50.5 Hz", refs: [{ clause: "eirgrid-grid-code/OC.4.3.4", pin: "OC.4.3.4.1.5 and .10, PDF pages 205 and 208" }, "eirgrid-grid-code/PPM1.5.3.13", { clause: "eirgrid-grid-code/PPM1.5.3", pin: "PPM1.5.3.2, Table PPM 1.5.3.7.a" }, "eirgrid-grid-code/PPM1.5.3-storage"] }
+        NI:  { text: "RfG, FSM: ±15 mHz deadband, ±15 mHz insensitivity. Whether they add up is not stated; the curve marks ±15 mHz, so work to that in total and ask SONI. Non-RfG PPMs from 5 MW, incl. storage: edges settable 49–50 and 50–51 Hz; check SONI's PPM Settings Schedule", refs: [{ clause: "soni-grid-code/CC7.2", pin: "PDF page 139" }, { clause: "soni-grid-code/CC8.8.7", pin: "CC8.8.7.3.2, PDF pages 148 and 149" }, "soni-grid-code/CC.S2.1.7.2", "soni-grid-code/CC.S2.2.5.2"] }
+        RfG: { text: "Deadband 0–500 mHz; insensitivity 10–30 mHz", ref: { clause: "nc-rfg/Art.15", pin: "Table 4" } }
+    - param: "FSM speed"
+      cells:
+        GB:  { text: "Starts within 2 s (1 s without inertia); full within 10 s", ref: "grid-code/ECC.6.3.7.3" }
+        G99: { text: "Type C/D: starts within 2 s (1 s without inertia) unless a longer delay is justified; the full 10% of Registered Capacity within 10 s. Storage commissioned before 1 September 2022: exempt", refs: [{ clause: "erec-g99/13.2", pin: "13.2.6.4, Table 13.2, PDF pages 170 and 171" }, { clause: "erec-g99/A.4.2", pin: "A.4.2.1" }] }
+        IE:  { text: "PPMs: 60% in 5 s, 100% in 15 s", ref: { clause: "eirgrid-grid-code/PPM1.5.3", pin: "PPM1.5.3.3" } }
+        NI:  { text: "RfG: 0 s initial delay (longer needs evidence to SONI); in 5 s, PPMs 60% of the expected response, CDGUs 10% of Registered Capacity; able to last 20 min. Every CDGU and PPM of 5 MW or more, batteries included: reserve full by 5 s, held to 90 s", refs: [{ clause: "soni-grid-code/CC8.8.7", pin: "CC8.8.7.3.3" }, "soni-grid-code/SDC3.4.1.1", { clause: "soni-grid-code/Glossary.Operating-Reserve", pin: "PDF pages 54 and 58" }] }
+        RfG: { text: "Starts within 2 s with inertia, TSO's choice without; full within 30 s", ref: { clause: "nc-rfg/Art.15", pin: "Table 5" } }
+    - param: "Battery charging, frequency at 48.8 Hz"
+      cells:
+        GB:  { text: "Import run back from 49.5 Hz, by 17 to 33% of full import per 0.1 Hz, and on into export. If it cannot reach export within 20 s of 49.2 Hz: import to zero at once. Still importing at 48.9 Hz: tripped, and off until NESO says it may reconnect", refs: [{ clause: "grid-code/ECC.6.3.7.2", pin: "ECC.6.3.7.2.3.1" }, { clause: "grid-code/ECC.6.3.7.2", pin: "ECC.6.3.7.2.3.1(f) and Figure ECC.6.3.7.2.3(a), PDF page 393" }] }
+        G99: { text: "Storage first connected from 1 March 2026: import run back from 49.5 Hz, by 17 to 33% of full import per 0.1 Hz, and on into export. If it cannot reach export within 20 s of 49.2 Hz: import to zero at once. Still importing at 48.9 Hz: tripped", refs: ["erec-g99/2", { clause: "erec-g99/13.2", pin: "13.2.5.2" }] }
+        IE:  { text: "Can reverse: its mode sets the MW change, starting at 49.5–50 Hz; 60% in 5 s, 100% in 15 s. Cannot reverse: must have automatic disconnection, for more than 1 min below 49.5 Hz while importing; EirGrid directs when it is put in use", refs: ["eirgrid-grid-code/PPM1.5.3-storage", "eirgrid-grid-code/OC.5.5.8"] }
+        NI:  { text: "5 MW or more. Can reverse: governor acting, droop set in 2–20%, reserve full by 5 s. Cannot reverse: must have automatic disconnection, for more than 1 min below 49.5 Hz while importing; SONI directs when it is put in use", refs: ["soni-grid-code/CC.S2.1.7.2", "soni-grid-code/CC.S2.2.5.2", "soni-grid-code/CC.S2.1.11.4", "soni-grid-code/CC.S2.2.5.4", { clause: "soni-grid-code/Glossary.Operating-Reserve", pin: "PDF page 54" }] }
+    - param: "RoCoF withstand"
+      cells:
+        GB:  { text: "1 Hz/s over 500 ms (2 Hz/s for grid forming PPMs)", ref: "grid-code/ECC.6.3.13" }
+        G99: { text: "1 Hz/s over 500 ms, every Type, unless loss-of-mains RoCoF protection, or the module's own protection for an internal fault, trips it", refs: [{ clause: "erec-g99/11", pin: "11.2.2" }, { clause: "erec-g99/12.2", pin: "12.2.2" }, { clause: "erec-g99/13.2", pin: "13.2.2" }] }
+        IE:  { text: "1 Hz/s over 500 ms", refs: ["eirgrid-grid-code/PPM1.5", "eirgrid-grid-code/CC.7.3.1.1-freq"] }
+        NI:  { text: "1 Hz/s over 500 ms", ref: "soni-grid-code/CC5.3.3" }
+        RfG: { text: "TSO specifies", ref: { clause: "nc-rfg/Art.13", pin: "13(1)(b)" } }
+    - param: "Stay on at 47–47.5 Hz"
+      cells:
+        GB:  { text: "20 s each time", ref: { clause: "grid-code/ECC.6.1.2", pin: "ECC.6.1.2.1.2" } }
+        G99: { text: "20 s each time, every Type", refs: [{ clause: "erec-g99/11", pin: "11.2.1" }, { clause: "erec-g99/12.2", pin: "12.2.1" }, { clause: "erec-g99/13.2", pin: "13.2.1" }] }
+        IE:  { text: "20 s, RfG and Non-RfG alike, batteries included", refs: ["eirgrid-grid-code/PPM1.5", "eirgrid-grid-code/CC.7.3.1.1-freq"] }
+        NI:  { text: "20 s, RfG plant and Non-RfG PPMs, batteries included (on distribution, only from 5 MW: smaller plant, see the last row)", refs: ["soni-grid-code/CC8.8.6", "soni-grid-code/CC.S2.1.11.2", "soni-grid-code/CC.S2.2.6.2"] }
+        RfG: { text: "GB: 20 s. Ireland and NI: no figure, set nationally", ref: { clause: "nc-rfg/Art.13", pin: "Table 2" } }
+    - param: "Stay on at 47.5–49 Hz"
+      cells:
+        GB:  { text: "90 min, each time frequency is below 49 Hz", refs: [{ clause: "grid-code/ECC.6.1.2", pin: "ECC.6.1.2.1.2" }] }
+        G99: { text: "90 min each time, every Type", refs: [{ clause: "erec-g99/11", pin: "11.2.1" }, { clause: "erec-g99/12.2", pin: "12.2.1" }, { clause: "erec-g99/13.2", pin: "13.2.1" }] }
+        IE:  { text: "RfG: 90 min at 47.5–48.5 Hz and 90 min at 48.5–49 Hz; the code does not say if they restart. Non-RfG, incl. batteries: 60 min, one allowance shared by every frequency from 47.5 to 52 Hz outside 49.5–50.5 Hz", refs: [{ clause: "eirgrid-grid-code/PPM1.5", pin: "PPM1.5.1(b), Table PPM1.5.1(e), PDF pages 387 and 389" }, { clause: "eirgrid-grid-code/CC.7.3.1.1-freq", pin: "(b), PDF page 101" }] }
+        NI:  { text: "RfG CDGUs, and RfG PPMs from 5 MW: 90 min at 47.5–48.5 Hz, 90 min at 48.5–49 Hz. Non-RfG PPMs, incl. batteries (distribution: 5 MW or more): 60 min for all of 47.5–49.5 Hz. Other Non-RfG distribution plant from 100 kW, not centrally dispatched: 1 h at 48–49.5 Hz, 5 min at 47–48 Hz", refs: ["soni-grid-code/CC8.8.6", { clause: "soni-grid-code/CC.S2.1.11.2", pin: "PDF page 214" }, { clause: "soni-grid-code/CC.S2.2.6.2", pin: "PDF page 226" }, { clause: "soni-grid-code/CC8.8.4.1", pin: "PDF page 143" }] }
+        RfG: { text: "GB, Ireland and NI: 90 min to 48.5 Hz; above that the TSO sets 90 min or more", ref: { clause: "nc-rfg/Art.13", pin: "Table 2" } }
+    - param: "Stay on at 49–51 Hz"
+      cells:
+        GB:  { text: "Continuous. Older plant under the CC has the same times in every band", refs: [{ clause: "grid-code/ECC.6.1.2", pin: "ECC.6.1.2.1.2" }, "grid-code/CC.6.1.3"] }
+        G99: { text: "Continuous, every Type", refs: [{ clause: "erec-g99/11", pin: "11.2.1" }, { clause: "erec-g99/12.2", pin: "12.2.1" }, { clause: "erec-g99/13.2", pin: "13.2.1" }] }
+        IE:  { text: "RfG: no limit. Non-RfG, incl. batteries: continuous at 49.5–50.5 Hz. Outside that, 60 min, one allowance shared by every frequency from 47.5 to 52 Hz", refs: [{ clause: "eirgrid-grid-code/PPM1.5", pin: "PPM1.5.1(a), (b), Table PPM1.5.1(e), PDF pages 387 and 389" }, { clause: "eirgrid-grid-code/CC.7.3.1.1-freq", pin: "(a), (b), PDF page 101" }] }
+        NI:  { text: "RfG CDGUs, and RfG PPMs from 5 MW: no limit. Non-RfG PPMs, incl. batteries (distribution: 5 MW or more): continuous at 49.5–50.5 Hz; 60 min for 47.5–49.5 Hz; 60 min for 50.5–52 Hz. Other Non-RfG distribution plant from 100 kW, not centrally dispatched: 1 h at 48–49.5 Hz, continuous above", refs: ["soni-grid-code/CC8.8.6", { clause: "soni-grid-code/CC.S2.1.11.2", pin: "PDF page 214" }, { clause: "soni-grid-code/CC.S2.2.6.2", pin: "PDF page 226" }, { clause: "soni-grid-code/CC8.8.4.1", pin: "PDF page 143" }] }
+        RfG: { text: "No limit", ref: { clause: "nc-rfg/Art.13", pin: "Table 2" } }
+    - param: "Stay on at 51–51.5 Hz"
+      cells:
+        GB:  { text: "90 min, each time frequency is above 51 Hz", refs: [{ clause: "grid-code/ECC.6.1.2", pin: "ECC.6.1.2.1.2" }] }
+        G99: { text: "90 min each time, every Type", refs: [{ clause: "erec-g99/11", pin: "11.2.1" }, { clause: "erec-g99/12.2", pin: "12.2.1" }, { clause: "erec-g99/13.2", pin: "13.2.1" }] }
+        IE:  { text: "RfG: 90 min. Non-RfG, incl. batteries: 60 min, one allowance shared by every frequency from 47.5 to 52 Hz outside 49.5–50.5 Hz", refs: [{ clause: "eirgrid-grid-code/PPM1.5", pin: "PPM1.5.1(b), Table PPM1.5.1(e), PDF pages 387 and 389" }, { clause: "eirgrid-grid-code/CC.7.3.1.1-freq", pin: "(b), PDF page 101" }] }
+        NI:  { text: "RfG CDGUs, and RfG PPMs from 5 MW: 90 min. Non-RfG PPMs, incl. batteries (distribution: 5 MW or more): 60 min for 50.5–52 Hz as a whole. Other Non-RfG distribution plant from 100 kW, not centrally dispatched: continuous, set through the NI Distribution Code", refs: ["soni-grid-code/CC8.8.6", { clause: "soni-grid-code/CC.S2.1.11.2", pin: "PDF page 214" }, { clause: "soni-grid-code/CC.S2.2.6.2", pin: "PDF page 226" }, { clause: "soni-grid-code/CC8.8.4.1", pin: "PDF page 143" }] }
+        RfG: { text: "GB, Ireland and NI: 90 min", ref: { clause: "nc-rfg/Art.13", pin: "Table 2" } }
+    - param: "Stay on at 51.5–52 Hz"
+      cells:
+        GB:  { text: "15 min, each time frequency is above 51.5 Hz", refs: [{ clause: "grid-code/ECC.6.1.2", pin: "ECC.6.1.2.1.2" }] }
+        G99: { text: "15 min each time, every Type", refs: [{ clause: "erec-g99/11", pin: "11.2.1" }, { clause: "erec-g99/12.2", pin: "12.2.1" }, { clause: "erec-g99/13.2", pin: "13.2.1" }] }
+        IE:  { text: "RfG: 60 min. Non-RfG, incl. batteries: 60 min, one allowance shared by every frequency from 47.5 to 52 Hz outside 49.5–50.5 Hz", refs: [{ clause: "eirgrid-grid-code/PPM1.5", pin: "PPM1.5.1(b), Table PPM1.5.1(e), PDF pages 387 and 389" }, { clause: "eirgrid-grid-code/CC.7.3.1.1-freq", pin: "(b), PDF page 101" }] }
+        NI:  { text: "RfG CDGUs, and RfG PPMs from 5 MW: 60 min. Non-RfG PPMs, incl. batteries (distribution: 5 MW or more): 60 min for 50.5–52 Hz as a whole. Other Non-RfG distribution plant from 100 kW, not centrally dispatched: continuous, set through the NI Distribution Code", refs: ["soni-grid-code/CC8.8.6", { clause: "soni-grid-code/CC.S2.1.11.2", pin: "PDF page 214" }, { clause: "soni-grid-code/CC.S2.2.6.2", pin: "PDF page 226" }, { clause: "soni-grid-code/CC8.8.4.1", pin: "PDF page 143" }] }
+        RfG: { text: "GB: 15 min. Ireland and NI: no figure, set nationally", ref: { clause: "nc-rfg/Art.13", pin: "Table 2" } }
+    - param: "Stay on: small Non-RfG plant on NI distribution"
+      cells:
+        NI:  { text: "100 kW or more, not centrally dispatched and not a 5 MW-plus PPM: 49.5–52 Hz continuous, 48–49.5 Hz up to 1 h, 47–48 Hz up to 5 min. Set through the NI Distribution Code", ref: "soni-grid-code/CC8.8.4.1" }
+
+examples:
+  - id: two-modes-one-frequency
+    title: "Same plant, same frequency, two different answers"
+    question: >-
+      A {P} MW RfG wind farm in Ireland has a {s}% droop. Frequency rises to {f} Hz.
+      How far does output fall (a) on the Resource Following Mode curve, if EirGrid
+      has set the upper deadband edge at {fc} Hz, and (b) in LFSM-O?
+    given:
+      - { name: P, tex: 'P_{RC}', value: 60, unit: "MW", say: "Registered Capacity" }
+      - { name: s, tex: 's', value: 4, unit: "%", say: "Droop (the code's default)" }
+      - { name: f, tex: 'f', value: 50.4, unit: "Hz", digits: 1 }
+      - { name: fc, tex: 'f_C', value: 50.2, unit: "Hz", digits: 1, say: "Upper deadband edge: assumed. The code has no default; EirGrid sets it between 50 and 50.5 Hz" }
+      - { name: fo, tex: 'f_O', value: 50.2, unit: "Hz", digits: 1, say: "LFSM-O threshold: fixed by the code" }
+    steps:
+      - { name: a, tex: '\Delta P_{RFM}', expr: "(f - 50) / 50 / (s / 100) * P", unit: "MW", digits: 1, say: "(a) Above the edge, deviation counted from 50 Hz", expect: 12 }
+      - { name: b, tex: '\Delta P_{LFSM}', expr: "(f - fo) / 50 / (s / 100) * P", unit: "MW", digits: 1, say: "(b) Deviation counted from the threshold", expect: 6 }
+    answer: "{a} MW on the Resource Following Mode curve, {b} MW in LFSM-O."
+    takeaway: "The droop is the same. Where the deviation is counted from doubles the answer. The {fc} Hz edge is an assumption: get the site's own setting from EirGrid, and state the mode before quoting a MW figure."
+    refs:
+      - { clause: "eirgrid-grid-code/PPM1.5.3", pin: "PPM1.5.3.1 figure note; Table PPM 1.5.3.7.a" }
+      - "eirgrid-grid-code/PPM1.5.3.11"
+  - id: gb-lfsm-o-minimum
+    title: "The least GB accepts in LFSM-O"
+    question: >-
+      A {Pmax} MW GB solar farm has {out}% of its inverters out of service.
+      Frequency reaches {f} Hz and the plant is not in FSM. What is the smallest
+      compliant reduction?
+    given:
+      - { name: Pmax, tex: 'P_{max}', value: 50, unit: "MW" }
+      - { name: out, tex: 'u', value: 20, unit: "%", say: "Units out of service" }
+      - { name: f, tex: 'f', value: 50.9, unit: "Hz", digits: 1 }
+      - { name: s, tex: 's', value: 10, unit: "%", say: "Weakest droop allowed" }
+    steps:
+      - { name: Pref, tex: 'P_{ref}', expr: "Pmax * (1 - out / 100)", unit: "MW", digits: 0, say: "Base: Maximum Capacity less units out of service", expect: 40 }
+      - { name: dP, tex: '\Delta P', expr: "(f - 50.4) / 50 / (s / 100) * Pref", unit: "MW", digits: 1, say: "Droop from the 50.4 Hz threshold", expect: 4 }
+    answer: "{dP} MW. With all inverters in service it would be 5 MW."
+    refs: ["grid-code/ECC.6.3.7.1"]
+  - id: gb-battery-low-frequency
+    title: "A GB battery is charging when frequency falls to 49.3 Hz"
+    question: >-
+      A {P} MW battery in GB is importing at full power. Frequency falls to {f} Hz.
+      How far must import fall, at the steepest and the shallowest droop allowed?
+    given:
+      - { name: P, tex: 'P_{imp}', value: 40, unit: "MW", say: "Maximum Import Power" }
+      - { name: f, tex: 'f', value: 49.3, unit: "Hz", digits: 1 }
+      - { name: f0, tex: 'f_0', value: 49.5, unit: "Hz", digits: 1, say: "Where the response starts: fixed by the code" }
+      - { name: s1, tex: 's_1', value: 0.6, unit: "%", digits: 1, say: "Steepest droop, and the typical one" }
+      - { name: s2, tex: 's_2', value: 1.2, unit: "%", digits: 1, say: "Shallowest droop allowed" }
+    steps:
+      - { name: a, tex: '\Delta P_1', expr: "(f0 - f) / 50 / (s1 / 100) * P", unit: "MW", digits: 1, say: "Cut at the steepest droop", expect: 26.7 }
+      - { name: b, tex: '\Delta P_2', expr: "(f0 - f) / 50 / (s2 / 100) * P", unit: "MW", digits: 1, say: "Cut at the shallowest droop", expect: 13.3 }
+      - { name: z1, tex: 'f_{z1}', expr: "f0 - 50 * s1 / 100", unit: "Hz", digits: 1, say: "Import reaches zero, steepest droop", expect: 49.2 }
+      - { name: z2, tex: 'f_{z2}', expr: "f0 - 50 * s2 / 100", unit: "Hz", digits: 1, say: "Import reaches zero, shallowest droop", expect: 48.9 }
+    answer: "Import must fall by {b} to {a} MW, as much of it as possible within 10 s."
+    takeaway: "At {s2}% droop, import reaches zero at {z2} Hz, which is exactly where the code trips a battery that is still importing. There is no margin. At {s1}% it reaches zero at {z1} Hz."
+    refs:
+      - { clause: "grid-code/ECC.6.3.7.2", pin: "ECC.6.3.7.2.3.1(a) to (f), Figure ECC.6.3.7.2.3(a), PDF pages 392 and 393" }
+  - id: ireland-battery-low-frequency
+    title: "An Irish battery is charging when frequency drops to 48.8 Hz"
+    question: >-
+      A battery in Ireland can import or export 50 MW and is importing {Pimp} MW. Its
+      active response mode starts at {F1} Hz and gives {Pmax} MW over a further {T} Hz.
+      Frequency steps to {f} Hz. Where does it end up?
+    given:
+      - { name: Pimp, tex: 'P_{imp}', value: 20, unit: "MW", say: "Import before the event" }
+      - { name: F1, tex: 'F_1', value: 49.8, unit: "Hz", digits: 1, say: "Trigger: assumed (EirGrid sets it, 49.5 to 50 Hz)" }
+      - { name: T, tex: 'T', value: 2, unit: "Hz", say: "Trajectory: assumed (1 to 5 Hz)" }
+      - { name: Pmax, tex: 'P_{max}', value: 60, unit: "MW", say: "Maximum under-frequency response: assumed (0 MW up to the Operating Range)" }
+      - { name: f, tex: 'f', value: 48.8, unit: "Hz", digits: 1 }
+    steps:
+      - { name: dP, tex: '\Delta P', expr: "(F1 - f) / T * Pmax", unit: "MW", digits: 0, say: "Change in output on the mode's straight line", expect: 30 }
+      - { name: P5, tex: 'P_{5s}', expr: "0.6 * dP - Pimp", unit: "MW", digits: 0, say: "After 5 s, at least 60% delivered (negative = import)", expect: -2 }
+      - { name: P15, tex: 'P_{15s}', expr: "dP - Pimp", unit: "MW", digits: 0, say: "After 15 s, all of it", expect: 10 }
+    answer: "It turns from {Pimp} MW import to {P15} MW export within 15 s. At 5 s it may still be at {P5} MW, that is, importing."
+    takeaway: "The settings decide whether it reverses. With a maximum response of 20 MW it would stop at 10 MW import. GB would have tripped it at 48.9 Hz if it were still importing; the Irish code has no such trip for a battery that can reverse."
+    refs:
+      - "eirgrid-grid-code/PPM1.5.3-storage"
+      - { clause: "grid-code/ECC.6.3.7.2", pin: "ECC.6.3.7.2.3.1(f)" }
+
+pitfalls:
+  - title: "Droop on the wrong base"
+    body: >-
+      Irish wind and solar: Registered Capacity. GB: Maximum Capacity in
+      service. Neither shrinks at part load, so a model that applies droop to
+      present output under-delivers when wind or sun is low. Do not use MEC in
+      Ireland. In NI, a PPM with Registered Capacity above its MEC shows
+      compliance at the MEC.
+    refs:
+      - { clause: "eirgrid-grid-code/PPM1.5.3", pin: "PPM1.5.3.1" }
+      - "grid-code/ECC.6.3.7.1"
+      - { clause: "soni-grid-code/CC.S2.1.1", pin: "item (e)" }
+      - { clause: "soni-grid-code/CC.S2.2.1", pin: "item (e)" }
+  - title: "Deadband edge vs nominal"
+    body: >-
+      On EirGrid's Resource Following Mode curve the deviation is counted from
+      50 Hz. Counting from the deadband edge, a common default in generic models,
+      loses deadband ÷ (50 Hz × droop). Do not carry the rule into LFSM: those
+      figures start the ramp at the threshold.
+    refs: [{ clause: "eirgrid-grid-code/PPM1.5.3", pin: "PPM1.5.3.1 figure note" }, "eirgrid-grid-code/PPM1.5.3.11"]
+  - title: "GB thresholds in an Irish model"
+    body: >-
+      LFSM-O at 50.4 Hz misses the whole 50.2–50.4 Hz band in which Irish RfG
+      units must respond, and a 10% droop gives less than half the response of
+      the 4% default.
+    refs: ["grid-code/ECC.6.3.7.1", "eirgrid-grid-code/PPM1.5.3.11"]
+  - title: "No headroom, no LFSM-U"
+    body: >-
+      Up-regulation needs margin. At Registered Capacity, or with no primary
+      energy, a plant cannot add output; codes acknowledge this rather than
+      require the impossible. Studies should state the operating point.
+    refs: ["soni-grid-code/CC8.8.7", "grid-code/ECC.6.3.7.2"]
+  - title: "Storage has its own rules"
+    body: >-
+      GB: an importing battery (under G99, one connected from 1 March 2026) must
+      run back import below 49.5 Hz at 0.6–1.2% droop, and trip if still
+      importing at 48.9 Hz. Ireland and NI: storage that cannot switch to
+      generating must be able to disconnect while charging, within 150 ms, once
+      frequency has been below 49.5 Hz for over a minute, if the TSO directs.
+    refs:
+      - { clause: "grid-code/ECC.6.3.7.2", pin: "ECC.6.3.7.2.3.1" }
+      - "erec-g99/2"
+      - { clause: "eirgrid-grid-code/OC.5.5.8", pin: "OC.5.5.8 to .11" }
+      - "soni-grid-code/CC.S2.1.11.4"
+      - "soni-grid-code/CC.S2.2.5.4"
+  - title: "50.2 Hz is not Ireland's default deadband"
+    body: >-
+      In Resource Following Mode EirGrid sets the edges per site, within 49.5–50
+      and 50–50.5 Hz. The code gives no default, nor one for batteries, which
+      have the same ranges. The ±15 mHz figure is for FSM and Active Power
+      Control Mode; 50.2 Hz is the LFSM-O threshold for RfG plant. Ask EirGrid
+      for the site settings, due 120 business days before the Operational Date.
+    refs:
+      - { clause: "eirgrid-grid-code/PPM1.5.3", pin: "PPM1.5.3.2, .6; Table PPM 1.5.3.7.a" }
+      - "eirgrid-grid-code/PPM1.5.3-storage"
+      - "eirgrid-grid-code/PPM1.5.3.13"
+      - "eirgrid-grid-code/PPM1.5.3.11"
+  - title: "Battery charging at 48.8 Hz, Ireland and NI"
+    body: >-
+      GB trips it at 48.9 Hz if still importing. Ireland and NI have no such
+      rule for one that can reverse, and do not say it must reach export.
+      Ireland: the active mode sets the MW change, 60% in 5 s and all in 15 s.
+      NI, 5 MW or more: the governor must act while charging, full by 5 s. For
+      droop and deadband, check SONI's PPM Settings Schedule (not held), then
+      ask SONI.
+    refs:
+      - "eirgrid-grid-code/PPM1.5.3-storage"
+      - "soni-grid-code/CC.S2.1.7.2"
+      - "soni-grid-code/CC.S2.2.5.2"
+      - { clause: "soni-grid-code/CC7.2", pin: "PDF page 139" }
+      - { clause: "soni-grid-code/Glossary.Operating-Reserve", pin: "PDF page 54" }
+      - "soni-grid-code/CC.S2.1.12.2"
+      - { clause: "grid-code/ECC.6.3.7.2", pin: "ECC.6.3.7.2.3.1(f)" }
+  - title: "Adding the stay-on times together"
+    body: >-
+      GB and G99 restart the clock each time frequency enters the band. For
+      their 60 and 90 min bands, the Irish and NI codes do not say. For
+      Non-RfG plant there, do not add the rows. Ireland gives one 60 min for
+      47.5 to 52 Hz outside 49.5 to 50.5 Hz. NI gives PPMs 60 min for 47.5 to
+      49.5 Hz and another for 50.5 to 52 Hz.
+    refs:
+      - { clause: "grid-code/ECC.6.1.2", pin: "ECC.6.1.2.1.2" }
+      - { clause: "erec-g99/12.2", pin: "12.2.1, PDF page 146" }
+      - { clause: "eirgrid-grid-code/PPM1.5", pin: "PPM1.5.1(a), (b), PDF page 387" }
+      - { clause: "eirgrid-grid-code/CC.7.3.1.1-freq", pin: "(a), (b), PDF page 101" }
+      - { clause: "soni-grid-code/CC.S2.1.11.2", pin: "PDF page 214" }
+  - title: "NI above 50.2 Hz: two slopes, two starting points"
+    body: >-
+      New wind and solar: by default, LFSM-O cuts 5% per 0.1 Hz above 50.2 Hz,
+      so 5% at 50.3 Hz. The dispatch code wants 2 to 5% of output per 0.1 Hz
+      above target frequency (normally 50 Hz), so 6 to 15% there. They agree
+      if LFSM-O adds to what FSM has already cut, but the code does not say.
+      Ask SONI what it will test.
+    refs:
+      - { clause: "soni-grid-code/CC8.8.7", pin: "CC8.8.7.1(a), PDF pages 145 and 146; FSM curve, page 148" }
+      - { clause: "soni-grid-code/SDC3.6.1", pin: "PDF page 456" }
+  - title: "NI wind or solar on distribution: which frequency rules?"
+    body: >-
+      CC8.8.6 and CC8.8.7 (stay-on times, LFSM, FSM settings) are written for
+      RfG PPMs of 5 MW or more. Yet CC11.1.1 says CC8.8 applies only to the
+      distribution company. CC8.8.4.2, which points to G99/NI, does not settle
+      it: it covers only smaller plant that is not centrally dispatched. Ask
+      SONI and the distribution company which figures bind you.
+    refs:
+      - { clause: "soni-grid-code/CC8.8.6", pin: "CC8.8.6.1, PDF page 144" }
+      - { clause: "soni-grid-code/CC8.8.7", pin: "PDF page 145" }
+      - { clause: "soni-grid-code/CC11", pin: "CC11.1.1, PDF page 158" }
+      - { clause: "soni-grid-code/CC8.8.4.2", pin: "PDF page 144; Independent Generating Plant is defined on page 39" }
+
+inStudies:
+  - title: "Frequency response study and tests"
+    body: >-
+      GB LFSM-O: leave the plant on a small island and keep frequency under 52
+      Hz (Grid Code Types B to D; G99 only for plant that may run a DNO
+      island, otherwise a 10 s ramp). LFSM-U: a 10 s ramp from 80% output
+      (Type C/D). Storage adds import-mode studies. Site injection tests then
+      validate the model.
+    refs:
+      - { clause: "grid-code/ECP.A.3.6", pin: "ECP.A.3.6.2 to .12" }
+      - "grid-code/ECP.A.6.6"
+      - "grid-code/ECP.A.5.8"
+      - { clause: "erec-g99/C.7", pin: "C.7.6, C.7.7" }
+  - title: "Model it as the code defines it"
+    body: >-
+      Base (RC vs output), deadband measurement, insensitivity, delay and ramp
+      limits all change the MW you deliver. Put each one in the model
+      explicitly and say which clause sets it.
+    refs: ["eirgrid-grid-code/PPM1.5.3", "grid-code/ECC.6.3.7.3"]
+
+reading:
+  - { source: "machowski-2020", section: "9", why: "Frequency stability and control" }
+  - { source: "machowski-2020", section: "9.2", why: "What happens in the first seconds after a loss" }
+  - { source: "machowski-2020", section: "2.3.3.7", why: "Governor control functions" }
+  - { source: "machowski-2020", section: "11.3", why: "Turbine and governor models" }
+  - { source: "kundur-1994", section: "9", why: "Prime movers and energy supply systems" }
+  - { source: "kundur-1994", section: "11", why: "Control of active and reactive power" }
+  - { source: "glover-2017", section: "12", why: "Power system controls" }
+
+concepts:
+  - frequency-control
+  - the-swing-equation
+  - balancing-mechanism
+  - grid-forming-inverter
+  - inverter-based-resources-ibr
+
+related: [inertia-syncons, models-compliance, landscape]

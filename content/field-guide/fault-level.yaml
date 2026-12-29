@@ -1,0 +1,382 @@
+id: fault-level
+title: "Fault level & short-circuit studies"
+kicker: "How hard the grid pushes into a fault, and why you need the highest and the lowest value"
+order: 6
+checked: "2026-12-24"
+
+asks:
+  - "Is the existing switchgear still rated for the fault level once my plant connects?"
+  - "Why am I asked for both a maximum and a minimum fault level?"
+  - "What is the difference between peak make, RMS break and peak break?"
+  - "How much does a synchronous condenser add, compared with a battery or wind farm?"
+  - "Where do I get fault levels for GB, Ireland and Northern Ireland, and which edition is current?"
+  - "What short-circuit data must I send to the system operator?"
+
+summary: >-
+  Fault level is the current, or the equivalent MVA, that a short circuit would
+  draw at a point on the network. You need the highest value to check that
+  switchgear can make and break it, and the lowest to check that protection,
+  converters and voltage steps still behave.
+
+bigPicture: |
+  - **One idea.** Seen from a busbar, the grid is a voltage behind an impedance.
+    A short circuit draws $I = U/(\sqrt{3}\,Z)$, often quoted as power:
+    $S = \sqrt{3}\,U I$.
+  - **Maximum: can the equipment take it?** All plant connected, onerous
+    running arrangement.
+  - **Minimum: is the grid strong enough?** Few machines running, credible
+    outages.
+  - **The current changes with time.** An offset AC wave peaks at about 10 ms.
+    The DC offset dies away, and the AC part shrinks as machines move from
+    sub-transient to transient reactance.
+  - **Who feeds it.** Synchronous machines push several times their rated
+    current. Converter controls usually hold the current near rating.
+
+visuals: [fault-waveform]
+
+keyIdeas:
+  - title: "Two numbers, two jobs"
+    body: >-
+      The maximum sizes equipment: breakers must close onto it and interrupt it,
+      and busbars must withstand it. The minimum tests everything that relies on
+      a strong grid: protection, ride-through, converters. One HVDC link in NI
+      needs at least 1,500 MVA (3.15 kA) or it fails to commutate. Voltage-step
+      studies also use the weak case: P28 asks for the highest credible supply
+      impedance.
+    refs:
+      - { clause: "tytfs-2022/E.1", pin: "E.1, PDF page 239" }
+      - { clause: "tytfs-2022/5.3", pin: "5.3.5, PDF page 91" }
+      - { clause: "etys-appendix-d/terminology", pin: "making and breaking duties" }
+      - { clause: "erec-p28/6.1.5" }
+  - title: "Read the waveform in order"
+    body: >-
+      The first peak, about 10 ms after the fault, is the peak make: an
+      instantaneous value. RMS break, as NESO defines it, is the AC part alone
+      when the contacts separate. Peak break adds the DC offset still left;
+      NESO takes it at 50 ms for every site. Studies assume the worst offset,
+      which NESO says is rarely seen in practice.
+    refs:
+      - { clause: "etys-appendix-d/terminology", pin: "PDF pages 4 and 5, Figures D2.1 to D2.3" }
+      - { clause: "tytfs-2022/E.1.1", pin: "Figure E-1" }
+  - title: "X/R decides how long the offset lasts"
+    body: >-
+      The higher the ratio of reactance to resistance, the more slowly the DC
+      part decays, so the first peak and the current at break both rise. G99
+      warns that a new generating module can raise the distribution network's
+      X/R, delay current zeros and saturate current transformers. Check X/R as
+      well as kA.
+    refs:
+      - { clause: "etys-appendix-d/terminology", pin: "X/R ratio, PDF page 4" }
+      - { clause: "erec-g99/9.7", pin: "9.7.5" }
+  - title: "A snapshot, not a simulation"
+    body: >-
+      NESO starts from an AC load flow, then represents machines by
+      sub-transient and transient reactances. The result is currents at set
+      instants, with an assumed decay between them (40 ms unless the user says
+      otherwise). A dynamic study steps through time with the controls acting,
+      which is what the GB ride-through studies ask for. For infeed data, the GB
+      code accepts either method.
+    refs:
+      - { clause: "etys-appendix-d/method", pin: "PDF pages 3 and 6" }
+      - { clause: "grid-code/PC.A.2.5.6", pin: "(b), (d), (e), PDF page 145" }
+      - { clause: "grid-code/PC.A.8", pin: "PC.A.8.3(c), PDF page 190" }
+      - { clause: "grid-code/ECP.A.3.5", pin: "ECP.A.3.5.1" }
+  - title: "G74, as the operators describe it"
+    body: >-
+      We have not read EREC G74. NESO (for peak), EirGrid and SONI say they
+      calculate to it: a computer method linked to IEC 60909. Without better
+      data, NESO assumes 1 MVA of fault infeed per MVA of demand; EirGrid and
+      SONI assume 1 MVA of motor infeed per MW. All give it an X/R of 2.76. For
+      system X/R, EirGrid uses IEC 60909-0 Method B, NESO and SONI Method C.
+    refs:
+      - { clause: "etys-appendix-d/method", pin: "PDF pages 2, 3 and 6" }
+      - { clause: "etys-appendix-d/terminology", pin: "DC component, PDF page 4" }
+      - { clause: "tytfs-2022/E.2" }
+      - { clause: "tytfs-2022/E.3", pin: "E.3.1" }
+      - { clause: "tytfs-2022/E.4", pin: "E.4.1" }
+  - title: "Machines push hard, converters are capped"
+    body: >-
+      A synchronous generator typically gives 5 to 10 times rated current in the
+      first 0.1 s, then 2 to 6 times until about 1 s. A GB power park module
+      (Types B to D, not grid forming) need not exceed 1.0 pu. The base is its
+      MVA at full MW and 0.95 power factor, so 1.05 × its MW. Use the maker's
+      figures. Small is not zero: G99 wants inverter infeed counted.
+    refs:
+      - { clause: "tytfs-2022/E.1.1", pin: "PDF page 241" }
+      - { clause: "grid-code/ECC.6.3.16", pin: "ECC.6.3.16.1.1, .1.5, .1.7, PDF page 417" }
+      - { clause: "erec-g99/9.7", pin: "9.7.4" }
+  - title: "A synchronous condenser lifts both numbers"
+    body: >-
+      It is a synchronous machine behind a transformer. Sub-transient reactance
+      plus transformer impedance sets the first infeed, which fades towards the
+      transient value. It strengthens the minimum case and uses up headroom in
+      the maximum case. EirGrid's data form asks for the unsaturated
+      sub-transient reactance, and for the transient reactance both saturated
+      and unsaturated.
+    refs:
+      - { clause: "eirgrid-grid-code/PC.A10.4" }
+      - { clause: "tytfs-2022/E.1.1", pin: "PDF page 241" }
+      - { source: "cigre-tb885" }
+
+matrix:
+  caption: "Short-circuit rules and data side by side. Each cell says which plant it covers."
+  rows:
+    - param: "Level the system is kept to"
+      cells:
+        GB: { text: "The SQSS gives no kA figure; busbars may be split to contain the level. The ETYS lists site currents and breaker ratings", refs: [ { clause: "sqss/A.2.6" }, { clause: "grid-code/ECC.6.2.1.2-e" } ] }
+        IE: { text: "Initial symmetrical current below 50 kA (400 kV), 40 kA (220 kV), 25 kA (110 kV; 31.5 kA at designated sites), 25 kA (66 kV)", ref: "eirgrid-grid-code/CC.8.6" }
+        NI: { text: "Below the rating of the equipment at each substation (2022 statement)", ref: { clause: "tytfs-2022/E.4", pin: "E.4.1, Table E-5" } }
+    - param: "Planning margin"
+      cells:
+        GB:  { text: "Above 90% of a transmission rating, NESO may ask users for more network data. A trigger, not a limit", ref: "grid-code/PC.A.6.6" }
+        G99: { text: "A suitable safety margin, with no figure given. The DNO explains its margin if a generator asks", ref: { clause: "erec-g99/9.7", pin: "9.7.7, PDF page 113" } }
+        IE:  { text: "Planned make and break at or below 90% of rating. Break: 45 kA (400 kV), 36 kA (220 kV), 23.4 kA (110 kV; 28.35 kA at designated sites)", ref: "eirgrid-tssps/2.3.1" }
+    - param: "What your plant must be rated for"
+      cells:
+        GB:  { text: "A breaker controlling each connection that can interrupt the maximum short-circuit current at the point of connection", ref: "grid-code/ECC.6.2.1.2-e" }
+        G99: { text: "Not less than the design fault level of the DNO's system at the connection point", ref: { clause: "dcode/DPC6.5", pin: "DPC6.5.1" } }
+        IE:  { text: "Plant at the connection point takes account of the CC.8.6 levels. The user decides any extra margin", ref: "eirgrid-grid-code/CC.7.2.2.2" }
+        NI:  { text: "Not less than the connection agreement says. Demand and distribution facilities newer than 7 September 2019: 50 kA (400 and 275 kV), 40 kA (110 kV)", refs: [ "soni-grid-code/CC6.2.2", { clause: "soni-grid-code/CC.14.2", pin: "CC.14.2.1 (DCC marker)" } ] }
+    - param: "Infeed data you send"
+      cells:
+        GB:  { text: "Power park modules: RMS sequence currents for four fault types, every 10 ms from 0 to 140 ms. A manufacturer's report can stand in", refs: [ { clause: "grid-code/PC.A.2.5.5.7" }, { clause: "grid-code/PC.A.2.5.6", pin: "(a)(vii), PDF page 145" } ] }
+        G99: { text: "Station total for a three-phase fault: peak at 10 ms, RMS at the start and at 100 ms, time constant, X/R", ref: "dcode/DDRC-5a" }
+        IE:  { text: "PPMs and storage stations: single-phase, phase-phase and three-phase infeed at the connection point, plus the same and signature plots for one unit", refs: [ "eirgrid-grid-code/PC.A5.11", "eirgrid-grid-code/PC.A9.9" ] }
+        NI:  { text: "Transmission-connected users except the DNO: maximum three-phase infeed, induction-motor infeed, minimum zero-sequence impedance", refs: [ "soni-grid-code/PC.A2.1.3", "soni-grid-code/PC.A3.1.4" ] }
+    - param: "Fault level for ride-through studies"
+      cells:
+        GB:  { text: "Type B to D and HVDC: the minimum at the Supergrid HV connection point, or as agreed. NESO gives pre- and post-fault MVA on request", refs: [ { clause: "grid-code/ECP.A.3.5", pin: "ECP.A.3.5.1" }, { clause: "grid-code/ECC.6.3.15", pin: "ECC.6.3.15.8(ii), (iv)" } ] }
+        G99: { text: "Types B to D: study at the minimum the DNO notifies. Until it has, assume 50 MVA, G99's generic minimum; the DNO tells you if yours is lower. Where necessary, it gives site values before and after the fault on reasonable request", refs: [{ clause: "erec-g99/B.4.4", pin: "PDF page 371" }, { clause: "erec-g99/C.7", pin: "C.7.5.3, PDF page 439" }, { clause: "erec-g99/12.3", pin: "12.3.1.7(c), PDF page 153" }, { clause: "erec-g99/13.3", pin: "13.3.1.11(c), PDF page 176" }] }
+        IE:  { text: "RfG PPMs: the TSO sets pre- and post-fault minimum MVA case by case, where the PPM asks", ref: { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(f), PDF page 386" } }
+        NI:  { text: "RfG PPMs. Published: how SONI works out the minimum before and after the fault, in its Transmission Forecast Statement. On request: the MVA at your connection point, or generic values instead. Batteries are Non-RfG, so ask SONI", refs: [{ clause: "soni-grid-code/CC.S2.1.4", pin: "CC.S2.1.4.3 and .4, PDF page 208 (transmission)" }, { clause: "soni-grid-code/CC.S2.2.3.4", pin: "CC.S2.2.3.10, .11, PDF page 222 (distribution)" }] }
+        RfG: { text: "Type B to D: the TSO publishes how the pre- and post-fault minimum is calculated; the operator gives site values on request, or generic ones", refs: [ { clause: "nc-rfg/Art.14", pin: "14(3)(a)(iv), (v)" }, { clause: "nc-rfg/Art.16", pin: "16(3)(a)(ii) and (b), Type D" } ] }
+    - param: "Published tables"
+      cells:
+        GB:  { text: "ETYS Appendix D: winter peak and summer minimum. The 2025 edition gives the minimum for 2025/26 only", ref: { clause: "etys-appendix-d/results" } }
+        G99: { text: "The DNO's Long Term Development Statement: maximum-demand conditions", refs: [ { clause: "erec-g99/12.3", pin: "12.3.1.7(c), PDF page 153" }, { clause: "erec-g99/13.3", pin: "13.3.1.11(c), PDF page 176" } ] }
+        IE:  { text: "Ten-Year Transmission Forecast Statement: initial and transient current, X/R. You derive make and break (2022 edition read)", ref: { clause: "tytfs-2022/E.3", pin: "E.3.2, E.3.3, PDF page 244" } }
+        NI:  { text: "Ten-Year Transmission Forecast Statement: initial current, peak make, RMS break at 50 ms, X/R and ratings (2022 edition read)", ref: { clause: "tytfs-2022/E.4", pin: "E.4.3, PDF page 285" } }
+
+examples:
+  - id: source-and-transformer
+    title: "Fault at a 33 kV busbar behind one transformer"
+    question: >-
+      A 110 kV source of {Ss} MVA feeds a 33 kV busbar through one {St} MVA
+      transformer. What do a three-phase fault and its first peak look like at
+      the busbar? Take 1.0 pu voltage and no other infeed.
+    given:
+      - { name: Ss, tex: 'S_s', value: 2500, unit: "MVA", say: "Source fault level at 110 kV" }
+      - { name: ks, tex: 'k_s', value: 10, say: "Source X/R" }
+      - { name: St, tex: 'S_t', value: 60, unit: "MVA", say: "Transformer rating" }
+      - { name: zp, tex: 'z_t', value: 15, unit: "%", say: "Transformer impedance on rating" }
+      - { name: kt, tex: 'k_t', value: 25, say: "Transformer X/R" }
+      - { name: U, tex: 'U', value: 33, unit: "kV", say: "Busbar voltage" }
+      - { name: Sb, tex: 'S_b', value: 100, unit: "MVA", say: "Chosen base" }
+    steps:
+      - { name: Zs, tex: 'Z_s', expr: "Sb / Ss", unit: "pu", digits: 3, say: "Source impedance on the common base", expect: 0.04 }
+      - { name: Zt, tex: 'Z_t', expr: "zp / 100 * Sb / St", unit: "pu", digits: 3, say: "Transformer impedance on the same base", expect: 0.25 }
+      - { name: R, tex: 'R', expr: "Zs / sqrt(1 + ks^2) + Zt / sqrt(1 + kt^2)", unit: "pu", digits: 5, say: "Split each impedance using its X/R, then add the resistances", expect: 0.01397 }
+      - { name: X, tex: 'X', expr: "Zs * ks / sqrt(1 + ks^2) + Zt * kt / sqrt(1 + kt^2)", unit: "pu", digits: 5, say: "Add the reactances", expect: 0.28960 }
+      - { name: Sf, tex: 'S_k', expr: "Sb / sqrt(R^2 + X^2)", unit: "MVA", digits: 0, say: "Fault level at the 33 kV busbar", expect: 344.9 }
+      - { name: Ik, tex: 'I_k''''', expr: "Sf / (sqrt(3) * U)", unit: "kA", digits: 2, say: "Initial symmetrical current", expect: 6.034 }
+      - { name: kx, tex: 'k', expr: "X / R", digits: 1, say: "X/R at the fault", expect: 20.73 }
+      - { name: ip, tex: 'i_p', expr: "sqrt(2) * (1.02 + 0.98 * exp(-3 / kx)) * Ik", unit: "kA", digits: 1, say: "Peak make, by the equation in the 2022 forecast statement", expect: 15.94 }
+      - { name: m, tex: 'm', expr: "ip / Ik", digits: 2, say: "Peak as a multiple of the RMS value", expect: 2.64 }
+    answer: "The busbar sees {Ik} kA ({Sf} MVA) with X/R of {kx}, and a first peak of {ip} kA."
+    takeaway: >-
+      The transformer, not the source, sets this fault level. The peak is {m}
+      times the RMS value. The same statement says breakers are typically rated
+      for a make duty about 2.5 times the break duty, so at a high X/R check make
+      and break separately.
+    refs:
+      - { clause: "tytfs-2022/E.3", pin: "E.3.2 equations, PDF page 244" }
+      - { clause: "tytfs-2022/E.1.1", pin: "E.1.2(i), PDF page 241" }
+
+  - id: add-a-syncon
+    title: "Adding a synchronous condenser at 110 kV"
+    question: >-
+      A {U} kV busbar has a fault level of {S0} MVA. A {Sc} MVA synchronous
+      condenser is connected through its own {Sc} MVA transformer. What is the
+      new fault level? Use reactances only and 1.0 pu voltage.
+    given:
+      - { name: S0, tex: 'S_0', value: 3000, unit: "MVA", say: "Fault level before" }
+      - { name: U, tex: 'U', value: 110, unit: "kV", say: "Busbar voltage" }
+      - { name: Sc, tex: 'S_c', value: 100, unit: "MVA", say: "Condenser and transformer rating" }
+      - { name: xs, tex: 'x_d''''', value: 0.15, unit: "pu", digits: 2, say: "Sub-transient reactance" }
+      - { name: xt, tex: 'x_t', value: 0.12, unit: "pu", digits: 2, say: "Transformer reactance" }
+      - { name: xr, tex: 'x_d''', value: 0.25, unit: "pu", digits: 2, say: "Transient reactance" }
+    steps:
+      - { name: dS, tex: '\Delta S', expr: "Sc / (xs + xt)", unit: "MVA", digits: 0, say: "First infeed at the 110 kV busbar, through the transformer", expect: 370.4 }
+      - { name: S1, tex: 'S_1', expr: "S0 + dS", unit: "MVA", digits: 0, say: "New fault level (infeeds with similar X/R add)", expect: 3370.4 }
+      - { name: Ia, tex: 'I_0', expr: "S0 / (sqrt(3) * U)", unit: "kA", digits: 1, say: "Current before", expect: 15.75 }
+      - { name: Ib, tex: 'I_1', expr: "S1 / (sqrt(3) * U)", unit: "kA", digits: 1, say: "Current after", expect: 17.69 }
+      - { name: dT, tex: '\Delta S_{tr}', expr: "Sc / (xr + xt)", unit: "MVA", digits: 0, say: "Condenser infeed once the sub-transient part has gone", expect: 270.3 }
+      - { name: dN, tex: '\Delta S_{bare}', expr: "Sc / xs", unit: "MVA", digits: 0, say: "What you would get by forgetting the transformer", expect: 666.7 }
+    answer: "Fault level rises by {dS} MVA to {S1} MVA, or from {Ia} kA to {Ib} kA. The condenser's share then fades to about {dT} MVA."
+    takeaway: >-
+      Forgetting the transformer would claim {dN} MVA. The rise helps the
+      minimum case and eats into switchgear headroom in the maximum case, so
+      run both. For the maximum case raise the 1.0 pu voltage used here to
+      your study's highest. A converter of the same rating held to 1.0 pu
+      current would supply about {Sc} MVA.
+    refs:
+      - { clause: "eirgrid-grid-code/PC.A10.4" }
+      - { clause: "tytfs-2022/E.1.1", pin: "PDF page 241" }
+      - { clause: "grid-code/ECC.6.3.16", pin: "ECC.6.3.16.1.5" }
+
+  - id: break-current-two-ways
+    title: "The same fault, two 'break currents'"
+    question: >-
+      A 220 kV busbar in Ireland is listed at {Ii} kA initial and {It} kA
+      transient current, with X/R of {kx}. What is the break current at
+      {tb} ms, with and without the DC part?
+    given:
+      - { name: Ii, tex: 'I_k''''', value: 20, unit: "kA", say: "Initial symmetrical current" }
+      - { name: It, tex: 'I_k''', value: 17, unit: "kA", say: "Transient current" }
+      - { name: kx, tex: 'k', value: 14, say: "X/R" }
+      - { name: tb, tex: 't_b', value: 50, unit: "ms", say: "Break time" }
+    steps:
+      - { name: Ac, tex: 'I_{AC}', expr: "It + (Ii - It) * exp(-tb / 40)", unit: "kA", digits: 1, say: "AC part at break, with the 40 ms time constant", expect: 17.86 }
+      - { name: Dc, tex: 'I_{DC}', expr: "sqrt(2) * Ii * exp(-2 * pi * 50 * tb / 1000 / kx)", unit: "kA", digits: 1, say: "DC part at break", expect: 9.21 }
+      - { name: Bk, tex: 'I_b', expr: "sqrt(Ac^2 + Dc^2)", unit: "kA", digits: 1, say: "Both together", expect: 20.09 }
+      - { name: pc, tex: 'p_{DC}', expr: "100 * Dc / (sqrt(2) * Ac)", unit: "%", digits: 0, say: "DC part as a share of the AC peak", expect: 36.5 }
+    answer: "{Ac} kA if you count the AC part alone, {Bk} kA if you include the DC part."
+    takeaway: >-
+      The DC share is {pc}%. The 2022 statement gives 30% as a typical value for
+      breakers, so here the AC figure alone would hide the question to put to the
+      manufacturer.
+    refs:
+      - { clause: "tytfs-2022/E.3", pin: "E.3.2 equations, PDF page 244" }
+      - { clause: "tytfs-2022/E.2", pin: "E.1.2 and E.2, PDF page 242" }
+
+pitfalls:
+  - title: "'Break current' has two meanings"
+    body: >-
+      NESO's RMS break and SONI's published break current (2022) are the AC part only.
+      The equation given for Ireland in the same 2022 statement combines AC and
+      DC. Before you compare a study with a table or a rating, write down which
+      one it is and at what break time.
+    refs:
+      - { clause: "etys-appendix-d/terminology", pin: "RMS break current, PDF page 5" }
+      - { clause: "tytfs-2022/E.4", pin: "E.4.3, PDF page 285" }
+      - { clause: "tytfs-2022/E.3", pin: "E.3.2, PDF page 244" }
+  - title: "Taking the published minimum as the lowest you will see"
+    body: >-
+      The NESO and 2022 all-island minimum tables keep every circuit in service.
+      Both say outages would reduce the values further. The 2022 statement says
+      generator applicants get minimum values that include maintenance outages
+      as part of the connection offer. Ask for those.
+    refs:
+      - { clause: "etys-appendix-d/minimum", pin: "network depletion" }
+      - { clause: "tytfs-2022/5.3", pin: "PDF page 84" }
+      - { clause: "tytfs-2022/E.2", pin: "footnote 44, PDF page 242" }
+  - title: "Reading the busbar total as the breaker's duty"
+    body: >-
+      Published values are totals for a fault on the busbar. The current through
+      one feeder or transformer breaker may be lower. NESO also says its values
+      at interface substations are not suitable for specifying new switchgear
+      there: those are agreed site by site.
+    refs:
+      - { clause: "etys-appendix-d/method", pin: "PDF pages 2 and 3" }
+      - { clause: "tytfs-2022/5.3", pin: "PDF page 84" }
+  - title: "Taking X/R from the angle of the fault current"
+    body: >-
+      If the model still holds loads and shunts, that angle is not the X/R that
+      governs the DC decay. For data sent to NESO, the GB code says to delete
+      shunt elements and loads first, or to read X/R from the DC decay in a time
+      step study.
+    refs:
+      - { clause: "grid-code/PC.A.2.5.6", pin: "(c), (f), PDF page 145" }
+  - title: "One limit per voltage level"
+    body: >-
+      At 275 kV in NI, the 2022 statement recommends 40 kA for users' plant, the
+      current code asks demand and distribution sites newer than 7 September
+      2019 for 50 kA, and five substations were temporarily rated at 10 kA. Get
+      the site figure in writing.
+    refs:
+      - { clause: "tytfs-2022/5.3", pin: "Table 5-1, PDF page 83; ratings, PDF page 86" }
+      - { clause: "soni-grid-code/CC.14.2", pin: "CC.14.2.1" }
+  - title: "Ireland's documents limit different currents"
+    body: >-
+      The Grid Code's 25 kA at 110 kV is an initial symmetrical current. The
+      planning standard's 23.4 kA is a break current. The 2022 statement calls
+      the Grid Code limits RMS break, and takes 80 ms to break at 110 kV
+      stations but 50 ms at higher voltages. Say which current, and at what
+      time, before comparing.
+    refs:
+      - "eirgrid-grid-code/CC.8.6"
+      - "eirgrid-tssps/2.3.1"
+      - { clause: "tytfs-2022/E.2", pin: "PDF page 242" }
+      - { clause: "tytfs-2022/E.3", pin: "E.3.1, PDF page 243" }
+  - title: "Using 1.0 pu voltage for a maximum"
+    body: >-
+      The examples here use 1.0 pu to keep the sums clear. A real maximum study
+      uses the load-flow voltage at each node, or a voltage factor of up to 1.1
+      in IEC 60909. Current scales with voltage, so 1.0 pu can understate
+      switchgear duty by about 10%.
+    refs:
+      - { clause: "tytfs-2022/E.3", pin: "E.3.1, pre-fault voltage, PDF page 243" }
+
+inStudies:
+  - title: "Get the current edition first"
+    body: >-
+      GB: ETYS 2025 Appendix D (June 2026) covers 2025/26 to 2033/34. Ireland
+      and NI: this page read the 2022 forecast statement. A 2024 edition exists
+      and we have not read it. Take values and ratings from the newest edition,
+      and use the 2022 references here for the method only.
+    refs:
+      - { clause: "etys-appendix-d/results" }
+      - { clause: "tytfs-2022/E.2" }
+  - title: "Ask for a full set, not one number"
+    body: >-
+      Ask for the initial and transient currents, X/R, zero-sequence impedance,
+      pre-fault voltage, year and running arrangement, for the maximum and the
+      minimum. In GB, NESO provides this as a network equivalent on request, and
+      a user can ask in writing for another system condition. The X/R and
+      zero-sequence values in it assume every generating unit is synchronised,
+      so do not treat it as your minimum.
+    refs:
+      - { clause: "grid-code/PC.A.8", pin: "PC.A.8.1, PC.A.8.3(a), (e), (f)" }
+  - title: "Check the maximum"
+    body: >-
+      Add your plant's infeed, transformers and motors to the maximum case.
+      Compare make with make and break with break, for three-phase and
+      single-phase faults. On GB distribution, G99 says to consider all credible
+      running arrangements, because the highest duty may come from a switching
+      operation, not from maximum generation.
+    refs:
+      - { clause: "erec-g99/9.7", pin: "9.7.4" }
+      - { clause: "tytfs-2022/E.4", pin: "E.4.3 (single-phase levels), PDF page 285" }
+  - title: "Run the dynamic studies at the weak end"
+    body: >-
+      GB transmission studies of ride-through and voltage control use the
+      minimum fault level, or a value agreed with NESO. G99 Type B, C and D
+      ride-through studies use the DNO's minimum, or 50 MVA as the generic
+      value. One exception: for embedded plant, NESO's longer-dip studies take
+      the DNO network at its lowest impedance, which can come from the maximum
+      fault level.
+    refs:
+      - { clause: "grid-code/ECP.A.3.5", pin: "ECP.A.3.5.1" }
+      - { clause: "grid-code/ECP.A.3.4", pin: "ECP.A.3.4.2" }
+      - "erec-g99/B.4.4"
+      - { clause: "erec-g99/C.7", pin: "C.7.5.3, PDF page 439" }
+
+reading:
+  - { source: "cigre-tb885", why: "Specifying synchronous condensers, including their short-circuit contribution" }
+  - { source: "cigre-gb16", why: "How converter plant is modelled in RMS and EMT studies" }
+
+concepts:
+  - fault-level-definition
+  - initial-symmetrical-short-circuit-current
+  - x-r-ratio
+  - fault-current-contribution
+  - three-phase-fault-lll
+  - the-three-sequences
+  - sequence-network-connections
+  - zero-sequence-impedance
+  - transformer-impedance
+  - per-unit-method
+  - synchronous-machine-basics
+  - inverter-based-resources-ibr
+
+related: [protection, grid-strength, power-quality, inertia-syncons, fault-ride-through]

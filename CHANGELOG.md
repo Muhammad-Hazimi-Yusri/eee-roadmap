@@ -11,6 +11,518 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.41.2] - 2026-12-29
+
+### Fixed
+
+- **Screen readers can name the small arrow next to "Sign in".** It was announced only as "button". A new test checks the sign-in button in every state, which the browser tests never saw before.
+
+## [0.41.1] - 2026-12-29
+
+### Fixed
+
+- **Four links to EirGrid led to "Access denied".** EirGrid has closed those pages to the public. The planning, operating security and power quality standards now open the PDF itself, and the ten-year statement leads to the Utility Regulator's page with the 2024 edition.
+
+## [0.41.0] - 2026-12-29
+
+### Added
+
+- **The field guide for GB, Ireland and Northern Ireland grid connection goes live.** Everything listed under 0.29.0 to 0.40.13 was built apart from the live site and is published with this version.
+
+### Changed
+
+- It is joined with the live site's fixes 0.28.1 to 0.28.4: kept notes and drafts, separate progress for each person, the safety notes and the picture credits. Where both had changed a note, the guide's more exact wording stays, with the same warnings.
+
+## [0.40.13] - 2026-12-29
+
+### Fixed
+
+- **Ctrl+K in the Grid Code viewer opens one search, not two.** The site's own search opened on top of the viewer's and took the cursor, so Escape closed only one of them. On that page the shortcut now belongs to the viewer, and Escape always closes its search.
+
+## [0.40.12] - 2026-12-29
+
+### Fixed
+
+- **The Grid Code viewer fits a phone screen.** The row of buttons above the PDF didn't wrap, which made the page about twice as wide as the phone, and taps under the PDF were hard to aim. The buttons wrap now, and the list under the PDF (related clauses, outline, forms, notes) has room of its own instead of one cut-off line. A new browser test checks both views at two phone widths.
+
+## [0.40.11] - 2026-12-29
+
+### Fixed
+
+- **Tools start on a phone without scrolling first.** The new "field guide" menu entry adds a row to the header on phones, which pushed the Grid Code viewer just below the first screen, where it waited at "Loading standards catalogue…". Browser tools now start 400 px before they come into view.
+- **The plant picker fits the smallest phones (320 px) too.** Its longest list was 19 px too wide.
+
+## [0.40.10] - 2026-12-29
+
+### Fixed
+
+- **The field guide's front page and plant list fit a phone screen again.** Long clause names in the plant picker's answer pushed the page up to 146 px wider than the screen. They wrap now, and on phones each label stands above its answer. A new browser test tries every plant and place.
+
+## [0.40.9] - 2026-12-29
+
+### Fixed
+
+- **The safety warnings of 0.28.4 are in this version too**, so that a later merge can't bring back the old text: 30 bench notes (measuring, soldering, capacitors, converters, circuit boards) and 39 notes on power systems, solar and batteries. Several earlier safety notes got a last repair as well.
+  - Where this version already had the more exact wording, it stays, and only the warning is added. Examples are the order of the fault currents, the voltage factors and the phase shift of transformers.
+
+## [0.40.8] - 2026-12-29
+
+### Fixed
+
+- **Every correction of 0.40.7 checked a second time, without knowing which text was new.** Of the 125 outside the safety notes, the corrected text was preferred in 119 and six were ties. The checkers' improvements are in: 59 more precise sentences, such as what happens when transformers with different clock numbers are paralleled, and how far below $Z_1$ the zero-sequence impedance changes the order of fault currents.
+- **13 safety notes rewritten** the way they are in 0.28.4: solar shutdown, arc flash, RCDs, earthing, cable damage, mains spacing and oscilloscope probes. The cautious choice is the default and each note names its country.
+- **87 pictures had an address that can't load.** They are corrected, and nine that showed something else or had labels in another language are replaced or described better.
+
+## [0.40.7] - 2026-12-29
+
+### Fixed
+
+- **Power tracks: 168 corrections after three independent fact checks.** Three checkers each read all 248 notes in the Power Systems Fundamentals, Advanced Power System Analysis and Distributed Generation tracks, and in the Power Systems part of Advanced. They compared them with the grid codes, public sources for the standards, and their own calculations. The ones that matter most:
+  - **Safety:** arc-flash categories 1 and 2 left out face and head protection. The PV shutdown steps said to wait for the capacitors before opening the DC isolator, while the panels still keep them charged. RCDs for sockets and home lighting are required on TN supplies, not just recommended.
+  - **Faults:** the order of fault currents for solidly earthed systems could not occur. The cable damage formula left out the conductor size. The arcing current formula was not the one in IEEE 1584-2018.
+  - **Protection:** fault current falls with distance from the source; the note said the opposite. Zone-selective interlocking was described the wrong way round.
+  - **G99:** under-frequency protection waits 20 s at 47.5 Hz, it doesn't trip within 20 s. The point of common coupling is not the site's own connection point. The main Engineering Recommendations are mandatory. G100 is separate from active network management.
+  - **Studies:** PSS/E scripts must check `psspy.solved()`, because `ierr == 0` also comes back for a case that did not converge. The Gauss-Seidel formula was the Jacobi one. The load flow example did not balance.
+- 19 links to nrel.gov, which closed in May 2026. Five now lead to the same report at OSTI. Fourteen are gone, because the report was about something else.
+
+## [0.40.6] - 2026-12-25
+
+### Fixed
+
+- **Progress could be lost when signed in.** The site compared this device's copy with the cloud copy and let one replace the other. Now every tick and untick carries its own time, and copies are merged item by item.
+  - Closing the tab within a second of a tick, or a failed upload, lost that tick on the next page load.
+  - Signing in while the download failed replaced the cloud copy with whatever was on that device.
+  - A second device with an older copy wiped newer ticks, and brought back items that had been unticked.
+  - A save that could not be read was replaced by an empty one. It is now set aside first.
+  - Importing with "replace" now holds after a sync.
+- **Custom tracks and notes could be wiped.** If they failed to load, the next save replaced them all. That save is now refused.
+- Older saves keep working, and fields this version does not know are kept.
+
+## [0.40.5] - 2026-12-25
+
+### Fixed
+
+- Interactive lessons, read by a second reviewer for the first time: 18 errors corrected in 11 of the 25 lessons.
+  - Protection: two relays with the same curve are graded at the highest fault current, where the margin is smallest. The lesson said the lowest.
+  - Faults: at a zero-sequence ratio of 3, a line-to-ground fault is 0.6 of the three-phase current, not the highest.
+  - Swing: the rotor angle at heavy load is 21°, not 70°; the 1.5 s inertia case stays stable; the unstable case clears at 0.45 s.
+  - Load flow: Grid Code voltage limits by voltage level, a symmetric Y-bus with transformer taps, and what losing line 7-9 really does.
+  - Harmonics, MOS band diagrams, MOSFET output slope, truth table naming and trace width.
+
+### Added
+
+- Sequence impedances, relay time multiplier and pickup, and the Y-bus are explained where a lesson first needs them. The guide's front page spells out PPM and Non-RfG.
+
+## [0.40.4] - 2026-12-25
+
+### Fixed
+
+- Clause cards, the short summaries behind each reference: 477 read by a second reviewer against their page, 14 corrected.
+  - RfG Article 13: automatic disconnection in place of LFSM-O is for Type A only. The card had allowed it for Type B.
+  - Limited notifications (ECP.9, CP.9, G99 19.6): a fault not solved in 28 days plus up to 56 days of investigation also brings one.
+  - ECC.6.1.2: HVDC systems must stay on for longer than generators.
+  - SONI: the 0.8 lagging and 0.95 leading power factor is for Non-RfG units; CC8.8 is left out for units on distribution; G98/NI and G99/NI are for independent generating plant.
+  - EirGrid and SONI: a unit may also desynchronise without an instruction to avoid imminent danger.
+
+## [0.40.3] - 2026-12-25
+
+### Fixed
+
+- Certificates under G99: a Small station with a NESO agreement (BEGA) gets the DNO's notices first, then NESO's balancing compliance notifications. The row had said NESO's ION and FON.
+- Northern Ireland, new wind and solar on distribution: the code does not settle which frequency rules bind, and the overview table now says so, as the frequency page already did.
+
+## [0.40.2] - 2026-12-25
+
+### Fixed
+
+- Loss of mains, GB: no RoCoF relay at a site of 50 MW or more. The Grid Code sheets had said NESO must agree one.
+- Loss of mains, Northern Ireland: new wind and solar farms of 5 MW or more must be able to run as an island if SONI asks. The row gave only the rule for batteries, which must shut down.
+- Batteries that cannot reverse, Ireland and Northern Ireland: the automatic low-frequency disconnection must be there. Only putting it in use waits for the operator's direction.
+- GB batteries that cannot reach export within 20 s of 49.2 Hz must cut import to zero at once.
+- Northern Ireland: the FSM starting delay is 0 s for RfG plant, and longer needs evidence to SONI. The wide-range governor is for PPMs of 5 MW or more.
+- Embedded Large stations under G99 follow the Grid Code for the energising notice too.
+
+### Changed
+
+- The lines reworded for the test reader have been read by another reviewer, who also redid the GB battery example.
+
+## [0.40.1] - 2026-12-25
+
+### Changed
+
+- Worked examples: a formula that divides twice is drawn as one fraction instead of three stacked ones. The build checks that both forms give the same value.
+- Worked examples: more room between the rows of a formula that wraps on a phone.
+- Search: a whole-sheet result no longer repeats the country in its title.
+
+## [0.40.0] - 2026-12-25
+
+### Added
+
+- Worked example: a GB battery is charging when frequency falls to 49.3 Hz. At the shallowest droop the code allows, import reaches zero at exactly the frequency where the code trips it.
+- Search: a question that names only a plant and a place, such as "60 MW wind farm Northern Ireland", gives the whole sheet first. Scottish city names count as Scotland.
+
+### Changed
+
+- Fixes from a test reader preparing five client calls from the site alone (11 of 17 answers complete, none missing):
+  - Final certificate dates say why they differ: 28 days for synchronous plant, 6 months for inverter plant.
+  - The second GB ride-through test opens by saying who it is for. A Small station under G99 has no such test.
+  - Battery response to low frequency is given as a share of full power per 0.1 Hz, not only as droop.
+  - MVAr below 20% output is on the GB sheets, with its base.
+  - The NI wind and solar sheet warns about the dispatch code's steeper high-frequency cut on the line itself.
+- Cells that said only "Same" now stand on their own.
+
+## [0.39.3] - 2026-12-25
+
+### Fixed
+
+- Northern Ireland: SONI's PPM Settings Schedule counts as part of the Grid Code and may set a droop or deadband that the code leaves open. The site had said there was no default. The schedule is not held here, so the lines now point to it.
+- Northern Ireland distribution: protection on plant of 5 MW or more follows G59/1/NI or its successor. One cell said the code names no document.
+- Northern Ireland off-frequency times: the 60-minute rule on distribution is for power park modules of 5 MW or more.
+- G99: Types B and C owe the DNO an agreed Site Responsibility Schedule and energising date, although they need no energising notice.
+- GB: NESO must agree any RoCoF relay, whatever the size. Heat-led CHP is safe to call exempt only for Types B and C.
+- Older GB plant: back-up protection may take 800 ms in England and Wales if completed before 20 January 2016.
+
+### Changed
+
+- The reworded lines from 0.39.0 and 0.39.1 have been read by another reviewer.
+
+## [0.39.2] - 2026-12-25
+
+### Changed
+
+- Search: a question that names a plant now favours that plant's sheet and leaves out sheets for other plants. "Gas engine" no longer brings up synchronous condensers, and "Scotland" finds the Scottish rules.
+
+### Fixed
+
+- Plant sheets: the links under the title ran together in one line. They are separate buttons again.
+
+## [0.39.1] - 2026-12-25
+
+### Fixed
+
+- Northern Ireland batteries: the code does give a response time. Reserve is full by 5 s and held to 90 s. The sheet said there was none, and the frequency page left it out.
+- Northern Ireland sheets: lines on clearance time, power quality and protection settings now say which part is for transmission, and what to ask on distribution.
+- Northern Ireland sheets: what changes below 5 MW and below 10 MW, and that a battery needs its ION before it charges, not only before it exports.
+- GB trip settings in Scotland: batteries count as power park modules, so the trips are a requirement. The battery sheet had them as a question for NESO.
+- GB fast fault current: the 65% at 60 ms is of the rise from the current before the fault, and the clock starts when voltage passes 0.9 pu.
+- GB high frequency: what cannot be cut within 10 s is due within 3 minutes.
+- GB studies: the network's lowest fault level is taken at the Supergrid connection point, which is not the entry point of an embedded plant.
+- Gas engines: a Type D engine in a Medium station needs a power system stabiliser. Types B and C in a Medium station need an energising notice.
+- G99 sheets: the 50 MVA fault level to assume until the DNO answers, 2 s for full lead to full lag, and the 50.9 Hz limit on the "half within 10 s" rule.
+- G99 batteries: Types B to D need the DNO's authorisation to reconnect automatically. For a battery added later beside solar, G99's own table and figure disagree, and the sheet says so.
+- Northern Ireland wind and solar on distribution: the clause that points to G99/NI covers only smaller plant that is not centrally dispatched, so it does not decide which frequency rules a farm of 5 MW or more follows.
+- Ireland: after a trip caused by a grid disturbance, RfG plant may not reconnect at all without EirGrid's permission. One cell said only automatic reconnection was barred.
+- Planning data: Ireland and G99 want a first set with the application itself.
+- G99 stations with a NESO agreement (BEGA) get NESO's notices too, whatever their size.
+
+### Changed
+
+- All eleven plant sheets have had their second review. Lines reworded since then show "not yet checked".
+
+## [0.39.0] - 2026-12-25
+
+### Added
+
+- One-page sheets for eleven common plants: batteries, new wind and solar farms, gas engines and synchronous condensers in GB, Ireland and Northern Ireland. Each says what the plant counts as, its numbers and where they are measured, what is due and when, and what to ask. Every line cites its clause, and shows "not yet checked" until a second reviewer has read it.
+- The clauses on a sheet can be hidden, and start hidden on a phone. Sheets print without the menus.
+- Condensers: stay-on times, the voltage range for full MVAr (the Irish code contradicts itself, and the site says so), and what is not printed for inertia and fault current.
+- Northern Ireland: MVAr limits in the 10 s after a dip, two different slopes above 50.2 Hz, and which frequency rules reach a wind or solar farm on distribution.
+- When planning data is due, in all four rulebooks.
+
+- GB rows on the speed of LFSM-O and on ride-through at very low output, where the Grid Code and G99 differ for batteries.
+
+### Fixed
+
+- Irish overvoltage: plant must stay on up to 123, 245 and 420 kV without a time limit. The row called that the normal range, which ends lower.
+- GB limits before the voltage control tests pass are on how much of the park is connected, not on its MW output.
+- Ireland's 90 minutes off-frequency is two bands of 90 minutes, and Irish and NI batteries may come back automatically through a protection scheme or low-frequency relay.
+- G99 has no curve for dips over 140 ms, but Medium and Large stations must meet the Grid Code's.
+- Irish sheets: MVAr, voltage range and voltage control figures are for onshore farms.
+
+### Changed
+
+- The front page points to the sheets for a call in ten minutes.
+- The commit script checks code style before it changes the version.
+
+## [0.38.0] - 2026-12-25
+
+### Added
+
+- "Place your plant": country, technology, MW and kV give the Type, the station size and the rulebook, each with its clause. A 30 MW wind farm on a DNO network in the north of Scotland now lands on the Grid Code, not G99.
+- The rulebook map says that Type goes by module and station size by the whole site, what RfG status changes for a new wind or solar farm, and what Registered Capacity, MEC, BEGA, BELLA and LEEMPS mean.
+- A row on staying on through overvoltage.
+- 19 clause entries from this change and 7 for the plant sheets to come.
+
+### Changed
+
+- 29 statements that could be read two ways, or that disagreed with another page, now say one thing. Among them: the 60 minute stay-on time and when it restarts, breaker-fail totals in GB, 1 s of power recovery only after faults over 140 ms, and Ireland's 30% of harmonic headroom, which is for one user.
+- The droop chart no longer says that NI batteries follow TSO-set modes.
+
+### Fixed
+
+- Worked example on the voltage at the inverter: before the reactive current rises, the inverter sees 0.24 pu, not 0.15.
+
+## [0.37.2] - 2026-12-25
+
+### Fixed
+
+- Search no longer drops good answers because of one weak word. "Battery 49.2 Hz Northern Ireland how long" used to return a single result about voltage dips; it now returns the stay-on times.
+- Search knows more trade words (NVD, SSO, FSM, auto-reclose, breaker fail, gas engine, power factor, MEC) and word endings.
+- A search that names a country no longer shows table cells for another one.
+- When a word is not on the site, the message names the word and says that the results are for the rest of the search.
+
+### Added
+
+- A test that scores the search on 71 real questions: an answer must be in the top three for at least 85% of the reader's searches and 90% of an unseen set.
+
+## [0.37.1] - 2026-12-25
+
+### Fixed
+
+- Losing a tower line in GB: the network rule covers lines above 200 kV, and any voltage on NGET's or SHET's lines. Three entries left that out.
+- New firmware before the final certificate: telling NESO and the DNO is a duty, not a tip.
+- G99 after a significant change: the whole module must meet the latest G99, not only the part changed.
+- Encrypted models: the refusal is NESO's. A DNO may accept a black box under G99.
+- Transmission-connected plant in GB is under the ECC at any size.
+- Batteries in Ireland and Northern Ireland that cannot switch to generating: a 49.5 Hz, 1 minute rule for disconnecting their demand.
+- Voltage dips in GB: when the 10% and 12% limits tighten.
+
+### Changed
+
+- 94 statements have had their second review.
+
+## [0.37.0] - 2026-12-25
+
+### Added
+
+- Fault ride-through: three worked examples. How low the voltage may still be one second in (GB, an Irish wind farm, an Irish battery), how the GB and Irish rules split inverter current, and what the inverter sees when the code's voltage is set at the connection point.
+- Synchronous condensers: how many MW one gives while frequency falls.
+
+### Fixed
+
+- G99 site tests: Type C and D synchronous plant also has the falling-frequency output test, and witnessed Type A tests need 15 days' notice, not 28.
+- G99's exemption covers synchronous flywheels, not every flywheel.
+- A test that starts the standards build no longer times out on a busy computer.
+
+## [0.36.1] - 2026-12-24
+
+### Added
+
+- 40 table cells that were blank, most of them for G99. Where a document gives no figure, the cell says so and names the nearest clause.
+- Irish Non-RfG synchronous plant: 5% retained voltage for 150 ms and 50% for 450 ms, as two separate dips.
+- 15 clause entries.
+
+### Changed
+
+- The site build stops on a table cell that exists but has no text.
+
+## [0.36.0] - 2026-12-24
+
+**Six questions the guide could not answer**
+
+### Added
+
+- Firmware or controller changes, before and after the final certificate: who to tell and what to resubmit in GB, G99, Ireland and NI. No code read is written for a change before the final certificate, and the guide says so.
+- Encrypted models: the EirGrid and SONI codes are silent, and what they ask for instead.
+- Voltage unbalance: a 1% target for the Irish transmission system, and which of 1% and 2% applies at 132 kV in GB.
+- Daily switching in Ireland: the 3% step does not change with how often, up to ten an hour.
+- Whether 132 kV is transmission: yes in Scotland and offshore, normally not in England and Wales.
+- 28 clause entries.
+
+### Changed
+
+- Losing a tower line in GB: the network must hold, but a plant fed by that line may be cut off, up to 1,800 MW. Two rows used to read as a contradiction.
+
+## [0.35.3] - 2026-12-24
+
+### Fixed
+
+- GB trip settings now include Scotland, where power park modules must trip outside 47 to 52 Hz and outside 80 to 120% voltage (115% at 275 kV) after the stated times.
+- Nine statements narrowed to the plant their clause covers, among them who agrees protection settings with EirGrid and which NI plant the trip rules reach.
+
+## [0.35.2] - 2026-12-24
+
+### Added
+
+- Statements that no second reviewer has passed in their present wording say "not yet checked" where they stand, not only in the count at the top of the page.
+
+## [0.35.1] - 2026-12-24
+
+**Corrections from two fact-checkers and a second test reader**
+
+### Fixed
+
+- NI batteries do have a voltage table: 0.9 to 1.1 pu, then 1.15 pu for 10 s and 1.2 pu for 2 s. The guide said there was none.
+- The NI duty to cut output at 50.2 Hz now reads the same in the table, the chart note and the front page.
+- Ireland and NI reactive chart below 12% output: a narrower box with no printed value, not a taper to zero.
+- Seventeen statements that were true for one kind of plant but read as if they covered another.
+
+### Changed
+
+- Search knows more trade words (overvoltage, firmware, PSS/E, double circuit), finds G99 rows from "England" or "DNO", and says when the guide has no answer for a country.
+
+## [0.35.0] - 2026-12-24
+
+**What to hand over at each gate, which frequency mode you are in, and charts you can read on a phone**
+
+### Added
+
+- What must be in place before energising (EON), before synchronising (ION) and before the final certificate (FON), for GB, G99, Ireland and NI. Where a code names a checklist without printing it, the guide says so.
+- The evidence NESO wants for grid forming, by name, and why 5 degrees and 60 degrees are different promises.
+- Irish frequency modes explained; who needs FSM; what droop is a percentage of; what a charging battery does at 48.8 Hz, with a worked example.
+- How long to stay connected in each frequency band, as five table rows for GB, G99, Ireland and NI.
+- Reactive capability chart for GB Type C and D plant, with sliders for plant size and output that give the answer in MVAr.
+- 41 clause entries and three operator web pages.
+
+### Changed
+
+- Interactive charts are drawn at the width of the screen, so their labels stay readable on a phone.
+
+### Fixed
+
+- NI: every power park module of 5 MW or more, batteries and older wind farms included, must cut output from 50.2 Hz. The guide implied that only RfG plant had to.
+- The Irish droop example called 50.2 Hz the deadband edge without saying it was assumed. The code gives no default.
+- G99 forms: the A2 forms are for Type A only.
+
+## [0.34.0] - 2026-12-24
+
+**Tested on 24 client questions: the gaps it found, and a search that understands values**
+
+A reader who had only the site answered 24 typical client questions: 12 fully, 9 partly, 3 not at all. This release works on the 12 that fell short.
+
+### Added
+
+- Voltage range a plant must stay connected for, by country and voltage level. The network's own planning limits are now labelled as such, because a search used to offer them as the answer.
+- Which plant stays under the old rules: dates for GB, G99, Ireland and NI, and what repowering changes in each.
+- MVAr figures for GB and G99 Type C and D plant at full and low output, and what the GB figure does not say about a battery that is importing.
+- G99 batteries commissioned before 1 September 2022 are exempt from ride through and most frequency duties.
+- How many MW makes a power station "Large" in each part of GB; how much fast fault current each code asks for, and on which base.
+- Pitfalls: a network limit is not your plant's duty; being under the harmonic planning level is not a pass.
+
+### Changed
+
+- Search finds the range a value falls in ("47.3 Hz"), weighs rare words above common ones, knows more of the words people use, shows whole statements, and names any word the guide never mentions.
+- The firm export example gives both answers up front: MVAr falling with MW, and MVAr held.
+
+### Fixed
+
+- Protection: twelve reviewer findings, including voltage and frequency trips for Ireland and NI.
+- G99 cells that showed a dash although another page had the answer (fault current timing, measurement point).
+
+## [0.33.0] - 2026-12-24
+
+**Protection, every topic checked by a second reviewer, and the last of the older notes corrected**
+
+### Added
+
+- Field guide topic **Protection, fault clearance and loss of mains**: clearance times, back-up, G99 settings and loss of mains across GB, Ireland and NI, with three worked examples. Its independent check is not recorded yet.
+- `content/field-guide/_checks.yaml`: the page behind each checked statement. The checks page now separates statements compared with a page (✓) from those a reviewer agreed from theory or arithmetic (≈).
+- A worked example loses its tick when any number or step in it changes, not only its question.
+- Irish and NI rule that storage unable to switch to generating must disconnect itself after a minute below 49.5 Hz.
+
+### Fixed
+
+- Ride-through explorer: the exact design fault on stepped curves (for example 0 pu for 140 ms on GB synchronous plant at 110 kV and above) was reported as "below this curve". It must be ridden through.
+- Planning standards: the capacitor example used EirGrid's own planning limit for a user's bank. A user's 3% applies at the minimum fault level, which cuts the largest single step from about 44 to 26 MVAr.
+- Planning standards: Irish voltage step and after-trip limits are tested before tap changers act; an NI connection is studied at registered capacity, not at 70 to 90% wind.
+- Models: a GB PPM of 100 MW or more is held to 70% output until its LFSM-O tests pass; plan on an EMT model in Ireland.
+- Inertia example: eight condensers, not seven, bring RoCoF to 0.5 Hz/s.
+- Undervoltage protection: PPMs in Scotland must trip below 80% for more than 2.5 s.
+- Clause register: G99 Annex A.2 forms are for Type A. Types C and D use Form C2-1, Type B Form B2-1.
+- Older notes, the remaining files re-read: PCB via inductance was 40 times too small, the parity example was wrong, a high-voltage spacing formula was unsafe and is removed, AVR flash and EEPROM are separate address spaces, the n-type Hall coefficient is negative, NMOS drain and source current directions were swapped, and about 25 smaller points.
+
+## [0.32.0] - 2026-12-24
+
+**Two more topics, a credits page, and fixes to older pages**
+
+### Added
+
+- Field guide topic **Planning standards and load flow**: SQSS, EirGrid and SONI planning and operating limits side by side, a voltage-limit ladder and three worked examples. Its independent check is not recorded yet.
+- Field guide topic **Power quality**: harmonics (G5/5, EirGrid), rapid voltage change and flicker (P28/2), unbalance, with the P28/2 envelopes drawn and three worked examples. Its independent check is not recorded yet.
+- **Credits** page, linked from the footer: publishers of every document the guide cites, software with licences, and the author and licence of each Wikimedia picture.
+- `npm run validate` now fails if a Wikimedia picture has no recorded credit, which also catches broken picture links. `npm run fetch:image-credits` looks up new ones.
+
+### Fixed
+
+- 18 pictures on the learning pages pointed at files that do not exist. 12 are replaced; 6 had no good match and are removed.
+- Second independent pass over GB and G99 statements: no number was wrong, 16 statements were made more precise. The long-dip percentages are now labelled as retained voltage, not depth; read as depth they would describe a much weaker test.
+- Clause register: DCC Article 14 is short-circuit requirements, not fault ride-through; HVDC Article 11 is frequency ranges; G5/5 Stage 3 is clause 10, not 9. Every entry now has a page number.
+- Older notes on G5, P28 and P29 updated to the current issues. P28/2 allows a 3% settled step in every category, not 6%.
+- All 193 power systems notes re-read, about 45 corrections. The ones that taught something wrong: a stabiliser raises excitation when the rotor speeds up (the note said the opposite); cables generate reactive power, they do not consume it; UK 11 kV and 33 kV networks are impedance earthed; Zone 2 must reach at least 120% of the line; LV X/R is 0.2 to 0.5; losses at 11 kV are about 1,300 times those at 400 kV, not 36 times; autotransformer line current is the direct-on-line current times tap squared; G99 underfrequency trips after 20 s at 47.5 Hz.
+- Distributed generation notes: about 50 corrections against EREC G99 Issue 2. The GB Type bands were wrong (Type D starts at 50 MW, not 10 MW), so were the G98 and G99 trip settings, and Volt-Watt control was called mandatory when it is not.
+- Fault level and grid strength checked by a separate reviewer: one worked example understated a condenser's first-instant fault infeed (500 MVA instead of about 740) and is corrected.
+- Electromagnetics: a 1 m dish at 10 GHz gives about 38 dBi, not 30.
+- Power electronics and control notes: Dyn11 leads by 30°, it does not lag; tracking a ramp without error needs two integrators; lead and lag compensators were described the wrong way round; a voltage sag depends on the impedance to the fault, not to the load.
+- 19 of 36 picture captions stated the wrong licence. All now name the author and the licence recorded on Wikimedia Commons.
+
+---
+
+## [0.31.0] - 2026-12-24
+
+**Field guide: three new topics and a search that answers questions**
+
+### Added
+
+- **Search every statement** from the field guide hub, with the trade's own synonyms (BESS, storage and ESPS; FRT and ride through) and Ireland kept apart from Northern Ireland. A search can be linked: `/field-guide/?q=battery+ride+through+NI`.
+- **Fault level & short-circuit studies**, **Grid strength, converter stability & grid forming**, and **Dynamic models and compliance studies**: each with a diagram, a side-by-side table, worked examples and references. Their independent checks are not recorded yet, and the pages say so.
+- 6 documents and 102 clause entries, including the SQSS, the ETYS fault level narrative and both Irish and NI operating security standards.
+- `scripts/merge-field-guide-draft.mjs`, which adds a drafted topic without overwriting existing references.
+
+---
+
+## [0.30.0] - 2026-12-24
+
+**Field guide checked against the current codes, line by line**
+
+Three separate reviewers compared every statement, clause entry and curve with the source documents: 367 checks, 16 plainly wrong and 136 needing a condition or a better citation. Most errors had one cause: a rule for one class of plant written as if it applied to all.
+
+### Fixed
+
+- **Batteries in Ireland and NI are Non-RfG units** whatever their date, so they take the 0.15 pu / 625 ms ride-through curve and the Non-RfG frequency bands. The guide had implied the RfG ones.
+- **Frequency ranges**: the Irish figures given for all PPMs were the Non-RfG ones; GB's timed bands (ECC.6.1.2) were missing.
+- **Fault ride through**: NI distribution-connected PPMs have their own curve (CC.S2.2.3.4); GB Type C/D plant has a second test for dips longer than 140 ms (ECC.6.3.15.9); GB's active power recovery times were missing.
+- **Slope**: EirGrid counts the full lag-to-lead swing and GB counts zero to full Q, so the same percentage is twice as stiff in Ireland. The slope chart now has both.
+- **Clause library**: wrong titles and summaries for BC2, BC2.11, CP.11, ECC.6.1.6 and G99 harmonics (now 9.4.3), and scope added to many more.
+- **EU code PDFs download again**, from legislation.gov.uk. EUR-Lex answers scripts with a bot challenge.
+
+### Added
+
+- **Worked examples**, computed at build time by `scripts/field-guide-examples.mjs`. The build fails if a result disagrees with the value the author worked out separately.
+- **Checks page** at `/field-guide/checks/`: every statement, whether it has been independently checked, and a link to the PDF page that supports it. A check is tied to a hash of the wording, so editing a statement clears its tick (`scripts/field-guide-claims.mjs`).
+- New curves: Ireland synchronous generators, NI distribution-connected PPMs, GB long dips.
+
+### Changed
+
+- Documents moved to their current issues: GB Grid Code Issue 6 Revision 47 (full-text PDF, so GB clauses now have page links), EirGrid Grid Code Version 18, SONI Grid Code 1 November 2026, Distribution Code Issue 62.
+- The hub's topic map is now three plain bands: the network, the plant, the proof.
+
+---
+
+## [0.29.0] - 2026-10-24
+
+**Consultant field guide — GB, Ireland & NI grid connection requirements, every claim tied to a clause**
+
+### Added
+
+- **Field guide** at `/field-guide/` (header link "field guide"): a hub plus five topics — the rulebook map, inertia & synchronous condensers, fault ride-through, reactive capability & voltage control, and frequency response. Each topic has the big picture, visuals, key ideas, a side-by-side requirement matrix (GB transmission · G99 · Ireland · NI · RfG), pitfalls, study practice, textbook reading and links to the roadmap topics that teach the underlying concepts.
+- **Interactive charts** (`src/components/field-guide/`): FRT curve explorer with a "test a dip" overlay, LFSM/FSM droop explorer (including EirGrid's measure-from-50 Hz rule), RoCoF/inertia calculator with a synchronous-condenser adder, slope voltage control, and P–Q / U–Q capability envelopes. Static diagrams for the who's-who, document stack, Type banding, EON/ION/FON lifecycle, frequency timeline, FFCI and synchronous condenser anatomy.
+- **`src/lib/field-guide/curves.ts`** — FRT curves generated from the codes' own parameter tables (RfG Figure 3 shape checked against the regulation), droop/LFSM/FSM, RoCoF and slope maths, with 20 unit tests.
+- **`scripts/build-field-guide.mjs`** (runs in `build:data`) — resolves every clause, document, textbook section and concept reference in `content/field-guide/*.yaml` and fails the build on any unresolved one; 12 tests.
+- **`content/field-guide/_sources.yaml`** — bibliography (Machowski 3rd ed., Kundur 1994, Glover 6th ed., Grainger & Stevenson, CIGRE TB 885 and Green Books, IEEE stability definitions 2021) with a per-section verification status: checked, inferred or memory.
+- **Ireland & Northern Ireland in the standards catalogue**: EirGrid Grid Code v17, SONI Grid Code (20 July 2026), EirGrid/SONI synchronous condenser implementation note, EirGrid SCU EMT model specification and the Ireland RfG banding position; new `EirGrid`/`SONI` publishers, `IE`/`NI` jurisdictions and a `SynCon` project type in the Grid Code Viewer facets.
+- **~60 new clause anchors** (GB ECC subsections and definitions, EirGrid PPM1/SCU1/PC.A8/CC.15.10, SONI CC Schedules 2 and 4, RfG Articles 5–21, G99 sections 10–13 and Annexes C.7/D.4) with PDF page pins where a stable PDF exists, and cross-references linking equivalent clauses across jurisdictions.
+
+### Fixed
+
+- **Mislabelled clauses in `content/standards/_clauses.yaml`**, checked against the source documents:
+  - G99 `13.3` is Type C/D fault ride through (was "Loss of Mains Protection"; LoM is `10.4`), `13.6` is Type C/D fast fault current injection (was "Fault Ride Through"), `12.5` is Type B reactive capability (was "Type A"), `11` is Type A technical requirements (was "Type A Protection").
+  - RfG Articles 13/14/15 are the general requirements for types A/B/C (were labelled B/C/D); Article 16 (type D) added.
+  - GB: `ECC.6.3.15.10` is "other FRT requirements" (not HVRT), `CC.6.3.15.3` is legacy FRT exceptions (not loss of mains), `ECP.A.5.6.3` is an excitation-limiter test (not frequency response — that is `ECP.A.5.8`/`ECP.A.6.6`), `ECP.A.6` is the PPM test appendix (not pre-ION), and the `ECC.A.6.x` entries are the excitation appendix (PSS is `ECC.A.6.2.5`).
+  - Cross-references built on those labels were re-pointed (e.g. the ECC.6.3.15 distribution mirror is now G99 `13.3`).
+- `gn-grid-forming` version updated to Issue 4 to match NESO's listing.
+
+---
+
 ## [0.28.4] - 2026-12-29
 
 ### Fixed

@@ -1,0 +1,72 @@
+---
+// Maps a topic's `visuals:` key to its component. Interactive charts hydrate
+// when scrolled into view; the rest are static HTML/SVG.
+import FrtExplorer from './FrtExplorer';
+import DroopExplorer from './DroopExplorer';
+import RocofCalculator from './RocofCalculator';
+import VoltageSlope from './VoltageSlope';
+import CapabilityChart from './CapabilityChart';
+import LandscapeMap from './LandscapeMap.astro';
+import DocumentStack from './DocumentStack.astro';
+import BandingChart from './BandingChart.astro';
+import Lifecycle from './Lifecycle.astro';
+import FrequencyTimeline from './FrequencyTimeline.astro';
+import FfciSketch from './FfciSketch.astro';
+import SynconAnatomy from './SynconAnatomy.astro';
+import FaultWaveform from './FaultWaveform.astro';
+import ModelSwimlane from './ModelSwimlane.astro';
+import GridStrengthMatrix from './GridStrengthMatrix.astro';
+import VoltageStepEnvelope from './VoltageStepEnvelope.astro';
+import VoltageLadder from './VoltageLadder.astro';
+import ProtectionTiming from './ProtectionTiming.astro';
+
+interface Props {
+  kind: string;
+  topic: string;
+}
+
+const { kind, topic } = Astro.props;
+
+const CAPTIONS: Record<string, string> = {
+  'landscape-map': 'Who sets the rules in each system.',
+  'document-stack': 'Each layer works inside the limits of the one above.',
+  'banding-chart': 'Type A–D thresholds, GB vs Ireland & NI, against the RfG ceilings.',
+  'lifecycle': 'From offer to final operational notification.',
+  'rocof-calculator': 'Initial RoCoF from stored energy and loss size — and what synchronous condensers add.',
+  'syncon-anatomy': 'What a synchronous condenser is and what it gives the system.',
+  'capability-chart': 'Reactive capability envelopes as the codes state them.',
+  'frt-explorer': 'FRT curves from the code tables. Drag the test dip to see which codes require ride-through.',
+  'ffci-sketch': 'Fast fault current: the shape, and who gets priority.',
+  'voltage-slope': 'Slope (droop) voltage control and reactive sharing.',
+  'droop-explorer': 'Droop in MW: thresholds, slopes and the deadband rule.',
+  'frequency-timeline': 'What acts when after a sudden loss.',
+  'fault-waveform': 'Fault current over time, and how hard each kind of plant pushes.',
+  'model-swimlane': 'Which model, study or test is due when, from design to operation.',
+  'grid-strength-matrix': 'Grid following and grid forming, on a strong and a weak grid.',
+  'voltage-step-envelope': 'How far the voltage may move, and for how long, for each kind of event.',
+  'voltage-ladder': 'Voltage limits before a fault, straight after it and once things settle: GB, Ireland and NI.',
+  'protection-timing': 'G99\'s voltage trips and a ride-through line on the same axes: why the undervoltage relay waits 2.5 s.',
+};
+---
+
+<figure class="fg-figure fg-card">
+  {kind === 'frt-explorer' && <FrtExplorer client:visible />}
+  {kind === 'droop-explorer' && <DroopExplorer client:visible />}
+  {kind === 'rocof-calculator' && <RocofCalculator client:visible />}
+  {kind === 'voltage-slope' && <VoltageSlope client:visible />}
+  {kind === 'capability-chart' && <CapabilityChart client:visible start={topic === 'inertia-syncons' ? 'uq' : 'gb'} />}
+  {kind === 'landscape-map' && <LandscapeMap />}
+  {kind === 'document-stack' && <DocumentStack />}
+  {kind === 'banding-chart' && <BandingChart />}
+  {kind === 'lifecycle' && <Lifecycle />}
+  {kind === 'frequency-timeline' && <FrequencyTimeline />}
+  {kind === 'ffci-sketch' && <FfciSketch />}
+  {kind === 'syncon-anatomy' && <SynconAnatomy />}
+  {kind === 'fault-waveform' && <FaultWaveform />}
+  {kind === 'model-swimlane' && <ModelSwimlane />}
+  {kind === 'grid-strength-matrix' && <GridStrengthMatrix />}
+  {kind === 'voltage-step-envelope' && <VoltageStepEnvelope />}
+  {kind === 'voltage-ladder' && <VoltageLadder />}
+  {kind === 'protection-timing' && <ProtectionTiming />}
+  <figcaption>{CAPTIONS[kind] ?? ''}</figcaption>
+</figure>

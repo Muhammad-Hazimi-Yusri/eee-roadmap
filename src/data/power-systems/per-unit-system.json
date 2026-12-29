@@ -22,7 +22,7 @@
       },
       {
         "instruction": "Switch to 'Change of base'. Enter an impedance of 0.1 pu on a 100 MVA, 11 kV base and convert it to a 100 MVA, 132 kV base. The new value = 0.1 × (100/100) × (11/132)² ≈ 0.000694 pu — much smaller on the higher voltage base.",
-        "hint": "Transformers change voltage base. Impedances on the secondary must be converted to the system base before adding to the Y-bus."
+        "hint": "Transformers change voltage base. Impedances on the secondary must be converted to the system base before adding to the Y-bus, the matrix of admittances between buses that a power flow solves."
       },
       {
         "instruction": "Try a three-phase power of 50 MW + j25 MVAr on a 100 MVA base. P = 50/100 = 0.5 pu, Q = 0.25 pu. The per-unit system makes power balance equations scale-invariant — the same solver works for a 10 MVA distribution network and a 10 GW transmission grid.",

@@ -1,0 +1,393 @@
+id: fault-ride-through
+title: "Fault ride-through"
+kicker: "Stay on through the dip, then give the megawatts back"
+order: 3
+checked: "2026-12-24"
+
+asks:
+  - "Does my PPM have to stay connected through 0% voltage for 140 ms?"
+  - "Which ride-through curve does a battery take in Ireland or NI?"
+  - "Where is the FRT voltage measured, and does it matter?"
+  - "During the dip, should the inverter push reactive or active current?"
+  - "How quickly must active power come back after the fault clears?"
+
+summary: >-
+  An FRT curve is a lower limit on voltage against time. While the voltage
+  at the measurement point stays on or above it, the plant must stay
+  connected and stable. GB adds a second test for longer dips. Fast fault
+  current rules say what current to push while the voltage is low.
+
+bigPicture: |
+  - **Why it exists.** A transmission fault pulls voltage down over a wide
+    area until protection clears it. If plant tripped on that dip, a cleared
+    fault would become a loss of generation and then a frequency event.
+  - **One shape, many numbers.** RfG Figure 3 defines the curve with eight
+    parameters: four voltages ($U_{ret}$, $U_{clear}$, $U_{rec1}$, $U_{rec2}$)
+    and four times ($t_{clear}$, $t_{rec1}$, $t_{rec2}$, $t_{rec3}$). Each TSO
+    picks values inside RfG's ranges.
+  - **Which curve depends on what you have.** GB: technology, Type and
+    connection voltage. Ireland and NI: technology, RfG or Non-RfG unit, and in
+    NI also transmission or distribution connection.
+  - **Two more duties around the dip.** PPMs supply fast fault current while
+    voltage is low, and all plant restores active power quickly afterwards.
+
+visuals: [frt-explorer, ffci-sketch]
+
+keyIdeas:
+  - title: "A lower limit, not a waveform"
+    body: >-
+      The curve does not describe what the voltage will do. It marks the
+      boundary between "must ride through" (voltage above) and "may disconnect"
+      (voltage below). Try a dip in the explorer above.
+    refs:
+      - { clause: "nc-rfg/Art.14", pin: "14(3)(a), Figure 3" }
+      - { clause: "grid-code/ECC.6.3.15", pin: "ECC.6.3.15.1" }
+  - title: "Eight parameters define the shape"
+    body: >-
+      Hold at Uret to tclear, step to Uclear, ramp to Urec1 at trec1, hold to
+      trec2, ramp to Urec2 at trec3. The PPM tables set trec1 = trec2 = tclear
+      and Urec1 = Uclear, which leaves one ramp.
+    refs:
+      - { clause: "nc-rfg/Art.14", pin: "Figure 3, Tables 3.1 and 3.2" }
+  - title: "GB: faults up to 140 ms"
+    body: >-
+      PPMs below 110 kV: 0.10 pu for 140 ms, then a ramp to 0.85 pu at 2.2 s.
+      Type D PPMs at 110 kV or above: the same from 0 pu. Synchronous Type B:
+      0.3 pu for 140 ms, 0.7 pu to 0.45 s, 0.9 pu by 1.5 s. Balanced and
+      unbalanced faults both count.
+    refs:
+      - { clause: "grid-code/ECC.6.3.15", pin: "Tables ECC.6.3.15.2 to .6" }
+  - title: "GB: a second test for longer dips"
+    body: >-
+      Grid Code only: Types C and D, connected to transmission or in a Large
+      or Medium station. A Small station under G99 has no such test. It covers
+      balanced Supergrid dips longer than 140 ms, drawn as retained voltage
+      against duration. PPMs: 15% at 0.14 s rising to 80% at 1.2 s, 80% to 2.5
+      s, 85% to 3 min. Synchronous: 33% at 0.14 s rising to 85% at 1.088 s,
+      85% to 3 min.
+    refs:
+      - { clause: "grid-code/ECC.6.3.15.9", pin: "Figures ECC.6.3.15.9(a), (b)" }
+      - "erec-g99/13.3"
+  - title: "Ireland and NI: check RfG status first"
+    body: >-
+      RfG PPMs: 0 pu for 150 ms, ramp to 0.85 pu at 2.9 s. In NI that is for
+      transmission connections; distribution-connected RfG PPMs of 5 MW or more
+      take 0.15 pu for 250 ms, same end point. Non-RfG PPMs take 0.15 pu for
+      625 ms and 0.9 pu at 3 s. By definition that includes new batteries, though
+      in NI you should confirm it with SONI.
+    refs:
+      - "eirgrid-grid-code/PPM1.4.2-f"
+      - "eirgrid-grid-code/PPM1.4.1"
+      - "soni-grid-code/CC.S2.1.4"
+      - "soni-grid-code/CC.S2.2.3.4"
+      - "soni-grid-code/CC.S2.1.3.9"
+      - "eirgrid-grid-code/Glossary.RfG"
+      - "soni-grid-code/CC.S2.1.12.2"
+  - title: "Give the megawatts back"
+    body: >-
+      GB, Types B to D: 90% of pre-fault power within 0.5 s of voltage
+      reaching 0.9 pu; after dips over 140 ms, Type C and D get 1 s
+      (synchronous plant counts it from 1.0 pu). Ireland and NI PPMs: 90%
+      within 500 ms for faults cleared within 140 ms, 1 s for longer. Ireland
+      counts 90% of available power or set-point, whichever is lower; NI
+      counts steady-state power.
+    refs:
+      - { clause: "grid-code/ECC.6.3.15.8", pin: "item (vii)" }
+      - "grid-code/ECC.6.3.15.9"
+      - { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(b)" }
+      - "soni-grid-code/CC.S2.1.4.6"
+  - title: "Fast fault current: whose current comes first?"
+    body: >-
+      GB PPMs and NI RfG PPMs put reactive current first once voltage is below
+      0.9 pu. Irish PPMs put active power first, scaled to the retained voltage,
+      with reactive current at least proportional to the dip; that covers
+      batteries too. NI marks its clause for RfG units but applies the schedule
+      to storage as well, so ask SONI about a battery.
+    refs:
+      - { clause: "grid-code/ECC.6.3.16", pin: "ECC.6.3.16.1.3, .1.5" }
+      - "soni-grid-code/CC.S2.1.4.5"
+      - { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(a), (c)" }
+      - "soni-grid-code/CC.S2.1.12.2"
+  - title: "Protection must not undo the curve"
+    body: >-
+      Under the Grid Code, undervoltage protection is set as wide as the plant
+      can stand unless NESO agrees narrower settings; in Scotland, PPMs must
+      trip below 80% for more than 2.5 s. G99 normally sets 20% below nominal
+      for 2.5 s, which is too fast for the Irish and NI curves. Trips for
+      faults inside the plant are allowed.
+    refs:
+      - { clause: "grid-code/ECC.6.3.15.8", pin: "item (vi)" }
+      - { clause: "grid-code/ECC.6.3.15.10", pin: "item (vi), Scotland, PDF page 414" }
+      - "erec-g99/10.6.7"
+      - { clause: "nc-rfg/Art.14", pin: "14(3)(a)(vii)" }
+
+matrix:
+  caption: "FRT and fast fault current at a glance (power park modules unless stated)"
+  rows:
+    - param: "Deepest dip to ride through"
+      cells:
+        GB:  { text: "0.10 pu for 140 ms below 110 kV; 0 pu for 140 ms for Type D at 110 kV or above", ref: { clause: "grid-code/ECC.6.3.15", pin: "Tables ECC.6.3.15.5, .6" } }
+        G99: { text: "Types B–D: 0.10 pu for 140 ms below 110 kV; Type D at 110 kV or above, 0 pu for 140 ms. Type A: none unless agreed with the DNO. Batteries commissioned before 1 September 2022: exempt", refs: ["erec-g99/12.3", "erec-g99/13.3", "erec-g99/11", { clause: "erec-g99/A.4.2", pin: "A.4.2.1" }] }
+        IE:  { text: "RfG: 0 pu for 150 ms. Non-RfG, incl. batteries: 0.15 pu for 625 ms", refs: ["eirgrid-grid-code/PPM1.4.2-f", "eirgrid-grid-code/PPM1.4.1"] }
+        NI:  { text: "PPMs. RfG, transmission: 0 pu for 150 ms. RfG, distribution (5 MW or more): 0.15 pu for 250 ms. Non-RfG, both (distribution: 5 MW or more): 0.15 pu for 625 ms. Batteries are Non-RfG, but CC.S2.1.12.2 applies every transmission PPM rule to storage: ask SONI", refs: ["soni-grid-code/CC.S2.1.4", "soni-grid-code/CC.S2.2.3.4", "soni-grid-code/CC.S2.1.3.9", { clause: "soni-grid-code/CC.S2.2.3.3", pin: "PDF page 219" }, "soni-grid-code/CC.S2.1.12.2"] }
+        RfG: { text: "Below 110 kV: Uret 0.05–0.15 pu. Type D at 110 kV or above: 0 pu. tclear 0.14–0.15 s, up to 0.25 s if protection needs it", refs: [{ clause: "nc-rfg/Art.14", pin: "Table 3.2" }, { clause: "nc-rfg/Art.16", pin: "Table 7.2" }] }
+    - param: "Recovery point"
+      cells:
+        GB:  { text: "PPMs, Types B to D: 0.85 pu at 2.2 s, then 0.9 pu from 3 min. The last step is drawn in the figures but not printed in the tables beside them", refs: [{ clause: "grid-code/ECC.6.3.15", pin: "Figures and Tables ECC.6.3.15.5 and .6, PDF pages 407 and 408" }] }
+        G99: { text: "PPMs, Types B–D: 0.85 pu at 2.2 s, then 0.9 pu from 3 min", refs: [{ clause: "erec-g99/12.3", pin: "Table 12.2, Figure 12.6, PDF pages 152 and 153" }, { clause: "erec-g99/13.3", pin: "Tables 13.5 and 13.6, Figures 13.10 and 13.11, PDF pages 174 and 175" }] }
+        IE:  { text: "RfG: 0.85 pu at 2.9 s. Non-RfG: 0.9 pu at 3 s", refs: ["eirgrid-grid-code/PPM1.4.2-f", "eirgrid-grid-code/PPM1.4.1"] }
+        NI:  { text: "RfG: 0.85 pu at 2.9 s. Non-RfG: 0.9 pu at 3 s", refs: ["soni-grid-code/CC.S2.1.4", "soni-grid-code/CC.S2.1.3.9"] }
+        RfG: { text: "Urec2 0.85 pu at trec3 1.5–3.0 s", ref: { clause: "nc-rfg/Art.14", pin: "Table 3.2" } }
+    - param: "Dips longer than 140 ms"
+      cells:
+        GB:  { text: "Type C/D: 15% at 0.14 s to 80% at 1.2 s; 80% to 2.5 s; 85% to 3 min (retained voltage, by duration)", ref: { clause: "grid-code/ECC.6.3.15.9", pin: "Figure ECC.6.3.15.9(b)" } }
+        G99: { text: "G99 has no curve for them. Medium stations (England and Wales, 50 to under 100 MW) and Large ones must meet the Grid Code's", refs: ["erec-g99/13.3", { clause: "grid-code/ECC.3.3", pin: "ECC.3.3.2, Medium" }, { clause: "erec-g99/6.1.6", pin: "6.1.6.5, Large" }] }
+        IE:  { text: "No separate test: one curve covers every length. PPMs stay on above it, out to 2.9 s (RfG) or 3 s (Non-RfG, incl. batteries). Past 140 ms, power recovery gets 1 s instead of 500 ms", refs: ["eirgrid-grid-code/PPM1.4.2-f", "eirgrid-grid-code/PPM1.4.1", { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(b), PDF page 384" }] }
+        NI:  { text: "No separate test: one curve covers every length. PPMs stay on above it, out to 2.9 s (RfG) or 3 s (Non-RfG). Past 140 ms, power recovery gets 1 s instead of 500 ms. Batteries: ask SONI", refs: ["soni-grid-code/CC.S2.1.4", "soni-grid-code/CC.S2.2.3.4", { clause: "soni-grid-code/CC.S2.1.3.9", pin: "items (a) and (c)" }, "soni-grid-code/CC.S2.1.4.6", "soni-grid-code/CC.S2.1.12.2"] }
+    - param: "Measured at"
+      cells:
+        GB:  { text: "Dips to 140 ms: Grid Entry Point or User System Entry Point. Longer dips: Supergrid voltage. Phase-to-phase, or phase-to-earth for unbalanced faults", refs: [{ clause: "grid-code/ECC.6.3.15", pin: "ECC.6.3.15.1.3" }, "grid-code/ECC.6.3.15.9"] }
+        G99: { text: "The connection point", ref: { clause: "erec-g99/12.3", pin: "12.3.1.1" } }
+        IE:  { text: "RfG: connection point. Non-RfG: HV terminals of the grid transformer", refs: ["eirgrid-grid-code/PPM1.4.2-f", "eirgrid-grid-code/PPM1.4.1"] }
+        NI:  { text: "Connection point (both)", refs: ["soni-grid-code/CC.S2.1.4", "soni-grid-code/CC.S2.1.3.9"] }
+        RfG: { text: "Connection point", ref: { clause: "nc-rfg/Art.14", pin: "Figure 3" } }
+    - param: "Synchronous generators"
+      cells:
+        GB:  { text: "Type D at 110 kV or above: 0 pu to 140 ms, step to 0.25 pu, 0.5 pu by 0.25 s, hold to 0.45 s, 0.9 pu by 1.5 s", ref: { clause: "grid-code/ECC.6.3.15", pin: "Table ECC.6.3.15.4" } }
+        G99: { text: "Type D at 110 kV or above: as GB. C and D below 110 kV: 0.1 pu to 140 ms; B: 0.3 pu. Both then 0.7 pu to 0.45 s, 0.9 pu by 1.5 s", refs: [{ clause: "erec-g99/13.3", pin: "Tables 13.3 and 13.4, PDF pages 172 and 173" }, { clause: "erec-g99/12.3", pin: "Table 12.1, PDF page 152" }] }
+        IE:  { text: "RfG: 0 pu to 150 ms, 0.5 pu to 450 ms, 0.9 pu after. Non-RfG, two separate dips at the generator transformer's HV terminals: 5% retained for 150 ms, and 50% for 450 ms", refs: ["eirgrid-grid-code/CC.7.3.1.1", { clause: "eirgrid-grid-code/CC.7.3.1.1", pin: "item (h), PDF pages 102 and 103" }] }
+        NI:  { text: "RfG units, 5 MW or more. Transmission: 0 pu to 150 ms, 0.5 pu to 450 ms, then 0.9 pu. Distribution CDGUs: 0.05, 0.7, 0.9 pu, same times. Non-RfG: no curve found, ask SONI", refs: [{ clause: "soni-grid-code/CC.S1.1.9", pin: "CC.S1.1.9.1, PDF pages 190 and 191" }, { clause: "soni-grid-code/CC.S1.2.5", pin: "CC.S1.2.5.1, PDF pages 195 and 196" }] }
+        RfG: { text: "At 110 kV or above: Uret 0 pu, tclear 0.14–0.15 s (up to 0.25 s)", ref: { clause: "nc-rfg/Art.16", pin: "Table 7.1" } }
+    - param: "Active power recovery"
+      cells:
+        GB:  { text: "Dips up to 140 ms, Types B to D: 90% of pre-fault power within 0.5 s of voltage reaching 0.9 pu. Only Supergrid dips longer than 140 ms, Types C and D, get 1 s; synchronous plant counts that 1 s from 1.0 pu", refs: [{ clause: "grid-code/ECC.6.3.15.8", pin: "item (vii), PDF page 410" }, { clause: "grid-code/ECC.6.3.15.9", pin: "PDF pages 411 to 413" }] }
+        G99: { text: "Types B–D: 90% of pre-fault power within 0.5 s of voltage reaching 0.9 pu, for faults up to 140 ms. No figure for longer ones", refs: [{ clause: "erec-g99/12.3", pin: "12.3.1.7(e), PDF page 153" }, { clause: "erec-g99/13.3", pin: "13.3.1, 13.3.1.11(e), PDF pages 171 and 176" }] }
+        IE:  { text: "PPMs, batteries included. Fault cleared within 140 ms: 90% within 500 ms. Only a longer fault gets 1 s. The 90% is of available power or set-point, whichever is lower; the clock starts when voltage reaches 90%", refs: [{ clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(b), PDF page 384" }] }
+        NI:  { text: "PPMs, transmission or distribution (5 MW+). Fault cleared within 140 ms: 90% of steady-state power within 500 ms. Only a longer fault gets 1 s. The clock starts when voltage is back in the normal range", refs: [{ clause: "soni-grid-code/CC.S2.1.4.6", pin: "RfG, PDF page 209" }, { clause: "soni-grid-code/CC.S2.1.3.9", pin: "item (c), Non-RfG, PDF page 206" }, { clause: "soni-grid-code/CC.S2.2.3.4", pin: "CC.S2.2.3.9, RfG on distribution, PDF page 222" }, { clause: "soni-grid-code/CC.S2.2.3.3", pin: "item (c), Non-RfG on distribution, PDF page 219" }] }
+    - param: "Current priority during the dip"
+      cells:
+        GB:  { text: "Reactive (not in grid forming mode)", ref: { clause: "grid-code/ECC.6.3.16", pin: "ECC.6.3.16.1.5" } }
+        G99: { text: "Reactive first, Types B–D, as in the Grid Code", refs: ["erec-g99/12.6", "erec-g99/13.6"] }
+        IE:  { text: "ACTIVE, scaled to retained voltage", ref: { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(c)" } }
+        NI:  { text: "Reactive, for RfG PPMs. Batteries: ask SONI", refs: ["soni-grid-code/CC.S2.1.4.5", "soni-grid-code/CC.S2.1.12.2"] }
+        RfG: { text: "The TSO chooses, for PPM types C and D. Fast fault current itself is the system operator's option", refs: [{ clause: "nc-rfg/Art.21", pin: "21(3)(e)" }, { clause: "nc-rfg/Art.20", pin: "20(2)(b)" }] }
+    - param: "Fast fault current timing"
+      cells:
+        GB:  { text: "PPMs, Types B to D: 65% of the required change in reactive current by 60 ms, all of it by 120 ms. The clock starts when voltage at the entry point falls below 0.9 pu", ref: { clause: "grid-code/ECC.6.3.16", pin: "ECC.6.3.16.1.4, PDF page 416" } }
+        G99: { text: "PPMs, Types B to D: 65% of the required change in reactive current by 60 ms, all of it by 120 ms, as GB. The clock starts with the fault", refs: [{ clause: "erec-g99/13.6", pin: "Figure 13.17, PDF pages 184 and 185" }, { clause: "erec-g99/12.6", pin: "Figure 12.8, PDF page 157" }] }
+        IE:  { text: "Rise within 100 ms, settle within 300 ms", ref: { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(c)" } }
+        NI:  { text: "Rise within 100 ms, settle within 300 ms (RfG PPMs only)", ref: "soni-grid-code/CC.S2.1.4.5" }
+    - param: "Fast fault current: how much"
+      cells:
+        GB:  { text: "PPMs, up to 1.0 pu, due once voltage is down to 0.5 pu. The base is the module's current at full MW and 0.95 pf, so 1.05 × MW in MVA; a unit's base is lower if other plant supplies some MVAr. A maker's 1.1 pu may be on another base", refs: [{ clause: "grid-code/ECC.6.3.16", pin: "ECC.6.3.16.1.7, PDF page 417" }] }
+        G99: { text: "PPMs, Types B to D: up to 1.0 pu, due once voltage is down to 0.5 pu. The base is the current at full MW and 0.95 pf, at 1.0 pu voltage, so 1.05 × MW in MVA: 10.53 MVA for 10 MW", refs: [{ clause: "erec-g99/13.6", pin: "13.6.2(d), PDF page 185" }] }
+        IE:  { text: "At least in proportion to the voltage dip, within the plant's rating", ref: { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(c)" } }
+        NI:  { text: "RfG PPMs: within the plant's capability", ref: "soni-grid-code/CC.S2.1.4.5" }
+    - param: "Very low output"
+      cells:
+        GB:
+          text: "PPMs below 5% of Rated MW need not meet the rule for dips longer than 140 ms. Batteries still must. The rule for dips up to 140 ms holds at any output"
+          refs: [{ clause: "grid-code/ECC.6.3.15.10", pin: "item (i), PDF page 413" }]
+        G99:
+          text: "PPMs, Types B to D, batteries included: the whole ride-through section falls away below 5% of Registered Capacity"
+          refs: [{ clause: "erec-g99/12.3", pin: "12.3.4(a), PDF page 154" }, { clause: "erec-g99/13.3", pin: "13.3.4(a), PDF page 177" }]
+    - param: "Synchronous condensers"
+      cells:
+        GB:  { text: "No curve for them. The Grid Code's curves are written for power generating modules (Types B–D), HVDC and offshore transmission plant, and it defines condensers separately. Agree the requirement with NESO", refs: [{ clause: "grid-code/ECC.6.3.15", pin: "ECC.6.3.15.1.1, .1.2" }, "grid-code/GD.Synchronous-Compensation"] }
+        G99: { text: "None: G99's technical rules do not in general apply to synchronous compensators. The DNO says if a site needs anything special", refs: [{ clause: "erec-g99/7.1.7", pin: "PDF page 73" }] }
+        IE:  { text: "0 pu to 150 ms, 0.5 pu to 450 ms, 0.9 pu after", ref: "eirgrid-grid-code/SCU1.4.1" }
+        NI:  { text: "0 pu to 150 ms, 0.5 pu to 450 ms, 0.9 pu after", refs: [{ clause: "soni-grid-code/CC.S4.1.8.1", pin: "PDF page 249" }] }
+
+examples:
+  - id: floor-one-second-in
+    title: "One second in: must I still be connected?"
+    question: >-
+      A fault clears in time, but recovery is slow: {t} s after it began, the
+      voltage at the measurement point is only {V} pu. Must the plant still be
+      on? Take a wind farm on GB's 110 kV and above curve, an Irish RfG wind
+      farm, and an Irish battery.
+    given:
+      - { name: t, tex: 't', value: 1.0, unit: "s", digits: 1, say: "Time since the fault began" }
+      - { name: V, tex: 'V', value: 0.30, unit: "pu", digits: 2, say: "Voltage now" }
+    steps:
+      - { name: gb, tex: 'U_{GB}', expr: "0.85 * (t - 0.14) / (2.2 - 0.14)", unit: "pu", digits: 3, say: "GB: 0 pu at 0.14 s, ramp to 0.85 pu at 2.2 s", expect: 0.3549 }
+      - { name: ie, tex: 'U_{IE}', expr: "0.85 * (t - 0.15) / (2.9 - 0.15)", unit: "pu", digits: 3, say: "Irish RfG PPM: 0 pu at 0.15 s, ramp to 0.85 pu at 2.9 s", expect: 0.2627 }
+      - { name: bs, tex: 'U_{BESS}', expr: "0.15 + (0.9 - 0.15) * (t - 0.625) / (3 - 0.625)", unit: "pu", digits: 3, say: "Irish battery (Non-RfG): 0.15 pu at 0.625 s, ramp to 0.9 pu at 3 s", expect: 0.2684 }
+    answer: "At {t} s the floor is {gb} pu in GB, {ie} pu for the Irish wind farm and {bs} pu for the Irish battery. At {V} pu the GB plant may disconnect. Both Irish plants must stay on."
+    takeaway: >-
+      An undervoltage trip that fits the GB curve can be too fast for Ireland.
+      Time runs from the start of the fault, not from when it clears. "May
+      disconnect" is not "should": the GB code still wants undervoltage
+      protection set as wide as the plant can stand.
+    refs:
+      - { clause: "grid-code/ECC.6.3.15", pin: "Table ECC.6.3.15.6" }
+      - { clause: "grid-code/ECC.6.3.15.8", pin: "item (vi)" }
+      - "eirgrid-grid-code/PPM1.4.2-f"
+      - "eirgrid-grid-code/PPM1.4.1"
+
+  - id: current-split-two-codes
+    title: "One dip, two codes: where does the current go?"
+    question: >-
+      A plant (in GB, not in grid forming mode) is at full MW when voltage drops
+      to {V} pu. Its inverters can give {Im} pu of current. How much is active and
+      how much reactive under the GB rule, and under the Irish one? All currents
+      are on the plant's current at full MW and 0.95 power factor.
+    given:
+      - { name: V, tex: 'V', value: 0.5, unit: "pu", digits: 1, say: "Voltage left, at the connection point" }
+      - { name: Im, tex: 'I_{max}', value: 1.1, unit: "pu", digits: 1, say: "Inverter current limit" }
+      - { name: I0, tex: 'I_{P0}', value: 0.95, unit: "pu", digits: 2, say: "Active current before the dip, at 1.0 pu voltage" }
+      - { name: Qg, tex: 'I_{Q,GB}', value: 1.0, unit: "pu", digits: 1, say: "Reactive current GB asks for at this voltage" }
+    steps:
+      - { name: Pg, tex: 'I_{P,GB}', expr: "sqrt(Im^2 - Qg^2)", unit: "pu", digits: 2, say: "GB: reactive first, active gets what is left", expect: 0.4583 }
+      - { name: mg, tex: 'm_{GB}', expr: "100 * V * Pg / I0", unit: "%", digits: 0, say: "GB: MW during the dip, as a share of MW before it", expect: 24.12 }
+      - { name: pe, tex: 'P_{IE}', expr: "V * I0", unit: "pu", digits: 3, say: "Ireland: active power in proportion to the voltage left", expect: 0.475 }
+      - { name: Pe, tex: 'I_{P,IE}', expr: "pe / V", unit: "pu", digits: 2, say: "The active current that needs: no lower than before", expect: 0.95 }
+      - { name: Qe, tex: 'I_{Q,IE}', expr: "sqrt(Im^2 - Pe^2)", unit: "pu", digits: 2, say: "Ireland: reactive gets what is left", expect: 0.5545 }
+      - { name: me, tex: 'm_{IE}', expr: "100 * pe / I0", unit: "%", digits: 0, say: "Ireland: MW during the dip, as a share of MW before it", expect: 50 }
+    answer: "GB: {Qg} pu reactive, {Pg} pu active, and {mg}% of the MW. Ireland: {Pe} pu active, up to {Qe} pu reactive, and {me}% of the MW."
+    takeaway: >-
+      The same grid-following inverter needs opposite priority settings, so a
+      model tuned for GB cannot be reused in Ireland as it is. The Irish code wants reactive current
+      at least in proportion to the dip but prints no gain: ask EirGrid which one
+      to use.
+    refs:
+      - { clause: "grid-code/ECC.6.3.16", pin: "Figure ECC.6.3.16(a); ECC.6.3.16.1.5, .1.7" }
+      - { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(a), (c)" }
+
+  - id: voltage-at-the-inverter
+    title: "The code says 0.15 pu. What does the inverter see?"
+    question: >-
+      An Irish battery must ride through {V} pu at the HV terminals of its grid
+      transformer. There is {X} pu of reactance between that point and the
+      inverters. What is the voltage at the inverters while they give {Ip} pu
+      active and {Iq} pu reactive current? Resistance is ignored.
+    given:
+      - { name: V, tex: 'V', value: 0.15, unit: "pu", digits: 2, say: "Voltage at the grid transformer's HV terminals" }
+      - { name: X, tex: 'X', value: 0.2, unit: "pu", digits: 2, say: "Grid transformer, cables and unit transformers together" }
+      - { name: Ip, tex: 'I_P', value: 0.95, unit: "pu", digits: 2, say: "Active current, in phase with V" }
+      - { name: Iq, tex: 'I_Q', value: 0.55, unit: "pu", digits: 2, say: "Reactive current into the grid" }
+    steps:
+      - { name: a, tex: 'V_{a}', expr: "V + X * Iq", unit: "pu", digits: 3, say: "Part in line with V: reactive current lifts it", expect: 0.26 }
+      - { name: b, tex: 'V_{b}', expr: "X * Ip", unit: "pu", digits: 3, say: "Part at a right angle: from active current", expect: 0.19 }
+      - { name: Vt, tex: 'V_t', expr: "sqrt(a^2 + b^2)", unit: "pu", digits: 2, say: "Voltage at the inverters", expect: 0.3220 }
+      - { name: V0, tex: 'V_{t0}', expr: "sqrt(V^2 + b^2)", unit: "pu", digits: 2, say: "Before the reactive current has risen: active current only", expect: 0.2421 }
+    answer: "The inverters see about {Vt} pu, not {V} pu. Before the reactive current has risen they see about {V0} pu, and with no current at all {V} pu."
+    takeaway: >-
+      Holding the inverter terminals at {V} pu tests something harder than the
+      code asks. Undervoltage trips inside the inverter are a different matter:
+      check them against the lowest figure. Reactive current may take 100 ms to
+      rise, and an inverter that blocks its current sees {V} pu.
+    refs:
+      - "eirgrid-grid-code/PPM1.4.1"
+      - { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(c), rise time" }
+
+pitfalls:
+  - title: "Testing at the wrong point"
+    body: >-
+      Applying a retained voltage at the inverter terminals, or on the wrong
+      side of the grid transformer, tests a different requirement. Irish non-RfG
+      PPMs are measured at the transformer's HV terminals; RfG PPMs at the
+      connection point.
+    refs: ["eirgrid-grid-code/PPM1.4.1", "eirgrid-grid-code/PPM1.4.2-f"]
+  - title: "Picking the curve by age instead of status"
+    body: >-
+      "New, so it must be RfG" is wrong for storage: the Irish and NI definitions
+      make a new battery Non-RfG (SONI has a clause that muddies this, so ask).
+      The reverse error matters too. The Non-RfG curve never tests 0 pu, which a
+      transmission-connected RfG wind farm must survive for 150 ms.
+    refs: ["eirgrid-grid-code/Glossary.RfG", "soni-grid-code/Glossary.RfG", "soni-grid-code/CC.S2.1.12.2", "eirgrid-grid-code/PPM1.4.2-f", "soni-grid-code/CC.S2.1.4"]
+  - title: "Carrying GB FFCI tuning into Ireland"
+    body: >-
+      Converter controls tuned for GB put reactive current first. EirGrid's
+      PPM1.4.2(c) puts active power first — current limits and priority logic
+      may need retuning, and the model must reflect it.
+    refs:
+      - { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(c)" }
+      - "grid-code/ECC.6.3.16"
+  - title: "Unbalanced faults in a positive-sequence tool"
+    body: >-
+      GB and Ireland both count dips on any phase. An RMS positive-sequence
+      model does not show phase voltages, so check how your tool represents
+      unbalanced faults, or use EMT where it matters.
+    refs:
+      - { clause: "grid-code/ECC.6.3.15", pin: "ECC.6.3.15.1" }
+      - "eirgrid-grid-code/PPM1.4.1"
+  - title: "Reading a voltage–duration line as a voltage trace"
+    body: >-
+      GB's long-dip figures look like a ride-through curve but are not one. Each
+      point is a whole dip, held at that voltage for that long. NESO's PPM study
+      cases (30% retained for 0.384 s, 50% retained for 0.71 s) are points on the
+      line. Percentages are voltage left, not voltage lost.
+    refs: ["grid-code/ECC.6.3.15.9", "grid-code/ECP.A.3.5"]
+  - title: "Ignoring the grid-strength inputs"
+    body: >-
+      Ride-through depends on pre-fault operating point and post-fault short-
+      circuit level. RfG has the TSO supply them; SONI publishes them in its
+      Transmission Forecast Statement. Use those, not a default stiff source.
+    refs:
+      - { clause: "nc-rfg/Art.14", pin: "14(3)(a)(iv)–(v)" }
+      - { clause: "soni-grid-code/CC.S2.1.4", pin: "CC.S2.1.4.3" }
+  - title: "One recovery time, two limits"
+    body: >-
+      A supplier's "800 ms after a 150 ms fault" passes, because longer faults
+      get 1 s. For a 140 ms fault the limit is 500 ms, so it fails. That holds
+      for Irish and NI PPMs, and for Grid Code Types C and D in Supergrid
+      dips. G99 prints only 0.5 s. Get both times, the MW reached, and the
+      voltage that starts the clock.
+    refs:
+      - { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(b), PDF page 384" }
+      - "soni-grid-code/CC.S2.1.4.6"
+      - { clause: "soni-grid-code/CC.S2.1.3.9", pin: "item (c), PDF page 206" }
+      - { clause: "grid-code/ECC.6.3.15.8", pin: "item (vii), PDF page 410" }
+      - { clause: "grid-code/ECC.6.3.15.9", pin: "PDF pages 411 to 413" }
+  - title: "NI battery: no extra MVAr after the dip"
+    body: >-
+      On NI transmission, a Non-RfG PPM, batteries included, must not draw more
+      MVAr on average in the 10 s after a disturbance than just before it. If it
+      was exporting MVAr, it must draw none during the dip or straight after.
+      The RfG and distribution clauses have no such rule. Plot MVAr for at least
+      those 10 s.
+    refs:
+      - { clause: "soni-grid-code/CC.S2.1.3.9", pin: "item (d), PDF page 206" }
+
+inStudies:
+  - title: "The FRT study"
+    body: >-
+      GB Grid Code: 140 ms balanced and unbalanced faults at full MW and maximum
+      leading MVAr with minimum fault level, then balanced long dips at full MW
+      and zero MVAr (PPMs: 30% for 0.384 s, 50% for 0.71 s, 80% for 2.5 s, 85%
+      for 180 s). G99 needs only the 140 ms set. In each run check the plant
+      stays stable, supplies the current and restores power in time.
+    refs:
+      - { clause: "grid-code/ECP.A.3.5", pin: "ECP.A.3.5.1" }
+      - { clause: "erec-g99/C.7", pin: "C.7.5" }
+      - { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.6 (validation)" }
+  - title: "The FRT test"
+    body: >-
+      GB: PPM power stations of 100 MW or more test one Power Park Unit with the
+      fault types and times of ECC.6.3.15, unless NESO has accepted a
+      manufacturer's report. The results help validate the model.
+    refs: ["grid-code/ECP.A.6.7", "grid-code/ECP.7.2.2", "grid-code/ECP.11"]
+
+reading:
+  - { source: "machowski-2020", section: "6", why: "Large-disturbance (transient) stability — why clearing time matters for synchronous plant" }
+  - { source: "machowski-2020", section: "6.3.4", why: "Equal area criterion" }
+  - { source: "machowski-2020", section: "6.1.5", why: "How the AVR changes the outcome" }
+  - { source: "kundur-1994", section: "13", why: "Transient stability" }
+  - { source: "glover-2017", section: "11", why: "Transient stability, textbook level" }
+  - { source: "grainger-1994", section: "stability", why: "Classic treatment of the stability chapter" }
+  - { source: "ieee-stability-2021", why: "Converter-driven stability as its own class" }
+  - { source: "cigre-gb16", why: "Modelling FRT behaviour of converter plant, RMS vs EMT" }
+
+concepts:
+  - three-phase-fault-lll
+  - critical-clearing-time
+  - equal-area-criterion
+  - the-swing-equation
+  - fault-level-definition
+  - fault-current-contribution
+  - inverter-based-resources-ibr
+  - grid-following-inverter
+  - stability-study-methodology
+
+related: [protection, grid-strength, models-compliance, reactive-voltage, landscape]

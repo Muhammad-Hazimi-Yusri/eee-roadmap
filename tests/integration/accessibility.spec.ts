@@ -109,6 +109,17 @@ test.describe('Interactive state accessibility', () => {
     await checkA11y(page);
   });
 
+  test('sign-in button has no a11y violations in any state', async ({ page }) => {
+    await page.goto('/about/');
+    // Without a database address, as here and on GitHub, the button is hidden. The live site shows it.
+    for (const state of ['login', 'user', 'loading']) {
+      await page.evaluate(s => document.getElementById('auth-wrapper')!.setAttribute('data-state', s), state);
+      await expect(page.locator('#auth-wrapper button:visible').first()).toBeVisible();
+      const results = await new AxeBuilder({ page }).include('#auth-wrapper').withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+      expect(results.violations, state).toEqual([]);
+    }
+  });
+
   test('open concept window has no a11y violations', async ({ page }) => {
     await page.goto('/roadmaps/fundamentals/');
     await page.waitForSelector('body[data-js-ready="true"]');

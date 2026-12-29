@@ -1,0 +1,278 @@
+---
+// Swim lanes from contract to operation: which model, study or test is due at
+// each gate in GB, Ireland and Northern Ireland. Static HTML, no script.
+// Every number here is also a cited claim in topic.yaml (mostly the matrix
+// rows "Model due", "Tests on site", "ION limits", "Fixing a model that is wrong").
+type Kind = 'Model' | 'Study' | 'Test' | 'Paper';
+interface Item { kind: Kind; when?: string; what: string }
+interface Stage { gate: string; name: string; note: string; GB: Item[]; IE: Item[]; NI: Item[] }
+
+const LANES = ['GB', 'IE', 'NI'] as const;
+const LANE_NAMES = { GB: 'Great Britain', IE: 'Ireland', NI: 'Northern Ireland' };
+
+const stages: Stage[] = [
+  {
+    gate: '1', name: 'Design', note: 'Agreement signed, plant being designed',
+    GB: [{ kind: 'Paper', what: 'Ask NESO for fault levels and software versions' }],
+    IE: [{ kind: 'Model', when: 'By the earlier of', what: '18 months before the scheduled Operational Date and 6 months after signing' }],
+    NI: [{ kind: 'Model', when: '6 months before energising', what: 'RMS and EMT models' }],
+  },
+  {
+    gate: 'EON', name: 'Energise', note: 'Permission to energise from the network',
+    GB: [{ kind: 'Paper', what: 'Protection settings' }],
+    IE: [
+      { kind: 'Paper', what: 'Protection and control settings agreed' },
+      { kind: 'Model', when: '12 and 3 months before', what: 'Condensers: preliminary and final EMT model' },
+    ],
+    NI: [{ kind: 'Paper', what: 'Protection and control settings agreed' }],
+  },
+  {
+    gate: 'ION', name: 'Synchronise', note: 'Permission to run for a limited time',
+    GB: [
+      { kind: 'Model', when: '3 months before the ION date', what: 'RMS model; EMT too if converter-connected' },
+      { kind: 'Study', when: '28 days before first synchronising', what: 'ECP.A.3 studies' },
+    ],
+    IE: [{ kind: 'Paper', when: 'Lasts up to 24 months', what: "EirGrid's ION checklist" }],
+    NI: [{ kind: 'Paper', when: 'Lasts up to 24 months', what: 'Information listed in CC10' }],
+  },
+  {
+    gate: '4', name: 'Test', note: 'The plant shows what it can do',
+    GB: [{ kind: 'Test', what: 'ECP.A.5 synchronous, ECP.A.6 PPM' }],
+    IE: [{ kind: 'Test', when: '15 Business Days ahead', what: 'Give notice of tests agreed with EirGrid' }],
+    NI: [{ kind: 'Test', when: 'Programme 6 weeks ahead', what: 'RfG units: schedule approved by SONI' }],
+  },
+  {
+    gate: 'FON', name: 'Prove', note: 'Model and tests must agree',
+    GB: [{ kind: 'Model', when: 'Within 3 months of finishing tests', what: 'Updated model, overlaid on the results' }],
+    IE: [{ kind: 'Model', when: 'Within 90 Business Days of the tests ending', what: 'Revised model, if the first is not valid' }],
+    NI: [{ kind: 'Study', what: 'Simulations compared with the tests' }],
+  },
+  {
+    gate: '6', name: 'Operate', note: 'The model must stay true',
+    GB: [
+      { kind: 'Model', when: "54 days from NESO's notice", what: 'Fix a model that is wrong' },
+      { kind: 'Paper', when: 'Within 5 years', what: 'Confirm compliance again' },
+    ],
+    IE: [{ kind: 'Model', when: "90 Business Days from EirGrid's request", what: 'New software version' }],
+    NI: [{ kind: 'Model', when: "30 Business Days from SONI's notice", what: 'Fix a model that is wrong' }],
+  },
+];
+const isNotice = (g: string) => /ON$/.test(g);
+---
+
+<div class="mc">
+  <ol class="mc__list" aria-label="Models, studies and tests due at each stage, by country">
+    {stages.map(s => (
+      <li class={`mc__stage${isNotice(s.gate) ? ' mc__stage--notice' : ''}`}>
+        <div class="mc__head">
+          <span class="mc__gate" aria-hidden={isNotice(s.gate) ? undefined : 'true'}>{s.gate}</span>
+          <span class="mc__title"><strong>{s.name}</strong><span class="mc__note">{s.note}</span></span>
+        </div>
+        <ul class="mc__lanes">
+          {LANES.map(l => (
+            <li class={`mc__lane mc__lane--${l.toLowerCase()}`}>
+              <abbr class="mc__tag" title={LANE_NAMES[l]}>{l}</abbr>
+              <div class="mc__items">
+                {s[l].map(it => (
+                  <p class="mc__item">
+                    <span class={`mc__kind mc__kind--${it.kind.toLowerCase()}`}>{it.kind}</span>
+                    {it.when && <strong class="mc__when">{it.when}</strong>}
+                    <span class={it.when ? 'mc__what mc__what--below' : 'mc__what'}>{it.what}</span>
+                  </p>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </li>
+    ))}
+  </ol>
+  <p class="mc__foot">
+    GB: EU Code plant with a Bilateral Agreement; the 3 months after tests is NESO guidance, the rest is Grid Code.
+    Ireland: EON, ION and FON are written for RfG units and condensers, not batteries.
+    NI: transmission-connected plant.
+  </p>
+</div>
+
+<style>
+  .mc {
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+
+  .mc__list,
+  .mc__lanes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .mc__stage {
+    position: relative;
+    padding: 0 0 0.9rem 3.4rem;
+  }
+
+  .mc__stage::before {
+    content: "";
+    position: absolute;
+    left: 1.3rem;
+    top: 1.2rem;
+    bottom: -0.4rem;
+    border-left: 2px solid var(--color-border);
+  }
+
+  .mc__stage:last-child::before {
+    display: none;
+  }
+
+  .mc__head {
+    display: flex;
+    align-items: center;
+    min-height: 2rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .mc__gate {
+    position: absolute;
+    left: 0;
+    top: 0.1rem;
+    width: 2.7rem;
+    height: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border: 2px solid var(--color-border);
+    border-radius: 0.9rem;
+    background: var(--color-bg);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .mc__stage--notice .mc__gate {
+    border-color: var(--color-text);
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  .mc__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.6rem;
+  }
+
+  .mc__title strong {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+  }
+
+  .mc__note {
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+  }
+
+  .mc__lanes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  .mc__lane {
+    --tone: var(--fg-other);
+
+    display: flex;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 0.4rem 0.5rem;
+    border-left: 4px solid var(--tone);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--tone) 9%, var(--color-bg));
+  }
+
+  .mc__lane--gb { --tone: var(--fg-gb); }
+
+  .mc__lane--ie { --tone: var(--fg-ie); }
+
+  .mc__lane--ni { --tone: var(--fg-ni); }
+
+  .mc__tag {
+    flex: none;
+    width: 1.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--tone);
+    text-decoration: none;
+  }
+
+  .mc__items {
+    min-width: 0;
+  }
+
+  .mc__item {
+    margin: 0;
+  }
+
+  .mc__item + .mc__item {
+    margin-top: 0.4rem;
+  }
+
+  .mc__kind {
+    display: inline-block;
+    margin-right: 0.35rem;
+    padding: 0 0.3rem;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--color-text);
+  }
+
+  .mc__kind--model { border-width: 2px; font-weight: 700; }
+
+  .mc__kind--study { border-style: dashed; }
+
+  .mc__kind--test { border-radius: 0.7rem; }
+
+  .mc__kind--paper { border-color: transparent; padding-left: 0; color: var(--color-text-muted); }
+
+  .mc__when,
+  .mc__what {
+    color: var(--color-text);
+  }
+
+  .mc__what--below {
+    display: block;
+  }
+
+  .mc__foot {
+    margin: 0.2rem 0 0;
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+    line-height: 1.5;
+  }
+
+  @media (width <= 640px) {
+    .mc__stage {
+      padding-left: 0;
+    }
+
+    .mc__stage::before {
+      display: none;
+    }
+
+    .mc__gate {
+      position: static;
+      flex: none;
+      margin-right: 0.6rem;
+    }
+
+    .mc__lanes {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.3rem;
+    }
+  }
+</style>

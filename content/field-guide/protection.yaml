@@ -1,0 +1,456 @@
+id: protection
+title: "Protection, fault clearance & loss of mains"
+kicker: "Clear the fault fast, get off a dead network, and stay on through everything else"
+order: 11
+checked: "2026-12-24"
+
+asks:
+  - "How fast must protection clear a fault at my connection, and who sets the time?"
+  - "Which voltage, frequency and loss-of-mains settings does G99 want?"
+  - "Why does G99 wait 2.5 s on undervoltage, and can I shorten it?"
+  - "Is vector shift still allowed?"
+  - "Can an island form without the RoCoF relay noticing?"
+  - "Will an overcurrent relay see my battery or solar farm feed a fault?"
+
+summary: >-
+  Network protection clears faults, interface protection takes the plant off a
+  dead or islanded network, and plant protection limits damage to the plant.
+  Each has its own rulebook, and none of them may trip the plant during a dip it
+  has to ride through.
+
+bigPicture: |
+  - **Clearing means relay plus breaker.** In GB and NI the clock runs from the
+    start of the fault until the breaker's arc is out.
+  - **Fast and slow pull against each other.** Interface protection must trip
+    before the network recloses, but not during a dip the plant must ride
+    through.
+  - **Who writes the numbers.** Transmission: the connection agreement, inside
+    limits in each grid code. GB distribution: G99 Table 10.1 and the DNO.
+  - **The hard island is the balanced one.** If generation matches the trapped
+    load, voltage and frequency barely move.
+  - **Converters change the evidence.** Fault current close to load current is
+    hard for a relay to recognise.
+
+visuals: [protection-timing]
+
+keyIdeas:
+  - title: "Three jobs, three rulebooks"
+    body: >-
+      Protection at a GB transmission connection is agreed with NESO and written
+      into the Bilateral Agreement. Interface protection for GB distribution is
+      G99 Section 10. Protecting the plant itself is the owner's job, but its
+      settings must not spoil fault ride-through. If the fault is inside the
+      plant, tripping is right.
+    refs:
+      - { clause: "grid-code/ECC.6.2.2.3", pin: "PDF page 369" }
+      - "erec-g99/Definitions.Interface-Protection"
+      - { clause: "erec-g99/10.1", pin: "10.1.1, 10.1.2" }
+      - { clause: "grid-code/ECC.6.3.15.8", pin: "item (vi)" }
+      - { clause: "erec-g99/12.3", pin: "12.3.1.7(d)" }
+  - title: "GB: the code limits what the agreement may ask"
+    body: >-
+      For transmission connections the Bilateral Agreement sets the clearance
+      time. The shortest it can demand is 80 ms above 300 kV, 100 ms above 132
+      kV up to 300 kV, and 120 ms at 132 kV and below. Longer times can be
+      agreed. The chance of a fault exceeding the agreed time must be under
+      2%. The time covers faults on your equipment and on the grid next to it.
+      Read the agreement, not only the code.
+    refs:
+      - { clause: "grid-code/ECC.6.2.2.2.2", pin: "(a)" }
+      - { clause: "grid-code/ECC.6.2.3.1.1", pin: "(a), demand and network operators" }
+      - { clause: "grid-code/CC.6.2.2.2.2", pin: "(a), same figures for older plant" }
+  - title: "Ireland and NI: these are maximum times"
+    body: >-
+      EirGrid: at most 120 ms at 110 kV, 100 ms at 220 kV and 80 ms at 400 kV,
+      for primary protection. SONI depends on the plant. Synchronous units: 100 ms
+      at 275 kV, 120 ms at 110 kV and below. Synchronous condensers: 80 ms at
+      both. PPMs, including storage: no figure in the code, so SONI specifies it.
+    refs:
+      - "eirgrid-grid-code/CC.10.1"
+      - "eirgrid-grid-code/SCU1.6.1"
+      - { clause: "soni-grid-code/CC.S1.1.6", pin: "CC.S1.1.6.2" }
+      - "soni-grid-code/CC.S4.1.5.2"
+      - { clause: "soni-grid-code/CC.S2.1.8", pin: "CC.S2.1.8.1, .2" }
+      - "soni-grid-code/CC.S2.1.12.2"
+  - title: "When the first line fails (GB transmission)"
+    body: >-
+      If main protection fails, the generator's back-up clears HV connection
+      faults within 300 ms, even at minimum infeed (800 ms in England and
+      Wales if completed before 20 January 2016). If a breaker fails to open,
+      its neighbours stop the current within 200 ms more: 280 to 320 ms from
+      fault start, by our sum, at the shortest clearance times NESO may ask
+      for. The breaker-fail rule covers above 132 kV, and 132 kV in Scotland
+      and offshore.
+    refs:
+      - { clause: "grid-code/ECC.6.2.2.2.2", pin: "(a), (b), (c), PDF pages 368 and 369; the totals are our sum" }
+      - { clause: "grid-code/GD.Fast-Fault-Current", pin: "Fault Current Interruption Time, PDF page 36" }
+  - title: "Why G99 waits 2.5 s on undervoltage"
+    body: >-
+      The delay is squeezed from both sides. On the power park curve below 110 kV
+      (Types B to D), voltage may stay under 0.8 pu until about 2.06 s. A
+      recloser with a 3 s dead time, less 0.5 s for the breaker, wants the plant
+      off by 2.5 s. So 2.5 s clears the curve with about 0.44 s to spare.
+    refs:
+      - { clause: "erec-g99/10.6.3", pin: "10.6.3" }
+      - { clause: "erec-g99/10.2.1", pin: "10.2.1(b)" }
+      - { clause: "erec-g99/12.3", pin: "Table 12.2, PDF page 153 (2.06 s is our arithmetic)" }
+      - { clause: "erec-g99/13.3", pin: "Table 13.5, PDF page 174" }
+  - title: "Loss of mains: the balanced island is the danger"
+    body: >-
+      An island can run unearthed, outside voltage and frequency limits, and
+      out of step when the grid recloses. Large imbalances show up quickly; a
+      matched one may not. For long-term parallel running, G99 requires
+      loss-of-mains protection on Types A to C: RoCoF above 1 Hz/s for a
+      continuous 0.5 s, or intertripping. For Type D the DNO decides. No RoCoF
+      relay is allowed at stations of 50 MW or more, and above 100 MW NESO
+      must sanction any loss-of-mains protection.
+    refs:
+      - { clause: "erec-g99/10.4", pin: "10.4.1 to 10.4.6" }
+      - "erec-g99/10.6.2"
+      - { clause: "erec-g99/10.3", pin: "10.3.1, PDF page 117" }
+      - { clause: "erec-g99/10.6.7", pin: "Table 10.1 and note 1, PDF pages 125 and 126" }
+  - title: "Converters: little extra current to detect"
+    body: >-
+      Outside grid forming mode, GB does not ask a PPM to exceed 1.0 pu, and it
+      defines the current in positive sequence. The rest is engineering
+      reasoning. Overcurrent relays may see little more than load. Distance and
+      directional relays may get little negative sequence to work with. Zero
+      sequence comes from the transformer's earthing. Use the manufacturer's
+      fault data.
+    refs:
+      - { clause: "grid-code/ECC.6.3.16", pin: "ECC.6.3.16.1.1, .1.5, PDF pages 415 and 417" }
+      - { source: "cigre-gb16" }
+      - "grid-code/PC.A.2.5.5.7"
+
+matrix:
+  caption: "Protection rules side by side. Each cell says which plant it covers."
+  rows:
+    - param: "Main clearance time"
+      cells:
+        GB:  { text: "Transmission: set in the Bilateral Agreement. The shortest it can demand: 80 ms (above 300 kV), 100 ms (above 132 kV to 300 kV), 120 ms (132 kV and below). Same for demand", refs: [ "grid-code/ECC.6.2.2.2.2", "grid-code/ECC.6.2.3.1.1" ] }
+        G99: { text: "The DNO specifies it. G99 gives no figure", ref: { clause: "erec-g99/10.2.1", pin: "10.2.1(a)" } }
+        IE:  { text: "At most 120 ms (110 kV), 100 ms (220 kV), 80 ms (400 kV). 66 kV: 100 ms for two and three-phase faults, 400 ms for single-phase. Condensers: same from 110 kV up", refs: [ "eirgrid-grid-code/CC.10.1", "eirgrid-grid-code/SCU1.6.1" ] }
+        NI:  { text: "At most, unless agreed otherwise. Synchronous units: 100 ms (275 kV), 120 ms (110 kV and below). Condensers: 80 ms at both. PPMs and demand: no figure, set by SONI", refs: [ "soni-grid-code/CC.S1.1.6", "soni-grid-code/CC.S4.1.5.2", "soni-grid-code/CC.S2.1.8", "soni-grid-code/CC6.4" ] }
+    - param: "What the time covers"
+      cells:
+        GB:  { text: "Fault inception to breaker arc extinction", ref: { clause: "grid-code/ECC.6.2.2.2.2", pin: "(a)" } }
+        G99: { text: "Fault current inception to arc extinction", ref: { clause: "erec-g99/10.2.1", pin: "10.2.1(a)" } }
+        IE:  { text: "Primary protection only. The clause does not say where the clock starts and stops", ref: "eirgrid-grid-code/CC.10.1" }
+        NI:  { text: "Fault inception to arc extinction", refs: [ { clause: "soni-grid-code/CC6.4", pin: "CC6.4.2(a)" }, "soni-grid-code/CC.S2.1.8" ] }
+    - param: "Back-up protection"
+      cells:
+        GB:  { text: "Generators: 300 ms at minimum infeed, for faults on the HV connections. Completed before 20 January 2016: 800 ms in England and Wales, 300 ms in Scotland. Demand above 132 kV: 300 ms on its own apparatus", refs: [ { clause: "grid-code/ECC.6.2.2.2.2", pin: "(b)" }, { clause: "grid-code/CC.6.2.2.2.2", pin: "(b), PDF page 264" }, { clause: "grid-code/ECC.6.2.3.1.1", pin: "(b)(iv), PDF page 374" } ] }
+        G99: { text: "No time given. Overcurrent may be enough as back-up for network faults; if not, directional or voltage-based relays. The DNO may also want overcurrent, earth fault, reverse power or neutral displacement protection, normally on its own equipment", refs: [{ clause: "erec-g99/10.7", pin: "note c, PDF page 130" }, "erec-g99/10.5.1"] }
+        IE:  { text: "Generators, PPMs and condensers: overcurrent, voltage-controlled overcurrent or distance, as EirGrid requires. No time given", refs: [ { clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.1(b)" }, { clause: "eirgrid-grid-code/SCU1.6.8", pin: "SCU1.6.9(b)" }, "eirgrid-grid-code/PPM1.3.2" ] }
+        NI:  { text: "Generators and PPMs provide it, and it must discriminate with the grid's. No time given", refs: [ { clause: "soni-grid-code/CC.S1.1.6", pin: "CC.S1.1.6.3" }, { clause: "soni-grid-code/CC.S2.1.8", pin: "CC.S2.1.8.3" } ] }
+    - param: "Breaker fails to open"
+      cells:
+        GB:  { text: "Current stopped within 200 ms after the breaker should have cleared it. Our sum from the start of the fault, using the shortest clearance times the code lets NESO ask for: 280 ms (above 300 kV), 300 ms (above 132 kV to 300 kV), 320 ms (132 kV, only Scotland and offshore)", refs: [{ clause: "grid-code/ECC.6.2.2.2.2", pin: "(a), (c), PDF pages 368 and 369; the totals are our sum" }, { clause: "grid-code/GD.Fast-Fault-Current", pin: "Fault Current Interruption Time, PDF page 36" }] }
+        G99: { text: "No time given. Distribution Code: back-up from other breakers is normally needed on HV; the DNO says if not", refs: [{ clause: "dcode/DPC4.4.4", pin: "(c), PDF pages 59 and 60" }] }
+        IE:  { text: "No time given. EirGrid provides the protection, where feasible, on connection-point breakers in new stations", refs: [{ clause: "eirgrid-grid-code/CC.10.8", pin: "PDF page 148" }, { clause: "eirgrid-grid-code/SCU1.6.8", pin: "condensers" }] }
+        NI:  { text: "No time given. Users other than the DNO normally provide back-up; SONI says if not. On transmission, the Connection Agreement may ask for breaker-fail protection", refs: [{ clause: "soni-grid-code/CC6.4", pin: "CC6.4.3(b), PDF page 132" }, { clause: "soni-grid-code/CC.S2.1.8", pin: "CC.S2.1.8.4, PDF page 213" }] }
+    - param: "Voltage trip settings"
+      cells:
+        GB:  { text: "Types B to D: undervoltage set as wide as possible unless narrower is agreed. In Scotland, PPMs must trip: below 80% for more than 2.5 s, above 120% (115% at 275 kV) for more than 1 s", refs: [ { clause: "grid-code/ECC.6.3.15.8", pin: "item (vi), PDF page 410" }, { clause: "grid-code/ECC.6.3.15.10", pin: "item (vi), PDF page 414" } ] }
+        G99: { text: "Long-term parallel running. Under: 20% low for 2.5 s, all Types. Over, HV: 10% high for 1.0 s and, Types A to C at sites up to 50 MW, 13% high for 0.5 s. Over, LV: 14% for 1.0 s, 19% for 0.5 s", ref: { clause: "erec-g99/10.6.7", pin: "Table 10.1" } }
+        IE:  { text: "No figures given. Interconnectors must have over and undervoltage protection, new ones with undervoltage as wide as the station can stand; other plant, if EirGrid asks", refs: [ "eirgrid-grid-code/CC.10.12", { clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.2(a)" } ] }
+        NI:  { text: "RfG units on transmission, and on distribution if dispatched or a PPM of 5 MW or more: undervoltage as wide as the plant can stand, unless SONI wants narrower", refs: [ "soni-grid-code/CC.S2.1.4.2", "soni-grid-code/CC.S2.2.3.6", "soni-grid-code/CC.S1.1.9.3" ] }
+        RfG: { text: "Type B up: undervoltage as wide as the plant can stand, unless the operator requires narrower", ref: { clause: "nc-rfg/Art.14", pin: "14(3)(a)(vii)" } }
+    - param: "Frequency trip settings"
+      cells:
+        GB:  { text: "Outside 47 to 52 Hz the owner decides whether to disconnect. In Scotland, PPMs must trip once above 52 Hz or below 47 Hz for more than 2 s", refs: [ { clause: "grid-code/ECC.6.3.13", pin: "ECC.6.3.13.1" }, { clause: "grid-code/ECC.6.3.15.10", pin: "item (vi), PDF page 414" } ] }
+        G99: { text: "Long-term parallel running, all Types: 47.5 Hz for 20 s, 47.0 Hz for 0.5 s, 52.0 Hz for 0.5 s", ref: { clause: "erec-g99/10.6.7", pin: "Table 10.1" } }
+        IE:  { text: "Generators: underfrequency protection is mandatory, and EirGrid may require overfrequency too. No setting given. Batteries that cannot switch to generating must be able to disconnect their demand automatically after more than 1 minute below 49.5 Hz; EirGrid directs when it is used", refs: [{ clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.1(c), CC.10.9.2(b)" }, "eirgrid-grid-code/OC.5.5.8"] }
+        NI:  { text: "Non-RfG PPMs of 5 MW or more, batteries included: a high-frequency trip settable from 51 to 52 Hz. Batteries that cannot switch to generating must be able to disconnect their demand automatically after more than 1 minute below 49.5 Hz; SONI directs when it is used", refs: [{ clause: "soni-grid-code/CC.S2.1.7.2", pin: "item (a)" }, "soni-grid-code/CC.S2.1.11.4", "soni-grid-code/CC.S2.2.5.4"] }
+    - param: "Loss of mains"
+      cells:
+        GB:  { text: "No setting in the ECC. A RoCoF relay that trips between 47 and 52 Hz needs NESO's agreement", ref: "grid-code/ECC.6.3.12" }
+        G99: { text: "Long-term parallel running, Types A to C: RoCoF 1 Hz/s for 0.5 s, or intertripping. Type D: the DNO decides, and intertripping is expected. No RoCoF relay at 50 MW or more; above 100 MW NESO must sanction any. Vector shift not accepted", refs: [ "erec-g99/10.4", "erec-g99/10.6.2", "erec-g99/10.6.7", { clause: "erec-g99/10.3", pin: "10.3.1" } ] }
+        IE:  { text: "No setting given. EirGrid may require it, by RoCoF or vector shift, and may prohibit ranges of settings. The same goes for demand sites with generation", refs: [ { clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.2(d)" }, { clause: "eirgrid-grid-code/CC.10.11", pin: "CC.10.11.2(c)" }, "eirgrid-grid-code/CC.10.6", { clause: "eirgrid-grid-code/SCU1.6.8", pin: "SCU1.6.10(d)" } ] }
+        NI:  { text: "No setting given. Non-RfG PPMs from 5 MW, batteries included: detect isolation at once and shut down. RfG PPMs from 5 MW and CDGUs: able to run islanded if SONI asks, detection agreed. RoCoF relays: agree with SONI. Distribution from 5 MW: protection follows G59/1/NI or its successor, without tripping inside the frequency limits", refs: [ { clause: "soni-grid-code/CC.S2.1.7.2", pin: "item (a), PDF page 211" }, { clause: "soni-grid-code/CC.S2.2.5.2", pin: "item (a), PDF page 225" }, "soni-grid-code/CC.S2.1.11.2-b", { clause: "soni-grid-code/CC.S2.2.1", pin: "item (f), PDF page 218" }, "soni-grid-code/CC5.3.3", { clause: "soni-grid-code/CC.S2.2.6.2", pin: "PDF pages 226 and 227" }, { clause: "soni-grid-code/CC8.8.7", pin: "CC8.8.7.5, PDF page 152" } ] }
+        RfG: { text: "The system operator, with the TSO, specifies RoCoF-type protection", ref: { clause: "nc-rfg/Art.13", pin: "13(1)(b)" } }
+    - param: "Fault current asked of converters"
+      cells:
+        GB:  { text: "PPMs, Types B to D, not in grid forming mode: reactive current that grows as voltage falls, up to 1.0 pu. Positive sequence values", ref: { clause: "grid-code/ECC.6.3.16", pin: "ECC.6.3.16.1.1, .1.2, .1.5" } }
+        G99: { text: "PPMs, Types B to D: same idea, within the plant's rating. Designed for transmission faults, not distribution ones", refs: [ { clause: "erec-g99/12.6", pin: "12.6.1, 12.6.2" }, { clause: "erec-g99/13.6", pin: "13.6.1, 13.6.2" } ] }
+        IE:  { text: "PPMs: reactive current at least proportional to the dip, within the plant's rating", ref: { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(c)" } }
+        NI:  { text: "RfG PPMs: for symmetrical and asymmetrical faults, within the plant's capability. No sequence split given", ref: "soni-grid-code/CC.S2.1.4.5" }
+        RfG: { text: "Type B up: the operator may specify it for three-phase faults, and unbalanced injection too", ref: { clause: "nc-rfg/Art.20", pin: "20(2)(b), (c)" } }
+    - param: "Reconnecting by itself"
+      cells:
+        GB:  { text: "Plant with a CUSC contract that follows the Balancing Codes: only on NESO's instruction", ref: "grid-code/ECC.6.2.2.11" }
+        G99: { text: "Types B to D: the DNO authorises the automatic system once, before it is installed. After each trip, every Type waits for 20 s of healthy voltage and frequency. Type D without that authorisation: ask the DNO (NESO, if you have a CUSC contract) before synchronising", refs: [{ clause: "erec-g99/10.3", pin: "10.3.3 to 10.3.5, PDF page 117" }] }
+        IE:  { text: "RfG generators and all synchronous condensers: not allowed after a grid trip unless EirGrid says so. Batteries are Non-RfG, but centrally dispatched: they synchronise again only on EirGrid's dispatch instruction, or automatically through a special protection scheme or low-frequency relay", refs: [{ clause: "eirgrid-grid-code/OC.9.5.5", pin: "PDF page 280" }, { clause: "eirgrid-grid-code/SDC2.4.2.13", pin: "item (a), PDF page 360" }, "eirgrid-grid-code/Glossary.CDGU"] }
+        NI:  { text: "RfG units: only with prior authorisation, on SONI's conditions. Batteries are Non-RfG, but a centrally dispatched one synchronises again only on SONI's dispatch instruction, or automatically through a special protection scheme or low-frequency relay", refs: [{ clause: "soni-grid-code/OC7.8", pin: "PDF page 338" }, { clause: "soni-grid-code/SDC2.4.2.13", pin: "item (a), PDF page 437" }, "soni-grid-code/Glossary.CDGU"] }
+        RfG: { text: "Type B up: needs the operator's authorisation", ref: { clause: "nc-rfg/Art.14", pin: "14(4)" } }
+    - param: "HV neutral earthing"
+      cells:
+        GB:  { text: "At 110 kV and above: HV winding in star, with a star point that can be earthed. The grid's Earth Fault Factor stays below 1.4 (1.5 in Scotland)", refs: [ "grid-code/ECC.6.3.11", { clause: "grid-code/ECC.6.2.1.1-b", pin: "132 kV and above" } ] }
+        G99: { text: "Agreed with the DNO. Below 132 kV, extra HV earths are not normally accepted while in parallel. At 132 kV, agreed in writing", ref: { clause: "erec-g99/8.2", pin: "8.2.2 to 8.2.4, PDF page 82" } }
+        IE:  { text: "110 and 220 kV: neutral brought out and insulated to run unearthed; EirGrid decides. 400 kV: solidly earthed", ref: "eirgrid-grid-code/CC.7.2.5.3" }
+        NI:  { text: "Transmission-connected users: HV winding in star, star point earthed", ref: { clause: "soni-grid-code/CC6.8", pin: "CC6.8.2" } }
+    - param: "Who signs off settings"
+      cells:
+        GB:  { text: "Agreed with NESO, written in the Bilateral Agreement, and final before anything is energised", ref: { clause: "grid-code/ECC.6.2.2.3", pin: "and ECC.6.2.2.3.6, PDF pages 369 and 370" } }
+        G99: { text: "Table 10.1 unless the DNO agrees otherwise. Later changes need written agreement", refs: [ { clause: "erec-g99/10.6.7", pin: "10.6.9, 10.6.10, PDF page 126" }, { clause: "erec-g99/10.1", pin: "10.1.5" } ] }
+        IE:  { text: "New generators (RfG), demand (DCC) and interconnectors (HVDC), and all condensers: agreed with EirGrid. Everyone: settings with an operational effect are notified, and EirGrid may prohibit some", refs: [ { clause: "eirgrid-grid-code/CC.10.12", pin: "CC.10.12.4, PDF page 155" }, { clause: "eirgrid-grid-code/CC.10.11", pin: "CC.10.11.4, PDF page 152" }, { clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.5, PDF page 149" }, { clause: "eirgrid-grid-code/SCU1.6.8", pin: "SCU1.6.13, PDF page 444" }, "eirgrid-grid-code/CC.10.6" ] }
+        NI:  { text: "Transmission generators and PPMs: agreed with SONI during the application; both must agree changes", refs: [ { clause: "soni-grid-code/CC.S1.1.6", pin: "CC.S1.1.6.5" }, { clause: "soni-grid-code/CC.S2.1.8", pin: "CC.S2.1.8.5" } ] }
+
+examples:
+  - id: grade-two-idmt-relays
+    title: "Grading two overcurrent relays"
+    question: >-
+      A site relay (setting {I1} A, time multiplier {T1}) sits below a network
+      relay (setting {I2} A). Both use the IEC standard inverse curve. The highest
+      fault current through both is {Ix} A. What time multiplier gives a {m} s
+      margin, and what happens at the lowest fault current, {In} A?
+    given:
+      - { name: Ix, tex: 'I_{max}', value: 4000, unit: "A", say: "Highest fault current through both relays" }
+      - { name: In, tex: 'I_{min}', value: 1200, unit: "A", say: "Lowest fault current through both relays" }
+      - { name: I1, tex: 'I_{s1}', value: 400, unit: "A", say: "Site relay current setting" }
+      - { name: T1, tex: 'T_1', value: 0.1, digits: 2, say: "Site relay time multiplier" }
+      - { name: I2, tex: 'I_{s2}', value: 600, unit: "A", say: "Network relay current setting" }
+      - { name: m, tex: 'm', value: 0.3, unit: "s", digits: 1, say: "Margin chosen for this example" }
+      - { name: T2, tex: 'T_2', value: 0.17, digits: 2, say: "Network relay time multiplier, once the answer below is rounded up" }
+    steps:
+      - { name: t1, tex: 't_1', expr: "T1 * 0.14 / ((Ix / I1)^0.02 - 1)", unit: "s", digits: 3, say: "Site relay at the highest current", expect: 0.297 }
+      - { name: tt, tex: 't_{target}', expr: "t1 + m", unit: "s", digits: 3, say: "Earliest the network relay may operate", expect: 0.597 }
+      - { name: Tr, tex: 'T_{req}', expr: "tt * ((Ix / I2)^0.02 - 1) / 0.14", digits: 3, say: "Time multiplier that gives exactly that", expect: 0.165 }
+      - { name: t2, tex: 't_2', expr: "T2 * 0.14 / ((Ix / I2)^0.02 - 1)", unit: "s", digits: 3, say: "Network relay with the rounded multiplier", expect: 0.615 }
+      - { name: mx, tex: 'm_{max}', expr: "t2 - t1", unit: "s", digits: 2, say: "Margin at the highest current", expect: 0.318 }
+      - { name: n1, tex: 't_1''', expr: "T1 * 0.14 / ((In / I1)^0.02 - 1)", unit: "s", digits: 2, say: "Site relay at the lowest current", expect: 0.630 }
+      - { name: n2, tex: 't_2''', expr: "T2 * 0.14 / ((In / I2)^0.02 - 1)", unit: "s", digits: 2, say: "Network relay at the lowest current", expect: 1.705 }
+      - { name: mn, tex: 'm_{min}', expr: "n2 - n1", unit: "s", digits: 2, say: "Margin at the lowest current", expect: 1.075 }
+    answer: "The network relay needs a multiplier of at least {Tr}. At {T2} it operates {mx} s after the site relay at {Ix} A, and {mn} s after it at {In} A."
+    takeaway: >-
+      Here the margin is tightest at the highest current both relays see, so set
+      it there. The price is speed: at the lowest current the network relay takes
+      {n2} s, before the breaker opens. G99 ride-through covers faults of up to
+      140 ms, so a slow clearance like this can take the plant off. Neither G99
+      nor the Distribution Code gives a margin. Use the network owner's.
+    refs:
+      - "iec-60255-151"
+      - { clause: "dcode/DPC4.4.4", pin: "(b)" }
+      - "dcode/DPC6.3"
+      - { clause: "erec-g99/12.3", pin: "12.3.1" }
+
+  - id: island-the-relay-misses
+    title: "A small island the RoCoF relay misses"
+    question: >-
+      A feeder breaker opens and leaves a {S} MVA synchronous generator, H = {H} s,
+      feeding the local load with {dP} MW too much generation. Does G99's setting
+      of {lim} Hz/s for 0.5 s catch it? What if the surplus is {dQ} MW? Take the
+      surplus as constant and ignore the governor at first.
+    given:
+      - { name: S, tex: 'S', value: 5, unit: "MVA", say: "Generator rating" }
+      - { name: H, tex: 'H', value: 3, unit: "s", say: "Inertia constant on that rating" }
+      - { name: Pr, tex: 'P_r', value: 4.5, unit: "MW", say: "Registered Capacity, also the output before the breaker opened" }
+      - { name: dP, tex: '\Delta P', value: 0.5, unit: "MW", say: "Surplus, first case" }
+      - { name: dQ, tex: '\Delta P''', value: 1, unit: "MW", say: "Surplus, second case" }
+      - { name: lim, tex: 'r_{set}', value: 1, unit: "Hz/s", say: "RoCoF setting" }
+    steps:
+      - { name: r, tex: 'r', expr: "50 * dP / (2 * H * S)", unit: "Hz/s", digits: 2, say: "Rate of change, first case", expect: 0.8333 }
+      - { name: q, tex: 'r''', expr: "50 * dQ / (2 * H * S)", unit: "Hz/s", digits: 2, say: "Rate of change, second case", expect: 1.6667 }
+      - { name: dM, tex: '\Delta P_{min}', expr: "2 * H * S * lim / 50", unit: "MW", digits: 1, say: "Smallest surplus the relay can detect", expect: 0.6 }
+      - { name: pc, tex: 'p', expr: "100 * dM / S", unit: "%", digits: 0, say: "As a share of the generator's rating", expect: 12 }
+      - { name: to, tex: 't_{52}', expr: "(52 - 50) / r + 0.5", unit: "s", digits: 1, say: "First case: time to reach 52 Hz, plus the 0.5 s overfrequency delay", expect: 2.9 }
+      - { name: fs, tex: 'f_{s}', expr: "50.4 + 5 * dP / Pr", unit: "Hz", digits: 2, say: "First case, if LFSM-O at 10% droop cancels the surplus in time: the frequency where it settles", expect: 50.956 }
+    answer: "With {dP} MW the frequency climbs at {r} Hz/s and the RoCoF relay stays silent. Overfrequency protection would operate after about {to} s. With {dQ} MW the rate is {q} Hz/s and the RoCoF relay operates after its 0.5 s delay."
+    takeaway: >-
+      The RoCoF relay misses any imbalance under {dM} MW, {pc}% of the rating. If
+      LFSM-O acts fast enough the island could settle near {fs} Hz, inside every
+      G99 frequency setting, and only voltage would be left to trip it. Even the
+      {to} s trip, plus about 0.1 s for the breaker, is no quicker than a 3 s
+      recloser. Where a close match is credible, ask about intertripping.
+    refs:
+      - { clause: "erec-g99/10.6.7", pin: "Table 10.1; notes 1 and 2, PDF page 126" }
+      - { clause: "erec-g99/D.2", pin: "D.2.1, D.2.2" }
+      - { clause: "erec-g99/12.2", pin: "12.2.4.1, PDF pages 149 and 150" }
+      - { clause: "erec-g99/10.2.1", pin: "10.2.1(b)" }
+      - { source: "machowski-2020", section: "17.2.1.2" }
+
+  - id: relay-blind-to-converter
+    title: "Does the overcurrent relay see the plant feed a fault?"
+    question: >-
+      A {S} MVA battery connects at {U} kV. Its overcurrent relay is set to {ks}
+      times rated current so that full export does not trip it. The manufacturer
+      gives {kf} pu fault current. Does the relay start for a grid fault fed by
+      the battery? Compare a synchronous machine of the same rating.
+    given:
+      - { name: S, tex: 'S', value: 30, unit: "MVA", say: "Plant rating" }
+      - { name: U, tex: 'U', value: 33, unit: "kV", say: "Connection voltage" }
+      - { name: ks, tex: 'k_s', value: 1.2, digits: 1, say: "Relay setting, times rated current" }
+      - { name: kf, tex: 'k_f', value: 1.1, unit: "pu", digits: 1, say: "Converter fault current" }
+      - { name: xd, tex: 'x_d''''', value: 0.2, unit: "pu", digits: 2, say: "Machine sub-transient reactance" }
+      - { name: xt, tex: 'x_t', value: 0.1, unit: "pu", digits: 2, say: "Machine transformer reactance" }
+    steps:
+      - { name: Ir, tex: 'I_r', expr: "1000 * S / (sqrt(3) * U)", unit: "A", digits: 0, say: "Rated current", expect: 524.9 }
+      - { name: Is, tex: 'I_s', expr: "ks * Ir", unit: "A", digits: 0, say: "Relay setting", expect: 629.8 }
+      - { name: Ic, tex: 'I_c', expr: "kf * Ir", unit: "A", digits: 0, say: "Battery fault current", expect: 577.4 }
+      - { name: Mc, tex: 'M_c', expr: "Ic / Is", digits: 2, say: "Battery: multiple of the setting", expect: 0.917 }
+      - { name: Ig, tex: 'I_g', expr: "Ir / (xd + xt)", unit: "A", digits: 0, say: "Synchronous machine: first fault current, close-up fault, 1.0 pu voltage", expect: 1749.5 }
+      - { name: Mg, tex: 'M_g', expr: "Ig / Is", digits: 1, say: "Machine: multiple of the setting", expect: 2.778 }
+    answer: "No. The battery's {Ic} A is {Mc} times the {Is} A setting, so the relay never starts. The machine gives about {Ig} A at first, {Mg} times the setting."
+    takeaway: >-
+      Current alone cannot separate this plant's fault infeed from full
+      export, and both flow the same way, so direction alone does not help
+      either. Engineers turn to differential or voltage-based protection, or
+      to intertripping. A machine's current also decays within a second or so,
+      and a delayed relay may reset. That is why EirGrid's back-up list
+      includes voltage-controlled overcurrent.
+    refs:
+      - { source: "cigre-gb16" }
+      - { clause: "erec-g99/10.7", pin: "note c" }
+      - { clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.1(b)" }
+
+pitfalls:
+  - title: "Shortening 2.5 s to beat a fast recloser"
+    body: >-
+      A 1 s dead time would leave only 0.5 s for the undervoltage relay. That
+      trips the plant during dips it must ride through, because the power park
+      curve can stay below 0.8 pu for about 2.06 s. G99 keeps the standard times
+      for type-tested power park modules. For anything else, agree site settings
+      with the DNO and look at intertripping. The Distribution Code still prints
+      the 0.5 s logic, but for plant commissioned before 27 April 2019.
+    refs:
+      - { clause: "erec-g99/10.2.1", pin: "10.2.1(b)" }
+      - { clause: "erec-g99/12.3", pin: "Table 12.2" }
+      - { clause: "erec-g99/10.4", pin: "10.4.6" }
+      - { clause: "dcode/DPC7.4.3", pin: "DPC7.4.3.1(c)" }
+      - { clause: "dcode/DPC7.1", pin: "DPC7.1.2, DPC7.1.4" }
+  - title: "Reading a RoCoF withstand as a relay setting"
+    body: >-
+      The Irish and NI codes ask plant to stay on up to 1 Hz/s over a rolling
+      500 ms. They add that this neither calls for a RoCoF relay nor sets one.
+      G99 has the same withstand, and its 1 Hz/s relay setting is a separate
+      rule. A relay set lower, such as 0.5 Hz/s, would trip new plant inside
+      its own withstand. Older plant follows EREC G59, whose settings we have
+      not read: ask the DNO, which can act on settings that harm the system.
+      EirGrid still names vector shift as an option; a July 2018 amendment
+      took it out of G99. Do not carry settings across.
+    refs:
+      - { clause: "eirgrid-grid-code/PPM1.5", pin: "PPM1.5.1(d)" }
+      - { clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.2(d)" }
+      - "soni-grid-code/CC5.3.3"
+      - { clause: "erec-g99/12.2", pin: "12.2.2" }
+      - { clause: "erec-g99/10.4", pin: "10.4.11, PDF page 120" }
+      - { clause: "dcode/DGC12.3", pin: "item (iii)" }
+      - "erec-g99/amendments"
+  - title: "Using the wrong voltage reference"
+    body: >-
+      G99 picks LV or HV settings by where the relay measures, not where the plant
+      connects. The ride-through curve is always at the connection point. A relay
+      on the LV side of a transformer sees a different voltage, so convert before
+      you compare the two. Non-standard transformer ratios need recalculated
+      settings agreed with the DNO.
+    refs:
+      - { clause: "erec-g99/10.6.7", pin: "Table 10.1 note 1; 10.6.14, PDF pages 127 and 128" }
+      - { clause: "erec-g99/12.3", pin: "12.3.1.1, 12.3.1.2" }
+  - title: "Expecting fast fault current to work the DNO's relays"
+    body: >-
+      Fast fault current is meant partly to help network relays spot a fault. In
+      G99, though, it is designed for transmission faults that clear within
+      140 ms. G99 says it does not relate directly to distribution faults, which
+      tend to clear more slowly. Do not count on it to operate the DNO's
+      overcurrent protection.
+    refs:
+      - "grid-code/GD.Fast-Fault-Current"
+      - { clause: "erec-g99/12.6", pin: "12.6.1" }
+      - { clause: "erec-g99/13.6" }
+  - title: "Earthing the wrong side of the rule"
+    body: >-
+      In GB the earthing rule changes with voltage. At 110 kV and above on
+      transmission the star point must be suitable for earthing. Below 132 kV on
+      distribution, a second HV earth is not normally accepted while in parallel.
+      So an island there may have no HV earth, and the DNO may ask for neutral
+      voltage displacement protection to find an earth fault.
+    refs:
+      - "grid-code/ECC.6.3.11"
+      - { clause: "erec-g99/8.2", pin: "8.2.3, PDF page 82" }
+      - { clause: "erec-g99/10.5.2", pin: "10.5.2.3 to 10.5.2.6, PDF pages 121 and 122" }
+
+  - title: "Long-term settings on standby plant"
+    body: >-
+      Table 10.1 is for plant that runs in parallel long term. Plant that does so
+      only briefly and rarely, such as a standby set on test, uses the tighter
+      Table 10.2: for example 49.5 and 50.5 Hz at 0.5 s. It needs no
+      loss-of-mains relay.
+    refs:
+      - { clause: "erec-g99/9.6.3.4", pin: "item (a)" }
+      - { clause: "erec-g99/10.6.7", pin: "Table 10.2, PDF page 126" }
+
+inStudies:
+  - title: "Grade against the network owner"
+    body: >-
+      Ask for the upstream relay's type, curve, settings, breaker time and
+      required margin, and for the auto-reclose dead time (about 600 ms on the
+      Irish transmission system). Grade at the highest through-fault current,
+      then check margin and speed down to the lowest: curves of different
+      shapes can cross. On GB distribution the DNO agrees operating times and
+      discrimination with you during the application. SONI and NESO agree
+      theirs too.
+    refs:
+      - { clause: "dcode/DPC4.4.4", pin: "(b)" }
+      - "dcode/DPC6.3"
+      - { clause: "soni-grid-code/CC6.4", pin: "CC6.4.3(a)" }
+      - { clause: "grid-code/ECC.6.2.2.3", pin: "PDF page 369" }
+      - { clause: "eirgrid-grid-code/CC.10.4", pin: "CC.10.4" }
+  - title: "Test detection at the lowest infeed"
+    body: >-
+      GB transmission back-up has to meet 300 ms at minimum infeed for normal
+      operation, so run the faults at minimum fault level. Then ask what the plant
+      alone would feed. G99 warns that islands bring lower fault current and
+      longer clearance. Use the manufacturer's fault current by sequence. The GB
+      Planning Code asks power park modules for it anyway.
+    refs:
+      - { clause: "grid-code/ECC.6.2.2.2.2", pin: "(b)" }
+      - { clause: "erec-g99/9.6.4", pin: "9.6.4.7, PDF page 111" }
+      - "grid-code/PC.A.2.5.5.7"
+  - title: "Put the trips in the ride-through study"
+    body: >-
+      Plot the voltage at the relay, with its settings and timers, next to the
+      connection-point voltage. Check undervoltage, overvoltage after clearance,
+      and RoCoF. NESO expects control models to include protection. G99's stability
+      tests are a useful check: no trip for 1.2 Hz/s lasting 0.45 s, or for a
+      50 degree vector shift.
+    refs:
+      - { clause: "grid-code/ECC.6.3.15.8", pin: "item (vi), PDF page 410" }
+      - { clause: "grid-code/PC.A.9", pin: "PC.A.9.1.3, PDF page 191" }
+      - { clause: "erec-g99/LoM-test-form", pin: "PDF page 407" }
+  - title: "Protection evidence before energising and synchronising"
+    body: >-
+      GB transmission: relay data goes in with the Planning Code data, and the
+      arrangements and settings go in before energisation, when they must be
+      final. Any islanding or pole-slip scheme goes in before the ION. G99:
+      type-test evidence, manufacturer's information, or site tests on Form
+      A2-4, B2-2 or C2-2. In Ireland, agree settings with EirGrid (RfG units,
+      condensers) and notify any that can affect operation.
+    refs:
+      - "grid-code/PC.A.6.3"
+      - { clause: "grid-code/ECC.5.2.1", pin: "item (b)" }
+      - { clause: "grid-code/ECC.6.2.2.3", pin: "ECC.6.2.2.3.6, PDF page 370" }
+      - { clause: "grid-code/ECP.6.2", pin: "ECP.6.2.3.1(iii), Types B and C" }
+      - { clause: "grid-code/ECP.6.3", pin: "ECP.6.3.3.1(b), Type D and HVDC" }
+      - { clause: "erec-g99/15.4", pin: "15.4.1" }
+      - { clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.5, PDF page 149" }
+      - "eirgrid-grid-code/CC.10.6"
+
+reading:
+  - { source: "machowski-2020", section: "17.2.1.2", why: "Inertia constant and RoCoF, the physics behind the island example" }
+  - { source: "machowski-2020", section: "6", why: "Why clearance time decides whether synchronous plant stays in step" }
+  - { source: "cigre-gb16", why: "Modelling converter plant during faults" }
+
+concepts:
+  - purpose-of-protection
+  - discrimination-principle
+  - idmt-characteristics
+  - iec-60255-standard-inverse-curves
+  - grading-margin-calculation
+  - breaker-failure-protection
+  - distance-protection-zones
+  - loss-of-mains-lom
+  - islanding-hazards
+  - the-three-sequences
+  - inverter-based-resources-ibr
+
+related: [fault-ride-through, fault-level, grid-strength, frequency-response, planning-standards]

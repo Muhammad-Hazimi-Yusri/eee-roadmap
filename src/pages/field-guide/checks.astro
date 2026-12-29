@@ -1,0 +1,157 @@
+---
+// src/pages/field-guide/checks.astro — what has been independently checked,
+// against which page of which document. The shortlist at the top is meant to be
+// worked through in ten minutes; everything else is listed underneath by topic.
+// Records live in content/field-guide/_checks.yaml (see scripts/field-guide-claims.mjs).
+
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { internalHref } from '../../utils/url';
+import { shortDocLabel } from '../../lib/field-guide/links';
+import { plainText as plain } from '../../lib/field-guide/text';
+import guideJson from '../../data/field-guide/guide.json';
+import type { Claim, Evidence, Guide } from '../../lib/field-guide/types';
+import '../../styles/field-guide.css';
+
+const guide = guideJson as unknown as Guide;
+const shortlist = guide.claims.filter(c => c.spot);
+const KIND: Record<Claim['kind'], string> = {
+  summary: 'Summary', 'big-picture': 'Big picture', idea: 'Key idea', pitfall: 'Pitfall',
+  study: 'In studies', matrix: 'Side by side', example: 'Worked example', plant: 'Plant sheet',
+};
+const MARK = { checked: '✓', reasoned: '≈', stale: '↻', unchecked: '–' } as const;
+const SAID = { checked: 'checked against a page', reasoned: 'agreed from theory or arithmetic, no page opened', stale: 'reworded since the check', unchecked: 'not checked' } as const;
+const sourceById = new Map(guide.sources.map(s => [s.id, s]));
+/** Where the evidence is, in words: a page in a document, a paper, or the reviewer's own reasoning. */
+const where = (e: Evidence) => {
+  if (e.doc === 'theory') return 'Reviewer\'s reasoning';
+  const name = sourceById.get(e.doc)?.title ?? shortDocLabel(e.doc, e.doc);
+  return [name, e.clause].filter(Boolean).join(' ') + (e.page > 0 ? `, PDF page ${e.page}` : '');
+};
+const count = (list: Claim[], s: Claim['status']) => list.filter(c => c.status === s).length;
+const topicOf = (c: Claim) => c.id.split('/')[0];
+const groups = [
+  ...guide.topics.map(t => ({ id: t.id, title: t.title, open: 'Open the topic' })),
+  ...(guide.plants.length ? [{ id: 'plants', title: 'Plant sheets', open: 'Open the plant sheets' }] : []),
+];
+---
+
+<Layout title="Checks — Field guide" description="Every statement in the field guide, whether it was independently checked, and the page that supports it.">
+  <Header />
+  <main id="main-content" class="fg-page">
+    <div class="container py-16">
+      <nav class="ck-crumb" aria-label="Breadcrumb">
+        <a href={internalHref('field-guide')}>Field guide</a><span aria-hidden="true"> / </span><span>Checks</span>
+      </nav>
+      <header class="fg-head">
+        <p class="fg-eyebrow">Trust, but open the page</p>
+        <h1 class="ck-title">What has been checked</h1>
+        <p class="ck-lead">
+          A separate AI reviewer that did not write a statement compared it with the published rulebook (✓), or agreed it from theory or arithmetic where there is no page to open (≈).
+          No engineer has signed these off: before a number goes into a study, open the page and read the clause.
+        </p>
+        <p class="ck-tally">
+          <strong>{count(guide.claims, 'checked')}</strong> checked against a page ✓ ·
+          <strong>{count(guide.claims, 'reasoned')}</strong> agreed from theory or arithmetic only ≈ ·
+          <strong>{count(guide.claims, 'stale')}</strong> reworded since the check ↻ ·
+          <strong>{count(guide.claims, 'unchecked')}</strong> not checked –
+        </p>
+        <p class="ck-tally">Issues used: {guide.rulebooks.map(r => `${shortDocLabel(r.id, r.id)} ${r.version}`).join(' · ')}</p>
+      </header>
+
+      {shortlist.length > 0 && (
+        <>
+          <h2 class="fg-h2" id="shortlist">Ten-minute shortlist</h2>
+          <p class="ck-lead">The {shortlist.length} statements that would do most damage in a study if they were wrong. Each link opens the page itself.</p>
+          <ol class="ck-short">
+            {shortlist.map(c => (
+              <li class="fg-card">
+                <p class="ck-text"><span class={`ck-mark ck-mark--${c.status}`} title={SAID[c.status]}>{MARK[c.status]}<span class="sr-only"> {SAID[c.status]}: </span></span> {plain(c.text)}</p>
+                <p class="ck-why">{c.spot}</p>
+                <ul class="ck-ev">
+                  {c.evidence.map(e => (
+                    <li>
+                      {e.href ? <a href={e.href} target="_blank" rel="noopener noreferrer">{where(e)}</a> : <span>{where(e)}:</span>}
+                      {e.note && <span> {e.note}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+
+      <h2 class="fg-h2" id="all">Every statement</h2>
+      {groups.map(t => {
+        const list = guide.claims.filter(c => topicOf(c) === t.id);
+        return (
+          <details class="ck-topic" id={t.id}>
+            <summary><strong>{t.title}</strong> <span class="fg-muted">{count(list, 'checked')} of {list.length} checked</span></summary>
+            <ul class="ck-list">
+              {list.map(c => (
+                <li>
+                  <span class={`ck-mark ck-mark--${c.status}`} title={SAID[c.status]}>{MARK[c.status]}<span class="sr-only"> {SAID[c.status]}</span></span>
+                  <div>
+                    <span class="ck-kind">{KIND[c.kind]}</span>
+                    <p class="ck-text">{plain(c.text)}</p>
+                    {c.evidence.length > 0 && (
+                      <p class="ck-links">
+                        {c.evidence.map(e => (
+                          e.href
+                            ? <a href={e.href} target="_blank" rel="noopener noreferrer" title={e.note}>{where(e)}</a>
+                            : <span title={e.note}>{where(e)}</span>
+                        ))}
+                      </p>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p><a href={internalHref(`field-guide/${t.id}`)}>{t.open} →</a></p>
+          </details>
+        );
+      })}
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  // A link such as /field-guide/checks#landscape should arrive at an open section.
+  const openTarget = () => {
+    const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (el instanceof HTMLDetailsElement) { el.open = true; el.scrollIntoView(); }
+  };
+  openTarget();
+  window.addEventListener('hashchange', openTarget);
+</script>
+
+<style>
+  .ck-crumb, .ck-tally, .ck-kind, .ck-links, .ck-why {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--color-text-muted);
+  }
+  .ck-crumb { margin-bottom: 1.5rem; }
+  .ck-title { font-family: var(--font-mono); font-size: 1.8rem; font-weight: 700; margin: 0 0 0.6rem; }
+  .ck-lead { max-width: 68ch; line-height: 1.6; margin: 0 0 0.6rem; }
+  .ck-tally { margin: 0.3rem 0 0; }
+  .ck-short { display: grid; gap: 0.8rem; padding-left: 1.4rem; margin: 1rem 0 0; }
+  .ck-text { margin: 0; line-height: 1.55; font-size: 0.92rem; }
+  .ck-why { margin: 0.35rem 0; }
+  .ck-ev { margin: 0; padding-left: 1.1rem; font-size: 0.85rem; line-height: 1.5; }
+  .ck-ev a { margin-right: 0.5rem; }
+  .ck-topic { border: 1px solid var(--color-border); border-radius: 6px; padding: 0.7rem 1rem; margin-bottom: 0.7rem; scroll-margin-top: 5rem; }
+  .ck-topic summary { cursor: pointer; }
+  .ck-list { list-style: none; margin: 0.8rem 0; padding: 0; display: grid; gap: 0.8rem; }
+  .ck-list > li { display: grid; grid-template-columns: 1.4rem 1fr; gap: 0.4rem; }
+  .ck-links { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; margin: 0.25rem 0 0; }
+  .ck-mark { font-weight: 700; }
+  .ck-mark--checked { color: var(--fg-ie); }
+  .ck-mark--reasoned { color: var(--fg-gb); }
+  .ck-mark--stale { color: var(--fg-warn); }
+  .ck-mark--unchecked { color: var(--color-text-muted); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>

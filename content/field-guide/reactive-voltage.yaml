@@ -1,0 +1,298 @@
+id: reactive-voltage
+title: "Reactive capability & voltage control"
+kicker: "How much Q the plant can make, and how it decides how much to make"
+order: 4
+checked: "2026-12-24"
+
+asks:
+  - "What reactive capability must the plant have at full output — and at 10% output?"
+  - "Is that capability on Registered Capacity, MEC or Maximum Capacity?"
+  - "What does a 4% slope mean, and why not just hold voltage exactly?"
+  - "How fast must the voltage controller respond to a setpoint step?"
+
+summary: >-
+  Two separate requirements. Capability: the envelope of reactive power the
+  plant can deliver across its active-power and voltage range, at a named
+  point. Control: the controller that picks the operating point inside that
+  envelope — setpoint, slope and speed.
+
+bigPicture: |
+  - **Why reactive power.** On a mostly inductive network the voltage drop
+    along a line is roughly $\Delta V \approx (RP + XQ)/V$ with $X \gg R$, so
+    voltage follows reactive flow. Plants hold local voltage by producing
+    (lagging) or absorbing (leading) Q.
+  - **Capability is drawn two ways.** A *P–Q* envelope (Q range as active
+    power falls to zero) and a *U–Q/Pmax* envelope (Q range across the
+    voltage band — more absorption needed at high voltage, more production at
+    low). RfG caps how wide the TSO may draw the U–Q/Pmax inner envelope.
+  - **Control is a droop, on purpose.** A *slope* lets voltage rise a little as
+    the plant absorbs Q. Several plants on one bus then share Q in proportion
+    instead of fighting to hold exactly the same voltage.
+  - **Synchronous plant** gets its range from the machine capability curve and
+    its excitation limiters; **converters** get it from current rating — so the
+    rules are written differently for each.
+
+visuals: [capability-chart, voltage-slope]
+
+keyIdeas:
+  - title: "Capability and control are separate tests"
+    body: >-
+      A plant can have the MVAr range on paper and still fail voltage control
+      (too slow, wrong slope), or control well but run out of range at high
+      voltage. Studies and tests cover both.
+    refs:
+      - "grid-code/ECC.6.3.2"
+      - "grid-code/ECC.6.3.8"
+  - title: "Know the base and the point"
+    body: >-
+      Onshore GB PPMs of Type B and up, batteries included: 0.95 pf each way
+      at Maximum Capacity, so 60 MW needs about 20 MVAr each way.
+      Transmission-connected onshore PPMs in Ireland and NI: ±0.33 Q/Pmax at
+      Registered Capacity and the same MVAr down to 12% of it, at the
+      connection point. Batteries there hold that MVAr from full export to
+      full import.
+    refs:
+      - { clause: "grid-code/ECC.6.3.2", pin: "ECC.6.3.2.2.1" }
+      - { clause: "grid-code/ECC.6.3.2.4", pin: "Figures (a), (b)" }
+      - "grid-code/GD.Storage-PPM"
+      - { clause: "eirgrid-grid-code/PPM1.6.3", pin: "PPM1.6.3.1(a), (c)" }
+      - "soni-grid-code/CC.S2.1.3.2"
+  - title: "RfG's 0.66 is ±0.33 is 0.95 pf"
+    body: >-
+      For GB and for Ireland and NI, RfG caps the PPM envelope at a Q/Pmax
+      range of 0.66. The Irish and NI codes split it evenly for onshore plant:
+      ±0.33, or 0.95 pf at full output. GB does the same for onshore Type C
+      and D PPMs. Type C and D synchronous plant may be asked for more, up to
+      0.95 in GB and 1.08 in Ireland and NI. GB asks it for 0.92 pf lag to
+      lead, a range of about 0.85; Type B synchronous, 0.95 pf.
+    refs:
+      - { clause: "nc-rfg/Art.21", pin: "21(3)(b), Table 9" }
+      - { clause: "nc-rfg/Art.18", pin: "18(2)(b), Table 8" }
+      - "grid-code/ECC.6.3.2.3"
+  - title: "Slope sets how stiff the plant is"
+    body: >-
+      GB Type C/D PPMs: set-point 95–105% in 0.25% steps, slope 2–7% in 0.5%
+      steps, starting at 4%. Ireland: RfG PPMs 2–7%, Non-RfG PPMs and
+      synchronous condensers 1–10%. GB counts slope from zero to full Q;
+      EirGrid counts a PPM's whole swing from full lag to full lead. So 4% in
+      Ireland is as stiff as 2% in GB.
+    refs:
+      - { clause: "grid-code/ECC.A.7.2", pin: "ECC.A.7.2.2.2, .2.3" }
+      - "grid-code/GD.Slope"
+      - "eirgrid-grid-code/PPM1.6.2"
+      - "eirgrid-grid-code/Glossary.Slope"
+      - "eirgrid-grid-code/SCU1.4.7"
+  - title: "Speed: 90% within a second or two"
+    body: >-
+      GB Type C/D PPMs start within 0.2 s and reach 90% of the change within 1 s
+      for a step from zero to full lead or lag, or 2 s for a full swing between
+      them. Irish PPMs reach 90% within 1 s; RfG units must also settle within
+      5 s.
+    refs:
+      - { clause: "grid-code/ECC.A.7.2", pin: "ECC.A.7.2.3.1" }
+      - "eirgrid-grid-code/PPM1.6.2"
+  - title: "Synchronous plant: AVR, limiters, PSS"
+    body: >-
+      Type C/D synchronous modules need a continuously acting AVR. Under the
+      Grid Code, Type D also needs a power system stabiliser to damp
+      electromechanical oscillations; G99 does not ask for one by default. The
+      under- and over-excitation limiters set the practical edge of the
+      capability curve.
+    refs:
+      - "grid-code/ECC.A.6.2"
+      - "grid-code/ECC.A.6.2.5"
+      - { source: "machowski-2020", section: "3.3.4" }
+  - title: "NI: switchable modes that fall back to voltage control"
+    body: >-
+      NI PPMs can run voltage, power-factor or Q control at the connection
+      point, but revert to voltage control when voltage leaves the agreed band.
+      The same clause limits 0.25–1.75 Hz power oscillations to under 1% of RC.
+    refs: ["soni-grid-code/CC.S2.1.7.3"]
+
+matrix:
+  caption: "Reactive capability and voltage control (onshore plant)"
+  rows:
+    - param: "Q at full output (PPM)"
+      cells:
+        GB:  { text: "0.95 pf lag to lead, about ±0.33 × Maximum Capacity, near nominal voltage. Type C/D: both ways in full only near nominal voltage; the range narrows as voltage moves away, by one figure above 33 kV and another at or below", refs: ["grid-code/ECC.6.3.2", { clause: "grid-code/ECC.6.3.2.4", pin: "Figures (a), (b), PDF page 380" }] }
+        G99: { text: "Types B to D: 0.95 pf lag to lead at Registered Capacity and nominal voltage. Type C/D: both ways in full from 0.97 to 1.03 pu above 33 kV, and only at 1.00 pu at 33 kV or below", refs: ["erec-g99/12.5", { clause: "erec-g99/13.5", pin: "Figures 13.13 and 13.14, PDF pages 180 and 181" }] }
+        IE:  { text: "±0.33 Q/Pmax at 100% of Registered Capacity", ref: "eirgrid-grid-code/PPM1.6.3" }
+        NI:  { text: "Transmission: ±0.33 × Registered Capacity. RfG units: at any voltage from 0.9 to 1.1 pu (400 kV: 0.875 to 1.05 pu). Non-RfG, batteries included: within ±10%. Distribution: no figure in the Grid Code, so ask the distribution company", refs: [{ clause: "soni-grid-code/CC.S2.1.3.2", pin: "points A and B, PDF pages 200 and 201" }, { clause: "soni-grid-code/CC.S2.1.3.3", pin: "item (a), PDF pages 202 and 203" }, "soni-grid-code/CC5.4.1", "soni-grid-code/CC.S2.2.1"] }
+        RfG: { text: "Envelope up to 0.66 wide in Q/Pmax (GB, and IE and NI)", ref: { clause: "nc-rfg/Art.21", pin: "Table 9" } }
+    - param: "Q at low output (PPM)"
+      cells:
+        GB:  { text: "Type C/D: lagging 0.33 × Maximum Capacity down to 20% output. Leading 0.33 down to 50%, then falling to 0.12 at 20%, unless NESO asks for the full 0.33. Below 20% no range is required: stay inside ±0.05, or keep controlling voltage with what is available. Batteries: the rules hold while importing too, but the figure stops at zero output, so ask NESO for the range", refs: [{ clause: "grid-code/ECC.6.3.2.4", pin: "Figure (c), PDF page 381; ECC.6.3.8.4.1, page 402" }, "grid-code/ECC.6.3.1"] }
+        G99: { text: "Type C/D: lagging 0.33 × Registered Capacity down to 20% output. Leading 0.33 down to 50%, then falling to 0.12 at 20%, unless the DNO asks for the full 0.33. Below 20% no range is required: stay inside ±0.05 × Registered Capacity, or keep controlling voltage with what is available. Importing battery: ask the DNO", refs: [{ clause: "erec-g99/13.5", pin: "13.5.6, Figure 13.15, PDF page 182" }, { clause: "erec-g99/13.4", pin: "13.4.4.1, PDF page 178" }] }
+        IE:  { text: "Onshore PPMs: ±0.33 × Registered Capacity down to 12% output, then a smaller range with no stated value. Batteries: the same MVAr from full export to full import", ref: "eirgrid-grid-code/PPM1.6.3" }
+        NI:  { text: "Transmission-connected, in voltage or Q control: ±0.33 down to 12% of RC; E and F proposed by the Generator. Storage: ±0.33 from full export to full import", ref: "soni-grid-code/CC.S2.1.3.2" }
+    - param: "Voltage range the plant must stay connected for"
+      cells:
+        GB:  { text: "Above 300 kV: 0.90–1.05 pu without limit, to 1.10 pu for 15 min. 110–300 kV: 0.90–1.10 pu. Below 110 kV: 0.94–1.06 pu. The duty to stay on is written for Types C and D", refs: ["grid-code/ECC.6.1.4.1", { clause: "grid-code/ECC.6.3.13", pin: "ECC.6.3.13.5, PDF page 405" }] }
+        G99: { text: "Agreed with the DNO. Riding out ±10% of declared voltage is mandatory for Type D and recommended for the rest", ref: { clause: "erec-g99/13.4", pin: "13.4.1; 11.4.1 for Type A" } }
+        IE:  { text: "110 kV: 99–123 kV. 220 kV: RfG 198–245 kV, Non-RfG and batteries 200–245 kV. 400 kV: RfG 360–420 kV, Non-RfG and batteries 350–420 kV. RfG: without time limit", ref: { clause: "eirgrid-grid-code/PPM1.6.1", pin: "PDF pages 405 and 406" } }
+        NI:  { text: "RfG PPMs, transmission: 110 kV 0.9–1.1 pu, 275 kV 0.9–1.09 pu (1.1 for 15 min), 400 kV 0.9–1.05 pu. Non-RfG PPMs, incl. batteries, transmission or distribution (5 MW+): 0.9–1.1 pu, then to 1.15 pu for 10 s and 1.2 pu for 2 s", refs: ["soni-grid-code/CC.S2.1.3.5", { clause: "soni-grid-code/CC.S2.1.3.9", pin: "item (f), PDF page 206" }, { clause: "soni-grid-code/CC.S2.2.3.3", pin: "item (e), PDF pages 219 and 220" }] }
+        RfG: { text: "Type D. GB: 0.90–1.10 pu to 300 kV; above, 0.90–1.05 pu and to 1.10 pu for 15 min. Ireland and NI: 0.90–1.118 pu to 300 kV; above, 0.90–1.05 pu", ref: { clause: "nc-rfg/Art.16", pin: "16(2)(a), Tables 6.1 and 6.2, PDF pages 36 and 37" } }
+    - param: "Staying on through overvoltage"
+      cells:
+        GB:  { text: "Not a printed curve. Normal range: up to 1.10 pu from 110 to 300 kV; above 300 kV, 1.05 pu, or 1.10 pu for 15 min. Temporary overvoltage limits are in the Bilateral Agreement. Scottish PPMs must trip above 1.20 pu (1.15 at 275 kV) after 1 s", refs: [{ clause: "grid-code/ECC.6.1.4.1", pin: "PDF page 358" }, { clause: "grid-code/ECC.6.3.16", pin: "ECC.6.3.16.1.6, PDF page 417" }, { clause: "grid-code/ECC.6.3.15.10", pin: "item (vi), PDF page 414" }] }
+        G99: { text: "Staying on to 1.10 pu of declared voltage: mandatory for Type D, recommended for the rest. Above that, HV protection trips: 10% high for 1.0 s and, for Types A to C at sites up to 50 MW, 13% high for 0.5 s", refs: [{ clause: "erec-g99/13.4", pin: "13.4.1" }, { clause: "erec-g99/10.6.7", pin: "Table 10.1" }] }
+        IE:  { text: "Onshore PPMs, batteries included, stay on without time limit up to 123 kV (1.118 pu), 245 kV (1.114 pu) and 420 kV (1.05 pu). That is above the code's normal range. No duty printed beyond it. High-voltage ride-through is listed among possible model checks, so ask EirGrid", refs: [{ clause: "eirgrid-grid-code/PPM1.6.1", pin: "PDF pages 405 and 406" }, { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.6, PDF page 77" }] }
+        NI:  { text: "Non-RfG PPMs, incl. batteries, transmission or distribution (5 MW+): 1.10–1.15 pu for 10 s, 1.15–1.20 pu for 2 s. RfG PPMs, transmission: no duty above the normal range: 1.10 pu (110 kV), 1.09 pu (275 kV; 1.10 for 15 min), 1.05 pu (400 kV)", refs: [{ clause: "soni-grid-code/CC.S2.1.3.9", pin: "item (f), PDF page 206" }, { clause: "soni-grid-code/CC.S2.2.3.3", pin: "item (e), PDF pages 219 and 220" }, { clause: "soni-grid-code/CC.S2.1.3.5", pin: "PDF page 204" }] }
+    - param: "Base for Q/P"
+      cells:
+        GB:  { text: "Maximum Capacity", ref: "grid-code/ECC.6.3.2" }
+        G99: { text: "Registered Capacity, every Type. Below full output, Type C/D PPM limits shrink in proportion to the plant in service", refs: [{ clause: "erec-g99/11", pin: "11.1.5" }, { clause: "erec-g99/12.5", pin: "12.5.1" }, { clause: "erec-g99/13.5", pin: "13.5.1, 13.5.4 to 13.5.6" }] }
+        IE:  { text: "Registered Capacity", ref: "eirgrid-grid-code/PPM1.6.3" }
+        NI:  { text: "Registered Capacity. If that is above MEC, compliance is shown at the MEC. The code does not say whether the MVAr then shrink: size for ±0.33 × Registered Capacity until SONI confirms otherwise in writing", refs: [{ clause: "soni-grid-code/CC.S2.1.3.2", pin: "and CC.S2.1.3.3, PDF pages 200 to 203" }, { clause: "soni-grid-code/CC.S2.1.1", pin: "item (e), PDF pages 198 and 199" }] }
+        RfG: { text: "Maximum capacity (Pmax)", ref: "nc-rfg/Art.21" }
+    - param: "Measured at"
+      cells:
+        GB:  { text: "Grid Entry Point or User System Entry Point", ref: "grid-code/ECC.6.3.2.4" }
+        G99: { text: "Type C/D: the Connection Point; synchronous plant inside a larger site can agree another point. Type B: Connection Point or unit terminals, as agreed with the DNO. Type A: not stated", refs: [{ clause: "erec-g99/13.5", pin: "13.5.1, 13.5.4 to 13.5.6" }, { clause: "erec-g99/12.5", pin: "12.5.1, 12.5.3" }, { clause: "erec-g99/11", pin: "11.1.5" }] }
+        IE:  { text: "PPM: connection point. Synchronous: alternator terminals, plus connection point for RfG units", refs: ["eirgrid-grid-code/PPM1.6.3", "eirgrid-grid-code/CC.7.3.6"] }
+        NI:  { text: "PPM: connection point", ref: "soni-grid-code/CC.S2.1.3.2" }
+    - param: "Voltage set-point (PPM)"
+      cells:
+        GB:  { text: "Type C/D: 95–105% in 0.25% steps", ref: { clause: "grid-code/ECC.A.7.2", pin: "ECC.A.7.2.2.2" } }
+        G99: { text: "Type C/D: 95–105% in 0.25% steps, starting at 100%. Types A and B: no range given; the set-point is agreed with the DNO", refs: [{ clause: "erec-g99/C.5", pin: "C.5.3.2, PDF pages 417 and 418" }, { clause: "erec-g99/12.4", pin: "12.4.3.3" }, { clause: "erec-g99/11", pin: "11.1.6" }] }
+        IE:  { text: "0.95–1.05 pu in 0.01 pu steps (RfG)", ref: "eirgrid-grid-code/PPM1.6.2" }
+        NI:  { text: "Band set in the Connection Agreement", ref: "soni-grid-code/CC.S2.1.7.3" }
+    - param: "Slope"
+      cells:
+        GB:  { text: "Type C/D: 2–7% in 0.5% steps; % voltage for zero to full Q", refs: [{ clause: "grid-code/ECC.A.7.2", pin: "ECC.A.7.2.2.3" }, "grid-code/GD.Slope"] }
+        G99: { text: "Type C/D PPMs: 2–7% in 0.5% steps, starting at 4%; % voltage for zero to full Q, as GB. Type B: agreed with the DNO. Type A: not mentioned", refs: [{ clause: "erec-g99/C.5", pin: "C.5.3.3, PDF page 418; Figure C.5.1, page 417" }, { clause: "erec-g99/12.4", pin: "12.4.3.2" }, { clause: "erec-g99/11", pin: "11.1.6" }] }
+        IE:  { text: "RfG 2–7% (0.5% steps), Non-RfG 1–10%; % voltage for the full lag-to-lead swing", refs: ["eirgrid-grid-code/PPM1.6.2", "eirgrid-grid-code/Glossary.Slope"] }
+        NI:  { text: "The Grid Code gives no slope for a PPM. Ask SONI, and check its PPM Settings Schedule, which counts as part of the code (not read for this page)", refs: ["soni-grid-code/CC.S2.1.7.3", "soni-grid-code/CC7.2"] }
+    - param: "Response time (PPM)"
+      cells:
+        GB:  { text: "Type C/D: starts within 0.2 s; 90% within 1 s (zero to full Q) or 2 s (full lead to full lag)", ref: { clause: "grid-code/ECC.A.7.2", pin: "ECC.A.7.2.3.1" } }
+        G99: { text: "Type C/D: as GB. Starts within 0.2 s; 90% within 1 s (zero to full Q) or 2 s (full lead to full lag). Types A and B: no time given, control settings agreed with the DNO", refs: [{ clause: "erec-g99/C.5", pin: "C.5.4.1, PDF page 420" }, { clause: "erec-g99/12.4", pin: "12.4.3.2" }, { clause: "erec-g99/11", pin: "11.1.6" }] }
+        IE:  { text: "90% within 1 s; RfG units settled within 5 s", ref: "eirgrid-grid-code/PPM1.6.2" }
+        NI:  { text: "No time in the Grid Code. Transmission PPMs of 5 MW or more need Fast Acting control, but that term is defined only for frequency. Ask SONI, and check its PPM Settings Schedule (not read)", refs: [{ clause: "soni-grid-code/CC.S2.1.7.3", pin: "(a)" }, "soni-grid-code/Glossary.Fast-Acting", "soni-grid-code/CC7.2"] }
+    - param: "Synchronous Type C/D"
+      cells:
+        GB:  { text: "0.92 pf lag to lead over 0.95–1.05 pu voltage", ref: "grid-code/ECC.6.3.2.3" }
+        G99: { text: "0.92 pf lag to lead at Registered Capacity, over 0.95–1.05 pu voltage at the Connection Point. Inside a larger site, the DNO may agree a smaller range", refs: [{ clause: "erec-g99/13.5", pin: "13.5.1, Figure 13.12, PDF page 179" }] }
+        IE:  { text: "No Types; transmission units. At the alternator: 0.93 pf lead to 0.85 lag (no lead at 350–360 kV). RfG units also, at the connection point: −0.50 to +0.52 Q/Pmax, from 0.90 pu to 1.05–1.118 pu by voltage level", refs: [{ clause: "eirgrid-grid-code/CC.7.3.6", pin: "CC.7.3.6.1, PDF page 112; CC.7.3.6.5, pages 113 and 114" }] }
+        NI:  { text: "No Types here. Steam and gas units of 5 MW or more on transmission. RfG: −0.48 to +0.6 Q/Registered Capacity over 0.9–1.1 pu (400 kV: 0.875–1.05). Non-RfG CDGUs and CCGTs: rated pf 0.8 lag, 0.95 lead", refs: [{ clause: "soni-grid-code/CC.S1.1.3.3", pin: "(a), PDF pages 183 and 184" }, "soni-grid-code/CC.S1.1.3.2"] }
+        RfG: { text: "Ceilings: GB 0.95 wide over 0.225 pu voltage; IE and NI 1.08 over 0.218 pu", ref: { clause: "nc-rfg/Art.18", pin: "Table 8" } }
+
+examples:
+  - id: pcc-reactive
+    title: "MVAr at the connection point, and what the inverters must make"
+    question: >-
+      A {P} MW onshore wind farm in Ireland must hold ±0.33 Q/Pmax at the
+      connection point. Its grid transformer is {St} MVA with {xt}% reactance.
+      Ignoring cables and resistance, and taking 1 pu voltage, how much
+      reactive power must reach the transformer's LV side for full lagging
+      output? What power factor is the plant at when output falls to 12%?
+    given:
+      - { name: P, tex: 'P', value: 100, unit: "MW", say: "Registered Capacity" }
+      - { name: k, tex: 'Q/P_{max}', value: 0.33, digits: 2 }
+      - { name: St, tex: 'S_T', value: 120, unit: "MVA" }
+      - { name: xt, tex: 'x_T', value: 12, unit: "%" }
+    steps:
+      - { name: Q, tex: 'Q_{CP}', expr: "k * P", unit: "MVAr", digits: 1, say: "Required at the connection point", expect: 33 }
+      - { name: S, tex: 'S', expr: "sqrt(P^2 + Q^2)", unit: "MVA", digits: 1, say: "Apparent power through the transformer", expect: 105.3 }
+      - { name: Qx, tex: 'Q_X', expr: "xt / 100 * S^2 / St", unit: "MVAr", digits: 1, say: "Absorbed by the transformer reactance", expect: 11.09 }
+      - { name: Qlv, tex: 'Q_{LV}', expr: "Q + Qx", unit: "MVAr", digits: 1, say: "Needed on the LV side", expect: 44.09 }
+      - { name: Ql, tex: 'Q_{LV,0.9}', expr: "Q + Qx / 0.9^2", unit: "MVAr", digits: 1, say: "The same duty with the connection point at 0.9 pu: more current, so the transformer takes more", expect: 46.69 }
+      - { name: P12, tex: 'P_{12\%}', expr: "0.12 * P", unit: "MW", digits: 0, say: "Output at 12% of Registered Capacity" }
+      - { name: pf, tex: '\cos\varphi', expr: "P12 / sqrt(P12^2 + Q^2)", digits: 2, say: "The MVAr duty has not changed, so the power factor falls", expect: 0.342 }
+    answer: "{Qlv} MVAr on the LV side, about a third more than the {Q} MVAr at the connection point, and {Ql} MVAr at 0.9 pu voltage. At 12% output the plant runs at {pf} power factor."
+    takeaway: "The Irish duty holds down to the lowest disturbed voltage, so size the inverters for that case: 0.9 pu at 110 kV, 0.875 pu at 400 kV. A fixed power-factor template fails at low output: the requirement is in MVAr, not power factor. Cables work the other way and add MVAr, so check the leading case at light load too."
+    refs:
+      - { clause: "eirgrid-grid-code/PPM1.6.3", pin: "PPM1.6.3.1(a)" }
+      - { clause: "eirgrid-grid-code/PPM1.6.1", pin: "disturbed voltages, also in CC.8.3.2, PDF page 144" }
+  - id: slope-two-codes
+    title: "The same 4% slope in two codes"
+    question: >-
+      Voltage at the connection point falls {dv}% below set-point. Two PPMs of
+      {P} MW are both set to {s}% slope, one in GB and one in Ireland, and each
+      has a full reactive range of ±{Qm} MVAr. How much does each export?
+    given:
+      - { name: P, tex: 'P', value: 100, unit: "MW" }
+      - { name: Qm, tex: 'Q_{max}', value: 33, unit: "MVAr" }
+      - { name: s, tex: 's', value: 4, unit: "%" }
+      - { name: dv, tex: '\Delta V', value: 1, unit: "%" }
+    steps:
+      - { name: Qg, tex: 'Q_{GB}', expr: "dv / s * Qm", unit: "MVAr", digits: 2, say: "GB: the slope spans zero to full Q", expect: 8.25 }
+      - { name: Qi, tex: 'Q_{IE}', expr: "dv / s * 2 * Qm", unit: "MVAr", digits: 2, say: "EirGrid: the slope spans full lag to full lead", expect: 16.5 }
+    answer: "{Qg} MVAr in GB and {Qi} MVAr in Ireland."
+    takeaway: "Write the definition next to the number in the model and the settings sheet. A controller vendor may use either."
+    refs: ["grid-code/GD.Slope", "eirgrid-grid-code/Glossary.Slope"]
+
+pitfalls:
+  - title: "MEC is not Registered Capacity"
+    body: >-
+      MEC (Maximum Export Capacity) is what the agreement lets you export.
+      EirGrid and SONI both size PPM reactive capability on Registered Capacity,
+      so a study built on a lower MEC gives too few MVAr. SONI adds that such a
+      PPM shows compliance at the MEC, but not whether the MVAr shrink. Ask SONI
+      in writing; until then size for Registered Capacity.
+    refs:
+      - "eirgrid-grid-code/PPM1.6.3"
+      - { clause: "soni-grid-code/CC.S2.1.3.2", pin: "and CC.S2.1.3.3, PDF pages 200 to 203" }
+      - { clause: "soni-grid-code/CC.S2.1.1", pin: "item (e), PDF pages 198 and 199" }
+  - title: "Slope definitions differ"
+    body: >-
+      GB: the voltage change for 1 pu of reactive capability. EirGrid, for a
+      PPM: the voltage change that takes Q from +0.33 to −0.33 Q/Pmax. The same
+      percentage is twice as stiff in Ireland. EirGrid's definition does not
+      mention synchronous condensers, so agree theirs with the TSO.
+    refs: ["grid-code/GD.Slope", "eirgrid-grid-code/Glossary.Slope"]
+  - title: "Terminal capability is not connection-point capability"
+    body: >-
+      Transformer reactance absorbs Q; long cables generate it. Size inverter
+      or machine capability for the requirement at the connection point, across
+      the whole voltage band.
+    refs: [{ clause: "erec-g99/C.7", pin: "C.7.3" }]
+  - title: "Reusing legacy GB numbers"
+    body: >-
+      The old CC asked synchronous units for 0.85 pf lagging to 0.95 leading
+      at the unit terminals. RfG-era Type C/D synchronous modules give 0.92
+      lagging to 0.92 leading at the entry point. Different place, so the two
+      cannot be compared directly.
+    refs: ["grid-code/CC.6.3.2", "grid-code/ECC.6.3.2.3"]
+
+inStudies:
+  - title: "Reactive capability study"
+    body: >-
+      P–Q at the connection point at minimum, nominal and maximum voltage,
+      with transformers, cables and filters modelled. Then the test confirms
+      it on site.
+    refs:
+      - { clause: "erec-g99/C.7", pin: "C.7.3" }
+      - "grid-code/ECP.A.6.4"
+  - title: "Voltage control study"
+    body: >-
+      Setpoint steps and network voltage steps; check start time, rise time,
+      settling and overshoot against the code, and how the slope interacts
+      with neighbouring controllers.
+    refs:
+      - "grid-code/ECP.A.3.4"
+      - "grid-code/ECP.A.6.5"
+      - { clause: "erec-g99/C.7", pin: "C.7.4" }
+
+reading:
+  - { source: "machowski-2020", section: "3.3.4", why: "Reactive capability curve of a round-rotor generator" }
+  - { source: "machowski-2020", section: "3.3.5", why: "Voltage–reactive power characteristic" }
+  - { source: "machowski-2020", section: "8", why: "Voltage stability" }
+  - { source: "machowski-2020", section: "2.3.2.1", why: "Excitation systems" }
+  - { source: "kundur-1994", section: "11", why: "Control of active and reactive power" }
+  - { source: "kundur-1994", section: "14", why: "Voltage stability" }
+  - { source: "glover-2017", section: "12", why: "Power system controls" }
+
+concepts:
+  - reactive-power-q
+  - reactive-power-flow
+  - capability-curve
+  - excitation
+  - excitation-and-reactive-power
+  - power-factor
+  - voltage-stability-and-p-v-curves
+  - tap-changers
+  - power-system-stabilizer
+  - ieee-421-5-excitation-models
+
+related: [grid-strength, inertia-syncons, fault-ride-through, landscape]

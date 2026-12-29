@@ -17,8 +17,8 @@ concepts:
       | Layers | Typical Use | Core/Prepreg |
       |--------|------------|--------------|
       | 2 | Simple hobby, through-hole dominant | 1 core |
-      | 4 | Most consumer electronics | 2 core + 1 prepreg |
-      | 6 | High-speed digital, mixed-signal | 3 core + 2 prepreg |
+      | 4 | Most consumer electronics | 1 core + 2 prepreg (usual foil build) |
+      | 6 | High-speed digital, mixed-signal | 2 core + 3 prepreg |
       | 8+ | High-density, RF, high-speed | Multiple sub-stacks |
 
       **Material Properties:**
@@ -99,8 +99,8 @@ concepts:
       **Why It Matters:**
 
       The electrical length of a trace matters when it is longer than $\lambda/10$ at the
-      signal frequency. At 1 GHz, $\lambda \approx$ 300 mm in free space, so any trace over
-      ~15 mm should be treated as a transmission line.
+      signal frequency. At 1 GHz, $\lambda \approx$ 300 mm in free space but only about 145 mm
+      inside FR4, so any trace over ~15 mm should be treated as a transmission line.
 
       **Common Target Impedances:**
 
@@ -115,7 +115,7 @@ concepts:
       **Microstrip** (trace on surface, reference plane below):
 
       $$Z_0 = \frac{87}{\sqrt{\varepsilon_r + 1.41}} \ln\!\left(\frac{5.98H}{0.8W + T}\right)
-      \quad\text{(Wheeler 1977, } W/H < 1\text{)}$$
+      \quad\text{(IPC-2141 approximation, } 0.1 < W/H < 2\text{)}$$
 
       **Stripline** (trace embedded between two reference planes):
 
@@ -159,9 +159,9 @@ concepts:
 
       **Parasitic Model:**
 
-      $$L_\text{via} \approx \frac{5.08 \times h}{1000}\!\left[\ln\!\left(\frac{4h}{d}\right)+1\right]\ \text{nH}$$
+      $$L_\text{via} \approx 0.2\,h\!\left[\ln\!\left(\frac{4h}{d}\right)+1\right]\ \text{nH}$$
 
-      where $h$ = via height (mm), $d$ = barrel diameter (mm). A 1.6 mm via ≈ 1 nH.
+      where $h$ = via height (mm), $d$ = barrel diameter (mm). A 1.6 mm via with a 0.3 mm barrel ≈ 1.3 nH.
 
   via-blind:
     name: Blind Via
@@ -201,7 +201,7 @@ concepts:
       connecting only adjacent layers (typically L1–L2).
 
       **Characteristics:**
-      - Drilled with UV laser (CO₂ or UV-YAG) — no mechanical drill
+      - Drilled by laser (CO₂ or UV) — no mechanical drill
       - Can be stacked (directly above each other across multiple layers) or staggered
       - Enables sub-0.4 mm BGA pitches impossible with through-hole vias
       - Aspect ratio limited to ≤ 1:1 (depth:diameter) for reliable plating
@@ -251,7 +251,7 @@ concepts:
       | Aluminium-core (IMS) | — | — | LED, power electronics (thermal) |
 
       **Loss Tangent** ($\tan\delta$) determines dielectric loss. At 10 GHz, FR4 ($\tan\delta = 0.02$)
-      introduces ~1 dB/cm of loss — unacceptable for RF. Rogers materials are chosen precisely
+      adds about 0.4 dB/cm of dielectric loss, with copper loss on top — too much for most RF. Rogers materials are chosen precisely
       because of their low $\tan\delta$.
 
   surface-finish:
@@ -316,7 +316,7 @@ concepts:
       | `.GKO` / `Edge.Cuts` | Board outline |
 
       **Modern Standard: Gerber X2 (2014)**
-      Adds embedded attribute metadata (net names, component positions) to enable
+      Adds embedded attribute metadata (layer function, pad function, net names) to enable
       better fab-house automation and design review.
 
       KiCad natively exports X2; most fabs accept both RS-274X and X2.
@@ -383,7 +383,7 @@ concepts:
       **Assembly Process (SMT):**
       1. Solder paste stencil print
       2. Pick-and-place
-      3. Reflow oven (lead-free: ~260°C peak)
+      3. Reflow oven (lead-free: about 235–250°C peak; 260°C is a common component limit)
       4. AOI (Automated Optical Inspection)
       5. (Optional) X-ray for hidden joints (BGAs)
       6. Through-hole soldering (wave or selective)
@@ -406,8 +406,8 @@ concepts:
       | EMI | Large current loops, unshielded signals | Return paths, shielding, filtering |
       | Simultaneous switching noise (SSN) | Many outputs switching together | Controlled slew rate, decoupling |
 
-      **3W Rule**: Keep trace-to-trace spacing ≥ 3× trace width to limit crosstalk to
-      below −26 dB (< 5% coupling).
+      **3W Rule**: Keep traces ≥ 3 trace widths apart, centre to centre. It is a rule of thumb: the
+      crosstalk you get also depends on the height above the reference plane.
 
       **Termination Strategies:**
       - **Series resistor** (near driver): 22–33 Ω absorbs reflected wave at source

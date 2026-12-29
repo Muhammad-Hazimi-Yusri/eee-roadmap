@@ -1,0 +1,56 @@
+---
+// src/pages/field-guide/plants/index.astro — place a plant, then open its one-page sheet.
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import PlantPicker from '../../../components/field-guide/PlantPicker.astro';
+import { internalHref } from '../../../utils/url';
+import guideJson from '../../../data/field-guide/guide.json';
+import type { Guide } from '../../../lib/field-guide/types';
+import '../../../styles/field-guide.css';
+
+const guide = guideJson as unknown as Guide;
+const groups = guide.jurisdictions.map(c => ({ c, sheets: guide.plants.filter(p => p.column === c.id) })).filter(g => g.sheets.length > 0);
+---
+
+<Layout title="Plant sheets — Field guide" description="One page per common plant: what it counts as, the numbers, what you owe and when, and what to ask." needsKatex={false}>
+  <Header />
+  <main id="main-content" class="fg-page">
+    <div class="container py-16">
+      <nav class="ps-crumb" aria-label="Breadcrumb"><a href={internalHref('field-guide')}>Field guide</a><span aria-hidden="true"> / </span><span>Plant sheets</span></nav>
+      <header class="fg-head">
+        <p class="fg-eyebrow">Ten minutes before a call</p>
+        <h1 class="ps-title">Plant sheets</h1>
+        <p class="ps-lead">One page per common plant: what it counts as, the numbers, what you owe and when, and what the code leaves for you to ask.</p>
+      </header>
+      <h2 class="fg-h2" id="place">Place your plant</h2>
+      <PlantPicker />
+      {groups.map(({ c, sheets }) => (
+        <>
+          <h2 class="fg-h2">{c.label}</h2>
+          <div class="ps-cards">
+            {sheets.map(p => (
+              <a class="fg-card ps-card" href={internalHref(`field-guide/plants/${p.id}`)}>
+                <strong>{p.title}</strong>
+                <span>{p.applies}</span>
+              </a>
+            ))}
+          </div>
+        </>
+      ))}
+      <div class="fg-foot"><a href={internalHref('field-guide')} class="btn">← All field-guide topics</a></div>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .ps-crumb { font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-text-muted); margin-bottom: 1.5rem; }
+  .ps-crumb a { color: var(--color-text-muted); }
+  .ps-title { font-family: var(--font-mono); font-size: 1.8rem; font-weight: 700; margin: 0 0 0.6rem; }
+  .ps-lead { max-width: 68ch; line-height: 1.6; }
+  .ps-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.9rem; }
+  .fg-foot { margin-top: 2rem; }
+  .ps-card { display: grid; gap: 0.35rem; align-content: start; text-decoration: none; color: var(--color-text); }
+  .ps-card span { font-size: 0.86rem; line-height: 1.5; color: var(--color-text-muted); }
+</style>

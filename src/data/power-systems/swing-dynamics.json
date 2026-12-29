@@ -17,15 +17,15 @@
   "tutorial": {
     "steps": [
       {
-        "instruction": "Run the default case: H = 4 s, Pm = 0.7 pu, fault from 0.10 s to 0.25 s. The rotor angle swings out during the fault, then oscillates and settles around the new (post-fault) equilibrium because the post-fault topology is weaker. The system is STABLE.",
+        "instruction": "Run the default case: H = 4 s, Pm = 0.7 pu, fault from 0.10 s to 0.25 s. The rotor angle swings out during the fault, then keeps oscillating around the new (post-fault) equilibrium (damping D is 0 by default) because the post-fault topology is weaker. The system is STABLE.",
         "hint": "Equilibrium shifts because the post-fault X is larger (a line was tripped). Pm is unchanged so δ must rise to maintain Pm = Pe."
       },
       {
-        "instruction": "Push the clearing time to 0.40 s and re-run. The rotor angle now keeps growing past 180° — first-swing instability. The fault was on for too long; the machine accelerated past the unstable equilibrium and the deceleration area can't catch up. This is what 'critical clearing time' bounds.",
+        "instruction": "Push the clearing time to 0.45 s and re-run. The rotor angle now keeps growing past 180° — first-swing instability. The fault was on for too long; the machine accelerated past the unstable equilibrium and the deceleration area can't catch up. This is what 'critical clearing time' bounds.",
         "hint": "Equal-area criterion: the kinetic energy gained during the fault must be returned during the post-fault deceleration. If the available deceleration area (between Pm and Pe(δ)) is too small, the machine slips a pole."
       },
       {
-        "instruction": "Bring clearing back to 0.20 s but drop H to 1.5 s (a small machine, or a converter-interfaced source acting like one). With less inertia, the angle accelerates faster during the fault. The system that was stable at H = 4 may now go unstable.",
+        "instruction": "Bring clearing back to 0.20 s but drop H to 1.5 s (a small machine, or a converter-interfaced source acting like one). With less inertia, the angle accelerates faster during the fault. It is still stable here, but the critical clearing time has dropped: a fault from 0.10 s must now clear by about 0.28 s, against about 0.40 s at H = 4.",
         "hint": "Inertia is becoming scarce on systems with high renewables penetration — synthetic inertia from wind/PV converters and grid-forming converters are the modern responses."
       },
       {
@@ -33,7 +33,7 @@
         "hint": "PSS = Power System Stabilizer, an additional control loop that injects a damping signal into the AVR. Standard kit on transmission-connected synchronous machines."
       },
       {
-        "instruction": "Push Pm up to 0.95 pu (heavy loading). The pre-fault δ₀ is now near 70°, leaving very little deceleration area on the post-fault P-δ curve. Even short faults can de-stabilise a heavily-loaded machine — this is the operating-point dependence of stability.",
+        "instruction": "Push Pm up to 0.95 pu (heavy loading). The pre-fault δ₀ rises from about 15° to about 21° (33° after the fault), leaving very little deceleration area on the post-fault P-δ curve. Even short faults can de-stabilise a heavily-loaded machine — this is the operating-point dependence of stability.",
         "hint": "This is also why operators de-load critical machines when storms or system disturbances are forecast — they're trading economic dispatch for stability margin."
       }
     ]

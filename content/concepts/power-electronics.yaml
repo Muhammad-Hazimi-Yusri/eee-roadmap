@@ -136,7 +136,7 @@ concepts:
 
       ## Boundary Condition
 
-      The CCM/DCM boundary occurs when minimum inductor current just touches zero:
+      The CCM/DCM boundary occurs when minimum inductor current just touches zero. For a buck converter:
 
       $$L_{crit} = \frac{(1-D) \cdot R_{load}}{2 \cdot f_{sw}}$$
 
@@ -165,15 +165,15 @@ concepts:
 
       | Primary | Secondary | Phase Shift | Typical Use |
       |---------|-----------|-------------|-------------|
-      | Δ | Y | 30° lead or lag (see vector group) | Step-up at generators |
-      | Y | Δ | 30° lead or lag (see vector group) | Step-down distribution |
-      | Y | Y | 0° | Autotransformers |
+      | Δ | Y | 30° either way, by vector group | Generator step-up (YNd seen from the grid side), distribution (Dyn11) |
+      | Y | Δ | 30° either way | Bulk supply transformers, e.g. 132/33 kV YNd1 |
+      | Y | Y | 0° | Star-star units, usually with a delta tertiary |
       | Δ | Δ | 0° | Industrial loads |
 
-      **Vector groups** (IEC notation): Dy11 means delta high-voltage side, wye low-voltage side, with the low-voltage side 30° ahead (11 o'clock position).
+      **Vector groups** (IEC notation): Dy11 means delta HV, star LV, with the LV at 11 o'clock when the HV is at 12: the LV **leads** by 30°. In Yd1 the LV lags by 30°.
 
       **Grounding considerations:**
-      - Wye: Can ground neutral (limits fault current, allows ground fault detection)
+      - Wye: Neutral can be grounded. Solidly, most earth faults draw a high current and are easy to detect, but a line fallen on dry ground may not trip and can stay live; through an impedance, the current is limited
       - Delta: Ungrounded or corner-grounded
       - Zig-zag: Creates neutral for grounding ungrounded delta
 
@@ -228,7 +228,7 @@ concepts:
       **Exciter types:**
       - **DC exciter**: Older, DC generator on same shaft
       - **AC exciter**: AC generator + rotating rectifier (brushless)
-      - **Static exciter**: Thyristor rectifier from station supply
+      - **Static exciter**: Thyristor rectifier, usually fed from the generator terminals through a transformer
 
       **Automatic Voltage Regulator (AVR):**
       - Senses terminal voltage
@@ -335,7 +335,7 @@ concepts:
 
       $$THD = \frac{\sqrt{V_2^2 + V_3^2 + V_4^2 + ...}}{V_1} \times 100\%$$
 
-      IEEE 519 limits: <5% THD at PCC for most systems.
+      IEEE 519-2022 voltage THD limits at the PCC: 8% up to 1 kV, 5% to 69 kV, 2.5% to 161 kV, 1.5% above. Great Britain uses EREC G5/5.
 
       **Mitigation:**
       - Passive filters (tuned L-C for specific harmonics)
@@ -421,7 +421,7 @@ concepts:
 
       **Steam turbines** (coal, nuclear, gas combined cycle):
       - High power (100 MW - 1.5 GW)
-      - High speed (3000/3600 RPM) → 2-pole generators
+      - High speed (3000/3600 RPM) → 2-pole generators. Most large nuclear units worldwide run at half that speed with 4 poles
       - Efficiency: 33-45% (higher with combined cycle)
 
       **Gas turbines** (peaking plants):
@@ -439,16 +439,16 @@ concepts:
       - Variable speed → power electronics interface
       - Doubly-fed induction generator (DFIG) common
       - Direct-drive permanent magnet becoming popular
-      - Typical: 2-8 MW per turbine
+      - Typical: 2-7 MW onshore, up to about 15 MW offshore (single units of 20 MW and more are running in China, 2026)
 
-      **Efficiency comparison:**
+      **Efficiency comparison** (not capacity factor, which says how much of the year a plant runs):
       | Type | Typical Efficiency |
       |------|-------------------|
       | Hydro | 85-95% |
       | Combined cycle gas | 55-62% |
       | Steam (coal) | 33-40% |
       | Nuclear | 33-37% |
-      | Wind | 35-45% (capacity factor) |
+      | Wind | 35-45% of the wind's energy (the Betz limit is 59%) |
   protective-relays:
     name: Protective relays
     notes: |
@@ -505,9 +505,9 @@ concepts:
 
       **Sag magnitude calculation:**
 
-      $$V_{sag} = V_{nom} \cdot \frac{Z_{load}}{Z_{source} + Z_{load}}$$
+      $$V_{sag} = V_{nom} \cdot \frac{Z_{fault}}{Z_{source} + Z_{fault}}$$
 
-      During upstream fault, source impedance effectively increases.
+      $Z_{source}$ is the impedance from the source to the common busbar and $Z_{fault}$ the impedance from that busbar to the fault. The closer the fault, the deeper the sag.
 
       **Mitigation:**
       - UPS (battery backup for complete outages and sags)
@@ -525,7 +525,7 @@ concepts:
 
       | Symbol | Meaning |
       |--------|---------|
-      | ─○─ | Circuit breaker |
+      | ─□─ (ANSI, medium and high voltage), × on a switch contact (IEC) | Circuit breaker |
       | ─/─ | Disconnect switch |
       | ─┬─ | Bus bar |
       | ⏚ | Ground |
@@ -594,7 +594,7 @@ concepts:
   synchronous-generator:
     name: Synchronous generator
     notes: |
-      **Synchronous generators** (alternators) produce nearly all grid electricity. Rotor spins at synchronous speed, creating rotating magnetic field that induces AC in stator windings.
+      **Synchronous generators** (alternators) produce most of the world's grid electricity, though in Britain and Ireland converter-connected wind, solar and imports now often lead. Rotor spins at synchronous speed, creating rotating magnetic field that induces AC in stator windings.
 
       **Synchronous speed:**
 
@@ -718,7 +718,9 @@ concepts:
     notes: |
       **Power losses** in transmission lines are primarily $I^2R$ heating in conductors.
 
-      $$P_{loss} = I^2 R = \frac{P^2 R}{V^2 \cos^2\phi}$$
+      $$P_{loss} = 3 I^2 R = \frac{P^2 R}{V^2 \cos^2\phi}$$
+
+      where $R$ is the resistance of one conductor and $V$ is the line voltage.
 
       For fixed power $P$, losses are inversely proportional to voltage squared. **Double the voltage → quarter the losses.**
 
@@ -770,7 +772,7 @@ concepts:
       - Economic optimum depends on power and distance
 
       **DC transmission (HVDC):**
-      - No reactive power, no skin effect
+      - No reactive power or skin effect in the line itself (line-commutated converter stations do absorb reactive power)
       - Fewer conductors (2 vs 3)
       - Expensive converter stations
       - Economic for >500 km overhead or >50 km underwater

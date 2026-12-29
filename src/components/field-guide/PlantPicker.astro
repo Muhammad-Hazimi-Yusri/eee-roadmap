@@ -1,0 +1,172 @@
+---
+// "Place your plant": country, technology, MW and kV in; the class that picks
+// the rules, its clause, and the one-page sheet out. Logic: lib/field-guide/classify.ts.
+import guideJson from '../../data/field-guide/guide.json';
+import type { Guide } from '../../lib/field-guide/types';
+import { shortDocLabel } from '../../lib/field-guide/links';
+import { internalHref } from '../../utils/url';
+
+const guide = guideJson as unknown as Guide;
+// Only the clauses the answers can cite, so the page stays small.
+const CITED = ['erec-g99/7.1.7', 'erec-g99/4', 'erec-g99/6.1.6', 'grid-code/GD.Synchronous-Compensation', 'grid-code/GD.PGM-Types', 'grid-code/GD.Large', 'grid-code/GD.Synchronous-PGM',
+  'grid-code/ECC.6.3.2', 'grid-code/ECC.3.3', 'eirgrid-grid-code/Glossary.RfG', 'soni-grid-code/Glossary.RfG', 'soni-grid-code/CC.S2.1.12.2',
+  'soni-grid-code/CC.S4.1.8.1', 'eirgrid-grid-code/SCU1', 'soni-grid-code/CC.S2.2.3.4', 'eirgrid-grid-code', 'soni-grid-code'];
+const clauses = Object.fromEntries(guide.cited.filter(c => CITED.includes(c.ref))
+  .map(c => [c.ref, { label: c.kind === 'doc' ? c.label : `${shortDocLabel(c.doc.id, c.doc.publisher)} ${c.label}`, href: c.href }]));
+const sheets = Object.fromEntries(guide.plants.map(p => [p.id, p.title]));
+---
+
+<form class="pp" id="plant-picker" data-clauses={JSON.stringify(clauses)} data-sheets={JSON.stringify(sheets)} data-base={internalHref('field-guide/plants/')}>
+  <div class="pp__fields">
+    <label>Where
+      <select name="place">
+        <option value="gb-tx">GB, transmission</option>
+        <option value="gb-dno">GB, DNO network</option>
+        <option value="ie">Ireland, transmission</option>
+        <option value="ni-tx">Northern Ireland, transmission</option>
+        <option value="ni-dist">Northern Ireland, distribution</option>
+      </select>
+    </label>
+    <label class="pp__area">Area
+      <select name="area">
+        <option value="ngte">England or Wales</option>
+        <option value="spt">South of Scotland (SPT)</option>
+        <option value="shet">North of Scotland (SHET)</option>
+        <option value="offshore">Offshore</option>
+      </select>
+    </label>
+    <label>Plant
+      <select name="kind">
+        <option value="battery">Battery</option>
+        <option value="ppm">Wind or solar</option>
+        <option value="synchronous">Synchronous generator</option>
+        <option value="syncon">Synchronous condenser</option>
+      </select>
+    </label>
+    <label>MW <input name="mw" type="number" min="0" step="any" value="50" inputmode="decimal" /></label>
+    <label>kV <input name="kv" type="number" min="0" step="any" value="132" inputmode="decimal" /></label>
+  </div>
+  <div class="pp__out" role="status">
+    <dl></dl>
+    <a class="pp__sheet" hidden></a>
+  </div>
+</form>
+
+<script>
+  import { classify, type Area, type Kind, type Place } from '../../lib/field-guide/classify';
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('#plant-picker')) {
+    const clauses = JSON.parse(form.dataset.clauses ?? '{}') as Record<string, { label: string; href: string }>;
+    const sheets = JSON.parse(form.dataset.sheets ?? '{}') as Record<string, string>;
+    const list = form.querySelector('dl');
+    const link = form.querySelector<HTMLAnchorElement>('.pp__sheet');
+    const area = form.querySelector<HTMLElement>('.pp__area');
+
+    const show = () => {
+      if (!list || !link) return;
+      const f = new FormData(form);
+      const place = f.get('place') as Place;
+      if (area) area.hidden = !place.startsWith('gb');
+      const mw = Number(f.get('mw')), kv = Number(f.get('kv'));
+      if (!(mw > 0) || !(kv > 0)) {
+        list.replaceChildren();
+        link.hidden = true;
+        return;
+      }
+      const { lines, sheet } = classify({ place, area: f.get('area') as Area, kind: f.get('kind') as Kind, mw, kv });
+      list.replaceChildren(...lines.flatMap(l => {
+        const dt = document.createElement('dt');
+        dt.textContent = l.label;
+        const dd = document.createElement('dd');
+        dd.append(l.text);
+        for (const r of l.refs) {
+          const c = clauses[r];
+          if (!c) continue;
+          const a = document.createElement('a');
+          a.href = c.href;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = c.label;
+          dd.append(' ', a);
+        }
+        return [dt, dd];
+      }));
+      const title = sheet ? sheets[sheet] : undefined;
+      link.hidden = !title;
+      if (title) {
+        link.href = `${form.dataset.base}${sheet}/`;
+        link.textContent = `Open the one-page sheet: ${title} →`;
+      }
+    };
+    form.addEventListener('input', show);
+    form.addEventListener('submit', e => e.preventDefault());
+    show();
+  }
+</script>
+
+<style>
+  .pp {
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding: 0.9rem 1rem;
+    margin: 0.75rem 0 1.5rem;
+    background: var(--fg-card);
+  }
+
+  .pp__fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 0.9rem;
+  }
+
+  .pp label {
+    display: grid;
+    max-width: 100%;
+    gap: 0.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--color-text-muted);
+  }
+  .pp label[hidden] { display: none; }
+
+  .pp select,
+  .pp input {
+    min-width: 0;
+    font: inherit;
+    font-size: 0.9rem;
+    padding: 0.35rem 0.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--color-bg);
+    color: var(--color-text);
+  }
+  .pp input { width: 6rem; }
+
+  .pp :global(dl) {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.3rem 0.9rem;
+    margin: 0.9rem 0 0;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .pp :global(dt) {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--color-text-muted);
+    padding-top: 0.15rem;
+  }
+  .pp :global(dd) { margin: 0; }
+
+  /* A short clause stays on one line; one longer than the column wraps, so it
+     can't push the page wider than a phone screen. */
+  .pp :global(dd a) { display: inline-block; max-width: 100%; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: 0.72rem; }
+  .pp__sheet { display: inline-block; margin-top: 0.8rem; font-weight: 600; }
+  .pp__sheet[hidden] { display: none; }
+
+  @media (width <= 480px) {
+    .pp :global(dl) { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .pp :global(dd) { margin-bottom: 0.6rem; }
+  }
+</style>

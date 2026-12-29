@@ -1,0 +1,140 @@
+---
+// src/pages/field-guide/plants/[plant].astro — everything about one common plant on one page.
+// Content: content/field-guide/_plants.yaml. Laid out so that it also prints well.
+import Layout from '../../../layouts/Layout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import OpenMark from '../../../components/field-guide/OpenMark.astro';
+import RefList from '../../../components/field-guide/RefList.astro';
+import { shortDocLabel } from '../../../lib/field-guide/links';
+import { internalHref } from '../../../utils/url';
+import guideJson from '../../../data/field-guide/guide.json';
+import type { Guide, PlantRow, PlantSheet } from '../../../lib/field-guide/types';
+import '../../../styles/field-guide.css';
+
+export function getStaticPaths() {
+  return (guideJson as unknown as Guide).plants.map(sheet => ({ params: { plant: sheet.id }, props: { sheet } }));
+}
+
+interface Props { sheet: PlantSheet }
+
+const { sheet } = Astro.props;
+const guide = guideJson as unknown as Guide;
+const claims = guide.claims.filter(c => c.id.startsWith(`plants/${sheet.id}/`));
+const claimAt = (anchor: string) => claims.find(c => c.anchor === anchor);
+const checked = claims.filter(c => c.status === 'checked').length;
+const used = new Set([...sheet.countsAs, ...sheet.numbers, ...sheet.owe, ...sheet.ask].flatMap(r => r.refs).flatMap(r => (r.kind === 'source' ? [] : [r.doc.id])));
+const issues = guide.rulebooks.filter(r => used.has(r.id)).map(r => `${shortDocLabel(r.id, r.id)} ${r.version}`).join(' · ');
+const others = guide.plants.filter(p => p.column === sheet.column && p.id !== sheet.id);
+const parts: { id: string; title: string; lead: string; rows: PlantRow[] }[] = [
+  { id: 'counts', title: 'What it counts as', lead: 'This decides every number below.', rows: sheet.countsAs },
+  { id: 'numbers', title: 'The numbers', lead: '', rows: sheet.numbers },
+  { id: 'owe', title: 'What you owe, and when', lead: 'In date order.', rows: sheet.owe },
+  { id: 'ask', title: 'What to ask', lead: 'The code leaves these open. Get the answers in writing.', rows: sheet.ask },
+];
+---
+
+<Layout title={`${sheet.title} — Plant sheet`} description={sheet.applies} needsKatex={false}>
+  <Header />
+  <main id="main-content" class="fg-page">
+    <div class="container py-16">
+      <nav class="ps-crumb" aria-label="Breadcrumb">
+        <a href={internalHref('field-guide')}>Field guide</a><span aria-hidden="true"> / </span><a href={internalHref('field-guide/plants')}>Plant sheets</a><span aria-hidden="true"> / </span><span>{sheet.title}</span>
+      </nav>
+      <header class="fg-head">
+        <h1 class="ps-title">{sheet.title}</h1>
+        <p class="ps-lead">{sheet.applies}</p>
+        {sheet.notFor && <p class="ps-not"><strong>Not for:</strong> {sheet.notFor}</p>}
+        <p class="ps-meta">
+          {issues}<br />
+          <a href={`${internalHref('field-guide/checks')}#plants`}>{checked} of {claims.length} lines checked against a page by a second reviewer</a>
+        </p>
+      </header>
+
+      <nav class="fg-toc" aria-label="On this page">
+        {parts.map(part => <a href={`#${part.id}`}>{part.title}</a>)}
+      </nav>
+      <label class="ps-toggle"><input type="checkbox" id="ps-clauses" checked /> Show the clauses</label>
+
+      {parts.map(part => (
+        <section class="ps-part">
+          <h2 class="fg-h2" id={part.id}>{part.title}</h2>
+          {part.lead && <p class="ps-small">{part.lead}</p>}
+          <dl class="ps-rows">
+            {part.rows.map(r => (
+              <div class="ps-row" id={r.anchor}>
+                <dt>{r.label}{r.when && <span class="ps-when">{r.when}</span>}</dt>
+                <dd>
+                  <p>{r.text}</p>
+                  {r.where && <p class="ps-where">Measured at: {r.where}</p>}
+                  <div class="ps-refs">
+                    <RefList refs={r.refs} />
+                    {r.see && <a class="ps-see" href={`${internalHref(`field-guide/${r.see.topic}`)}#${r.see.anchor}`}>More: {r.see.title} →</a>}
+                    <OpenMark claim={claimAt(r.anchor)} />
+                  </div>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+
+      {others.length > 0 && (
+        <p class="ps-small ps-others">Other sheets here: {others.map((p, i) => <>{i > 0 && ' · '}<a href={internalHref(`field-guide/plants/${p.id}`)}>{p.title}</a></>)}</p>
+      )}
+      <div class="fg-foot"><a href={internalHref('field-guide/plants')} class="btn">← All plant sheets</a></div>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  // On a phone the numbers come first: the clauses are one tap away. Anyone sent to one line sees its clause.
+  const box = document.querySelector<HTMLInputElement>('#ps-clauses');
+  if (box && matchMedia('(max-width: 640px)').matches && !location.hash.includes('-')) box.checked = false;
+</script>
+
+<style>
+  .ps-crumb { font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-text-muted); margin-bottom: 1.5rem; }
+  .ps-crumb a { color: var(--color-text-muted); }
+  .ps-title { font-family: var(--font-mono); font-size: 1.8rem; font-weight: 700; margin: 0 0 0.6rem; }
+  .ps-lead { max-width: 68ch; line-height: 1.6; margin: 0 0 0.4rem; }
+  .ps-not { max-width: 68ch; font-size: 0.9rem; line-height: 1.5; margin: 0 0 0.4rem; }
+  .ps-meta { font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-text-muted); line-height: 1.7; }
+  .ps-small { font-size: 0.86rem; color: var(--color-text-muted); margin: 0 0 0.6rem; }
+  .ps-rows { margin: 0; border-top: 1px solid var(--color-border); }
+  .ps-row { display: grid; grid-template-columns: 13rem 1fr; gap: 0.2rem 1.2rem; padding: 0.65rem 0; border-bottom: 1px solid var(--color-border); scroll-margin-top: 5rem; }
+  .ps-row:target { background: var(--fg-card); }
+  .ps-row dt { font-weight: 600; line-height: 1.45; }
+  .ps-row dd { margin: 0; }
+  .ps-row dd p { margin: 0; line-height: 1.5; }
+  .ps-when { display: block; font-weight: 400; font-size: 0.8rem; color: var(--color-text-muted); }
+  .ps-where { font-size: 0.82rem; color: var(--color-text-muted); }
+  .ps-refs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.7rem; }
+  .ps-see { font-size: 0.78rem; }
+  .ps-others { margin-top: 1.5rem; }
+  .fg-toc { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0; }
+
+  .fg-toc a {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    padding: 0.25rem 0.55rem;
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .fg-toc a:hover { border-color: var(--color-copper); color: var(--color-copper); }
+
+  .ps-toggle { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.86rem; cursor: pointer; }
+  .fg-page:has(#ps-clauses:not(:checked)) .ps-refs { display: none; }
+
+  @media (width <= 640px) { .ps-row { grid-template-columns: 1fr; } }
+
+  @media print {
+    .ps-crumb, .ps-see, .ps-others, .ps-toggle, .fg-toc, .fg-foot { display: none; }
+    .ps-row { padding: 0.25rem 0; break-inside: avoid; font-size: 0.8rem; }
+    .ps-part :global(.fg-h2) { margin: 0.7rem 0 0.2rem; }
+  }
+</style>

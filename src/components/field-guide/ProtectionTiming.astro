@@ -1,0 +1,143 @@
+---
+// G99's voltage trips and a ride-through curve on the same axes.
+// Curve: Figure 12.6 / Table 12.2 (Type B PPM) and Table 13.5 (Types C and D
+// PPM below 110 kV): 0.10 pu to 0.14 s, then a line to 0.85 pu at 2.2 s.
+// Trips: Table 10.1, HV settings. Recloser logic: 10.2.1(b).
+// Coordinates: x = 44 + 82 * seconds, y = 214 - 160 * pu.
+// The curve crosses 0.80 pu at 0.14 + (0.70 / 0.75) * 2.06 = 2.06 s.
+---
+
+<div class="pt">
+  <div class="pt__top">
+    <svg viewBox="0 0 320 284" class="fg-svg pt__svg" role="img" aria-labelledby="pt-title">
+      <title id="pt-title">Voltage against time after a fault. The G99 ride-through line for power park modules starts at 0.10 per unit, rises from 0.14 seconds and reaches 0.85 per unit at 2.2 seconds. It is back above the 0.80 per unit undervoltage setting at about 2.06 seconds, 0.44 seconds before the 2.5 second trip. The breaker then has 0.5 seconds before a 3 second recloser closes.</title>
+
+      <!-- trip areas -->
+      <path d="M85,14 V33.2 H126 V38 H306 V14 Z" fill="var(--fg-bad)" fill-opacity="0.16" />
+      <rect x="249" y="86" width="57" height="128" fill="var(--fg-bad)" fill-opacity="0.16" />
+      <!-- must stay on -->
+      <path d="M44,198 H55.5 L224.4,78 H306 V54 H44 Z" fill="var(--fg-gb)" fill-opacity="0.12" />
+
+      <!-- axes -->
+      <line x1="44" y1="14" x2="44" y2="214" stroke="var(--color-text-muted)" />
+      <line x1="36" y1="214" x2="306" y2="214" stroke="var(--color-text-muted)" />
+      <g stroke="var(--color-text-muted)">
+        <line x1="126" y1="214" x2="126" y2="218" />
+        <line x1="208" y1="214" x2="208" y2="218" />
+        <line x1="290" y1="214" x2="290" y2="218" />
+      </g>
+      <g font-size="12" text-anchor="end">
+        <text x="33" y="18">pu</text>
+        <text x="33" y="42">1.1</text>
+        <text x="33" y="58">1.0</text>
+        <text x="33" y="90">0.8</text>
+        <text x="33" y="202">0.1</text>
+      </g>
+      <g font-size="12" text-anchor="middle">
+        <text x="44" y="231">0</text>
+        <text x="126" y="231">1</text>
+        <text x="208" y="231">2</text>
+        <text x="290" y="231">3 s</text>
+      </g>
+
+      <!-- trip settings -->
+      <path d="M85,14 V33.2 H126 V38 H306" fill="none" stroke="var(--fg-bad)" stroke-width="1.8" />
+      <line x1="44" y1="86" x2="249" y2="86" stroke="var(--fg-bad)" stroke-width="1.6" stroke-dasharray="5 4" />
+      <path d="M306,86 H249 V214" fill="none" stroke="var(--fg-bad)" stroke-width="1.8" />
+      <line x1="85" y1="86" x2="85" y2="214" stroke="var(--fg-warn)" stroke-width="1.6" stroke-dasharray="2 3" />
+
+      <!-- ride-through line -->
+      <path d="M36,54 H44 V198 H55.5 L224.4,78 H306" fill="none" stroke="var(--fg-gb)" stroke-width="2.6" stroke-linejoin="round" />
+      <circle cx="213.1" cy="86" r="4" fill="var(--fg-gb)" stroke="var(--color-bg)" stroke-width="2" />
+
+      <text x="99" y="74" font-size="12">must stay on</text>
+      <text x="138" y="206" font-size="12">may trip</text>
+      <text x="306" y="73" font-size="12" text-anchor="end">0.85</text>
+
+      <!-- what the relay timer sees -->
+      <g stroke="var(--color-bg)" stroke-width="2">
+        <rect x="44" y="238" width="169" height="20" fill="var(--fg-warn)" fill-opacity="0.28" />
+        <rect x="213" y="238" width="36" height="20" fill="var(--fg-ok)" fill-opacity="0.32" />
+        <rect x="249" y="238" width="41" height="20" fill="var(--color-text-muted)" fill-opacity="0.3" />
+      </g>
+      <text x="51" y="252" font-size="12">under 0.8: 2.06 s</text>
+      <g font-size="12" text-anchor="middle">
+        <text x="222" y="274">0.44 s</text>
+        <text x="273" y="274">0.5 s</text>
+      </g>
+
+      <!-- numbered markers -->
+      <g text-anchor="middle" font-size="12" font-weight="700">
+        <g stroke-width="1.4" fill="var(--color-bg)">
+          <circle cx="134" cy="142.3" r="8.5" stroke="var(--fg-gb)" />
+          <circle cx="278" cy="150" r="8.5" stroke="var(--fg-bad)" />
+          <circle cx="231" cy="248" r="8.5" stroke="var(--fg-ok)" />
+          <circle cx="269.5" cy="248" r="8.5" stroke="var(--color-text-muted)" />
+          <circle cx="85" cy="122" r="8.5" stroke="var(--fg-warn)" />
+          <circle cx="215" cy="26" r="8.5" stroke="var(--fg-bad)" />
+        </g>
+        <text x="134" y="146.6">1</text>
+        <text x="278" y="154.3">2</text>
+        <text x="231" y="252.3">3</text>
+        <text x="269.5" y="252.3">4</text>
+        <text x="85" y="126.3">5</text>
+        <text x="215" y="30.3">6</text>
+      </g>
+    </svg>
+
+    <ol class="pt__list">
+      <li><strong>Ride-through line.</strong> Power park modules, Types B to D, below 110 kV. On or above it, stay connected.</li>
+      <li><strong>Undervoltage trip.</strong> Below 0.80 pu for 2.5 s.</li>
+      <li><strong>The gap.</strong> On the line, voltage is back above 0.80 pu at about 2.06 s. That leaves 0.44 s.</li>
+      <li><strong>Breaker time.</strong> 0.5 s to open before a 3 s recloser closes.</li>
+      <li><strong>A 0.5 s delay</strong> would trip here, in the middle of a dip the plant must ride through.</li>
+      <li><strong>Overvoltage trips.</strong> 1.13 pu for 0.5 s (not Type D or sites over 50 MW), 1.10 pu for 1.0 s.</li>
+    </ol>
+  </div>
+  <p class="pt__note">
+    EREC G99 Issue 2, Tables 10.1, 12.2 and 13.5, HV settings. The line is measured at the connection point; the relay
+    may measure elsewhere. The 2.06 s and 0.44 s are worked out from the table. Synchronous machines have other lines.
+  </p>
+</div>
+
+<style>
+  .pt {
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+
+  .pt__top {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+    gap: 0.75rem 1.25rem;
+    align-items: center;
+  }
+
+  .pt__svg {
+    max-width: 30rem;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: var(--color-bg);
+  }
+
+  .pt__list {
+    margin: 0;
+    padding-left: 1.4rem;
+    list-style: decimal;
+  }
+
+  .pt__list li + li {
+    margin-top: 0.4rem;
+  }
+
+  .pt__list li::marker {
+    font-family: var(--font-mono);
+    font-weight: 700;
+  }
+
+  .pt__note {
+    margin: 0.6rem 0 0;
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+  }
+</style>

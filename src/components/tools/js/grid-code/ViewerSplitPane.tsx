@@ -620,6 +620,12 @@ export default function ViewerSplitPane(props: Props) {
             grid-template-rows: 60vh auto auto;
           }
           .vsp-divider { display: none; }
+          /* The bar's buttons wrap instead of making the page wider than a phone,
+             and the panel under the PDF gets room of its own. */
+          .vsp-root { height: auto; }
+          .vsp-crumb { flex-basis: 100%; }
+          .vsp-actions { flex-flow: row wrap; flex-shrink: 1; min-width: 0; }
+          .vsp-aside { max-height: 70vh; }
         }
       `}</style>
     </div>

@@ -54,7 +54,8 @@ const runtimeLabel: Record<string, string> = {
       </div>
 
       <section class="tool-body">
-        {tool.runtime === 'js' && <JsToolView componentKey={tool.componentKey} client:visible />}
+        {/* The margin starts a tool that sits just below a phone's first screen. */}
+        {tool.runtime === 'js' && <JsToolView componentKey={tool.componentKey} client:visible={{ rootMargin: '400px' }} />}
         {tool.runtime === 'python' && <PythonToolView tool={tool} client:visible />}
         {tool.runtime === 'snippet' && <SnippetView tool={tool} />}
       </section>

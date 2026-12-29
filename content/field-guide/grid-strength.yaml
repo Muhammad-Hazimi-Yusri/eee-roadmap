@@ -1,0 +1,420 @@
+id: grid-strength
+title: "Grid strength, converter stability & grid forming"
+kicker: "How stiff the voltage is, and what a converter does when it is not"
+order: 7
+checked: "2026-12-24"
+
+asks:
+  - "Is this a weak connection point, and what does that change in my study?"
+  - "Is a short-circuit ratio of 3 enough, and do I count the other converters nearby?"
+  - "How much does a synchronous condenser help?"
+  - "Does my battery have to be grid forming in GB, Ireland or Northern Ireland?"
+  - "Which oscillation studies does NESO want from an inverter-based plant?"
+  - "When is an RMS model no longer enough?"
+
+summary: >-
+  Grid strength is how little the voltage at your connection point moves when
+  your plant's current changes. A grid-following converter needs that voltage
+  to steer by, so a weak grid can make its controls oscillate; a grid-forming
+  converter or a synchronous condenser brings a voltage of its own.
+
+bigPicture: |
+  - **Strength is stiffness.** From your busbar the grid looks like a voltage
+    behind an impedance. High fault level means low impedance, so your MW and
+    MVAr barely move the voltage.
+  - **Quick gauge.** $SCR = S_k / P$: fault level in MVA over plant size in MW.
+  - **Grid following.** Measures the grid angle, then injects current to match.
+    If that current moves the voltage it measures, the loop can chase itself.
+  - **Grid forming.** Holds its own voltage behind an impedance. Current changes
+    at once when the grid moves, up to the converter's current limit.
+  - **The rules.** GB specifies grid forming but does not require it. The EirGrid
+    and SONI Grid Codes do not mention it.
+
+visuals: [grid-strength-matrix]
+
+keyIdeas:
+  - title: "Weak means the voltage moves when you do"
+    body: >-
+      Worst case, the voltage shifts by about the change in MVA divided by the
+      fault level. A grid-following converter tracks that voltage's angle with
+      a phase-locked loop (PLL). At a weak point the PLL and current control
+      can turn oscillatory. A 2021 IEEE paper says this may start somewhere
+      below SCR 1.5 to 2, depending on vendor and network. Treat that as a
+      flag, not a limit: the GB, Irish and NI codes read for this guide set no
+      minimum SCR for a converter plant.
+    refs:
+      - { clause: "erec-p28/6.3.5", pin: "Equation 4, PDF page 51" }
+      - { source: "ieee-stability-2021" }
+  - title: "SCR: use the minimum, and leave converters out"
+    body: >-
+      Divide the minimum fault level at the connection point, without your own
+      plant, by plant MW. Leave out grid-following converters' fault current:
+      controls cap it (0 to about 1.5 times rating for a full converter), and it
+      follows the voltage rather than holding it. Nearby converters share the
+      same strength, so count their MW too. Multi-infeed ratios weight each one
+      by how closely it is coupled.
+    refs:
+      - { source: "ieee-stability-2021" }
+      - { source: "cigre-gb16" }
+      - { clause: "etys-appendix-d/minimum" }
+  - title: "What a synchronous condenser adds"
+    body: >-
+      It is a real machine voltage behind its own reactance and a transformer,
+      in parallel with the grid. Its fault MVA adds to the grid's, so the ratio
+      rises most at its own busbar and less further away. The IEEE paper lists it
+      as a remedy for weak-grid instability. It is also a rotor that can swing:
+      EirGrid and SONI both require it to stay stable during power oscillations.
+    refs:
+      - { source: "ieee-stability-2021" }
+      - { source: "cigre-tb885" }
+      - { clause: "eirgrid-grid-code/SCU1.4.6", pin: "SCU1.4.6.6, PDF page 438" }
+      - { clause: "soni-grid-code/CC.S4.1.3.2", pin: "(d) and (e)(i), PDF pages 244 and 245" }
+  - title: "Five stability classes, two of them new"
+    body: >-
+      The IEEE paper keeps rotor angle, voltage and frequency stability and adds
+      two. Converter-driven: slow interactions (typically below 10 Hz) and fast
+      ones (tens to hundreds of Hz, possibly kHz). Resonance: torsional, against
+      a turbine shaft, and electrical, such as doubly-fed wind turbines near
+      series-compensated lines. SONI's operating standard uses the same five.
+    refs:
+      - { source: "ieee-stability-2021" }
+      - { clause: "soni-oss/6.2", pin: "Figure 6.1, PDF page 11" }
+  - title: "What NESO asks for on oscillations"
+    body: >-
+      Guidance, not code; other methods are open after consulting NESO. It covers
+      inverter-based plant, storage included. Directly connected Type C/D, Large
+      BEGA and BELLA sites: voltage injection study and frequency scan. Type A/B:
+      step changes. Medium BEGA, Small BEGA and LEEMPS: none. All in EMT at
+      minimum short-circuit level; grid forming plant also at maximum. HVDC and
+      DC-connected PPMs do SSTI and SSCI studies instead.
+    refs:
+      - { clause: "gn-oscillation/2", pin: "Table 1, PDF page 6" }
+      - { clause: "gn-oscillation/3" }
+  - title: "GB grid forming: optional to offer, strict once offered"
+    body: >-
+      ECC.6.3.19 says it is not mandatory and comes through market arrangements.
+      An inverter plant that offers it must act as a voltage behind an impedance,
+      start responding to a phase jump within 5 ms, run down to zero grid fault
+      level, have a damping factor of 0.2 to 5.0 and declare its peak current. It
+      must withstand a 60° phase jump; 5° is the recommended linear limit.
+    refs:
+      - { clause: "grid-code/ECC.6.3.19", pin: "ECC.6.3.19.2 to .19.4, PDF pages 422 to 424" }
+      - { clause: "grid-code/GD.Grid-Forming" }
+      - { clause: "grid-code/PC.A.5.8", pin: "Table PC.A.5.8.2, PDF page 182" }
+  - title: "Ireland and NI: oscillation rules, no grid forming rule"
+    body: >-
+      NI limits MW oscillation between 0.25 and 1.75 Hz to under 1% of Registered
+      Capacity, peak to peak. It covers Controllable PPMs (5 MW and above, from
+      April 2005), batteries included. EirGrid gives no such figure: PPMs must
+      stay stable during power oscillations, but that clause is marked RfG, so not
+      batteries. In both codes, control-interaction studies sit in the HVDC or
+      interconnector clauses, not the PPM ones.
+    refs:
+      - { clause: "soni-grid-code/CC.S2.1.7.3", pin: "(c), PDF page 212 (transmission)" }
+      - { clause: "soni-grid-code/CC.S2.2.5.3", pin: "distribution" }
+      - "eirgrid-grid-code/PPM1.6.3.5"
+      - { clause: "eirgrid-grid-code/CC.7.5.4", pin: "(e) to (k)" }
+      - "soni-grid-code/PC.A3.4.5"
+  - title: "5 degrees and 60 degrees are two different promises"
+    body: >-
+      The phase jump limit is as far as the inverter answers in proportion,
+      before its current limiter acts: 5° is recommended, and you can agree more
+      or less. It sizes the phase jump power and peak current you declare. The
+      phase jump withstand is as far as it must stay stable with the limiter
+      working: 60° is specified. Study both, with positive and negative jumps.
+    refs:
+      - { clause: "grid-code/GD.Grid-Forming", pin: "Phase Jump Angle Limit, PDF page 70; Withstand, page 71" }
+      - { clause: "grid-code/PC.A.5.8", pin: "Table PC.A.5.8.2, PDF page 182" }
+      - { clause: "gn-grid-forming/phase-jump", pin: "PDF pages 13, 14 and 26" }
+      - { clause: "grid-code/ECP.A.3.9", pin: "ECP.A.3.9.4(v), (vi)" }
+      - { clause: "grid-code/ECP.A.9.1", pin: "ECP.A.9.1.9.5, .9.6" }
+
+matrix:
+  caption: "Grid strength and oscillation rules side by side. Each cell says which plant it covers."
+  rows:
+    - param: "Grid forming"
+      cells:
+        GB:  { text: "Not mandatory. Full specification for anyone who offers it", ref: { clause: "grid-code/ECC.6.3.19", pin: "ECC.6.3.19.2, .19.3" } }
+        G99: { text: "Not mentioned in G99 or the Distribution Code. The Grid Code's optional specification reaches embedded plant that offers it: it also applies at the User System Entry Point", refs: [{ clause: "grid-code/ECC.6.3.19", pin: "ECC.6.3.19.3" }, { clause: "erec-g99/6.1.6", pin: "6.1.6.2" }] }
+        IE:  { text: "The Grid Code does not mention it. For RfG units, its protection and control ranking lists synthetic inertia, if applicable, with no requirement behind it. Ask EirGrid", refs: [{ clause: "eirgrid-grid-code/CC.10.9", pin: "CC.10.9.6, PDF page 149" }] }
+        NI:  { text: "The Grid Code does not mention it. For RfG units, its protection and control ranking lists synthetic inertia, if applicable, with no requirement behind it. Ask SONI", refs: [{ clause: "soni-grid-code/CC6.4.4", pin: "(c), PDF page 134" }] }
+    - param: "Fault level to use in ride-through studies"
+      cells:
+        GB:
+          text: "Types B to D and HVDC: minimum at the Supergrid HV connection point, or as agreed with NESO"
+          ref: { clause: "grid-code/ECP.A.3.5", pin: "ECP.A.3.5.1, PDF pages 570 and 571" }
+        G99: { text: "Types B to D: study at the minimum the DNO notifies. Until it has, assume 50 MVA, G99's generic minimum; the DNO tells you if yours is lower. Where necessary, it gives site values before and after the fault on reasonable request", refs: [{ clause: "erec-g99/B.4.4", pin: "PDF page 371" }, { clause: "erec-g99/C.7", pin: "C.7.5.3, PDF page 439" }, { clause: "erec-g99/12.3", pin: "12.3.1.7(c), PDF page 153" }, { clause: "erec-g99/13.3", pin: "13.3.1.11(c), PDF page 176" }] }
+        IE:
+          text: "RfG PPMs: minimum short-circuit capacity before and after the fault, set by the TSO case by case"
+          ref: { clause: "eirgrid-grid-code/PPM1.4.2", pin: "(f), PDF page 386" }
+        NI:  { text: "RfG PPMs. Published: how SONI works out the minimum before and after the fault, in its Transmission Forecast Statement. On request: the MVA at your connection point, or generic values instead. Batteries are Non-RfG, so ask SONI", refs: [{ clause: "soni-grid-code/CC.S2.1.4", pin: "CC.S2.1.4.3, .4, PDF page 208 (transmission)" }, { clause: "soni-grid-code/CC.S2.2.3.4", pin: "CC.S2.2.3.10, .11, PDF page 222 (distribution)" }] }
+        RfG:
+          text: "Type B and above: TSO publishes how the minimum is calculated; site values on request"
+          refs:
+            - { clause: "nc-rfg/Art.14", pin: "14(3)(a)(iv) and (v)" }
+            - { clause: "nc-rfg/Art.16", pin: "16(3)(a)(ii) and (b), Type D" }
+    - param: "Oscillation rule for converter plant"
+      cells:
+        GB:
+          text: "Type C/D onshore PPMs: after a voltage step, MVAr oscillation under 5% peak to peak of the change in steady-state maximum MVAr, within 5 s of reaching 90%. Stabiliser only if NESO asks"
+          refs:
+            - { clause: "grid-code/ECC.A.7.2", pin: "ECC.A.7.2.3.1(iv) and .7.2.4.1, PDF pages 483 and 484" }
+            - { clause: "grid-code/ECC.6.3.8", pin: "ECC.6.3.8.4" }
+        G99: { text: "Type C/D PPMs: after a voltage step, MVAr oscillation under 5% peak to peak of the change in steady-state maximum MVAr, within 5 s of reaching 90%. Types B–D: MW oscillation after a fault adequately damped, no figure", refs: [{ clause: "erec-g99/C.5", pin: "C.5.4.1(iv), PDF page 420" }, { clause: "erec-g99/12.3", pin: "12.3.1.7(e), PDF pages 153 and 154" }, { clause: "erec-g99/13.3", pin: "13.3.1.11(e), PDF page 176" }] }
+        IE:
+          text: "RfG PPMs: keep steady-state stability during power oscillations"
+          ref: "eirgrid-grid-code/PPM1.6.3.5"
+        NI:
+          text: "Controllable PPMs, batteries included: 0.25–1.75 Hz MW oscillation under 1% of Registered Capacity, peak to peak. Transmission-connected RfG PPMs: also able to help damp power oscillations"
+          refs:
+            - { clause: "soni-grid-code/CC.S2.1.7.3", pin: "(c), PDF page 212" }
+            - "soni-grid-code/CC.S2.2.5.3"
+            - { clause: "soni-grid-code/CC.S2.1.3.3", pin: "(f), PDF page 204" }
+        RfG:
+          text: "Type C/D PPMs: able to help damp power oscillations, if the TSO specifies it"
+          ref: { clause: "nc-rfg/Art.21", pin: "21(3)(f), PDF page 48" }
+    - param: "Control-interaction study"
+      cells:
+        GB:
+          text: "HVDC: NESO may require one when other plant is electrically close. Other inverter plant: NESO's oscillation guidance"
+          refs:
+            - "grid-code/ECC.6.3.17.2"
+            - "gn-oscillation/2"
+        IE:  { text: "Interconnectors only: EirGrid may specify one when other plant is electrically close; that item is marked for links from before the September 2018 cut-off. Wind, solar, batteries, synchronous plant: the code asks for none. EirGrid studies the system with your models, so ask what it wants", refs: [{ clause: "eirgrid-grid-code/CC.7.5.4", pin: "(e), (g) to (i), PDF pages 129 and 130" }, { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.1, PDF page 74" }] }
+        NI:  { text: "HVDC Systems only: SONI may specify one when other plant is electrically close. Wind, solar, batteries, synchronous plant: the code sets limits and damping duties but asks for no such study. Ask SONI if it wants one", refs: [{ clause: "soni-grid-code/PC.A3.4.5", pin: "PDF page 101" }, { clause: "soni-grid-code/CC.S2.1.7.3", pin: "(c), PDF page 212" }] }
+    - param: "Damping test for the whole system (the operator's, not the plant's)"
+      cells:
+        GB:
+          text: "Planning and operation: machine swings down to 15% within 20 s; no sub-synchronous mode with too little damping"
+          ref: "sqss/instability"
+        IE:
+          text: "Operation: damping ratio at least 0.05, listed under frequency stability"
+          ref: "eirgrid-oss/8.1"
+        NI:
+          text: "Planning and operation: machine swings down to 15% within 20 s"
+          ref: { clause: "soni-oss/6.2", pin: "System Instability, PDF pages 14 and 15" }
+    - param: "EMT model"
+      cells:
+        GB:
+          text: "Converter plant that is transmission-connected, or an embedded Large Power Station: required"
+          ref: { clause: "grid-code/PC.A.9", pin: "PC.A.9.2.2" }
+        G99: { text: "Not mentioned. Type C/D: a simulation model in the software the DNO or NESO uses. Embedded Large stations follow the Grid Code, so converter plant there needs one", refs: [{ clause: "erec-g99/6.3.8", pin: "6.3.8.4" }, { clause: "erec-g99/6.1.6", pin: "6.1.6.5" }, { clause: "grid-code/PC.A.9.2", pin: "PC.A.9.2.2" }] }
+        IE:  { text: "Every User connected or applying to connect to transmission: plan on one, beside the RMS model. PC.A8.3 asks for both. PC.A8.2 says EMT \"where specified\", but EirGrid's July 2025 condenser specification reads PC.A8 as all Users. Ask which EMT specification covers your plant", refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.2, PC.A8.3, PDF pages 74 and 75" }, "eirgrid-scu-emt-spec/1.1"] }
+        NI:
+          text: "RMS and EMT models from the Users listed in PC.D2.1, including distribution-connected Controllable PPMs"
+          ref: { clause: "soni-grid-code/PC.D2", pin: "PC.D2.1, PC.D3, PC.D4, PDF pages 119 to 122" }
+
+examples:
+  - id: scr-second-plant-syncon
+    title: "SCR with a second plant, then a synchronous condenser"
+    question: >-
+      The minimum fault level at a busbar is {Sk} MVA. A {P1} MW battery plant
+      connects, then a {P2} MW solar farm at the same busbar. What does a {Sc} MVA
+      synchronous condenser do for them?
+    given:
+      - { name: Sk, tex: "S_k", value: 1200, unit: "MVA", say: "Minimum fault level, no converters counted" }
+      - { name: P1, tex: "P_1", value: 400, unit: "MW", say: "First plant" }
+      - { name: P2, tex: "P_2", value: 250, unit: "MW", say: "Second plant, same busbar" }
+      - { name: Sc, tex: "S_{sc}", value: 200, unit: "MVA", say: "Condenser rating" }
+      - { name: Xm, tex: "X'_d", value: 0.28, unit: "pu", digits: 2, say: "Condenser transient reactance, on its rating" }
+      - { name: Xs, tex: "X''_d", value: 0.15, unit: "pu", digits: 2, say: "Condenser sub-transient reactance, on its rating" }
+      - { name: Xt, tex: "X_t", value: 0.12, unit: "pu", digits: 2, say: "Its transformer, on the same rating" }
+    steps:
+      - { name: r1, tex: "SCR_1", expr: "Sk / P1", digits: 2, say: "First plant alone", expect: 3.0 }
+      - { name: r2, tex: "SCR_{1+2}", expr: "Sk / (P1 + P2)", digits: 2, say: "Both plants share the same fault level", expect: 1.846 }
+      - { name: Sf, tex: "S_{k,sc}", expr: "Sc / (Xm + Xt)", unit: "MVA", digits: 0, say: "Fault level the condenser adds", expect: 500 }
+      - { name: r3, tex: "SCR_{new}", expr: "(Sk + Sf) / (P1 + P2)", digits: 2, say: "Both plants, with the condenser", expect: 2.615 }
+      - { name: Sm, tex: "S''_{k,sc}", expr: "Sc / (Xs + Xt)", unit: "MVA", digits: 0, say: "First-instant infeed, for switchgear duty", expect: 740.7 }
+    answer: >-
+      The ratio falls from {r1} to {r2} when the solar farm joins, and rises to {r3}
+      with the condenser.
+    takeaway: >-
+      The second plant changed the first plant's grid without touching it. We
+      used the transient reactance because the higher sub-transient infeed
+      fades within about a tenth of a second. Adding MVA directly assumes
+      similar X/R ratios. Do not use {Sf} MVA for switchgear: in the first
+      instant the condenser adds {Sm} MVA, and make duty sees that. With the
+      condenser out of service the ratio is back to {r2}, so study that case
+      too.
+    refs:
+      - { source: "ieee-stability-2021" }
+      - { source: "cigre-tb885" }
+      - { clause: "grid-code/PC.A.8", pin: "PC.A.8.3(c): 40 ms time constant, transient value from 120 ms" }
+
+  - id: phase-jump-power
+    title: "How much power does a 5° phase jump pull out?"
+    question: >-
+      A {S} MVA grid forming battery exports {P0} MW. The grid angle at the
+      connection point jumps back by {J}°. What does the export do in the first
+      instant?
+    given:
+      - { name: S,  tex: "S", value: 100, unit: "MVA", say: "Plant rating (base for per-unit values)" }
+      - { name: P0, tex: "P_0", value: 60, unit: "MW", say: "Export before the jump" }
+      - { name: Pa, tex: "P_a", value: 90, unit: "MW", say: "A higher export, for comparison" }
+      - { name: Vi, tex: "V_{IVS}", value: 1.0, unit: "pu", digits: 1, say: "Internal voltage of the plant" }
+      - { name: Vg, tex: "V_G", value: 1.0, unit: "pu", digits: 1, say: "Grid voltage at the point of connection" }
+      - { name: X,  tex: "X", value: 0.25, unit: "pu", digits: 2, say: "Total reactance between the two, real plus virtual" }
+      - { name: J,  tex: "\\Delta\\delta_G", value: 5, unit: "deg", say: "Size of the backward jump in grid angle" }
+    steps:
+      - { name: k,  tex: "P_{max}", expr: "S * Vi * Vg / X", unit: "MW", digits: 0, say: "Top of the power-angle curve", expect: 400 }
+      - { name: d0, tex: "\\delta_0", expr: "asin(P0 / k)", unit: "rad", digits: 4, say: "Angle across X before the jump", expect: 0.15057 }
+      - { name: d1, tex: "\\delta_1", expr: "d0 + J * pi / 180", unit: "rad", digits: 4, say: "The internal angle holds still, so the jump adds to it", expect: 0.23783 }
+      - { name: P1, tex: "P_1", expr: "k * sin(d1)", unit: "MW", digits: 1, say: "Export just after the jump", expect: 94.24 }
+      - { name: dP, tex: "\\Delta P", expr: "P1 - P0", unit: "MW", digits: 1, say: "Phase jump power", expect: 34.24 }
+      - { name: Pb, tex: "P_b", expr: "k * sin(asin(Pa / k) + J * pi / 180)", unit: "MW", digits: 1, say: "Same jump, starting from the higher export", expect: 123.63 }
+    answer: >-
+      Export steps from {P0} to {P1} MW, a phase jump power of {dP} MW. From {Pa} MW
+      the same jump would ask for {Pb} MW from a {S} MVA plant.
+    takeaway: >-
+      The second case only stays linear if the declared peak current covers it. If
+      not, keep headroom or agree a smaller phase jump limit with NESO. If the jump
+      happens deeper in the grid, the grid's own impedance adds to X and the
+      response shrinks.
+    refs:
+      - { clause: "gn-phase-jump/Equation-1", pin: "Equation 1, PDF page 1" }
+      - { clause: "gn-grid-forming/phase-jump", pin: "PDF pages 12 to 14 and 26" }
+      - { clause: "grid-code/ECP.A.9.1", pin: "ECP.A.9.1.9.5" }
+
+  - id: gbgf-inertia-constant
+    title: "The inertia constant a GB grid forming battery declares"
+    question: >-
+      A {S} MVA grid forming battery gives {Pr} MW when frequency falls at 1 Hz/s.
+      What He does it declare, and how much energy must it hold?
+    given:
+      - { name: Pr, tex: "P_{RoCoF}", value: 20, unit: "MW", say: "Active ROCOF Response Power at 1 Hz/s" }
+      - { name: S,  tex: "S", value: 100, unit: "MVA", say: "Installed MVA" }
+      - { name: f0, tex: "f_0", value: 50, unit: "Hz", say: "System frequency" }
+      - { name: fa, tex: "f_a", value: 52, unit: "Hz", say: "Start of the ramp in the data table" }
+      - { name: fb, tex: "f_b", value: 47, unit: "Hz", say: "End of the ramp" }
+      - { name: R,  tex: "R", value: 1, unit: "Hz/s", say: "Rate of fall" }
+    steps:
+      - { name: He, tex: "H_e", expr: "Pr * f0 / (S * 2)", unit: "MW s/MVA", digits: 1, say: "Equation 2 of PC.A.5.8.1", expect: 5.0 }
+      - { name: T,  tex: "T", expr: "(fa - fb) / R", unit: "s", digits: 0, say: "Length of the ramp", expect: 5 }
+      - { name: E,  tex: "E", expr: "Pr * T", unit: "MW s", digits: 0, say: "Energy if the power is held flat throughout", expect: 100 }
+    answer: "He is {He} MW s/MVA, and the 52 to 47 Hz ramp takes about {E} MW s."
+    takeaway: >-
+      He is not quite the H of a machine. The power in equation 2 includes frequency
+      response delivered within 1 s as well as the inertia-like part. Say which one
+      a quoted figure means.
+    refs:
+      - { clause: "grid-code/PC.A.5.8", pin: "equation 2 and Table PC.A.5.8.2, PDF pages 182 and 183" }
+      - { clause: "grid-code/GD.Grid-Forming", pin: "Active ROCOF Response Power, Active Frequency Response Power, PDF page 8" }
+
+pitfalls:
+  - title: "Two different things called short circuit ratio"
+    body: >-
+      When a code asks for a short circuit ratio of at least 0.5, it means a
+      property of a synchronous machine: the inverse of its saturated synchronous
+      reactance. It says nothing about the grid. GB allows 0.4 for onshore units of
+      1600 MVA and above.
+    refs:
+      - "grid-code/ECC.6.3.2.3.4"
+      - "soni-grid-code/CC.S1.1.3.2"
+      - "dcode/DDRC-5c-note2"
+  - title: "Reading strength off a switchgear study"
+    body: >-
+      A fault study for switchgear is right to include converter infeed. The same
+      total overstates strength, because that current is limited and depends on the
+      voltage being there to follow. Re-run the case at minimum fault level with
+      converters switched off before working out SCR.
+    refs:
+      - { source: "ieee-stability-2021" }
+  - title: "Taking the published minimum as your minimum"
+    body: >-
+      NESO's published minimum case keeps every circuit in service and expects lower
+      values during outages. Ask for a source equivalent for the condition you need:
+      a user can request one in writing. Model validation in GB uses the minimum
+      fault level NESO gives for that connection.
+    refs:
+      - "etys-appendix-d/minimum"
+      - { clause: "grid-code/PC.A.8", pin: "PC.A.8.3(f)" }
+      - "gn-modelling/12"
+  - title: "Two fault-current rules for GB grid forming"
+    body: >-
+      At zero volts the Grid Code asks for reactive current of at least the peak
+      current rating. NESO's guide (Issue 4) applies an interim rule to inverter
+      plant in apparent current instead, until the code is modified. Agree which one
+      your study is judged on.
+    refs:
+      - { clause: "grid-code/ECC.6.3.19", pin: "ECC.6.3.19.5.1, PDF page 424" }
+      - "gn-grid-forming/ffci"
+  - title: "Assuming the plant can swap modes"
+    body: >-
+      In GB, a plant that can run both ways must not switch between grid forming and
+      grid following without NESO's approval. If both modes are intended, the
+      oscillation studies are done for both.
+    refs:
+      - { clause: "gn-grid-forming/general", pin: "PDF page 6" }
+      - { clause: "gn-oscillation/2", pin: "Operating Mode, PDF page 6" }
+
+inStudies:
+  - title: "Screen with SCR first"
+    body: >-
+      Take the minimum fault level, intact and with the worst credible outage, with
+      converters off. Work out SCR for your plant alone, then with every nearby
+      converter plant at full output. If it comes near 2, or near the lowest value the
+      manufacturer supports, plan EMT studies early. A higher figure lowers the risk;
+      it does not prove stability.
+    refs:
+      - { source: "ieee-stability-2021" }
+      - "gn-modelling/12"
+  - title: "Run the NESO oscillation set"
+    body: >-
+      For sites that need them: use the EMT model you submit for compliance. Inject
+      1% voltage from 1 to 100 Hz, in steps of 1 Hz or less, with and without the
+      plant; ideally it never amplifies. Scan impedance to 500 Hz; the Nyquist plot
+      must not encircle −1. The six months that allowed single-input scans have
+      passed, so plan on multi-input (MIMO). If you also run eigenvalues, NESO
+      expects at least 10% damping ratio.
+    refs:
+      - { clause: "gn-oscillation/3", pin: "3.2.1, 3.3, 3.4, PDF pages 9 to 13" }
+      - { clause: "gn-oscillation/2", pin: "Table 1" }
+  - title: "Know when to leave RMS"
+    body: >-
+      RMS suits slow, balanced swings. Move to EMT when the point is weak, when other
+      converters, HVDC or series compensation are close, when the PLL or a current
+      limiter decides the outcome, or when oscillations are faster than
+      electromechanical ones. EirGrid says harmful control interactions cannot be
+      studied reliably in RMS. NESO recommends EMT for grid forming simulations.
+    refs:
+      - { source: "ieee-stability-2021" }
+      - { source: "cigre-gb16" }
+      - { clause: "eirgrid-scu-emt-spec/1.1", pin: "PDF page 5" }
+      - { clause: "gn-grid-forming/models", pin: "PDF page 18" }
+      - { clause: "grid-code/ECP.A.3.9", pin: "ECP.A.3.9.4: three-phase time-domain study" }
+  - title: "Size and prove a synchronous condenser"
+    body: >-
+      Work out SCR at each converter busbar with and without it, at minimum fault
+      level. Repeat the maximum fault level for switchgear. Then study the condenser
+      itself: in Ireland, the criteria for detecting loss of angular stability are
+      agreed with the TSO, and it needs a recorder with an oscillation trigger.
+    refs:
+      - { source: "cigre-tb885" }
+      - { clause: "eirgrid-grid-code/SCU1.4.1", pin: "(h) and (j), PDF page 434" }
+
+reading:
+  - { source: "ieee-stability-2021", why: "Free to read. Converter-driven and resonance stability defined, with the weak-grid and PLL mechanisms (sections II.B and IV.B)" }
+  - { source: "cigre-gb16", why: "Modelling converter plant and choosing between RMS and EMT" }
+  - { source: "cigre-tb885", why: "Specifying and sizing synchronous condensers for low-strength systems" }
+  - { source: "machowski-2020", section: "8", why: "Voltage stability: the same impedance limits, seen from the load side" }
+  - { source: "machowski-2020", section: "17.3", why: "Virtual inertia from converters" }
+  - { source: "kundur-1994", section: "12", why: "Small-signal stability: modes, eigenvalues and damping ratio" }
+
+concepts:
+  - grid-following-inverter
+  - grid-forming-inverter
+  - inverter-based-resources-ibr
+  - fault-level-definition
+  - fault-current-contribution
+  - thevenin-and-norton
+  - impedance
+  - per-unit-method
+  - voltage-stability-and-p-v-curves
+  - eigenvalues
+  - nyquist
+  - gain-phase-margin
+  - synchronous-machine-basics
+  - power-system-stabilizer
+  - stability-study-methodology
+
+related: [fault-level, inertia-syncons, fault-ride-through, models-compliance, reactive-voltage]

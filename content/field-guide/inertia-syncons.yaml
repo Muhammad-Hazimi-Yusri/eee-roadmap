@@ -1,0 +1,296 @@
+id: inertia-syncons
+title: "Inertia & synchronous condensers"
+kicker: "What spinning mass buys you, and what a SynCon must do"
+order: 2
+checked: "2026-12-24"
+
+asks:
+  - "Why does less inertia mean a faster RoCoF, and where does 1 Hz/s come from?"
+  - "What does a synchronous condenser actually give the system?"
+  - "Which grid code clauses apply to a SynCon — it isn't a generator?"
+  - "What dynamic model does EirGrid want for a SynCon, and in which tool?"
+
+summary: >-
+  Inertia is rotating stored energy that slows the first second of a
+  frequency fall. A synchronous condenser is a synchronous machine with no
+  prime mover: it adds real inertia, fault current and fast reactive power
+  without producing energy. Ireland and NI regulate it as its own class.
+
+bigPicture: |
+  - **Inertia in one equation.** Each machine stores $E = H\,S$ (MW·s). At the
+    instant a loss of $\Delta P$ hits, before any control acts,
+    $\dfrac{df}{dt} = \dfrac{\Delta P\, f_0}{2\,E_k}$, where $E_k$ is the system
+    total. Halve $E_k$ and the RoCoF doubles.
+  - **Why it is scarce now.** Grid-following converters (most wind, solar and
+    batteries) hold no stored energy that responds to frequency on its own, so
+    as they displace synchronous plant, system inertia and short-circuit level
+    both fall.
+  - **What a SynCon provides.** (1) *Inertia* — a real rotor, sometimes with a
+    flywheel; (2) *system strength* — fault current that keeps protection
+    working and gives converters a stiff voltage to follow; (3) *dynamic
+    reactive power* through its AVR. It draws a little active power to cover
+    losses.
+  - **How the codes treat it.** EirGrid (SCU1) and SONI (CC Schedule 4) make
+    it a separate class with its own FRT curve, reactive range, AVR, protection
+    and model requirements. GB defines it in the glossary but has no dedicated
+    requirements section.
+
+visuals: [rocof-calculator, syncon-anatomy, capability-chart]
+
+keyIdeas:
+  - title: "RoCoF is set by inertia alone in the first instant"
+    body: >-
+      At the instant of a loss, RoCoF depends only on the MW lost and the
+      stored energy left. Governors and grid-following converters must measure
+      before they act. Local RoCoF can briefly be higher than the system
+      average, so codes state the *withstand* over a measurement window.
+    refs:
+      - { source: "machowski-2020", section: "17.2.1.2" }
+      - { source: "machowski-2020", section: "5.1" }
+  - title: "1 Hz/s over 500 ms is the common withstand"
+    body: >-
+      GB power generating modules must withstand 1 Hz/s over a rolling 500 ms
+      (2 Hz/s for grid forming PPMs). Ireland asks the same 1 Hz/s of PPMs and
+      synchronous condensers, and so does NI.
+    refs:
+      - "grid-code/ECC.6.3.13"
+      - "eirgrid-grid-code/PPM1.5"
+      - "eirgrid-grid-code/SCU1.4.1"
+      - { clause: "soni-grid-code/CC5.3.3", pin: "CC5.3.3(iii)" }
+  - title: "A SynCon is neither generator nor demand"
+    body: >-
+      In Ireland the generator (CC.7.3), demand (CC.7.4) and interconnector
+      (CC.7.5) clauses and all of PPM1 do not apply; SCU1 replaces them. Grid Code
+      testing is at the TSO's discretion, but EON, ION and FON still apply. The
+      joint EirGrid/SONI note of October 2022 predates SCU1: treat it as
+      background.
+    refs:
+      - "eirgrid-grid-code/SCU1"
+      - "eirgrid-grid-code/CC.15.25"
+      - "eirgrid-scu-impl-note"
+  - title: "What an SCU must do in Ireland"
+    body: >-
+      Ride through 0 pu for 150 ms, 0.5 pu to 450 ms, 0.9 pu after. Supply
+      0.8 × MVA lagging to 0.4 × MVA leading at the connection point. AVR with Q
+      and kV set-point modes and a 1–10% slope; OLTC on the grid transformer.
+      Synchronise within 30 min. Be able to disconnect itself, with the
+      loss-of-stability criteria agreed with the TSO.
+    refs:
+      - "eirgrid-grid-code/SCU1.4.1"
+      - "eirgrid-grid-code/SCU1.4.6"
+      - "eirgrid-grid-code/SCU1.4.7"
+      - "eirgrid-grid-code/SCU1.5"
+  - title: "NI: same shape, local numbers"
+    body: >-
+      Same FRT steps and roughly the same −0.4 to +0.8 Q/MVA range, but faster
+      required fault clearance (80 ms) and explicit excitation limiters (UEL,
+      OEL, stator current) with a PSS where the TSO asks.
+    refs:
+      - "soni-grid-code/CC.S4.1.8.1"
+      - "soni-grid-code/CC.S4.1.3.2"
+      - "soni-grid-code/CC.S4.1.5.2"
+  - title: "Grid forming is the converter-side answer"
+    body: >-
+      A grid-forming converter behaves like a voltage source and can offer
+      synthetic inertia. GB specifies the capability (GBGF) but procures it
+      rather than mandating it.
+    refs:
+      - "grid-code/ECC.6.3.19"
+      - "gn-grid-forming"
+      - { source: "machowski-2020", section: "17.3" }
+
+matrix:
+  caption: "Synchronous condenser requirements side by side"
+  rows:
+    - param: "Where the rules live"
+      cells:
+        GB: { text: "Glossary definition; no section of its own", ref: "grid-code/GD.Synchronous-Compensation" }
+        G99: { text: "Nowhere: G99's technical rules do not in general apply to synchronous compensators or synchronous flywheels. If one can feed energy for more than about 20 s, the DNO advises case by case, for example on reverse power protection or fault current", refs: [{ clause: "erec-g99/7.1.7", pin: "PDF page 73" }] }
+        IE: { text: "SCU1, its own section; CC.7.3–7.5 and PPM1 do not apply", ref: "eirgrid-grid-code/SCU1" }
+        NI: { text: "CC Schedule 4 Part I, on top of CC5 to CC8 (RoCoF CC5.3.3(iii), protection CC6.4), and CC19 (EON, ION, FON)", refs: ["soni-grid-code/CC.S4.1.3.2", "soni-grid-code/CC5.3.3", "soni-grid-code/CC19"] }
+    - param: "Fault ride through"
+      cells:
+        GB:  { text: "No curve is written for them. The Grid Code's curves cover power generating modules (Types B to D), HVDC and offshore transmission plant, and it defines condensers separately. Agree the requirement with NESO and have it written into the agreement", refs: [{ clause: "grid-code/ECC.6.3.15", pin: "ECC.6.3.15.1.1, .1.2, PDF page 405" }, "grid-code/GD.Synchronous-Compensation"] }
+        G99: { text: "None: G99's technical rules do not in general apply to synchronous compensators. The DNO says if a site needs anything special", refs: [{ clause: "erec-g99/7.1.7", pin: "PDF page 73" }] }
+        IE: { text: "0 pu to 150 ms → 0.5 pu to 450 ms → 0.9 pu", ref: { clause: "eirgrid-grid-code/SCU1.4.1", pin: "Figure SCU1.4.1" } }
+        NI:  { text: "0 pu to 150 ms, 0.5 pu to 450 ms, then 0.9 pu, at the connection point. SONI may also write dips to 5% retained voltage into the Connection Agreement: if it does, ask it to confirm that 0 pu still applies", refs: [{ clause: "soni-grid-code/CC.S4.1.8.1", pin: "PDF page 249" }, { clause: "soni-grid-code/CC.S4.1.4.2", pin: "CC.S4.1.4.5, PDF page 247" }] }
+    - param: "Reactive range"
+      cells:
+        IE: { text: "+0.8 × MVA (lagging) to −0.4 × MVA (leading)", ref: "eirgrid-grid-code/SCU1.4.6" }
+        NI: { text: "≈ +0.8 to −0.4 Q/MVA", ref: "soni-grid-code/CC.S4.1.3.2" }
+    - param: "Voltage range for full MVAr"
+      cells:
+        IE:  { text: "110 kV: 99 to 123 kV. 220 kV: 200 to 245 kV in the table, but the figure starts at 198 kV. 400 kV: 360 to 420 kV, though SCU1.4.1(a) points to a range from 350 kV. The code contradicts itself: ask EirGrid", refs: [{ clause: "eirgrid-grid-code/SCU1.4.6", pin: "table and figures, PDF pages 436 to 438" }, { clause: "eirgrid-grid-code/SCU1.4.1", pin: "item (a), PDF page 432" }, { clause: "eirgrid-grid-code/CC.8.3", pin: "CC.8.3.2, PDF page 144" }] }
+        NI:  { text: "110 and 275 kV: 0.9 to 1.1 pu. 400 kV: 0.875 to 1.05 pu. That is wider than the range it must stay connected for (275 kV to 1.09 pu, 400 kV from 0.9 pu). Design for the wider one and ask SONI", refs: [{ clause: "soni-grid-code/CC.S4.1.3.2", pin: "item (a), figures, PDF pages 243 and 244; item (f), page 245" }] }
+    - param: "Minimum inertia or fault current"
+      cells:
+        IE:  { text: "No minimum printed for either. Short circuit ratio to IEC 60034-1, a rotating-machine standard not read for this page. You declare the inertia constant and reactances. Ask EirGrid what the site needs", refs: [{ clause: "eirgrid-grid-code/SCU1.4.1", pin: "item (c), PDF page 432" }, { clause: "eirgrid-grid-code/PC.A10", pin: "PDF pages 83 and 85" }] }
+        NI:  { text: "No minimum printed for either. The Connection Agreement sets a minimum impedance for the whole unit, from fault level and stability needs, so ask SONI for it before choosing the machine. You declare the inertia constant and fault infeed", refs: [{ clause: "soni-grid-code/CC.S4.1.3.4", pin: "PDF page 246" }, { clause: "soni-grid-code/PC.A2.4", pin: "PDF page 90" }, "soni-grid-code/PC.A2.1.3"] }
+    - param: "Continuous voltage range"
+      cells:
+        IE: { text: "110 kV 0.9–1.118 · 220 kV 0.9–1.114 · 400 kV 0.9–1.05 pu", ref: "eirgrid-grid-code/SCU1.4.1" }
+        NI:  { text: "110 kV 0.9–1.1 · 275 kV 0.9–1.09 (1.1 for up to 15 min) · 400 kV 0.9–1.05 pu", refs: [{ clause: "soni-grid-code/CC.S4.1.3.2", pin: "item (f), PDF page 245" }] }
+    - param: "Frequency range and stay-on times"
+      cells:
+        IE:  { text: "49 to 51 Hz: no limit. 47.5 to 48.5, 48.5 to 49 and 51 to 51.5 Hz: 90 min each. 51.5 to 52 Hz: 60 min. 47 to 47.5 Hz: 20 s", refs: [{ clause: "eirgrid-grid-code/SCU1.4.1", pin: "item (d)(i), Table SCU1.4.1, PDF pages 432 and 433" }] }
+        NI:  { text: "No times are printed for condensers; the 90 min table covers generators. Stay connected while frequency is inside the code's limits: normally 49.5 to 50.5 Hz, exceptionally 47 to 52 Hz. Ask SONI how long in each band", refs: [{ clause: "soni-grid-code/CC.S4.1.3.2", pin: "item (e)(ii), PDF page 245" }, { clause: "soni-grid-code/CC5.3.2", pin: "and CC5.3.1, PDF page 128" }, { clause: "soni-grid-code/CC8.8.6", pin: "CC8.8.6.1, PDF page 144" }] }
+    - param: "RoCoF withstand"
+      cells:
+        GB: { text: "1 Hz/s, rolling 500 ms (applies to PGMs)", ref: "grid-code/ECC.6.3.13" }
+        G99: { text: "None for synchronous compensators, which G99 leaves out. Its 1 Hz/s over 500 ms is for power generating modules", refs: [{ clause: "erec-g99/7.1.7", pin: "PDF page 73" }, { clause: "erec-g99/13.2", pin: "13.2.2; 12.2.2 for Type B, 11.2.2 for A" }] }
+        IE: { text: "1 Hz/s, rolling 500 ms", ref: "eirgrid-grid-code/SCU1.4.1" }
+        NI: { text: "1 Hz/s, rolling 500 ms", ref: { clause: "soni-grid-code/CC5.3.3", pin: "CC5.3.3(iii)" } }
+    - param: "Voltage control"
+      cells:
+        IE:  { text: "AVR to BS 4999-140; Q or kV set-point; slope 1–10% set online. A new set-point starts within 20 s. No speed after a voltage step is printed: EirGrid must accept the AVR before the Connection Date", refs: [{ clause: "eirgrid-grid-code/SCU1.4.7", pin: "SCU1.4.7.1, .2, .4, PDF pages 438 to 440" }] }
+        NI:  { text: "Voltage or MVAr mode at the connection point. Under-excitation, over-excitation and stator current limiters; stabiliser (PSS) case by case. No slope or speed is printed: AVR performance is agreed with SONI", refs: [{ clause: "soni-grid-code/CC.S4.1.4.2", pin: "PDF page 247" }, { clause: "soni-grid-code/CC.S4.1.3.2", pin: "item (g), PDF pages 245 and 246" }] }
+    - param: "Start-up"
+      cells:
+        IE: { text: "Synchronised within 30 min of instruction", ref: "eirgrid-grid-code/SCU1.4.1" }
+        NI: { text: "Within 30 min", ref: "soni-grid-code/CC.S4.1.3.5" }
+    - param: "Fault clearance"
+      cells:
+        IE: { text: "120 ms at 110 kV · 100 ms at 220 kV · 80 ms at 400 kV", ref: "eirgrid-grid-code/SCU1.6.1" }
+        NI:  { text: "At most 80 ms at 275 kV and at 110 kV and below, unless agreed otherwise. Nothing is printed for 400 kV: ask SONI", refs: [{ clause: "soni-grid-code/CC.S4.1.5.2", pin: "PDF page 247" }] }
+    - param: "Dynamic models"
+      cells:
+        GB: { text: "PC.A.9 (control system models)", ref: "grid-code/PC.A.9" }
+        IE: { text: "PC.A8 applies, plus the SCU EMT model specification", refs: ["eirgrid-grid-code/SCU1.3.2", "eirgrid-grid-code/PC.A8", "eirgrid-scu-emt-spec"] }
+        NI: { text: "PC Appendix D", ref: "soni-grid-code/PC.D2" }
+
+examples:
+  - id: rocof-with-syncon
+    title: "What one synchronous condenser does to RoCoF"
+    question: >-
+      A system has {E0} MW·s of stored energy left just after losing {dP} MW.
+      What is the initial RoCoF? How much does a {S} MVA synchronous condenser
+      with a flywheel, H = {H} s, change it? How much stored energy would hold
+      RoCoF to {lim} Hz/s?
+    given:
+      - { name: E0, tex: 'E_0', value: 20000, unit: "MW·s", say: "Stored energy left after the trip" }
+      - { name: dP, tex: '\Delta P', value: 500, unit: "MW", say: "Loss" }
+      - { name: S, tex: 'S', value: 100, unit: "MVA" }
+      - { name: H, tex: 'H', value: 7, unit: "s", say: "On the machine's own MVA" }
+      - { name: lim, tex: 'r_{max}', value: 0.5, unit: "Hz/s" }
+    steps:
+      - { name: r0, tex: 'r_0', expr: "dP * 50 / (2 * E0)", unit: "Hz/s", digits: 3, say: "Before", expect: 0.625 }
+      - { name: Es, tex: 'E_{SC}', expr: "H * S", unit: "MW·s", digits: 0, say: "Stored in the condenser", expect: 700 }
+      - { name: r1, tex: 'r_1', expr: "dP * 50 / (2 * (E0 + Es))", unit: "Hz/s", digits: 3, say: "After", expect: 0.6039 }
+      - { name: Er, tex: 'E_{req}', expr: "dP * 50 / (2 * lim)", unit: "MW·s", digits: 0, say: "Stored energy needed for the target", expect: 25000 }
+      - { name: gap, tex: 'E_{gap}', expr: "Er - E0", unit: "MW·s", digits: 0, say: "Still to find", expect: 5000 }
+      - { name: n, tex: 'n', expr: "ceil(gap / Es)", unit: "", digits: 0, say: "Machines like this one, rounded up: seven would leave 0.502 Hz/s", expect: 8 }
+    answer: "RoCoF falls from {r0} to {r1} Hz/s. Holding {lim} Hz/s needs {gap} MW·s more: {n} machines like this one."
+    takeaway: "One condenser barely moves system RoCoF. Its local value is usually fault level and voltage support."
+    refs: [{ source: "machowski-2020", section: "17.2.1.2" }]
+
+  - id: condenser-power-while-falling
+    title: "How many MW does a condenser give while frequency falls?"
+    question: >-
+      Frequency falls at a steady {r} Hz/s from 50 Hz. How much power does a {S}
+      MVA condenser with H = {H} s feed into the grid, and how much of its stored
+      energy has gone by {f} Hz? Losses are ignored.
+    given:
+      - { name: S, tex: 'S', value: 100, unit: "MVA" }
+      - { name: H, tex: 'H', value: 7, unit: "s", say: "On the machine's own MVA, flywheel included" }
+      - { name: r, tex: 'r', value: 1, unit: "Hz/s", say: "Rate of fall" }
+      - { name: f, tex: 'f', value: 49, unit: "Hz" }
+    steps:
+      - { name: P, tex: 'P', expr: "2 * H * S * r / 50", unit: "MW", digits: 0, say: "Power, near 50 Hz", expect: 28 }
+      - { name: E, tex: 'E', expr: "H * S", unit: "MW·s", digits: 0, say: "Stored at 50 Hz", expect: 700 }
+      - { name: dE, tex: '\Delta E', expr: "E * (1 - (f / 50)^2)", unit: "MW·s", digits: 1, say: "Given up on the way down: energy follows speed squared", expect: 27.72 }
+      - { name: k, tex: 'k', expr: "100 * dE / E", unit: "%", digits: 0, say: "Share of what was stored", expect: 3.96 }
+    answer: "About {P} MW for as long as frequency keeps falling at {r} Hz/s. By {f} Hz it has given {dE} MW·s, only {k}% of its stored energy."
+    takeaway: >-
+      The power comes from the change in frequency, not from the low frequency.
+      Once the fall stops, so does the power, and as frequency recovers the
+      machine takes the energy back. Something else has to replace the lost MW.
+    refs: [{ source: "machowski-2020", section: "17.2.1.2" }]
+
+pitfalls:
+  - title: "Building an SCU compliance matrix from a generator template"
+    body: >-
+      In Ireland a generator or PPM template lists clauses that do not apply
+      (CC.7.3–7.5, PPM1) and misses the SCU numbers: +0.8/−0.4 × MVA, Q and kV
+      set-point modes with a slope settable online, 30 min to synchronise, SCU1.6
+      protection, and the notifications in CC.15.25–15.29.
+    refs: ["eirgrid-grid-code/SCU1", "eirgrid-grid-code/SCU1.4.6", "eirgrid-grid-code/SCU1.4.7", "eirgrid-grid-code/SCU1.6.1", "eirgrid-grid-code/CC.15.25"]
+  - title: "Mixing H bases"
+    body: >-
+      H is quoted on the machine's own MVA rating. Convert to stored energy
+      (E = H·S) before adding machines together or comparing with a system
+      figure in MW·s.
+    refs: [{ source: "machowski-2020", section: "17.2.1.2" }]
+  - title: "Assuming the code names the simulation tool"
+    body: >-
+      PC.A8.8 says models are built for the software packages and versions the
+      TSO defines and publishes separately; the code itself names no tool.
+      Check EirGrid's current published list before building — don't carry a
+      version over from a previous project.
+    refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.8" }]
+  - title: "The 90 Business Day model clock"
+    body: >-
+      If compliance tests show the model is not valid, the revised model, source
+      code and documentation are due as soon as practicable and within 90 Business
+      Days of the end of the tests. A TSO request to move to a newer software
+      version starts a clock of the same length.
+    refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.6, PC.A8.8" }]
+  - title: "Using Irish clearance times in an NI study (or vice versa)"
+    body: >-
+      For a condenser at 110 kV, Ireland's 120 ms becomes 80 ms in NI. Both
+      are the longest your own protection may take for faults on your own
+      plant. Ride through is a separate duty: 0 pu for 150 ms at the
+      connection point.
+    refs: ["eirgrid-grid-code/SCU1.6.1", "soni-grid-code/CC.S4.1.5.2", "eirgrid-grid-code/SCU1.4.1", "soni-grid-code/CC.S4.1.8.1"]
+
+inStudies:
+  - title: "The RMS model EirGrid expects"
+    body: >-
+      One lumped, scalable model valid from sub-transient to reserve
+      timescales; block diagrams or a reference to a standard IEEE model (for
+      example an IEEE 421.5 exciter type); a sample case of the plant and grid
+      transformer feeding an infinite bus through the connection-point
+      impedance; validation against compliance tests.
+    refs:
+      - { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.2, A8.3, A8.6, A8.8" }
+      - "eirgrid-scu-impl-note/Table-A5"
+  - title: "The EMT model"
+    body: >-
+      EirGrid reads PC.A8 as asking every user for a three-phase EMT model as
+      well as the RMS one, though the clause itself says where specified. For
+      condensers, EirGrid's SCU specification says what it must contain.
+    refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.3" }, "eirgrid-scu-emt-spec"]
+  - title: "Typical SCU study set"
+    body: >-
+      FRT against the stepped curve; U–Q capability across the voltage range at
+      the connection point; AVR step response in both setpoint modes;
+      angular stability and the agreed trip criteria; fault-level contribution
+      for the network owner.
+    refs:
+      - "eirgrid-grid-code/SCU1.4.1"
+      - "eirgrid-grid-code/SCU1.4.6"
+      - "eirgrid-grid-code/SCU1.4.7"
+
+reading:
+  - { source: "cigre-tb885", why: "The reference guide to specifying and designing synchronous condensers" }
+  - { source: "machowski-2020", section: "17.2", why: "Inertia in systems with high converter share" }
+  - { source: "machowski-2020", section: "17.2.1.2", why: "Inertia constant and the RoCoF derivation" }
+  - { source: "machowski-2020", section: "17.3", why: "Virtual inertia from converters" }
+  - { source: "machowski-2020", section: "5.1", why: "The swing equation" }
+  - { source: "kundur-1994", section: "8", why: "Excitation systems — the AVR and limiters a SynCon relies on" }
+  - { source: "cigre-gb16", why: "Modern dynamic modelling, RMS vs EMT" }
+
+concepts:
+  - the-swing-equation
+  - synchronous-machine-basics
+  - synchronous-generator
+  - excitation
+  - excitation-and-reactive-power
+  - ieee-421-5-excitation-models
+  - power-system-stabilizer
+  - grid-forming-inverter
+  - grid-following-inverter
+  - inverter-based-resources-ibr
+  - fault-level-definition
+  - tap-changers
+
+related: [frequency-response, grid-strength, fault-level, reactive-voltage]

@@ -193,7 +193,7 @@ concepts:
       **Shockley Diode Equation:**
       $$I = I_S\left(e^{V_A/nV_T} - 1\right)$$
 
-      where $I_S$ is the saturation current ($\propto n_i^2 e^{-E_g/kT}$) and $n$ is the
+      where $I_S$ is the saturation current ($\propto n_i^2$, so $\propto e^{-E_g/kT}$) and $n$ is the
       ideality factor (1 for ideal, 2 for recombination-dominated current).
 
   depletion-region:
@@ -264,8 +264,8 @@ concepts:
       | Terminal | Symbol | Function |
       |---------|--------|---------|
       | Gate | G | Controls channel (field effect) |
-      | Drain | D | Where current exits (higher V) |
-      | Source | S | Where current enters (lower V) |
+      | Drain | D | Higher V in an NMOS: conventional current enters here, electrons leave |
+      | Source | S | Lower V in an NMOS: electrons enter here, conventional current leaves |
       | Body/Bulk | B | Substrate connection (usually tied to source or gnd) |
 
       **Threshold Voltage:**
@@ -368,7 +368,7 @@ concepts:
       where $n$ = carrier concentration, $t$ = sample thickness.
 
       **Hall Coefficient:**
-      $$R_H = \frac{1}{qn}\ (\text{n-type}),\quad R_H = \frac{1}{qp}\ (\text{p-type})$$
+      $$R_H = -\frac{1}{qn}\ (\text{n-type}),\quad R_H = \frac{1}{qp}\ (\text{p-type})$$
 
       The **sign** of $V_H$ reveals the carrier type (positive for holes, negative for electrons).
 

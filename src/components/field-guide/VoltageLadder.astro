@@ -1,0 +1,271 @@
+---
+// Voltage limits before and after a trip, as ranges on one per-unit scale.
+// Every range is a row of the topic's matrix (planning before, planning after,
+// operation after). kV limits are divided by nominal voltage to place the bars.
+const LO = 0.88;
+const HI = 1.14;
+const TICKS = [0.9, 0.95, 1, 1.05, 1.1];
+
+type Range = [number | null, number];
+interface Row { name: string; nominal: number; unit: 'kV' | 'pu'; before: Range; after: Range; running: Range }
+
+const groups: { id: 'gb' | 'ie' | 'ni'; title: string; step: string; rows: Row[] }[] = [
+  {
+    id: 'gb',
+    title: 'Great Britain (SQSS v2.14)',
+    step: 'Fall at the trip: up to 6%, or 12% for listed events.',
+    rows: [
+      { name: '400 kV', nominal: 1, unit: 'pu', before: [0.975, 1.025], after: [0.95, 1.025], running: [0.9, 1.05] },
+      { name: '275 and 132 kV', nominal: 1, unit: 'pu', before: [0.95, 1.05], after: [0.9, 1.05], running: [0.9, 1.1] },
+    ],
+  },
+  {
+    id: 'ie',
+    title: 'Ireland (TSSPS 2016, operating standard 2025)',
+    step: 'Step: up to 10%, before tap changers act. The after-trip planning range is also tested before they act.',
+    rows: [
+      { name: '400 kV', nominal: 400, unit: 'kV', before: [370, 410], after: [360, 410], running: [360, 420] },
+      { name: '220 kV', nominal: 220, unit: 'kV', before: [210, 240], after: [200, 240], running: [200, 245] },
+      { name: '110 kV', nominal: 110, unit: 'kV', before: [105, 120], after: [99, 120], running: [99, 123] },
+    ],
+  },
+  {
+    id: 'ni',
+    title: 'Northern Ireland (TSSPS 2015, operating standard 2026)',
+    step: 'Fall at the trip: up to 6% for one circuit, 10% for a tower line.',
+    rows: [
+      { name: '275 kV', nominal: 275, unit: 'kV', before: [261, 289], after: [248, 289], running: [247.5, 302.5] },
+      { name: '110 kV', nominal: 110, unit: 'kV', before: [105, 120], after: [null, 115], running: [99, 121] },
+    ],
+  },
+];
+
+const pos = (pu: number) => ((pu - LO) / (HI - LO)) * 100;
+const place = ([lo, hi]: Range, nominal: number) => {
+  const left = lo === null ? 0 : pos(lo / nominal);
+  return `left:${left.toFixed(2)}%;width:${(pos(hi / nominal) - left).toFixed(2)}%`;
+};
+// pu values to at least two decimals, kV as printed in the standards
+const num = (v: number, unit: Row['unit']) => (unit === 'pu' ? v.toFixed(3).replace(/0$/, '') : String(v));
+const words = ([lo, hi]: Range, unit: Row['unit']) => (lo === null ? `up to ${num(hi, unit)}` : `${num(lo, unit)}–${num(hi, unit)}`);
+const KINDS = [
+  { key: 'before', label: 'Before the trip, planning' },
+  { key: 'after', label: 'After the trip, settled, planning' },
+  { key: 'running', label: 'After the trip, settled, operation' },
+] as const;
+---
+
+<div class="vl">
+  <ul class="vl__key">
+    {KINDS.map(k => <li><span class={`vl__swatch vl__bar--${k.key}`}></span>{k.label}</li>)}
+  </ul>
+
+  {groups.map(g => (
+    <section class={`vl__group vl__group--${g.id}`}>
+      <p class="vl__title">{g.title}</p>
+      {g.rows.map(r => (
+        <div class="vl__row">
+          <span class="vl__name">{r.name}</span>
+          <div class="vl__track" aria-hidden="true">
+            {TICKS.map(t => <span class:list={['vl__line', { 'vl__line--nominal': t === 1 }]} style={`left:${pos(t).toFixed(2)}%`}></span>)}
+            {KINDS.map(k => (
+              <span class:list={['vl__bar', `vl__bar--${k.key}`, { 'vl__bar--open': r[k.key][0] === null }]} style={place(r[k.key], r.nominal)}></span>
+            ))}
+          </div>
+          <span class="vl__nums">
+            {KINDS.map((k, i) => (
+              <span>{i > 0 && <span class="vl__sep" aria-hidden="true">|</span>}<span class="vl__sr">{k.label}: </span>{words(r[k.key], r.unit)}</span>
+            ))}
+            <span>{r.unit}</span>
+          </span>
+        </div>
+      ))}
+      <p class="vl__step">{g.step}</p>
+    </section>
+  ))}
+
+  <div class="vl__row vl__axis" aria-hidden="true">
+    <span class="vl__name">pu of nominal</span>
+    <div class="vl__ticks">
+      {TICKS.map(t => <span style={`left:${pos(t).toFixed(2)}%`}>{t.toFixed(2)}</span>)}
+    </div>
+  </div>
+
+  <p class="vl__note">
+    Numbers run in the same order as the key. The standards allow some relaxations, not drawn. NI at 110 kV has no planning
+    minimum in kV after a trip, so that bar fades out. NI planning figures are from the September 2015 edition; a June 2023
+    edition exists, so confirm with SONI.
+  </p>
+</div>
+
+<style>
+  .vl {
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+
+  .vl__key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.1rem;
+    margin: 0 0 0.8rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.76rem;
+  }
+
+  .vl__key li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .vl__swatch {
+    display: inline-block;
+    width: 1.5rem;
+    height: 0.45rem;
+    border-radius: 2px;
+  }
+
+  .vl__key,
+  .vl__axis { --vl: var(--color-text); }
+
+  .vl__group--gb { --vl: var(--fg-gb); }
+
+  .vl__group--ie { --vl: var(--fg-ie); }
+
+  .vl__group--ni { --vl: var(--fg-ni); }
+
+  .vl__group {
+    margin: 0 0 0.9rem;
+    padding: 0 0 0 0.7rem;
+    border-left: 3px solid var(--vl);
+  }
+
+  .vl__title {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--vl);
+  }
+
+  .vl__row {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr) 17.5rem;
+    gap: 0 0.8rem;
+    align-items: center;
+  }
+
+  .vl__row + .vl__row { margin-top: 0.4rem; }
+
+  .vl__name { font-weight: 600; }
+
+  .vl__track {
+    position: relative;
+    height: 1.9rem;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .vl__line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    border-left: 1px solid var(--color-border);
+  }
+
+  .vl__line--nominal { border-left: 1px dashed var(--color-text-muted); }
+
+  .vl__bar {
+    position: absolute;
+    height: 0.4rem;
+    border-radius: 2px;
+  }
+
+  .vl__bar--before {
+    top: 0.2rem;
+    background: var(--vl);
+  }
+
+  .vl__bar--after {
+    top: 0.75rem;
+    background: color-mix(in srgb, var(--vl) 50%, var(--color-bg));
+  }
+
+  .vl__bar--running {
+    top: 1.3rem;
+    background: var(--color-bg);
+    border: 1px solid var(--vl);
+    box-sizing: border-box;
+  }
+
+  .vl__bar--open {
+    background: linear-gradient(to right, transparent, color-mix(in srgb, var(--vl) 50%, var(--color-bg)) 45%);
+  }
+
+  .vl__nums {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+
+  .vl__nums > span { white-space: nowrap; }
+
+  .vl__sep {
+    margin: 0 0.4rem;
+    color: var(--color-text-muted);
+  }
+
+  .vl__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .vl__step {
+    margin: 0.35rem 0 0;
+    font-size: 0.76rem;
+    color: var(--color-text-muted);
+  }
+
+  .vl__axis { padding-left: calc(0.7rem + 3px); }
+
+  .vl__axis .vl__name {
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: var(--color-text-muted);
+  }
+
+  .vl__ticks {
+    position: relative;
+    height: 1.1rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+  }
+
+  .vl__ticks span {
+    position: absolute;
+    transform: translateX(-50%);
+  }
+
+  .vl__note {
+    margin: 0.7rem 0 0;
+    font-size: 0.74rem;
+    color: var(--color-text-muted);
+  }
+
+  @media (width <= 640px) {
+    .vl__row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.15rem;
+    }
+
+    .vl__axis .vl__name { order: 2; }
+  }
+</style>

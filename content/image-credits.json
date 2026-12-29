@@ -571,12 +571,6 @@
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "page": "https://commons.wikimedia.org/wiki/File:MOSFET_Structure.svg"
   },
-  "Motor internals.JPG": {
-    "author": "Jfer91",
-    "licence": "CC BY-SA 3.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Motor_internals.JPG"
-  },
   "Multipath propagation diagram en.svg": {
     "author": "Original image: Lithium57 / English translation: MichaelBillington",
     "licence": "Public domain",
@@ -984,7 +978,7 @@
     "page": "https://commons.wikimedia.org/wiki/File:Welding-electric-arc.svg"
   },
   "Wind turbine int.svg": {
-    "author": "Arne Nordmann ( norro )",
+    "author": "Arne Nordmann (norro)",
     "licence": "CC BY-SA 3.0",
     "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
     "page": "https://commons.wikimedia.org/wiki/File:Wind_turbine_int.svg"

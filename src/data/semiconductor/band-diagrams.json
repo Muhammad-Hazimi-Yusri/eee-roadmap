@@ -21,8 +21,8 @@
         "hint": "Quasi-Fermi levels (EFn for electrons, EFp for holes) represent the non-equilibrium carrier distributions. Current flows when they split."
       },
       {
-        "instruction": "Switch to 'MOS Cap.' mode. At Vg = 0, bands are flat. Apply positive Vg — the bands bend downward at the surface (n-type inversion). Apply negative Vg — bands bend up (depletion/accumulation).",
-        "hint": "The MOS capacitor is the basis of the MOSFET gate. Band bending by Vg = 2φF achieves strong inversion."
+        "instruction": "Switch to 'MOS Cap.' mode. At Vg = 0, bands are flat. Apply positive Vg — the bands bend downward at the surface (n-type inversion). Apply negative Vg — bands bend up (accumulation).",
+        "hint": "The MOS capacitor is the basis of the MOSFET gate. Strong inversion starts when the surface band bending ψs reaches 2φF; Vg must be larger, because part of it drops across the oxide."
       },
       {
         "instruction": "Switch to 'MOSFET' mode and vary Vg. The band diagram shows the channel potential along the source-to-drain direction. This potential profile determines where carriers flow.",

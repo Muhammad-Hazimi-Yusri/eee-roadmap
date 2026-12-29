@@ -314,7 +314,7 @@ sections:
     items:
       - id: power-generation
         title: Power Generation
-        description: How electricity gets made. Synchronous generators convert mechanical energy to electrical, whether from steam turbines, hydro, wind, or gas. Understanding generation basics matters for grid integration.
+        description: How electricity gets made. Synchronous generators convert mechanical energy to electrical, whether the shaft is turned by steam, gas or water. Most wind turbines connect partly or fully through power electronics instead. Understanding generation basics matters for grid integration.
         prerequisites:
           - fundamentals/ac-circuits/AC Circuits
           - fundamentals/magnetic-fields/Electromagnetism
@@ -333,8 +333,8 @@ sections:
                 **Synchronization** - connecting a generator to the grid requires matching voltage, frequency, phase, and sequence. **Never try this with a home or portable generator.** It is work for trained staff with approved protection, agreed with the network operator.
 
                 **Four conditions for paralleling:**
-                1. **Voltage magnitude**: Generator ≈ grid (within 5%)
-                2. **Frequency**: Generator ≈ grid (within 0.1 Hz)
+                1. **Voltage magnitude**: Generator equal to the grid or up to 5% above it
+                2. **Frequency**: Generator ≈ grid, slightly fast (large machines: no more than 0.067 Hz apart, IEEE C50.12 and C50.13)
                 3. **Phase angle**: In phase (0° difference)
                 4. **Phase sequence**: Same rotation (ABC = ABC)
 
@@ -343,7 +343,7 @@ sections:
                 **Manual (synchroscope):**
                 - Pointer rotates: fast = frequency difference
                 - Position = phase angle
-                - Close breaker just before the pointer reaches 12 o'clock (the breaker takes time to close), moving slowly clockwise
+                - Give the close command just before 12 o'clock, with the pointer moving slowly clockwise, so that the contacts meet at 12
                 - The synchroscope does not show phase sequence or a wiring mistake. Before the first closing, and after any wiring work, trained staff must prove both by test
 
                 **Automatic synchronizer:**

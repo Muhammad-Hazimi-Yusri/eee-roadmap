@@ -1,0 +1,262 @@
+---
+// Grid following vs grid forming (rows) on a strong vs a weak grid (columns).
+// Each cell: a one-line circuit, then a sketch of the plant's power after a
+// small backward jump in grid angle. The traces are drawn from simple decaying
+// or growing waves to show the idea; they are not simulation results.
+const X0 = 6;      // trace start
+const XJ = 34;     // moment of the jump
+const X1 = 164;    // trace end
+const MID = 104;   // power before the jump
+const LIMIT = 73;  // current limit line
+const AMP = 34;    // px for 1.0
+
+type Wave = (t: number) => number;
+
+const trace = (wave: Wave) => {
+  const pts = [`M${X0},${MID}`, `L${XJ},${MID}`];
+  for (let i = 0; i <= 110; i++) {
+    const t = i / 110;
+    const y = Math.max(LIMIT, MID - AMP * wave(t));
+    pts.push(`L${(XJ + t * (X1 - XJ)).toFixed(1)},${y.toFixed(1)}`);
+  }
+  return pts.join(' ');
+};
+
+// Coil of n humps between two x positions, at the height of the one-line circuit.
+const coil = (from: number, to: number, n: number) => {
+  const w = (to - from) / n;
+  return `M${from},30 ` + Array.from({ length: n }, () => `a${w / 2},${Math.min(w / 2, 6)} 0 0 1 ${w},0`).join(' ');
+};
+
+const rows = [
+  {
+    kind: 'following',
+    name: 'Grid following',
+    how: 'Reads the grid angle with a PLL, then injects current to match.',
+    study: 'NESO oscillation studies: at minimum short-circuit level.',
+    cells: [
+      { grid: 'strong', tone: 'ok', verdict: 'Settles', note: 'A stiff voltage to read, so the controls settle quickly.', wave: (t: number) => 0.3 * Math.exp(-8 * t) * Math.sin(38 * t) },
+      { grid: 'weak', tone: 'bad', verdict: 'Can oscillate', note: 'Its own current moves the voltage it is reading.', wave: (t: number) => 0.14 * Math.exp(1.7 * t) * Math.sin(40 * t) },
+    ],
+  },
+  {
+    kind: 'forming',
+    name: 'Grid forming',
+    how: 'Holds its own voltage behind an impedance, real or virtual.',
+    study: 'NESO oscillation studies: at minimum and maximum short-circuit level.',
+    cells: [
+      { grid: 'strong', tone: 'warn', verdict: 'Big first kick', note: 'Little impedance in the way: check the current limit and damping.', wave: (t: number) => 0.86 * Math.exp(-4.5 * t) * Math.cos(9 * t) },
+      { grid: 'weak', tone: 'ok', verdict: 'Holds up', note: 'Carries its own voltage, so it does not need the grid to steer by.', wave: (t: number) => 0.42 * Math.exp(-4 * t) * Math.cos(6 * t) },
+    ],
+  },
+];
+---
+
+<div class="gs">
+  <div class="gs__heads" aria-hidden="true">
+    <div class="gs__head"><strong>Strong grid</strong><span>high fault level, small impedance</span></div>
+    <div class="gs__head"><strong>Weak grid</strong><span>low fault level, large impedance</span></div>
+  </div>
+
+  {rows.map(row => (
+    <section class="gs__row">
+      <p class="gs__name"><strong>{row.name}</strong> {row.how}</p>
+      <div class="gs__cells">
+        {row.cells.map(c => (
+          <div class={`gs__cell gs__cell--${c.tone}`}>
+            <svg viewBox="0 0 170 140" class="gs__svg" role="img"
+              aria-label={`${row.name} plant on a ${c.grid} grid: ${c.verdict.toLowerCase()}. ${c.note}`}>
+              <title>{`${row.name}, ${c.grid} grid: ${c.verdict.toLowerCase()}`}</title>
+
+              <g class="gs__plant">
+                <circle cx="17" cy="30" r="12" />
+                {row.kind === 'following'
+                  ? <path d="M10,30 H23 M18.5,25.5 L23,30 L18.5,34.5" />
+                  : <path d="M9.5,30 q3.75,-9 7.5,0 t7.5,0" />}
+                <line x1="29" y1="30" x2="66" y2="30" />
+                {row.kind === 'forming' && <rect x="36" y="25" width="20" height="10" class="gs__box" />}
+              </g>
+
+              {row.kind === 'following' && (
+                <g class="gs__sense">
+                  <path d="M66,17 V8 H17 V15" />
+                  <path d="M14,11.5 L17,16 L20,11.5" />
+                  <text x="41" y="21">PLL</text>
+                </g>
+              )}
+
+              <line x1="66" y1="17" x2="66" y2="43" class="gs__bus" />
+
+              <g class="gs__grid">
+                {c.grid === 'strong'
+                  ? <><line x1="66" y1="30" x2="94" y2="30" /><path d={coil(94, 108, 1)} /><line x1="108" y1="30" x2="138" y2="30" /></>
+                  : <><line x1="66" y1="30" x2="72" y2="30" /><path d={coil(72, 132, 5)} /><line x1="132" y1="30" x2="138" y2="30" /></>}
+                <circle cx="151" cy="30" r="13" />
+                <path d="M143,30 q4,-9 8,0 t8,0" />
+              </g>
+
+              <line x1={X0} y1={LIMIT} x2={X1} y2={LIMIT} class="gs__limit" />
+              <text x={X1} y={LIMIT - 5} text-anchor="end" class="gs__small">current limit</text>
+              <line x1={X0} y1={MID} x2={X1} y2={MID} class="gs__axis" />
+              <line x1={XJ} y1="80" x2={XJ} y2="124" class="gs__jump" />
+              <text x={XJ} y="137" text-anchor="middle" class="gs__small">grid jumps</text>
+              <path d={trace(c.wave)} class="gs__trace" />
+            </svg>
+            <strong class="gs__verdict">{c.verdict}</strong>
+            <span class="gs__note">{c.note}</span>
+          </div>
+        ))}
+      </div>
+      <p class="gs__study">{row.study}</p>
+    </section>
+  ))}
+
+  <p class="gs__key">
+    Top of each cell: plant on the left, connection point (upright bar), grid impedance and grid source on the right.
+    Below: plant power after the grid source's angle jumps back a little. Sketches of the idea, not simulation results.
+  </p>
+</div>
+
+<style>
+  .gs {
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+
+  .gs__heads,
+  .gs__cells {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+
+  .gs__head {
+    display: flex;
+    flex-direction: column;
+    padding: 0 0.2rem;
+  }
+
+  .gs__head strong,
+  .gs__name strong,
+  .gs__verdict {
+    font-family: var(--font-mono);
+  }
+
+  .gs__head span,
+  .gs__note {
+    color: var(--color-text-muted);
+  }
+
+  .gs__row {
+    margin-top: 0.8rem;
+  }
+
+  .gs__name {
+    margin: 0 0 0.4rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .gs__name strong {
+    color: var(--color-copper);
+  }
+
+  .gs__cell {
+    --tone: var(--fg-ok);
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+    padding: 0.45rem 0.5rem 0.55rem;
+    border: 1px solid var(--color-border);
+    border-top: 4px solid var(--tone);
+    border-radius: 4px;
+    background: var(--color-bg);
+  }
+
+  .gs__cell--warn { --tone: var(--fg-warn); }
+
+  .gs__cell--bad { --tone: var(--fg-bad); }
+
+  .gs__svg {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    margin: 0 auto 0.2rem;
+  }
+
+  .gs__svg line,
+  .gs__svg path,
+  .gs__svg circle,
+  .gs__svg rect {
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .gs__svg text {
+    fill: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: 15px; /* user units: about 11.5 px on a 375 px phone */
+  }
+
+  @media (width >= 640px) {
+    .gs__svg text { font-size: 9.5px; }
+  }
+
+  .gs__plant { stroke: var(--color-copper); }
+
+  .gs__svg .gs__box { fill: var(--color-bg); }
+
+  .gs__grid { stroke: var(--color-text); }
+
+  .gs__svg .gs__bus {
+    stroke: var(--color-text);
+    stroke-width: 3;
+  }
+
+  .gs__sense path {
+    stroke: var(--color-text-muted);
+    stroke-dasharray: 3 3;
+  }
+
+  .gs__sense path:last-of-type { stroke-dasharray: none; }
+
+  .gs__sense text { text-anchor: middle; }
+
+  .gs__axis { stroke: var(--color-border); }
+
+  .gs__limit {
+    stroke: var(--color-text-muted);
+    stroke-dasharray: 5 4;
+  }
+
+  .gs__jump {
+    stroke: var(--color-text-muted);
+    stroke-dasharray: 2 3;
+  }
+
+  .gs__svg .gs__trace {
+    stroke: var(--tone);
+    stroke-width: 2.4;
+  }
+
+  .gs__verdict {
+    color: var(--tone);
+  }
+
+  .gs__study,
+  .gs__key {
+    margin: 0.4rem 0 0;
+    color: var(--color-text-muted);
+  }
+
+  .gs__key {
+    margin-top: 0.8rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+</style>
