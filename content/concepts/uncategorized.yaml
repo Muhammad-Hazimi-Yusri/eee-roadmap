@@ -31,7 +31,7 @@ concepts:
 
       **FM advantages**: Noise immunity (capture effect), constant envelope (efficient amplifiers). **Disadvantage**: Wider bandwidth than AM.
 
-      ![AM and FM waveforms](https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Amfm3-en-de.gif/250px-Amfm3-en-de.gif)
+      ![AM and FM waveforms](https://upload.wikimedia.org/wikipedia/commons/a/a4/Amfm3-en-de.gif)
   ask-fsk-psk:
     name: ASK/FSK/PSK
     notes: |
@@ -64,7 +64,7 @@ concepts:
 
       $$P_b = Q\left(\sqrt{\frac{2E_b}{N_0}}\right)$$
 
-      ![PSK constellation](https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/QPSK_Gray_Coded.svg/200px-QPSK_Gray_Coded.svg.png)
+      ![PSK constellation](https://upload.wikimedia.org/wikipedia/commons/8/8f/QPSK_Gray_Coded.svg)
   bandwidth-efficiency:
     name: Bandwidth efficiency
     notes: |
@@ -171,18 +171,21 @@ concepts:
 
       ### High Voltage Considerations
 
-      For voltages >50V, spacing must increase:
+      Do not use one formula for this. The spacing in IPC-2221 is a table: it depends on
+      the voltage band, on inner or outer layers, and on whether the board is coated.
+      Bare outer layers need far more than inner ones.
 
-      $$\text{Spacing (mm)} \approx 0.1 + \frac{V_{peak}}{500}$$
-
-      Consult IPC-2221 for proper clearances.
+      Where the gap protects people (mains to low voltage), IPC-2221 is not enough:
+      use the clearance and creepage tables of the product safety standard.
+      If you aren't sure which standard applies, keep mains off your board and use a certified power supply.
 
       ### DRC Setup
 
       Configure rules in your EDA tool before layout:
       ```
       Minimum trace width:     0.2mm (8 mil)
-      Minimum clearance:       0.2mm (8 mil)
+      Minimum clearance:       0.2mm (8 mil), logic-level circuits only:
+                               give mains and anything above about 30 V its own net class
       Minimum via drill:       0.3mm (12 mil)
       Minimum annular ring:    0.15mm (6 mil)
       Board edge clearance:    0.5mm (20 mil)
@@ -206,7 +209,7 @@ concepts:
       2. Run DRC before generating Gerbers
       3. Fix all errors (yellow = warning, red = error)
       4. Re-run until clean
-      5. Document any intentional rule violations
+      5. Document any intentional rule violations, but never waive a mains spacing rule
 
       See TI application notes for advanced guidelines:
       - [PCB EMI Guidelines](https://www.ti.com/lit/pdf/szza009)
@@ -239,7 +242,7 @@ concepts:
       - **Interleaving**: Spreads burst errors across time
       - **Fade margin**: Extra link budget allowance
 
-      ![Multipath propagation](https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Multipath_propagation_diagram_en.svg/400px-Multipath_propagation_diagram_en.svg.png)
+      ![Multipath propagation](https://upload.wikimedia.org/wikipedia/commons/f/f2/Multipath_propagation_diagram_en.svg)
   gerbers:
     name: Gerbers
     notes: |
@@ -514,7 +517,7 @@ concepts:
 
       **Adaptive modulation**: Modern systems (WiFi, LTE) switch QAM order based on channel conditions. Good SNR → 256-QAM. Poor SNR → QPSK.
 
-      ![16-QAM constellation](https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/QAM16_Demonstration.gif/220px-QAM16_Demonstration.gif)
+      ![16-QAM constellation](https://upload.wikimedia.org/wikipedia/commons/9/90/QAM16_Demonstration.gif)
   rssi:
     name: RSSI
     notes: |
@@ -557,7 +560,7 @@ concepts:
       The schematic is your circuit's logical blueprint — components and their
       connections without physical placement concerns.
 
-      ![Electrical Symbols](https://upload.wikimedia.org/wikipedia/commons/c/c8/Electrical_symbols_library.svg)
+      ![Electrical Symbols](https://upload.wikimedia.org/wikipedia/commons/6/6a/Electrical_symbols_library.svg)
 
       ### Schematic Workflow
 
@@ -570,7 +573,7 @@ concepts:
 
       ### Symbol Elements
 
-      ![Transistor Circuit Example](https://upload.wikimedia.org/wikipedia/commons/8/86/Transistor_Simple_Circuit_Diagram_with_NPN_Labels.svg)
+      ![Transistor Circuit Example](https://upload.wikimedia.org/wikipedia/commons/9/91/Transistor_Simple_Circuit_Diagram_with_NPN_Labels.svg)
 
       | Element | Purpose |
       |---------|---------|
@@ -590,7 +593,7 @@ concepts:
 
       ### Power Symbols
 
-      ![Battery Symbols](https://upload.wikimedia.org/wikipedia/commons/0/0e/Battery_symbols_and_circuit.svg)
+      ![Battery Symbols](https://upload.wikimedia.org/wikipedia/commons/a/a9/Battery_symbols_and_circuit.svg)
 
       Use global power symbols (VCC, +3V3, GND) rather than wiring
       power to every component — cleaner schematics.
@@ -635,4 +638,4 @@ concepts:
 
       Shannon's theorem tells us WHAT is possible, not HOW. Finding practical codes that approach capacity took 50+ years.
 
-      ![Shannon capacity curve](https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Channel_capacity_with_noise.svg/350px-Channel_capacity_with_noise.svg.png)
+      ![Channel capacity against bandwidth, showing the bandwidth-limited and power-limited regions](https://commons.wikimedia.org/wiki/Special:FilePath/Channel_Capacity_with_Power-_and_Bandwidth-Limited_Regimes.png)

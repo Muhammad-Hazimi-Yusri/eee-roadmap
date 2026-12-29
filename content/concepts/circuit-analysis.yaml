@@ -116,7 +116,7 @@ concepts:
 
       A 12V battery connected to a 4Ω resistor:
       - Current: $I = 12/4 = 3$ A
-      - Power: $P = 12 \times 3 = 36$ W (dissipated as heat)
+      - Power: $P = 12 \times 3 = 36$ W (dissipated as heat). An ordinary ¼ W resistor would overheat within seconds and could catch fire
 
       **Limitations**
 
@@ -185,7 +185,7 @@ concepts:
       At resonance:
       - Impedance is minimum ($Z = R$)
       - Current is maximum
-      - Voltage across L and C can exceed source voltage!
+      - Voltage across L and C is about Q times the source voltage: 10 V with Q = 50 gives 500 V, so check the parts' ratings and don't touch them!
 
       **Parallel RLC Resonance**
 
@@ -244,8 +244,8 @@ concepts:
       1. **Remove the load** from terminals A-B
       2. **Find $V_{th}$**: Calculate open-circuit voltage between A-B
       3. **Find $R_{th}$**: Either:
-         - Deactivate sources (V→short, I→open) and find equivalent R, or
-         - Use $R_{th} = V_{OC}/I_{SC}$
+         - Deactivate sources on paper (V→short, I→open) and find equivalent R, or
+         - Use $R_{th} = V_{OC}/I_{SC}$ (calculate $I_{SC}$: never short a battery, a power supply or mains to measure it)
       4. **Draw equivalent**: $V_{th}$ in series with $R_{th}$
 
       **Maximum Power Transfer**

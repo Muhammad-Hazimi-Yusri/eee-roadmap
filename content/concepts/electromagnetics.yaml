@@ -26,7 +26,7 @@ concepts:
       - **300Ω** - Twin-lead antenna feedlines
       - **100Ω** - Differential signaling (USB, Ethernet)
 
-      ![Coaxial cable cross-section](https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Coaxial_cable_cutaway.svg/400px-Coaxial_cable_cutaway.svg.png)
+      ![Coaxial cable cross-section](https://upload.wikimedia.org/wikipedia/commons/f/f4/Coaxial_cable_cutaway.svg)
   coulombs-law:
     name: Coulomb's law
     notes: |
@@ -296,7 +296,7 @@ concepts:
 
       **Constant-X arcs**: Partial circles tangent to the right edge. Upper half positive (inductive), lower half negative (capacitive).
 
-      ![Smith chart basics](https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Smith_chart_gen.svg/400px-Smith_chart_gen.svg.png)
+      ![Smith chart basics](https://upload.wikimedia.org/wikipedia/commons/7/7a/Smith_chart_gen.svg)
   impedance-matching:
     name: Impedance matching
     notes: |
@@ -316,7 +316,7 @@ concepts:
       - Feed point location
 
       **Common matching techniques:**
-      - **Gamma match**: Adjustable for Yagis
+      - **Gamma match**: Adjustable for Yagis. Turn the transmitter off before touching the antenna: it can burn you
       - **Balun**: Balanced to unbalanced (dipole to coax)
       - **Hairpin match**: Shorted stub across feed
       - **Quarter-wave transformer**: Simple narrowband match
@@ -601,7 +601,7 @@ concepts:
 
       **Front-to-back ratio (F/B)**: Main lobe to back lobe ratio in dB. Important for rejecting interference from behind.
 
-      ![Antenna radiation pattern](https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Sidelobes_en.svg/350px-Sidelobes_en.svg.png)
+      ![Antenna radiation pattern](https://upload.wikimedia.org/wikipedia/commons/7/74/Sidelobes_en.svg)
   reflection-coefficient:
     name: Reflection coefficient
     notes: |
@@ -676,7 +676,7 @@ concepts:
       - Causes voltage stress on cables/connectors
       - Indicates antenna or matching problems
 
-      ![Standing wave pattern](https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Standing_wave_2.gif/300px-Standing_wave_2.gif)
+      ![Standing wave pattern](https://upload.wikimedia.org/wikipedia/commons/7/7d/Standing_wave_2.gif)
   wave-equation:
     name: Wave equation
     notes: |

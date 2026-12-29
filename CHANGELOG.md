@@ -11,6 +11,31 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.28.4] - 2026-12-29
+
+### Fixed
+
+- **13 safety notes that could have led somebody into danger.** Each was checked again without knowing which text was new, against official guidance and makers' manuals. The notes now name the country whose rules they describe, and take the cautious choice where there is doubt.
+  - **Solar:** the shutdown order said to wait for the capacitors before opening the DC isolator, while the panels still keep them charged. A battery does the same, so it is isolated before the wait too. The cables from the panels stay live in daylight.
+  - **Arc flash:** face, head and hand protection was missing or incomplete, and the note chose PPE in a way NFPA 70E doesn't allow. The arcing current formula and the advice above 15 kV were wrong.
+  - **Shock:** RCDs for sockets and home lighting are required on every UK supply type, not just recommended. The earthing note now warns about a broken neutral-earth conductor.
+  - **Mains on a circuit board:** a formula gave spacings far too small for mains. The oscilloscope note now warns about the earth clip and probe ratings.
+  - **Cable damage:** the formula left out the size of the conductor.
+- **30 notes for the bench now have the warning they lacked**, from measuring and soldering to converters and circuit boards. They were found and checked in the same way.
+  - **Multimeter:** move the red lead back after measuring current, never break into a mains circuit, and don't take a zero reading as proof that a wire is dead.
+  - **Capacitors:** discharge them through a resistor and measure before touching. A rectifier on 230 V mains holds about 325 V DC. Only X and Y types belong on mains.
+  - **Soldering:** flux fume, flammable cleaner, lead on the hands and a hot iron left alone.
+  - **Other:** wire colours are not the same on mains, breadboards are for low voltage only, a heatsink can be live, and mains on a circuit board needs millimetres of spacing.
+- **39 notes on power systems, solar and batteries now have the warning they lacked**, or a wrong sentence put right.
+  - **At home:** never plug a generator or battery inverter into a socket, a battery can't be switched off, solar strings are live in daylight, and treat the neutral as live.
+  - **At work:** never open a current transformer's secondary under load, a stopped motor drive is not isolated, capacitors stay charged, and mismatched transformers must never be connected in parallel.
+  - **Put right:** the order of the fault currents close to a solidly earthed transformer, the phase shift of a Dy11 transformer, and the voltage factor for supplies that may be 10% high.
+- **103 pictures that never showed.** 88 had a wrong address. 15 don't exist: ten are replaced, five removed. Pictures that showed something other than their description are replaced too.
+
+### Added
+
+- **Credits page**, linked from the footer: the author and licence of every Wikimedia picture, the software and the hosted EU documents.
+
 ## [0.28.3] - 2026-12-28
 
 ### Fixed

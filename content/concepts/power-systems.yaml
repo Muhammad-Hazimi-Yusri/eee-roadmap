@@ -60,7 +60,7 @@ concepts:
   applicability-limits:
     name: Applicability Limits
     notes: |
-      IEEE 1584-2018 is valid for:
+      IEEE 1584-2018 (USA) covers three-phase AC at 50 or 60 Hz, not DC or single-phase, within these limits:
 
       | Parameter | Low Voltage | Medium Voltage |
       |-----------|------------|----------------|
@@ -69,7 +69,7 @@ concepts:
       | Gap between conductors | 6.35 – 76.2 mm | 19.05 – 254 mm |
       | Working distance | ≥ 305 mm | ≥ 305 mm |
 
-      Outside these limits, alternative methods (e.g., Lee method for >15 kV) must be used.
+      Outside these limits, use a method validated for that voltage and gap. Above 15 kV don't use the Lee method: its results there are unrealistically high. OSHA (USA) lists methods it considers reasonable in 29 CFR 1910.269, Appendix E. If no validated method fits, don't work on the equipment live.
   applications:
     name: Applications
     notes: |
@@ -81,14 +81,15 @@ concepts:
   arc-energy-reduction-nec-240-87:
     name: Arc Energy Reduction (NEC 240.87)
     notes: |
-      NEC 240.87 mandates arc energy reduction for circuit breakers **≥1200 A**. Approved methods:
+      NEC 240.87 (USA) mandates arc energy reduction for circuit breakers rated, or adjustable up to, **1200 A or more**. Approved methods:
 
-      1. **Zone-selective interlocking (ZSI):** Upstream device reduces delay when downstream device detects fault
+      1. **Zone-selective interlocking (ZSI):** Upstream device trips without its delay, unless a downstream device signals that it sees the fault too
       2. **Differential relaying:** Compares current in/out of protected zone
-      3. **Energy-reducing maintenance switch:** Temporarily reduces trip delay for maintenance
-      4. **Arc flash relays:** Detect arc light + overcurrent, initiate rapid trip (<50 ms)
+      3. **Energy-reducing maintenance switch:** Temporarily reduces trip delay for maintenance. It must be switched on before the work, and it does not protect the line side of its own breaker
+      4. **Arc flash relays:** Detect arc light + overcurrent and signal the breaker to trip within a few milliseconds
+      5. **Instantaneous trip** setting or override that operates below the available arcing current
 
-      Arc flash relays are increasingly popular — they detect visible light from the arc and can reduce clearing time to **<35 ms**, dramatically cutting incident energy.
+      Arc flash relays are increasingly popular: they detect visible light from the arc within a few milliseconds. The breaker still has to open, often 35-80 ms more, so use the total clearing time of the real breaker in the study.
   arc-flash-boundary-afb:
     name: Arc Flash Boundary (AFB)
     notes: |
@@ -101,27 +102,31 @@ concepts:
       - Medium voltage switchgear: 3–10+ m
       - Depends heavily on clearing time and fault current
 
+      **Never use these typical distances on site:** the boundary must be calculated for that equipment. It covers skin burns only, not blast or molten metal.
+
       ![Arc flash hazard warning sign](https://commons.wikimedia.org/wiki/Special:FilePath/Warnzeichen_St%C3%B6rlichtbogen_-_Fehlerlichtbogen.svg)
 
       *Image: Arc flash hazard warning sign — Wikimedia Commons, Public Domain*
   arc-flash-safety:
     name: Arc Flash Safety
     notes: |
-      Arc flash energy proportional to fault current and duration:
+      Arc flash energy rises with the arcing current and is proportional to how long the arc lasts:
 
-      $$E = I^{1.081} \times t \times k$$
+      $$E \propto t_{arc}$$
 
-      Higher fault level → higher incident energy → more PPE required.
+      A higher fault level means more energy per second, but a **lower** one can be worse if the protection then trips more slowly. Check both the maximum and the minimum fault level.
 
-      **IEEE 1584** standard requires fault study for arc flash assessment.
+      **IEEE 1584-2018** (USA) gives the full equations. They use the arcing current, which is lower than the bolted fault current, so a fault study comes first.
+
+      This note explains the idea. It is not enough to choose PPE or to approve live work: plan to work dead, and use the arc flash study for that piece of equipment.
   arcing-current-calculation:
     name: Arcing Current Calculation
     notes: |
-      Arcing current is derived from bolted fault current using empirically fitted polynomials:
+      IEEE 1584-2018 (USA) derives the arcing current from the bolted fault current using empirically fitted polynomials:
 
-      $$\lg(I_{arc}) = k_1 + k_2 \lg(I_{bf}) + k_3 [\lg(I_{bf})]^2 + \cdots$$
+      $$I_{arc} = 10^{\,k_1 + k_2 \lg I_{bf} + k_3 \lg G}\,\left(k_4 I_{bf}^6 + k_5 I_{bf}^5 + \cdots + k_9 I_{bf} + k_{10}\right)$$
 
-      Where coefficients vary by electrode configuration and voltage level.
+      Currents are in kA and $G$ is the gap between the conductors in mm. The coefficients depend on the electrode configuration and the voltage level. The result is the current at 600, 2700 or 14 300 V: the standard then corrects it to the actual voltage, so don't use it directly.
 
       A critical improvement: the **variable arc current variation factor** replaces the fixed 15% reduction from the 2002 edition. Lower arcing currents at reduced voltage can cause:
 
@@ -275,7 +280,7 @@ concepts:
       6. Outer sheath (PE or PVC)
 
       **Insulation temperature limits:**
-      - XLPE: 90°C continuous, 250°C short-circuit
+      - XLPE: 90°C continuous, 250°C short-circuit. In UK buildings, use the 70°C rating unless the maker of the switchgear or accessory allows more, or the terminals can overheat
       - PVC: 70°C continuous
   cable-impedance:
     name: Cable Impedance
@@ -570,7 +575,7 @@ concepts:
       Maximum continuous current limited by:
       - Conductor temperature
       - Insulation thermal limits
-      - Heat dissipation (installation method)
+      - Heat dissipation (installation method): a cable surrounded by thermal insulation carries at most half its rating (UK: BS 7671), or it can overheat and start a fire
 
       **Base rating** from manufacturer tables, then apply derating:
 
@@ -581,14 +586,14 @@ concepts:
       Equipment withstand limits plotted on same TCC:
 
       **Cable damage curve:**
-      $$I^2 t = k$$
-      Where k depends on conductor material and insulation
+      $$I^2 t = k^2 S^2$$
+      Where S is the conductor area (mm²) and k depends on conductor material and insulation (IEC and BS 7671 values for copper: 115 for 70 °C PVC up to 300 mm², 143 for XLPE). It holds for faults of up to 5 s. Below 0.1 s, compare $k^2 S^2$ with the let-through energy given by the device maker
 
       **Transformer:** Inrush point and thermal damage
 
       **Motor:** Starting current and locked rotor time
 
-      **Rule:** Protective device curve must be **left of** damage curve (faster operation).
+      **Rule:** Protective device curve must be **left of and below** the damage curve (faster operation), but **right of and above** the transformer inrush point and the motor starting curve.
   dc-power-flow-screening:
     name: DC Power Flow Screening
     notes: |
@@ -666,6 +671,8 @@ concepts:
       | $K_2$ | Grouping (multiple cables) | 0.6 - 1.0 |
       | $K_3$ | Soil thermal resistivity | 0.8 - 1.0 |
       | $K_4$ | Depth of burial | 0.95 - 1.0 |
+
+      **Thermal insulation is missing here:** in the UK (BS 7671), a cable surrounded by insulation for 0.5 m or more carries at most half its clipped-direct rating, and shorter lengths need reducing too. Otherwise it can overheat and start a fire. Use the tables in the wiring rules.
 
       **Example:** 400A base × 0.9 × 0.7 × 0.95 × 0.98 = 235A
   device-curves:
@@ -846,21 +853,21 @@ concepts:
   electrode-configurations:
     name: Electrode Configurations
     notes: |
-      The 2018 revision introduced **five electrode configurations** based on over 1,800 arc flash tests (vs ~300 in 2002):
+      The 2018 revision of IEEE 1584 (USA) introduced **five electrode configurations** based on over 1,800 arc flash tests (vs ~300 in 2002):
 
       | Config | Description | Relative Energy |
       |--------|-------------|-----------------|
       | VCB | Vertical conductors in box | Baseline |
-      | VCBB | Vertical with insulating barrier | Lower |
-      | HCB | Horizontal in box | **2–3× higher** |
+      | VCBB | Vertical with insulating barrier | Often higher than VCB at low voltage |
+      | HCB | Horizontal in box | Usually highest |
       | VOA | Vertical open air | Lower |
-      | HOA | Horizontal open air | Moderate |
+      | HOA | Horizontal open air | About the same as VCB at low voltage |
 
-      **HCB is worst-case** — arc plasma is directed toward the worker.
+      **HCB is usually the worst case** because the arc plasma is directed toward the worker. It is not guaranteed: calculate every configuration the equipment can present. Take the highest energy and the largest arc flash boundary separately, because they can come from different configurations.
 
       ![Electric arc welding diagram](https://commons.wikimedia.org/wiki/Special:FilePath/Welding-electric-arc.svg)
 
-      *Image: Electric arc diagram — Wikimedia Commons, CC BY-SA 3.0*
+      *Image: Electric arc diagram — Alu.cz, Wikimedia Commons, Public Domain*
   engineering-recommendations-overview:
     name: Engineering Recommendations Overview
     notes: |
@@ -965,15 +972,16 @@ concepts:
   fault-severity-ranking:
     name: Fault Severity Ranking
     notes: |
-      For **solidly grounded** systems (typical UK distribution):
+      For **solidly grounded** systems it depends on the zero-sequence impedance at the fault:
 
-      $$I_{3\phi} > I_{SLG} > I_{LLG} > I_{LL}$$
+      - $Z_0 > Z_1$: $I_{3\phi} > I_{LLG} > I_{SLG}$
+      - $Z_0 < Z_1$ (close to a solidly earthed transformer): $I_{SLG}$ and $I_{LLG}$ are both higher than $I_{3\phi}$
 
       For **impedance grounded** systems:
 
       $$I_{3\phi} > I_{LLG} > I_{LL} > I_{SLG}$$
 
-      Three-phase fault is usually used for **equipment rating** as it's the worst case.
+      Three-phase fault is usually used for **equipment rating**, but it is not always the worst case: close to a solidly earthed transformer an earth fault can be higher. Calculate the earth faults too and use the highest, because under-rated switchgear can explode.
   frequency-control:
     name: Frequency Control
     notes: |
@@ -1424,6 +1432,7 @@ concepts:
     notes: |
       **Safety:**
       - Network assumed dead may be live
+      - A generator plugged into a house socket in a power cut does the same: the street transformer turns its output into thousands of volts and can kill line workers. **Never do this.** Have an electrician fit a changeover switch
       - Risk to personnel working on "isolated" network
       - Public contact with downed conductors
 
@@ -1432,7 +1441,7 @@ concepts:
       - Out-of-phase reclosing (severe damage)
       - Fault clearance failure (no grid fault current)
 
-      **Requirement:** Disconnect within **2 seconds** of island forming.
+      **Requirement:** Disconnect within **2 seconds** of the island forming (IEEE 1547, USA). In Great Britain, G98/G99 loss-of-mains protection uses 0.5 seconds.
   key-technical-requirements:
     name: Key Technical Requirements
     notes: |
@@ -1675,21 +1684,26 @@ concepts:
   nfpa-70e-ppe-categories:
     name: NFPA 70E PPE Categories
     notes: |
-      NFPA 70E translates IEEE 1584 incident energy into PPE categories:
+      NFPA 70E (USA) defines PPE categories by minimum arc rating. The table method and an IEEE 1584 incident energy study are **alternatives**: never use a calculated energy to choose a category. The table method applies only within the fault current, clearing time and working distance limits printed in the tables. Outside them, a study is required.
 
-      | Category | Max Incident Energy | Typical PPE |
+      | Category | Minimum arc rating | Typical PPE |
       |----------|-------------------|-------------|
-      | 1 | 4 cal/cm² | Arc-rated shirt + pants, safety glasses |
-      | 2 | 8 cal/cm² | Arc-rated coveralls, face shield |
-      | 3 | 25 cal/cm² | Arc flash suit, hood |
-      | 4 | 40 cal/cm² | Multi-layer arc flash suit |
-      | **>40 cal/cm²** | — | **No standard PPE rated** |
+      | 1 | 4 cal/cm² | Arc-rated shirt + pants or coverall, arc-rated face shield or hood |
+      | 2 | 8 cal/cm² | Arc-rated shirt + pants or coverall, and an arc-rated hood, or an arc-rated face shield with an arc-rated balaclava |
+      | 3 | 25 cal/cm² | Arc flash suit, arc-rated hood |
+      | 4 | 40 cal/cm² | Multi-layer arc flash suit, arc-rated hood |
+      
+      Every category also needs a hard hat, safety glasses, hearing protection, leather footwear, and nothing underneath that can melt, such as polyester or nylon. Gloves: heavy-duty leather or arc-rated for categories 1 and 2, arc-rated for 3 and 4, where plain leather is not enough. **This kit is for arc flash only:** shock protection, such as insulating gloves, is chosen separately.
 
-      Above 40 cal/cm², engineering controls are mandatory: de-energisation, remote operation, or arc energy reduction.
+      Above 40 cal/cm² there is no PPE category, so de-energise, operate remotely or cut the arc energy. The number says nothing about blast, which can injure at lower energies too. De-energising comes first at any level.
+
+      **This is US practice**, and the edition in force decides. In Great Britain, regulation 14 of the Electricity at Work Regulations 1989 allows work on or near live parts only when all three tests are met: it is unreasonable to make them dead, it is reasonable to work on them live, and suitable precautions are taken. PPE is the last line of defence.
+
+      If the equipment label, the study and this table disagree, don't open or work on the equipment: ask the competent person in charge of the site.
 
       ![Electrical substation equipment](https://commons.wikimedia.org/wiki/Special:FilePath/Electrical_Substation.JPG)
 
-      *Image: Electrical substation — Wikimedia Commons, CC BY 2.0*
+      *Image: Electrical substation — Wtshymanski at English Wikipedia, Wikimedia Commons, Public Domain*
   node-bus:
     name: Node (Bus)
     notes: |
@@ -1786,11 +1800,11 @@ concepts:
     notes: |
       Transformers in parallel must have:
 
-      1. **Same vector group** (or compatible: Dy1 with Dy1)
-      2. **Same voltage ratio** (within tap range)
+      1. **Same vector group** (Dy1 with Dy1)
+      2. **Same voltage ratio** (both on the same tap voltage)
       3. **Similar impedance** (within 10% for load sharing)
 
-      Mismatched vector groups → circulating currents → overheating
+      Mismatched vector groups (Dy1 with Dy11, for example) → currents close to a short circuit → damage, fire or explosion. **Never connect them in parallel.** The phase sequence must match too. Before the first closing, trained staff must prove by a phasing test that both sides are live and that there is no voltage across each pole of the open switch.
   passive-detection-methods:
     name: Passive Detection Methods
     notes: |
@@ -1869,6 +1883,8 @@ concepts:
       - $\phi_2$ = target PF angle
 
       **Target:** PF > 0.95 to avoid utility penalties
+
+      **Warning:** capacitors stay charged after switch-off. Wait at least 5 minutes (10 above 1 kV), or longer if the label says so, and test before touching. Above 1 kV this is work for trained staff: after testing, they must also short and earth every capacitor before anyone touches it. A capacitor that is too big for the motor it is wired to can make the motor generate a dangerous voltage after switch-off, so keep to the maker's limit.
   power-factor-definition:
     name: Power Factor Definition
     notes: |
@@ -2009,7 +2025,7 @@ concepts:
 
       *Image: Wtshymanski, Wikimedia Commons, CC BY-SA 3.0*
 
-      **CT (Current Transformer):** Measures current, isolates relay from HV
+      **CT (Current Transformer):** Measures current, isolates relay from HV. **Never open the secondary circuit while current flows in the primary:** thousands of volts can appear at the open ends. Switch off the primary first. If that isn't possible, trained staff must short the secondary before opening it.
 
       **VT (Voltage Transformer):** Measures voltage, provides isolation
 
@@ -2368,6 +2384,8 @@ concepts:
       - Most sophisticated and expensive solution
       - Additional benefits: energy savings at partial load, precise speed control
 
+      **Warning:** stopped is not off. While the supply is connected, the motor terminals can be live and the motor can start without warning. A VFD also stays charged after switch-off: isolate it, wait the time on its label (5 minutes to 40 on large drives), then test before touching.
+
       **Comparative summary:**
 
       | Method | Line Current | Torque | Cost | Best For |
@@ -2394,6 +2412,8 @@ concepts:
       **Connection chain:**
 
       PV Panels (DC) → Inverter (DC/AC) → Transformer → Grid
+
+      **Warning:** panels make a dangerous DC voltage whenever light falls on them, even with the inverter and the mains switched off. Never pull DC connectors apart under load: the arc can burn you and start a fire.
 
       **Inverter functions:**
       - DC to AC conversion
@@ -2456,6 +2476,8 @@ concepts:
       - Suitable only for unloaded or light-load starts
       - Transition causes a current transient (momentary disconnection)
       - Motor must have both ends of all three phase windings accessible (6 terminals)
+      - The windings must be rated for the full supply voltage in delta: on 400 V (Great Britain, Ireland) a motor marked 400/690 V. **A 230/400 V motor will burn out**
+      - The star and delta contactors must be interlocked: if both close, they short-circuit the supply
 
       **Autotransformer starting:**
       Common taps at 50%, 65%, 80% of line voltage.
@@ -2546,7 +2568,7 @@ concepts:
       - Automatic voltage regulation (AVR) control
 
       **Off-circuit tap changer:**
-      - Must de-energize to change
+      - Must de-energize to change, on both sides: if the low-voltage side is still live, the high-voltage winding is live too
       - Used for fixed adjustment only
   tcc-basics:
     name: TCC Basics
@@ -2761,7 +2783,7 @@ concepts:
 
       *Image: Wikimedia Commons, CC BY-SA 3.0*
 
-      - **Severity:** Most severe (highest current)
+      - **Severity:** Usually the highest current, but an earth fault can be higher close to a solidly earthed transformer. Rate equipment for the highest of them
       - **Frequency:** Rarest (~5% of faults)
       - **Analysis:** Simplest - system remains balanced, only positive sequence needed
   time-grading:
@@ -2947,6 +2969,8 @@ concepts:
       | Medium Voltage (MV) | 1 - 35 kV | Distribution, industrial |
       | High Voltage (HV) | 35 - 230 kV | Sub-transmission |
       | Extra High (EHV) | 230 - 765 kV | Bulk transmission |
+
+      **Low voltage does not mean safe:** 230 V mains can kill. In Great Britain and Ireland, safety law draws the high-voltage line at 1 kV AC, so 11 kV is high voltage there.
   voltage-dip-calculation:
     name: Voltage Dip Calculation
     notes: |
@@ -2997,6 +3021,8 @@ concepts:
       - Lighting: 3%
       - Other: 5%
       - Total from origin: 5%
+
+      **Voltage drop is only one check.** A short, thin cable can pass it and still overheat and start a fire: check its current rating and its fuse or breaker too.
   voltage-factors-c-factors:
     name: Voltage Factors (c factors)
     notes: |
@@ -3004,7 +3030,7 @@ concepts:
 
       | Voltage Level | $c_{max}$ | $c_{min}$ |
       |---------------|-----------|-----------|
-      | LV (≤1 kV) | 1.05 | 0.95 |
+      | LV (≤1 kV) | 1.05 (1.10 where the supply may be 10% high, as in Great Britain and Ireland) | 0.95 (0.90 where 1.10 applies; BS 7671 uses 0.95) |
       | MV/HV (>1 kV) | 1.10 | 1.00 |
 
       - $c_{max}$: equipment rating (maximum fault current)

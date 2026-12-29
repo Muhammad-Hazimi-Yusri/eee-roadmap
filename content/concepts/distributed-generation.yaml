@@ -84,7 +84,7 @@ concepts:
     notes: |
       ## Arc Fault Detection
 
-      DC arc faults in PV systems cause fires. Arc Fault Circuit Interrupters (AFCIs) detect and interrupt arcs before damage occurs.
+      DC arc faults in PV systems cause fires. Arc Fault Circuit Interrupters (AFCIs) detect arcs and cut the current, which stops most series arcs early.
 
       ### Arc Fault Causes
 
@@ -110,9 +110,9 @@ concepts:
                ⚡ arc
       PV- ─────┘
       ```
-      - High current, easier to detect
-      - Requires low impedance path
-      - Often causes immediate failure
+      - Current is limited to about the string's short-circuit current, so fuses and breakers may not see it, and it burns for as long as there is daylight
+      - Higher only where several strings feed the fault
+      - Switching off the inverter or tripping an AFCI may not put it out, and can make it stronger. If you see arcing or smoke, keep away and call the fire service
 
       ### Arc Signatures
 
@@ -138,12 +138,12 @@ concepts:
       | Module | At each module | Individual module |
       | Inverter | Integrated | Entire array |
 
-      US NEC 690.11 requires AFCI for all new PV installations. UK currently recommends but doesn't mandate.
+      US NEC 690.11 requires it for PV circuits of 80 V or more on or in buildings, with exceptions that depend on the edition in force. In the UK it is decided by risk assessment.
 
       ### Limitations
 
-      - **False positives**: Inverter switching, poor connections
-      - **Nuisance trips**: During commissioning, testing
+      - **False positives**: Inverter switching noise. Never assume a trip is false: have the string's connections checked before a restart
+      - **Nuisance trips**: More likely during commissioning, but check each one
       - **Cost**: Adds £50-200 per string
       - **Compatibility**: Must work with specific inverter
 
@@ -151,15 +151,15 @@ concepts:
 
       Prevent arcs through good installation:
       - Torque all connections to specification
-      - Use matched MC4 connectors only
+      - Use the same make and model of connector on both halves. "MC4-compatible" is not a match
       - Protect cables from mechanical damage
       - Regular thermographic inspection
-
-      ![NREL Arc Fault Research](https://docs.nrel.gov/docs/fy21osti/73476.pdf)
   battery-energy-storage:
     name: Battery energy storage
     notes: |
       ## Battery Types for Energy Storage
+
+      **Danger:** a battery cannot be switched off, and a tool or ring across its terminals causes severe burns or fire. Keep metal away. Fit a fuse close to the battery, with an amp rating no higher than the cable can carry, and check that it can break the battery's short-circuit current at its DC voltage.
 
       | Chemistry | Voltage | Energy Density | Cycle Life |
       |-----------|---------|----------------|------------|
@@ -167,7 +167,9 @@ concepts:
       | **LiFePO4 (LFP)** | 3.2V | 90-120 Wh/kg | 2000-5000 |
       | **Lead-acid** | 2.0V | 30-50 Wh/kg | 500-1000 |
 
-      ![Battery Energy Storage System](https://upload.wikimedia.org/wikipedia/commons/3/3b/BESS_%28battery_energy_storage_system%29.svg)
+      Lead-acid batteries give off explosive hydrogen while charging: ventilate, and keep flames and sparks away. Charge lithium batteries only with the charger and battery management system made for them.
+
+      ![Battery Energy Storage System](https://upload.wikimedia.org/wikipedia/commons/a/ac/BESS_%28battery_energy_storage_system%29.svg)
 
       ## Capacity Calculations
 
@@ -183,7 +185,7 @@ concepts:
       $$\text{C-rate} = \frac{I_{charge/discharge}}{C_{rated}}$$
 
       A 100Ah battery at 1C discharges at 100A (fully discharged in 1 hour).
-      At 0.5C: 50A (2 hours). At 2C: 200A (30 minutes).
+      At 0.5C: 50A (2 hours). At 2C: 200A (30 minutes). This is only arithmetic: never go above the maker's current limit.
 
       ## Depth of Discharge (DoD) and State of Charge (SoC)
 
@@ -211,6 +213,8 @@ concepts:
 
       Current transformers (CTs) measure power flow at key points in the system, enabling intelligent control of generation and export.
 
+      **Danger:** never open a CT's secondary circuit while current flows in the main conductor: the voltage across the open terminals can kill. Switch the main circuit off first. If that is impossible, a qualified person must short the secondary first.
+
       ### CT Operating Principle
 
       A CT is a transformer with the measured conductor as primary:
@@ -227,6 +231,8 @@ concepts:
       - Turns ratio: 2000:1
 
       ### Measurement Points
+
+      Fitting a CT inside a consumer unit is a job for a registered electrician: parts stay live even with the main switch off.
       ```
       Grid ──[CT1]── Main Panel ──[CT2]── Sub-panel
                         │
@@ -269,7 +275,7 @@ concepts:
       | Modbus TCP | 20-100ms | Network meters |
       | Pulse output | Per-pulse | Simple metering |
 
-      ![Current transformer](https://upload.wikimedia.org/wikipedia/commons/1/14/Current_transformer.jpg)
+      ![Current transformers in a metering cabinet](https://commons.wikimedia.org/wiki/Special:FilePath/CurrentTransformers.jpg)
   data-logging:
     name: Data logging
     notes: |
@@ -348,7 +354,7 @@ concepts:
       | Performance analysis | 5+ years |
       | Research/benchmarking | Indefinite |
 
-      ![Data center](https://upload.wikimedia.org/wikipedia/commons/d/d7/CERN_Server_02.jpg)
+      ![Data center](https://upload.wikimedia.org/wikipedia/commons/4/49/CERN_Server_02.jpg)
   dc-isolation:
     name: DC isolation
     notes: |
@@ -368,12 +374,12 @@ concepts:
 
       ### Isolation Requirements
 
-      BS 7671 and EN 62446 require:
+      BS 7671 requires the inverter to be isolated on both its DC and AC sides. Amendment 4 (2026) changed its solar rules, so check the current edition. Usual devices:
 
       | Location | Isolation Device |
       |----------|-----------------|
-      | Array (roof) | DC isolator at array |
-      | String entry | Fused disconnect (if multiple strings) |
+      | Array (roof) | No separate one required in Great Britain. Ireland's SEAI grant code requires automatic isolation close to the panels. Never open plug connectors under load |
+      | String entry | String fuses (usually from 3 strings up). Never pull a fuse under load |
       | Inverter input | DC isolator (often integral) |
       | Inverter output | AC isolator |
 
@@ -383,42 +389,44 @@ concepts:
 
       | Parameter | Typical Requirement |
       |-----------|---------------------|
-      | Voltage | 1.2 × $V_{OC,max}$ at -10°C |
-      | Current | 1.25 × $I_{SC}$ |
-      | Utilisation category | DC-PV1 or DC-PV2 |
+      | Voltage | 1.2 × string $V_{OC}$ at STC (the 1.2 allows for cold weather) |
+      | Current | 1.25 × $I_{SC}$ × number of strings through the isolator |
+      | Utilisation category | DC-PV1 for a single string, DC-PV2 for parallel strings. Never DC-PV0, which can't break load current |
       | IP rating | IP65+ for outdoor |
 
       **Warning**: Standard AC isolators will fail catastrophically on DC!
 
       ### Firefighter Safety Switch
 
-      Rapid shutdown requirement (increasing adoption):
-      - Reduces array voltage to < 30V within seconds
-      - Triggered by AC disconnect
+      Rapid shutdown is a US rule (NEC 690.12) for arrays on buildings. UK homes don't need it, though a client or insurer may ask for a fire service switch. The US rule:
+      - Conductors outside the array boundary fall to 30V or less, those inside it to 80V or less
+      - The modules themselves are not made safe
+      - Triggered by the service disconnect, the PV disconnect or a listed rapid shutdown switch
       - Module-level or string-level shutdown
 
-      $$V_{safe} < 30V \text{ DC within } 30 \text{ seconds}$$
+      $$V_{outside} \leq 30V, \quad V_{inside} \leq 80V, \quad \text{both within } 30 \text{ s}$$
 
       ### Isolation Sequence
 
-      **Safe shutdown procedure**:
-      1. Switch off AC isolator (stops current flow)
-      2. Wait 5 minutes (capacitor discharge)
-      3. Switch off DC isolator
-      4. Verify with multimeter before touching
+      **Before you start:** if anything looks burnt, wet or damaged, don't touch the isolators. Keep away and call a qualified electrician, or the fire service if there is smoke or fire.
 
-      **Never disconnect DC under load!** Open-circuit voltage always present when illuminated.
+      **Typical shutdown order.** The inverter manual comes first if it differs. Working on the DC side is a job for a qualified electrician with PV training:
+      1. If there is a battery or a backup output, first stop the inverter as its manual says, because it may keep running without the mains. Then switch off and lock the AC isolator. A plain grid-tied inverter stops by itself, so little DC current is left to break
+      2. Switch off and lock the DC isolator
+      3. If there is a battery or a backup output, isolate and lock it too, as its manual says
+      4. **Only now** wait for the capacitors to discharge: the time in the inverter manual (some need 20 minutes), and never less than 5 minutes. Waiting sooner does nothing: the panels or the battery keep the capacitors charged
+      5. Prove dead at the point of work with a two-pole voltage detector rated for DC at the string voltage, not a multimeter or a non-contact tester. Test the detector on a known source before and after
 
-      ### Testing
+      **Never disconnect DC under load!** The cables from the panels to the DC isolator **stay live in daylight** even after all these steps.
+
+      ### Testing (IEC 62446-1)
 
       | Test | Method | Requirement |
       |------|--------|-------------|
-      | Insulation | 500V DC megger | > 1MΩ per string |
-      | Polarity | Multimeter | Correct at all points |
-      | $V_{OC}$ | Multimeter | Within ±5% of expected |
-      | $I_{SC}$ | Clamp meter | Within ±10% of expected |
-
-      ![PV isolator](https://upload.wikimedia.org/wikipedia/commons/5/56/DC_isolator.jpg)
+      | Insulation (inverter and surge protection disconnected, everyone clear of the array) | 250V DC below 120V, 500V DC from 120V to 500V, 1000V DC from 500V to 1000V, 1500V DC above that (system voltage = 1.25 × string $V_{OC}$) | ≥ 0.5MΩ at 250V, otherwise ≥ 1MΩ |
+      | Polarity (**do this test first**, before any switch is closed or string fuse fitted) | Multimeter and leads rated for the string's highest DC voltage | Correct at all points |
+      | $V_{OC}$ | Same meter | Within ±5% of expected |
+      | $I_{SC}$ | PV tester, or a switched short-circuit box rated for the string's DC. Never short or open a string by hand | Within ±10% of expected |
   dno-notification:
     name: DNO notification
     notes: |
@@ -483,7 +491,7 @@ concepts:
       - **Protection coordination**: Settings adjustment needed
       - **Reverse power flow**: Transformer issues
 
-      ![Distribution network](https://upload.wikimedia.org/wikipedia/commons/a/a7/Edf_branch_electricity_distribution.jpg)
+      ![Generation, transmission and distribution network](https://commons.wikimedia.org/wiki/Special:FilePath/Electricity_Grid_Schematic_English.svg)
   dynamic-curtailment:
     name: Dynamic curtailment
     notes: |
@@ -577,12 +585,12 @@ concepts:
 
       **Characteristics**:
       - Low impedance earth path
-      - Earth potential can rise during faults
+      - If the combined conductor breaks, earthed metalwork can become live, outdoors above all. If you feel tingles from taps or metalwork, keep off and call the network operator: 105 in Great Britain, 03457 643 643 (NIE Networks) in Northern Ireland, 1800 372 999 (ESB Networks) in Ireland
       - Restrictions on earthing in some zones
 
       **PV considerations**:
       - Additional earth electrode may be required
-      - PME earthing restrictions for outdoor equipment
+      - A PME earth is not allowed for caravans, boats or fuel stations, and other outdoor equipment may need its own arrangement
 
       ### TN-S (Separate Earth)
 
@@ -596,11 +604,11 @@ concepts:
           │                  │                  │
          ═╧═               Cable             Main earth
         Earth             sheath
-      s```
+      ```
 
       **Characteristics**:
-      - True earth reference
-      - No neutral/earth rise issues
+      - Separate earth back to the substation, if the network has never been altered
+      - Many have since been repaired with combined cable, so treat it as TN-C-S until the network operator confirms
       - Often found in older installations
 
       ### TT (Terra-Terra)
@@ -616,19 +624,21 @@ concepts:
       ```
 
       **Characteristics**:
-      - Higher earth impedance (< 200Ω required)
+      - Higher earth impedance (aim for below 200Ω, as higher values may be unstable; the UK limit is 1,667Ω with a 30mA RCD but only 167Ω with a 300mA one)
       - RCD protection mandatory
       - Suitable for PV installations
 
       ### Comparison Table
 
-      | Arrangement | Zs Typical | RCD Required? | PV Suitability |
-      |-------------|------------|---------------|----------------|
-      | TN-C-S (PME) | 0.35Ω | Recommended | Restrictions apply |
-      | TN-S | 0.8Ω | Recommended | Good |
-      | TT | 20-200Ω | Mandatory | Excellent |
+      This is for the UK. Don't guess the arrangement from how the cable looks: ask the network operator, and have a qualified electrician measure it. RCDs are needed in more places than the two in the table, such as bathrooms and cables hidden in walls.
 
-      ![Earthing systems](https://upload.wikimedia.org/wikipedia/commons/8/80/Earthing_Systems_%28TN-S%2C_TN-C%2C_TN-C-S%2C_TT%2C_IT%29.svg)
+      | Arrangement | External impedance Ze, usual maximum | RCD Required? | PV Suitability |
+      |-------------|------------|---------------|----------------|
+      | TN-C-S (PME) | 0.35Ω | Yes, for sockets up to 32A and home lighting | Restrictions apply |
+      | TN-S | 0.8Ω | Yes, for sockets up to 32A and home lighting | Good |
+      | TT | 21Ω for the network side, plus your own electrode | Mandatory | Excellent |
+
+      ![TN-C-S earthing](https://commons.wikimedia.org/wiki/Special:FilePath/TN-C-S-earthing.svg)
   export-limiting:
     name: Export limiting
     notes: |
@@ -687,7 +697,7 @@ concepts:
 
       A feed-in tariff is a policy mechanism offering long-term contracts to renewable energy producers, typically based on cost of generation.
 
-      ![Electricity grid schematic](https://upload.wikimedia.org/wikipedia/commons/7/77/Electricity_Grid_Schematic_English.svg)
+      ![Electricity grid schematic](https://upload.wikimedia.org/wikipedia/commons/9/90/Electricity_Grid_Schematic_English.svg)
 
       **Three key provisions:**
       1. Guaranteed grid access
@@ -743,6 +753,7 @@ concepts:
       - **Inverter switching**: Connection/disconnection events
       - **Motor starting**: Large inrush currents
       - **Arc furnaces**: Industrial loads with erratic current
+      - **Loose or burnt connection**: in a home this is a fire risk. With buzzing, heat or a burning smell, switch off and call an electrician. If it comes from the meter or main fuse, don't touch it: call the network operator (105 in Great Britain)
 
       ### Flicker Metrics
 
@@ -831,9 +842,9 @@ concepts:
 
       ### No Approval Required
 
-      Unlike G99, G98 installations **do not require prior DNO approval**. The installer simply notifies after completion.
+      Unlike G99, G98 installations **do not require prior DNO approval**. The installer simply notifies after completion. This is not permission for DIY: use a registered electrician. Ireland differs: ESB Networks needs form NC6 **before** installation, then has 20 working days to object.
 
-      ![Smart meter](https://upload.wikimedia.org/wikipedia/commons/8/87/Intelligenter_zaehler-_Smart_meter.jpg)
+      ![Smart meter](https://upload.wikimedia.org/wikipedia/commons/9/9a/Intelligenter_zaehler-_Smart_meter.jpg)
   g99-formerly-g59:
     name: G99 (formerly G59)
     notes: |
@@ -971,9 +982,9 @@ concepts:
       One shaded cell can limit entire string current. Tools for analysis:
       - Sun path diagrams
       - 3D modelling (PVsyst, SketchUp)
-      - On-site horizon measurement
+      - On-site horizon measurement (from the ground: don't climb on the roof for it)
 
-      ![Solar irradiance map](https://upload.wikimedia.org/wikipedia/commons/c/c6/Europe_sunshine_hours_map.png)
+      ![Sunshine hours per year in Europe](https://upload.wikimedia.org/wikipedia/commons/f/f8/Europe_sunshine_hours_map.png)
 
       ![NREL PV Performance](https://docs.nrel.gov/docs/legosti/old/1448.pdf)
   grid-following-inverter:
@@ -1017,7 +1028,6 @@ concepts:
 
       Grid-following inverters comply with IEEE 1547 and G98/G99 requirements for anti-islanding - they must disconnect within 2 seconds of grid loss.
 
-      ![Solar inverter](https://upload.wikimedia.org/wikipedia/commons/0/09/SMA_Sunny_Boy_3000.jpg)
   grid-forming-inverter:
     name: Grid-forming inverter
     notes: |
@@ -1080,11 +1090,11 @@ concepts:
 
       ### Synchronization Requirements
 
-      Three conditions must be met before closing the grid connection:
+      **Never connect a generator or off-grid inverter to the mains by hand:** only equipment approved for grid connection may do it (UK: G98/G99, Ireland: ESB Networks rules). Three conditions must be met before closing the grid connection, and on three-phase the phase sequence must match too:
 
       | Parameter | Tolerance | Typical Grid (UK) |
       |-----------|-----------|-------------------|
-      | Voltage magnitude | ±5% | 230V ±10% |
+      | Voltage magnitude | ±5% | 230V +10%/−6% |
       | Frequency | ±0.1 Hz | 50 Hz ±0.5 Hz |
       | Phase angle | ±5° | 0° reference |
 
@@ -1110,7 +1120,7 @@ concepts:
 
       The synchronization time typically ranges from 20ms to 5 seconds depending on grid stability and inverter design.
 
-      ![Grid-tied inverter diagram](https://upload.wikimedia.org/wikipedia/commons/b/b0/Grid-tied_inverter_system_diagram.svg)
+      ![Residential PV system schematic](https://commons.wikimedia.org/wiki/Special:FilePath/PV-system-schematics-residential-Eng.png)
 
       ![NREL Inverter Testing](https://docs.nrel.gov/docs/fy21osti/73476.pdf)
   grid-tied-vs-off-grid:
@@ -1123,7 +1133,7 @@ concepts:
       **Architecture:**
       PV array → Grid-tie inverter → AC panel → Utility meter → Grid
 
-      ![Photovoltaic power station diagram](https://upload.wikimedia.org/wikipedia/commons/4/40/Photovoltaic-power-station-diagram.svg)
+      ![From a solar cell to a PV system](https://commons.wikimedia.org/wiki/Special:FilePath/From_a_solar_cell_to_a_PV_system.svg)
 
       **Advantages:**
       - Lower initial cost (no batteries)
@@ -1142,6 +1152,8 @@ concepts:
       **Architecture:**
       PV array → Charge controller → Battery bank → Off-grid inverter → AC loads
 
+      This sketch leaves out the fuses and isolators. Without a fuse close to the battery, a short circuit can start a fire. The fuse's amp rating must be no higher than the cable can carry, and it must be able to break the battery's short-circuit current at its DC voltage. Never connect the inverter's output to wiring that is also fed by the mains.
+
       **Battery sizing requirement:**
       $$C_{battery} = \frac{E_{daily} \times \text{Days of autonomy}}{V_{system} \times DoD_{max} \times \eta_{inverter}}$$
 
@@ -1149,8 +1161,8 @@ concepts:
 
       Combine grid connection with battery backup:
       - AC-coupled or DC-coupled configurations
-      - Seamless transfer during outages
-      - Can operate in grid-tied or island mode
+      - Seamless transfer during outages: circuits can stay live in a power cut or with the main switch off
+      - Can operate in grid-tied or island mode. Island mode needs a switch that cuts the house off from the grid, and its own earthing, fitted by a registered electrician: without it the system can kill line workers
 
       ## Self-consumption vs Export
 
@@ -1207,12 +1219,10 @@ concepts:
 
       - **Overheating**: Transformers, cables, motors
       - **Resonance**: With power factor correction capacitors
-      - **Nuisance tripping**: RCDs sensitive to high-frequency
+      - **Nuisance tripping**: RCDs sensitive to high-frequency. Never remove or bypass an RCD: treat a trip as a real fault until an electrician has checked it
       - **Meter errors**: Older meters may read incorrectly
 
       Inverters use output filters (L, LC, or LCL) to limit harmonic injection below regulatory limits.
-
-      ![Harmonic waveform](https://upload.wikimedia.org/wikipedia/commons/9/9a/Mains_hum_harmonics.svg)
 
       ![NREL Power Quality Study](https://docs.nrel.gov/docs/fy21osti/73476.pdf)
   islanding:
@@ -1262,9 +1272,8 @@ concepts:
       | G98/G99 | < 0.5 seconds (LoM) |
       | VDE-AR-N 4105 | < 0.2 seconds |
 
-      All grid-tied inverters must include anti-islanding protection as a fundamental safety feature.
+      All grid-tied inverters must include anti-islanding protection as a fundamental safety feature. It does not replace isolation. Before any work, switch off and lock off every source (grid, solar, battery, generator) and prove the circuit dead. The cables from the panels stay live in daylight even then.
 
-      ![Islanding diagram](https://upload.wikimedia.org/wikipedia/commons/0/08/Islanding.svg)
   load-analysis:
     name: Load analysis
     notes: |
@@ -1338,7 +1347,7 @@ concepts:
 
       **Load shifting potential**: Moving flexible loads to solar generation hours increases self-consumption significantly.
 
-      ![Smart meter](https://upload.wikimedia.org/wikipedia/commons/1/16/Intelligenter_zaehler-_Smart_meter.jpg)
+      ![Smart meter](https://upload.wikimedia.org/wikipedia/commons/9/9a/Intelligenter_zaehler-_Smart_meter.jpg)
   loss-of-mains-lom:
     name: Loss of mains (LoM)
     notes: |
@@ -1393,13 +1402,15 @@ concepts:
     notes: |
       ## IEC 60038 Voltage Classifications
 
+      **“Low voltage” does not mean safe:** 230 V mains is low voltage and can kill. Extra-low voltage can also injure, above all in wet places or from a battery short circuit.
+
       | Classification | AC Voltage (RMS) | DC Voltage |
       |---------------|------------------|------------|
       | **Extra-Low Voltage (ELV)** | < 50V | < 120V |
       | **Low Voltage (LV)** | 50V – 1000V | 120V – 1500V |
       | **High Voltage (HV)** | > 1000V | > 1500V |
 
-      ![World map of mains voltages](https://upload.wikimedia.org/wikipedia/commons/4/45/World_Map_of_Mains_Voltages_and_Frequencies%2C_Detailed.svg)
+      ![World map of mains voltages](https://upload.wikimedia.org/wikipedia/commons/7/70/World_Map_of_Mains_Voltages_and_Frequencies,_Detailed.svg)
 
       ## Extra-Low Voltage Categories
 
@@ -1502,7 +1513,7 @@ concepts:
       Combine data from multiple sources:
       - **pvoutput.org**: Free, community comparison
       - **Solar Analytics**: Advanced diagnostics
-      - **Home Assistant**: DIY integration, local control
+      - **Home Assistant**: DIY integration, local control. DIY means the software only: have a registered electrician fit CTs in a consumer unit, where parts stay live with the main switch off
 
       ![NREL Monitoring Systems](https://docs.nrel.gov/docs/fy21osti/73476.pdf)
   mppt:
@@ -1516,7 +1527,7 @@ concepts:
 
       A PV panel's output varies with voltage:
 
-      ![PV I-V curve](https://upload.wikimedia.org/wikipedia/commons/2/21/PVcurve.svg)
+      ![PV I-V and P-V curves with the maximum power point](https://commons.wikimedia.org/wiki/Special:FilePath/I-V_Curve_MPP.png)
 
       The maximum power point (MPP) occurs where:
 
@@ -1619,7 +1630,6 @@ concepts:
 
       This is why active methods are also required.
 
-      ![Frequency response](https://upload.wikimedia.org/wikipedia/commons/8/89/50Hz_frequency_time_domain.svg)
   performance-metrics:
     name: Performance metrics
     notes: |
@@ -1700,6 +1710,8 @@ concepts:
 
       ### Fault Detection Metrics
 
+      Read string voltages from the inverter or its app. Do not unplug or measure strings yourself: they carry hundreds of volts DC in daylight.
+
       | Metric | Normal Range | Fault Indication |
       |--------|--------------|------------------|
       | String voltage ratio | 0.95-1.05 | String mismatch |
@@ -1721,7 +1733,7 @@ concepts:
       - Protection coordination is established
       - Multiple customers may share the connection
 
-      ![Electricity grid schematic](https://upload.wikimedia.org/wikipedia/commons/7/77/Electricity_Grid_Schematic_English.svg)
+      ![Electricity grid schematic](https://upload.wikimedia.org/wikipedia/commons/9/90/Electricity_Grid_Schematic_English.svg)
 
       ## Why PCC Matters for Distributed Generation
 
@@ -1825,13 +1837,13 @@ concepts:
       Reactive power capability is limited by inverter VA rating:
       $$Q_{max} = \sqrt{S_{rated}^2 - P^2}$$
 
-      ![Power triangle](https://upload.wikimedia.org/wikipedia/commons/6/6a/Power_Triangle.svg)
+      ![Power triangle](https://commons.wikimedia.org/wiki/Special:FilePath/Power_Triangle_01.svg)
   rcd-protection:
     name: RCD protection
     notes: |
       ## RCD Protection
 
-      Residual Current Devices detect earth leakage and disconnect before dangerous shock or fire can occur. Essential for PV installations.
+      Residual Current Devices detect earth leakage and cut the supply quickly, which makes a fatal shock or a fire less likely. A shock can still kill, and an RCD on the AC side does not protect the DC side of a PV system.
 
       ### Operating Principle
 
@@ -1843,31 +1855,30 @@ concepts:
 
       If current leaks to earth: $I_{residual} = I_{fault}$
 
-      The RCD trips when $I_{residual} > I_{\Delta n}$ (rated sensitivity).
+      With AC leakage, the RCD must trip by the time $I_{residual}$ reaches $I_{\Delta n}$ (rated sensitivity), and may trip from about half of it.
 
       ### RCD Types
 
       | Type | Detects | Application |
       |------|---------|-------------|
-      | AC | Sinusoidal AC only | Basic circuits |
+      | AC | Sinusoidal AC only | Only where no DC fault current is possible, such as immersion heaters |
       | A | AC + pulsating DC | Most equipment |
-      | F | AC + high frequency | VFDs, inverters |
+      | F | As type A, plus mixed frequencies | Single-phase variable speed drives (heat pumps, washing machines) |
       | B | AC + smooth DC | PV, EV chargers |
 
-      **PV systems require Type B or Type A + upstream detection** due to potential DC fault currents from inverter.
+      **In the UK and Ireland, where an RCD is needed on a PV supply cable, it must be Type B** unless the inverter gives simple separation or its maker states that it cannot feed DC fault current into the AC side. If you can't find that statement, assume Type B.
 
       ### Sensitivity Ratings
 
       | Rating | Trip Current | Purpose |
       |--------|--------------|---------|
       | 30mA | 15-30mA | Personal protection |
-      | 100mA | 50-100mA | Fire protection |
-      | 300mA | 150-300mA | Main switch backup |
+      | 100mA | 50-100mA | Fire protection, too high for personal protection |
+      | 300mA | 150-300mA | Fire protection only, often time-delayed at the origin |
 
       For shock protection, trip time at 5× $I_{\Delta n}$:
       - 30mA RCD: < 40ms at 150mA
-      - Limits energy: $I^2t < 40 \text{ A}^2\text{s}$
-
+      
       ### RCBO (RCD + MCB)
 
       Combined device provides:
@@ -1878,17 +1889,14 @@ concepts:
 
       ### PV-Specific Requirements
 
-      BS 7671 requires:
-      - RCD on AC circuits supplied by inverter
-      - Type B if inverter doesn't have DC fault detection
-      - Type A acceptable if inverter has internal DC detection
+      BS 7671 doesn't ask for an RCD on every inverter circuit. One is needed, for example, with TT earthing, or for a cable hidden in a wall without other protection. The rule above then says which type. It must also be suitable for current in both directions. These are UK rules (check Amendment 4 of 2026), and an RCD doesn't make live work safe. Have a qualified electrician choose and test it.
 
       **Nuisance tripping**: High-frequency leakage from long DC cables can cause unwanted trips. Solutions:
-      - Type B RCD (less sensitive to HF)
-      - Ensure DC cable capacitance is low
+      - Give the inverter its own circuit, not one shared through a 30mA RCD. Never swap a 30mA RCD that protects people for a higher-rated or time-delayed one
+      - Keep array capacitance to earth low (transformerless inverters leak through it)
       - Quality inverter with internal filtering
 
-      ![RCD schematic](https://upload.wikimedia.org/wikipedia/commons/d/d3/RCD_principle_of_operation.svg)
+      ![How an RCD detects a residual current](https://commons.wikimedia.org/wiki/Special:FilePath/Fi-rele2.gif)
   single-phase-supply:
     name: Single-phase supply
     notes: |
@@ -1896,10 +1904,10 @@ concepts:
 
       Single-phase supply consists of three conductors:
       - **Live (L):** Carries AC current at 230V RMS to neutral
-      - **Neutral (N):** Return path, connected to earth at transformer star point
+      - **Neutral (N):** Return path, connected to earth at transformer star point. Treat it as live: a broken or shared neutral can be at mains voltage
       - **Earth (E/PE):** Safety conductor for fault current
 
-      ![Single-phase wiring diagram](https://upload.wikimedia.org/wikipedia/commons/9/92/Wiring_diagram_of_single_phase_electrical_panel_for_apartment.JPG)
+      ![Single-phase wiring diagram](https://upload.wikimedia.org/wikipedia/commons/5/5d/Wiring_diagram_of_single_phase_electrical_panel_for_apartment.JPG)
 
       ## Voltage Waveform
 
@@ -1934,7 +1942,7 @@ concepts:
       UK domestic supplies typically:
       - 60A or 80A main fuse (older properties)
       - 100A main fuse (modern properties)
-      - Maximum demand: ~23kW at 100A
+      - Maximum demand: ~23kW at 100A in theory. Ask an electrician before adding an EV charger, heat pump or battery, and never pull the main fuse yourself: its supply side is always live
 
       ![Three-Phase Power Fundamentals - Purdue](https://extension.purdue.edu/4-H/_docs/projects/electric/Level5-Taking-the-Mystery-out-of-ThreePhase.pdf)
   sizing-methodology:
@@ -2079,7 +2087,7 @@ concepts:
 
       Must be MCS-certified meter, typically MID-approved.
 
-      ![Smart meter display](https://upload.wikimedia.org/wikipedia/commons/8/86/Electrical_meter.jpg)
+      ![Smart meter](https://upload.wikimedia.org/wikipedia/commons/9/9a/Intelligenter_zaehler-_Smart_meter.jpg)
   solar-pv-systems:
     name: Solar PV systems
     notes: |
@@ -2087,7 +2095,7 @@ concepts:
 
       Solar photovoltaic (PV) systems convert sunlight directly into electricity using semiconductor materials. When photons strike a PV cell, they excite electrons in the semiconductor material, creating electron-hole pairs. The built-in electric field of the p-n junction separates these charge carriers, producing direct current.
 
-      ![Photovoltaic cell schematic](https://upload.wikimedia.org/wikipedia/commons/e/e4/Photovoltaic_cell.svg)
+      ![Photovoltaic cell schematic](https://upload.wikimedia.org/wikipedia/commons/b/b6/Photovoltaic_cell.svg)
 
       ## Cell Types and Characteristics
 
@@ -2098,6 +2106,8 @@ concepts:
       | **Thin-film** | 10-13% | Flexible, lower cost per watt |
 
       ## Series and Parallel Configurations
+
+      **Danger:** a string can reach hundreds of volts DC, enough to kill, and it is live whenever light falls on it. Never unplug a DC connector yourself: if current is flowing, the arc causes burns and fire.
 
       Modules in **series** increase voltage while maintaining current:
       $$V_{string} = n \times V_{module}$$
@@ -2111,7 +2121,7 @@ concepts:
 
       The current-voltage relationship follows the diode equation. Key points:
       - **Short-circuit current ($I_{SC}$)**: Maximum current when V = 0
-      - **Open-circuit voltage ($V_{OC}$)**: Maximum voltage when I = 0
+      - **Open-circuit voltage ($V_{OC}$)**: Maximum voltage when I = 0. It rises in the cold, so a string needs a margin below the inverter's maximum DC voltage (UK practice: datasheet $V_{OC}$ × 1.2)
       - **Maximum Power Point (MPP)**: Where $P = V \times I$ is maximized
 
       ## Fill Factor
@@ -2132,7 +2142,7 @@ concepts:
     notes: |
       ## Battery Storage Sizing
 
-      Batteries store excess generation for later use, increasing self-consumption and providing backup capability.
+      Batteries store excess generation for later use, increasing self-consumption and providing backup capability. Keep a lithium battery out of lofts, bedrooms, stairs and escape routes (UK: PAS 63100), where a fire can trap you. Have a registered electrician install it.
 
       ### Sizing Objectives
 
@@ -2212,6 +2222,8 @@ concepts:
 
       ### Backup Considerations
 
+      **Danger:** never feed house wiring by plugging a battery inverter or generator into a socket: it can kill you, a neighbour or a line worker. A registered electrician must fit a changeover switch that separates the house from the grid.
+
       For backup power sizing:
 
       $$C_{backup} = P_{critical} \times t_{autonomy} \times \frac{1}{\eta_{inverter}}$$
@@ -2229,7 +2241,7 @@ concepts:
       $$V_B = V_m\sin(\omega t - 120°)$$
       $$V_C = V_m\sin(\omega t + 120°)$$
 
-      ![Three-phase AC waveform](https://upload.wikimedia.org/wikipedia/commons/4/48/3_phase_AC_waveform.svg)
+      ![Three-phase AC waveform](https://upload.wikimedia.org/wikipedia/commons/c/cc/3_phase_AC_waveform.svg)
 
       ## The √3 Factor
 
@@ -2266,14 +2278,14 @@ concepts:
       In a balanced three-phase system:
       $$I_A + I_B + I_C = 0$$ (vector sum)
 
-      This means neutral current is zero for balanced loads.
+      This means neutral current is zero for balanced loads that draw a clean sine wave. With LED lighting or electronics, 3rd harmonics add up in the neutral and can overheat it, so never make it thinner. Never leave out or disconnect the neutral for that reason: with single-phase loads a broken neutral can put up to 400 V on 230 V appliances and start a fire.
 
       ## Why Three-Phase for Larger Installations?
 
       - More power for same conductor size
       - Constant instantaneous power (no pulsation)
       - More efficient for motors
-      - Required for generation >3.68kW single-phase
+      - Above 3.68kW per phase, G99 applies instead of G98; DNOs often want larger units spread over three phases
 
       ![Three-Phase Fundamentals - Oregon State](https://web.engr.oregonstate.edu/~webbky/ENGR202_files/SECTION%207%20Three%20Phase%20Circuit%20Fundamentals.pdf)
   type-testing:
@@ -2281,7 +2293,7 @@ concepts:
     notes: |
       ## Type Testing & Certification
 
-      Grid-connected equipment must be independently tested and certified before sale in the UK and EU.
+      Grid-connected equipment must be shown to meet the grid rules before it is connected in the UK or the EU. Being on sale does not prove this: check the certificate.
 
       ### Type Test Purpose
 
@@ -2322,7 +2334,7 @@ concepts:
 
       | Mark | Meaning |
       |------|---------|
-      | CE/UKCA | EU/UK safety compliance |
+      | CE/UKCA | The maker's own claim that EU/UK rules are met, not proof of an independent safety test |
       | G98 | UK small-scale connection |
       | G99 | UK larger-scale connection |
       | VDE-AR-N 4105 | German grid code |
@@ -2345,7 +2357,7 @@ concepts:
       - Ensures export limits are enforced
       - Required for flexible connections
 
-      ![CE marking](https://upload.wikimedia.org/wikipedia/commons/e/e4/CE_marking_logo.svg)
+      ![CE marking](https://commons.wikimedia.org/wiki/Special:FilePath/Conformit%C3%A9_Europ%C3%A9enne_%28logo%29.svg)
   voltage-rise:
     name: Voltage rise
     notes: |
@@ -2401,7 +2413,7 @@ concepts:
 
       Modern inverters implement Volt-VAr and Volt-Watt response curves per G98/G99 requirements.
 
-      ![Distribution network](https://upload.wikimedia.org/wikipedia/commons/c/c5/Electricity_grid_simple-_North_America.svg)
+      ![Distribution network](https://upload.wikimedia.org/wikipedia/commons/4/41/Electricity_grid_simple-_North_America.svg)
   zero-export:
     name: Zero export
     notes: |
@@ -2457,4 +2469,4 @@ concepts:
       - **Rapid response needed**: Fast communication essential
       - **Partial self-consumption**: May not use all available solar
 
-      ![Electricity meter](https://upload.wikimedia.org/wikipedia/commons/8/86/Electrical_meter.jpg)
+      ![Electricity meter](https://upload.wikimedia.org/wikipedia/commons/d/d4/Electrical_meter.jpg)

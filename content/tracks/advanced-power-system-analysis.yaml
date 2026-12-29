@@ -81,7 +81,7 @@ sections:
         prerequisites:
           - advanced-power-system-analysis/arc-flash-fundamentals/Arc Flash Hazard Fundamentals
         outcomes:
-          - Determine PPE category from incident energy
+          - Choose PPE (US practice) from the NFPA 70E category tables or from an incident energy study, never by mixing the two
           - Calculate arc flash boundary distance
           - Explain NEC 240.87 arc energy reduction requirements
           - Identify when engineering controls are required over PPE
