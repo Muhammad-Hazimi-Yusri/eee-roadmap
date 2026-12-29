@@ -21,6 +21,11 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - **Shock:** RCDs for sockets and home lighting are required on every UK supply type, not just recommended. The earthing note now warns about a broken neutral-earth conductor.
   - **Mains on a circuit board:** a formula gave spacings far too small for mains. The oscilloscope note now warns about the earth clip and probe ratings.
   - **Cable damage:** the formula left out the size of the conductor.
+- **30 notes for the bench now have the warning they lacked**, from measuring and soldering to converters and circuit boards. They were found and checked in the same way.
+  - **Multimeter:** move the red lead back after measuring current, never break into a mains circuit, and don't take a zero reading as proof that a wire is dead.
+  - **Capacitors:** discharge them through a resistor and measure before touching. A rectifier on 230 V mains holds about 325 V DC. Only X and Y types belong on mains.
+  - **Soldering:** flux fume, flammable cleaner, lead on the hands and a hot iron left alone.
+  - **Other:** wire colours are not the same on mains, breadboards are for low voltage only, a heatsink can be live, and mains on a circuit board needs millimetres of spacing.
 - **103 pictures that never showed.** 88 had a wrong address. 15 don't exist: ten are replaced, five removed. Pictures that showed something other than their description are replaced too.
 
 ### Added

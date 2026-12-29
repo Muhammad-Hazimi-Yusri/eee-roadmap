@@ -143,6 +143,8 @@ concepts:
 
       $$E = \frac{1}{2}CV^2$$
 
+      This energy stays in the capacitor after the power is off. Discharge a large or high-voltage one through a suitable resistor, and measure that it is near 0 V, before you touch it.
+
       **Impedance**
 
       $$Z_C = \frac{1}{j\omega C} = \frac{-j}{\omega C}$$
@@ -182,7 +184,7 @@ concepts:
       - **Polarized** — observe polarity or explosion risk!
       - High ESR (equivalent series resistance)
       - Limited life (~2000–10000 hours at rated temp)
-      - Use for: Bulk power supply filtering
+      - Use for: Bulk power supply filtering. In mains equipment they can hold a deadly charge after unplugging: discharge through a resistor and check with a voltmeter before touching
 
       **Tantalum**
 
@@ -200,7 +202,7 @@ concepts:
       - Non-polarized
       - Low ESR, excellent stability
       - Types: Polypropylene (best), Polyester (cheaper)
-      - Use for: Audio, precision timing, AC applications
+      - Use for: Audio, precision timing, AC well below mains voltage. Between live and neutral use only a safety capacitor marked X; from mains to earth, one marked Y1 or Y2; from mains to an isolated output, only Y1 (IEC 60384-14). Each must be rated for your mains voltage. An ordinary one can catch fire or give a shock
 
       **Selection Summary**
 
@@ -805,7 +807,7 @@ concepts:
   power-ratings:
     name: Power ratings
     notes: |
-      Power rating determines how much heat a resistor can safely dissipate.
+      Power rating determines how much heat a resistor can safely dissipate. There is a separate voltage limit (typically 150 V for 0805, 200 V for 1206, 250 V for a small through-hole part), so never put a single ordinary resistor across mains.
 
       **Power Dissipation**
 

@@ -316,7 +316,7 @@ concepts:
       - Feed point location
 
       **Common matching techniques:**
-      - **Gamma match**: Adjustable for Yagis
+      - **Gamma match**: Adjustable for Yagis. Turn the transmitter off before touching the antenna: it can burn you
       - **Balun**: Balanced to unbalanced (dipole to coax)
       - **Hairpin match**: Shorted stub across feed
       - **Quarter-wave transformer**: Simple narrowband match
