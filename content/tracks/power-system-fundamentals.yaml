@@ -532,7 +532,9 @@ sections:
           - ref: g100-export-limiting
             override:
               notes_replace: |
-                **G100** allows connection where network capacity is limited.
+                **G100** sets the technical requirements for a customer's own export or import limiter, which lets a site connect where network capacity is limited.
+
+                ANM, below, is a different option. The DNO runs it, under the connection agreement and not under G100.
 
                 **Active Network Management (ANM):**
                 - Real-time curtailment signals
@@ -579,7 +581,7 @@ sections:
                 **Smart solutions:**
                 - OLTC coordinated control
                 - Active Network Management (ANM)
-                - Battery storage for peak shaving
+                - Battery storage that charges when generation is high and demand is low
         resources:
           - label: IET - Voltage Rise Calculations
             url: https://electrical.theiet.org/

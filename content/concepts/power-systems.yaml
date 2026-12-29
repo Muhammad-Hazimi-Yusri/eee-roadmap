@@ -69,7 +69,7 @@ concepts:
       | Gap between conductors | 6.35 – 76.2 mm | 19.05 – 254 mm |
       | Working distance | ≥ 305 mm | ≥ 305 mm |
 
-      Outside these limits, alternative methods (e.g., Lee method for >15 kV) must be used.
+      Outside these limits, use a method validated for that voltage and gap. Above 15 kV don't use the Lee method: its results there are unrealistically high. OSHA lists the methods it accepts in 29 CFR 1910.269, Appendix E.
   applications:
     name: Applications
     notes: |
@@ -83,10 +83,11 @@ concepts:
     notes: |
       NEC 240.87 mandates arc energy reduction for circuit breakers **≥1200 A**. Approved methods:
 
-      1. **Zone-selective interlocking (ZSI):** Upstream device reduces delay when downstream device detects fault
+      1. **Zone-selective interlocking (ZSI):** Upstream device trips without its delay, unless a downstream device signals that it sees the fault too
       2. **Differential relaying:** Compares current in/out of protected zone
       3. **Energy-reducing maintenance switch:** Temporarily reduces trip delay for maintenance
       4. **Arc flash relays:** Detect arc light + overcurrent, initiate rapid trip (<50 ms)
+      5. **Instantaneous trip** setting or override that operates below the available arcing current
 
       Arc flash relays are increasingly popular — they detect visible light from the arc and can reduce clearing time to **<35 ms**, dramatically cutting incident energy.
   arc-flash-boundary-afb:
@@ -107,21 +108,21 @@ concepts:
   arc-flash-safety:
     name: Arc Flash Safety
     notes: |
-      Arc flash energy proportional to fault current and duration:
+      Arc flash energy rises with the arcing current and is proportional to how long the arc lasts:
 
-      $$E = I^{1.081} \times t \times k$$
+      $$E \propto t_{arc}$$
 
-      Higher fault level → higher incident energy → more PPE required.
+      A higher fault level means more energy per second, but a **lower** one can be worse if the protection then trips more slowly. Check both the maximum and the minimum fault level.
 
-      **IEEE 1584** standard requires fault study for arc flash assessment.
+      **IEEE 1584-2018** gives the full equations. They use the arcing current, which is lower than the bolted fault current, so a fault study comes first.
   arcing-current-calculation:
     name: Arcing Current Calculation
     notes: |
       Arcing current is derived from bolted fault current using empirically fitted polynomials:
 
-      $$\lg(I_{arc}) = k_1 + k_2 \lg(I_{bf}) + k_3 [\lg(I_{bf})]^2 + \cdots$$
+      $$I_{arc} = 10^{\,k_1 + k_2 \lg I_{bf} + k_3 \lg G}\,\left(k_4 I_{bf}^6 + k_5 I_{bf}^5 + \cdots + k_9 I_{bf} + k_{10}\right)$$
 
-      Where coefficients vary by electrode configuration and voltage level.
+      Currents are in kA and $G$ is the gap between the conductors in mm. The coefficients depend on the electrode configuration and the voltage level.
 
       A critical improvement: the **variable arc current variation factor** replaces the fixed 15% reduction from the 2002 edition. Lower arcing currents at reduced voltage can cause:
 
@@ -288,7 +289,7 @@ concepts:
       |-------|----------|----------|-----|
       | LV 185mm² | 0.164 | 0.073 | 2.2 |
       | 11kV 185mm² | 0.164 | 0.090 | 1.8 |
-      | 33kV 300mm² | 0.060 | 0.110 | 0.5 |
+      | 33kV 300mm² copper (the others are aluminium) | 0.060 | 0.110 | 0.5 |
 
       High R/X ratio means **voltage drop dominated by real power** at LV.
   capability-curve:
@@ -322,7 +323,7 @@ concepts:
       |--------|-----------|
       | Circle with ~ | Generator |
       | Two coils | Transformer |
-      | Square with X | Circuit breaker |
+      | × on a switch contact (IEC), plain square (ANSI) | Circuit breaker |
       | Heavy horizontal line | Busbar |
   connection-equipment:
     name: Connection Equipment
@@ -347,7 +348,7 @@ concepts:
       5. **Design:** Detailed design and approval
       6. **Construction:** Install equipment
       7. **Energisation and commissioning:** Witness tests, settings verification
-      8. **Permission to operate:** Final Operational Notification (FON), once the evidence is accepted. Type D plant also needs an EON to energise and an ION to run while testing
+      8. **Permission to operate:** Type A: once the tests are passed and the Installation Document is with the DNO. Types B to D: a Final Operational Notification (FON), once the evidence is accepted. Type D plant also needs an EON to energise and an ION to run while testing
 
       **Typical timescales:** 3-18 months depending on complexity
   connection-voltage-selection:
@@ -464,7 +465,7 @@ concepts:
           psspy.case('base.sav')
           apply_modifications(scenario)
           ierr = psspy.fnsl()
-          if ierr == 0:
+          if ierr == 0 and psspy.solved() == 0:  # the call ran, and the case converged
               results[scenario] = extract_results()
       ```
 
@@ -498,10 +499,10 @@ concepts:
       - HVDC power order changes
       - Automatic load shedding
 
-      NERC defines RAS as "automatic protection systems
-      designed to detect abnormal conditions and take
-      corrective actions other than isolation of faulted
-      components."
+      NERC defines a RAS as a scheme that detects predetermined
+      system conditions and automatically takes corrective
+      action, such as tripping generation or load, or
+      reconfiguring the system. Ordinary fault protection is not a RAS.
 
       **Security-Constrained Optimal Power Flow (SCOPF):**
       Optimises dispatch while respecting **both** pre-contingency
@@ -581,8 +582,8 @@ concepts:
       Equipment withstand limits plotted on same TCC:
 
       **Cable damage curve:**
-      $$I^2 t = k$$
-      Where k depends on conductor material and insulation
+      $$I^2 t = k^2 S^2$$
+      Where S is the conductor area (mm²) and k depends on conductor material and insulation (copper: 115 for PVC, 143 for XLPE)
 
       **Transformer:** Inrush point and thermal damage
 
@@ -768,7 +769,7 @@ concepts:
     notes: |
       **Mho (circular) characteristic:**
       - Inherently directional
-      - Good reach along resistive and reactive axes
+      - Good reach along the line angle, but limited cover for fault resistance, worst on short lines
       - Traditional choice for transmission lines
       - Reach affected by fault resistance and load encroachment
 
@@ -789,7 +790,7 @@ concepts:
       2. Add grading margins progressively toward source
       3. Set distance Zone 1 to 80–85% of each line
       4. Set Zone 2 to cover full line with time delay
-      5. Verify Zone 2 does not overreach into Zone 1 operating time of adjacent lines
+      5. Check that Zone 2 does not reach beyond Zone 1 of the shortest adjacent line (a common limit is 50% of that line)
       6. Set Zone 3 for remote backup with adequate delay
       7. Verify all settings under maximum and minimum fault conditions
       8. Check performance with and without infeed sources
@@ -871,7 +872,7 @@ concepts:
       - Power quality (P-series)
       - Design and planning (various)
 
-      **Not legally binding** but effectively mandatory via DNO connection agreements.
+      **Status varies.** G5, G98, G99, P2, P28 and P29 are in Annex 1 of the Distribution Code and form part of it, so they are mandatory. Others are guidance, applied through connection agreements.
   equal-area-criterion:
     name: Equal Area Criterion
     notes: |
@@ -951,7 +952,7 @@ concepts:
 
       $$I_f = \frac{E}{X_d}$$ (steady-state, if fault sustained)
 
-      **Typical contribution:** 4-6× rated current initially
+      **Typical contribution:** 4-10× rated current initially ($1/X''_d$)
   fault-level-definition:
     name: Fault Level Definition
     notes: |
@@ -965,9 +966,13 @@ concepts:
   fault-severity-ranking:
     name: Fault Severity Ranking
     notes: |
-      For **solidly earthed** systems (UK: LV, and 132 kV and above):
+      For **solidly earthed** systems (UK: LV, and 132 kV and above) it depends on the zero-sequence impedance. Taking $Z_1 = Z_2$ and the highest phase current:
 
-      $$I_{3\phi} > I_{SLG} > I_{LLG} > I_{LL}$$
+      $$Z_0 > Z_1: \quad I_{3\phi} > I_{LLG} > I_{SLG}$$
+
+      $$Z_0 < Z_1: \quad I_{SLG} > I_{LLG} > I_{3\phi}$$
+
+      $I_{LL}$ is always 0.87 of $I_{3\phi}$.
 
       For **impedance earthed** systems (typical UK 11 kV and 33 kV):
 
@@ -1013,10 +1018,10 @@ concepts:
   g100-export-limiting:
     name: G100 - Export Limiting
     notes: |
-      **G100:** Technical requirements for export limiting schemes
+      **G100:** Technical requirements for customers' own **export and import** limitation schemes
 
-      Allows connection where network capacity limited:
-      - **ANM (Active Network Management):** Real-time curtailment
+      Three ways to connect where network capacity is limited. G100 covers the second; the other two follow the DNO's own terms:
+      - **ANM (Active Network Management):** Real-time curtailment by the DNO
       - **Export limiting:** Fixed maximum export
       - **Timed connections:** Export only at certain times
 
@@ -1068,7 +1073,7 @@ concepts:
 
       Aligns UK with EU Requirements for Generators (RfG).
 
-      Applies to all new generation connecting to distribution networks (up to 132kV).
+      Applies in Great Britain to new generation connecting to distribution networks (up to 132kV). Type tested units of up to 16 A per phase use **EREC G98** instead.
 
       **Key document:** ENA Engineering Recommendation G99
   gauss-seidel-method:
@@ -1076,7 +1081,7 @@ concepts:
     notes: |
       Sequential update of each bus voltage:
 
-      $$V_i^{(k+1)} = \frac{1}{Y_{ii}} \left[ \frac{P_i - jQ_i}{V_i^{(k)*}} - \sum_{j \neq i} Y_{ij} V_j^{(k)} \right]$$
+      $$V_i^{(k+1)} = \frac{1}{Y_{ii}} \left[ \frac{P_i - jQ_i}{V_i^{(k)*}} - \sum_{j < i} Y_{ij} V_j^{(k+1)} - \sum_{j > i} Y_{ij} V_j^{(k)} \right]$$
 
       **Pros:** Simple to understand and code
 
@@ -1153,7 +1158,7 @@ concepts:
     name: Harmonic Effects on Equipment
     notes: |
       **Transformers:**
-      - Increased eddy current losses: $P_{ec,h} = P_{ec,1} \times h^2$
+      - Increased eddy current losses: $P_{ec,h} = P_{ec,1} \times (I_h/I_1)^2 \times h^2$
       - Increased stray losses in structural parts
       - K-factor rating quantifies harmonic heating:
 
@@ -1164,7 +1169,7 @@ concepts:
 
       **Cables:**
       - Skin effect increases AC resistance at harmonic
-        frequencies: $R_{ac,h} \approx R_{dc} \times \sqrt{h}$
+        frequencies: at the 5th the rise is about 6% for a 95 mm² copper cable and 40% for 300 mm². Only very thick conductors come near $R_{dc} \times \sqrt{h}$
       - Proximity effect further increases losses
       - Triplen harmonics (3rd, 9th, 15th) add in neutral
         conductor — neutral may carry **up to 1.73× phase
@@ -1199,7 +1204,7 @@ concepts:
       |---|---|
       | Inductor | $X_{L,h} = h \times X_{L,1}$ |
       | Capacitor | $X_{C,h} = X_{C,1} / h$ |
-      | Resistor (skin effect) | $R_h \approx R_1 \times \sqrt{h}$ |
+      | Resistance (skin effect) | From conductor data. $R_1 \times \sqrt{h}$ is only an upper value; in ordinary cables it adds false damping |
       | Transformer | Leakage reactance × $h$, with frequency-dependent losses |
 
       **Transformer winding connections** affect harmonic
@@ -1228,8 +1233,8 @@ concepts:
       | 7th | 350 Hz | 14% |
       | 11th | 550 Hz | 9% |
       | 13th | 650 Hz | 8% |
-      | 17th | 850 Hz | 5% |
-      | 19th | 950 Hz | 4% |
+      | 17th | 850 Hz | 6% |
+      | 19th | 950 Hz | 5% |
 
       These magnitudes follow $1/h$, which assumes smooth DC current
       (THDi about 30%). A drive with a capacitor on its DC link and
@@ -1355,7 +1360,7 @@ concepts:
 
       $$K_G = \frac{U_n}{U_{rG}} \times \frac{c_{max}}{1 + x''_d \times \sin\varphi_{rG}}$$
 
-      These corrections make IEC results **5–10% higher** than ANSI — critical when mixing equipment rated to different standards.
+      These corrections move the result by only a few percent, up or down. IEC results are usually higher than ANSI ones mainly because of the voltage factor $c_{max}$ (up to 1.10). Don't mix ratings and results from the two methods.
   incident-energy-and-arc-duration:
     name: Incident Energy and Arc Duration
     notes: |
@@ -1449,11 +1454,12 @@ concepts:
       **Frequency response:**
       - LFSM-O (all types): reduce output above 50.4Hz
       - LFSM-U (Type C and D): raise output below 49.5Hz if there is headroom
+      - Storage of any type, first connected from 1 March 2026: cut import below 49.5Hz
       - FSM (Type C and D): follow frequency continuously on a droop
       - Stay connected from 47Hz to 52Hz for the set times
 
       **Voltage ride-through:**
-      - Must stay connected during voltage dips
+      - Types B, C and D must stay connected during voltage dips (Type A only if agreed with the DNO)
       - Type-dependent duration and depth
 
       **Reactive capability:**
@@ -1599,7 +1605,7 @@ concepts:
       | 12-pulse rectifier | THDi: 10–15% | Medium |
       | 18-pulse rectifier | THDi: 3–5% | Medium-High |
       | Passive tuned filter | Targets specific harmonics | Medium |
-      | Active filter (STATCOM) | Broadband, adaptive | High |
+      | Active harmonic filter | Broadband, adaptive | High |
       | Hybrid (passive + active) | Best overall performance | Highest |
 
       **Design sequence for harmonic study:**
@@ -1690,12 +1696,12 @@ concepts:
 
       | Category | Minimum arc rating | Typical PPE |
       |----------|-------------------|-------------|
-      | 1 | 4 cal/cm² | Arc-rated shirt + pants, safety glasses |
-      | 2 | 8 cal/cm² | Arc-rated coveralls, face shield |
+      | 1 | 4 cal/cm² | Arc-rated shirt + pants, arc-rated face shield or hood, hard hat, safety glasses, gloves |
+      | 2 | 8 cal/cm² | Arc-rated shirt + pants or coverall, arc-rated hood, or face shield with balaclava |
       | 3 | 25 cal/cm² | Arc flash suit, hood |
       | 4 | 40 cal/cm² | Multi-layer arc flash suit |
       
-      Above 40 cal/cm² the blast itself becomes a serious hazard, so de-energise, operate remotely or cut the arc energy. De-energising comes first at any level.
+      Above 40 cal/cm² there is no PPE category, so de-energise, operate remotely or cut the arc energy. The number says nothing about blast: pressure follows the fault current and can be dangerous at lower energies too. De-energising comes first at any level.
 
       ![Electrical substation equipment](https://commons.wikimedia.org/wiki/Special:FilePath/Electrical_Substation.JPG)
 
@@ -1717,7 +1723,7 @@ concepts:
       - LV: 230V (was 240V until 1995 harmonisation)
       - Tolerance: +10% / -6% (216V to 253V)
 
-      **Historical note:** UK moved from 240V ±6% to 230V +10%/-6%, effectively the same range but aligned with European standard.
+      **Historical note:** UK moved from 240V ±6% to 230V +10%/-6%, with nearly the same upper limit (253V, was 254V) and a lower limit about 9V lower (216V, was 226V), in line with the European standard.
   ohl-vs-cable-comparison:
     name: OHL vs Cable Comparison
     notes: |
@@ -1801,7 +1807,7 @@ concepts:
     notes: |
       Transformers in parallel must have:
 
-      1. **Same vector group** (or compatible: Dy1 with Dy1)
+      1. **Same phase shift (clock number)**, for example Dy1 with Yd1
       2. **Same voltage ratio** (within tap range)
       3. **Similar impedance** (within 10% for load sharing)
 
@@ -1833,11 +1839,11 @@ concepts:
 
       $$\kappa = 1.02 + 0.98 \times e^{-3R/X}$$
 
-      Ranges from **1.1** (high R/X) to **2.0** (low R/X, near generators).
+      Ranges from **1.02** (high R/X, such as LV cables) to **2.0** (low R/X, near generators).
 
-      ![Short-circuit current waveform showing DC offset](https://commons.wikimedia.org/wiki/Special:FilePath/Short_Circuit_Current.svg)
+      ![A short circuit in a simple circuit](https://commons.wikimedia.org/wiki/Special:FilePath/Short_Circuit_Current.svg)
 
-      *Image: Short-circuit current waveform with DC offset — Inductiveload, Wikimedia Commons, Public Domain*
+      *Image: Short circuit in a circuit — Inductiveload, Wikimedia Commons, Public Domain*
   per-unit-basics:
     name: Per-Unit Basics
     notes: |
@@ -1847,7 +1853,7 @@ concepts:
 
       **Advantages:**
       - Transformer impedances same on both sides
-      - Equipment values fall in narrow range (0.05-0.15 pu)
+      - Values on the equipment's own rating fall in a narrow, familiar range (for transformers about 0.04-0.15 pu)
       - Simplifies hand calculations
   per-unit-conversion:
     name: Per-Unit Conversion
@@ -1953,19 +1959,20 @@ concepts:
       **PowerWorld SimAuto / ESA:**
 
       The ESA (Easy SimAuto) library wraps the COM interface
-      and returns results as pandas DataFrames:
+      and returns pandas objects (a Series for one element, a DataFrame for many):
       ```python
       from esa import SAW
-      saw = SAW('case.pwb')
+      saw = SAW(r'C:\cases\case.pwb')  # full path
       bus_data = saw.GetParametersSingleElement(
-          'bus', ['BusNum', 'BusNomVolt', 'BusPUVolt'], [1])
+          'bus', ['BusNum', 'BusNomVolt', 'BusPUVolt'], [1, 0, 0])
       ```
 
       **DIgSILENT PowerFactory:**
       ```python
       import powerfactory as pf
       app = pf.GetApplication()
-      project = app.ActivateProject('MyProject')
+      app.ActivateProject('MyProject')  # returns a status code
+      project = app.GetActiveProject()
       ldf = app.GetFromStudyCase('ComLdf')
       ldf.Execute()  # run load flow
       ```
@@ -2063,11 +2070,10 @@ concepts:
       | `psspy.aflowreal()` | Get branch flow data |
 
       All functions return `ierr` (integer error code).
-      **Always check:** `ierr == 0` means success.
+      **Always check both:** `ierr == 0` only means the call ran. After `fnsl()`, `psspy.solved() == 0` means the case converged.
 
-      One documented case achieved **2,544 power flow
-      simulations** using PSS/E automation — weeks of
-      manual effort completed in hours.
+      Automation can run thousands of power flow cases in
+      hours that would take weeks by hand.
   purpose-of-protection:
     name: Purpose of Protection
     notes: |
@@ -2179,7 +2185,7 @@ concepts:
     notes: |
       ![Electrical substation](https://commons.wikimedia.org/wiki/Special:FilePath/Electrical_Substation.JPG)
 
-      *Image: Electrical substation with capacitor banks — Wtshymanski at English Wikipedia, Wikimedia Commons, Public Domain*
+      *Image: Electrical substation — Wtshymanski at English Wikipedia, Wikimedia Commons, Public Domain*
 
       The critical concern is **resonance between system
       inductance and power factor correction capacitors**.
@@ -2215,7 +2221,7 @@ concepts:
       |-----|--------|-------|--------|----------|
       | 1 (Slack) | 1.000 | 0.0 | 150.2 | 45.3 |
       | 2 (PV) | 1.020 | -2.1 | 80.0 | 23.1 |
-      | 3 (PQ) | 0.985 | -4.5 | -50.0 | -20.0 |
+      | 3 (PQ) | 0.985 | -4.5 | -225.0 | -60.0 |
 
       Negative P/Q = load consuming power
   ring-topology:
@@ -2252,7 +2258,7 @@ concepts:
       Four mechanisms achieve selective fault isolation:
 
       **1. Current grading (instantaneous elements, ANSI 50)**
-      - Downstream devices see higher fault current due to source impedance
+      - Fault current falls with distance from the source, because line and cable impedance adds up
       - Set pickup above maximum downstream fault: $I_{pickup} > I_{fault,downstream}$
       - Limitation: ineffective on short feeders where fault current varies little
 
@@ -2380,8 +2386,8 @@ concepts:
 
       **Variable Frequency Drives (VFDs):**
       - Starting current typically **only 100–150% FLA**
-      - Maintains **full torque capability from zero speed**
-      - Controlled V/Hz operation keeps flux constant during acceleration
+      - **Full torque down to zero speed** with vector control and an encoder
+      - Simple V/Hz control keeps flux about constant, but torque falls off at very low speed
       - Most sophisticated and expensive solution
       - Additional benefits: energy savings at partial load, precise speed control
 
@@ -2391,7 +2397,7 @@ concepts:
       |---|---|---|---|---|
       | DOL | 100% (5–8× FLA) | 100% | Lowest | Small motors, stiff systems |
       | Star-delta | 33% | 33% | Low | Unloaded starts only |
-      | Autotransformer | 42–64% | 42–64% | Medium | General industrial |
+      | Autotransformer (50–80% taps) | 25–64% | 25–64% | Medium | General industrial |
       | Soft starter | 150–600% FLA | Reduced | Medium | Pumps, fans, conveyors |
       | VFD | 100–150% FLA | 100% | Highest | High-inertia, variable speed |
 
@@ -2439,7 +2445,7 @@ concepts:
       5. **Assess stability criteria:**
          - Rotor angle separation < 180° (or returns toward equilibrium)
          - Voltage recovery > 0.8 pu within 1 second of fault clearing
-         - Frequency within acceptable band (49.5–50.5 Hz for UK)
+         - Steady-state frequency within 49.5–50.5 Hz (GB). The SQSS tolerates rare, short excursions outside it
          - Damping ratio of oscillations > 5%
 
       6. **Determine CCT** for each contingency — binary search
@@ -2463,9 +2469,9 @@ concepts:
   star-delta-and-autotransformer-starting:
     name: Star-Delta and Autotransformer Starting
     notes: |
-      ![Induction motor internals](https://commons.wikimedia.org/wiki/Special:FilePath/Motor_internals.JPG)
+      ![Stator and rotor of an induction motor](https://commons.wikimedia.org/wiki/Special:FilePath/Stator_and_rotor_by_Zureks.JPG)
 
-      *Image: Induction motor internals — Jfer91, Wikimedia Commons, CC BY-SA 3.0*
+      *Image: Stator and rotor — Zureks, Wikimedia Commons, CC BY-SA 3.0*
 
       **Star-delta starting (Y-Δ):**
       - Motor windings connected in star during start, then switched to delta
@@ -2509,7 +2515,7 @@ concepts:
       400V ───┴── Consumer
       ```
 
-      Each step typically has 2-3 transformers for redundancy.
+      Grid, bulk and primary substations usually have two or more transformers for redundancy. An 11kV/400V secondary substation usually has one.
   synchronous-machine-basics:
     name: Synchronous Machine Basics
     notes: |
@@ -2601,8 +2607,8 @@ concepts:
 
       where $V_h$ is the RMS value of the $h$th harmonic
       and $V_1$ is the fundamental component.
-      $H$ is typically taken as 50 (can be limited to 25
-      in most practical cases).
+      $H$ is 50 in IEEE 519. In Great Britain EREC G5/5 goes
+      up to the 100th (5 kHz).
 
       **IEEE 519-2022 voltage distortion limits at PCC:**
 
@@ -2677,7 +2683,7 @@ concepts:
 
       | Machine Type | H (seconds) |
       |---|---|
-      | Steam turbine generators | 4–9 |
+      | Steam turbine generators | 2.5–6 (two-pole), 4–10 (four-pole) |
       | Hydro units | 2–4 |
       | Wind turbine rotor | 2–6, but behind a converter |
 
@@ -2688,8 +2694,8 @@ concepts:
       displaced by converter-interfaced renewables.
 
       **Physical interpretation:**
-      - When $P_m > P_e$: rotor accelerates, $\delta$ increases
-      - When $P_e > P_m$: rotor decelerates, $\delta$ decreases
+      - When $P_m > P_e$: rotor accelerates. From steady state, $\delta$ starts to increase
+      - When $P_e > P_m$: rotor decelerates. $\delta$ keeps increasing until the speed is back to synchronous, then falls
       - Steady state: $P_m = P_e$, $\delta$ constant
   the-three-sequences:
     name: The Three Sequences
@@ -2765,7 +2771,7 @@ concepts:
 
       **Static rating:** Conservative fixed value
       - Assumes: high ambient, full sun, low wind
-      - Typically 50-75% of actual capacity
+      - Usually below what the line could really carry, but not in still, hot weather
 
       **Dynamic Line Rating (DLR):** Real-time calculation
       - Uses weather data (wind, ambient, solar)
@@ -2780,7 +2786,7 @@ concepts:
 
       *Image: Psemdel, Wikimedia Commons, CC BY-SA 4.0*
 
-      - **Severity:** Most severe (highest current)
+      - **Severity:** Usually the highest current, but an earth fault can exceed it where $Z_0 < Z_1$
       - **Frequency:** Rarest (~5% of faults)
       - **Analysis:** Simplest - system remains balanced, only positive sequence needed
   time-grading:
@@ -2793,6 +2799,7 @@ concepts:
       Accounts for:
       - Breaker operating time (~50-80 ms)
       - Relay overshoot (~50 ms)
+      - Relay timing and CT errors (~50-150 ms)
       - Safety margin (~100 ms)
 
       **Example:**
@@ -2897,21 +2904,21 @@ concepts:
 
       **Interconnectors:**
       - HVDC links to France, Netherlands, Belgium, Norway, Denmark, Ireland and Northern Ireland
-      - Older links ±250kV to ±270kV DC, newer ones ±320kV to ±525kV
+      - Voltages run from ±200kV DC (East-West Interconnector to Ireland) to ±525kV (Viking Link)
   typical-protection-schemes:
     name: Typical Protection Schemes
     notes: |
       | Equipment | Primary | Backup |
       |-----------|---------|--------|
       | Transmission line | Distance (21) | Distance Z2/Z3, OC |
-      | Transformer | Differential (87T) | Overcurrent (51), REF |
+      | Transformer | Differential (87T), REF | Overcurrent (51) |
       | Busbar | Differential (87B) | Breaker fail, remote |
       | Generator | Differential (87G) | Overcurrent, loss of excitation |
       | Motor | Thermal (49), Diff | Overcurrent (51) |
   uk-g99-requirements:
     name: UK G99 Requirements
     notes: |
-      **Loss of Mains (LoM) protection settings:**
+      **Interface protection settings** (only the RoCoF row is Loss of Mains):
 
       | Protection | Setting | Delay |
       |------------|---------|-------|
@@ -2963,6 +2970,8 @@ concepts:
   voltage-classifications:
     name: Voltage Classifications
     notes: |
+      These are common international bands. British network operators call 1 to 22 kV HV and anything above 22 kV EHV.
+
       | Classification | Voltage Range | Application |
       |----------------|---------------|-------------|
       | Low Voltage (LV) | Up to 1 kV | Residential, commercial |
@@ -3000,8 +3009,8 @@ concepts:
       Example: a motor drawing 6 kVA per HP direct-on-line, $X'_d$ = 0.2 and a 25% dip need about 3.6 kVA of generator per motor HP. A 15% dip needs 6.8.
 
       **IEEE 1453** addresses voltage flicker using Pst
-      (short-term) and Plt (long-term) indices, with planning
-      level of $P_{st} \leq 1.0$ for low-voltage systems.
+      (short-term) and Plt (long-term) indices, with a
+      compatibility level of $P_{st} \leq 1.0$ for low-voltage systems.
   voltage-drop-calculation:
     name: Voltage Drop Calculation
     notes: |
@@ -3014,10 +3023,9 @@ concepts:
       - L = length (m)
       - R, X = resistance, reactance (Ω/km)
 
-      **UK limits (BS 7671):**
-      - Lighting: 3%
-      - Other: 5%
-      - Total from origin: 5%
+      **UK guidance (BS 7671 Appendix 4), from the origin of the installation to the load:**
+      - Public LV supply: 3% for lighting, 5% for other uses
+      - Private LV supply (own transformer): 6% for lighting, 8% for other uses
   voltage-factors-c-factors:
     name: Voltage Factors (c factors)
     notes: |
@@ -3026,7 +3034,7 @@ concepts:
       | Voltage Level | $c_{max}$ | $c_{min}$ |
       |---------------|-----------|-----------|
       | LV, tolerance ±6% | 1.05 | 0.95 |
-      | LV, tolerance up to +10% (UK) | 1.10 | 0.95 or 0.90: see Table 1 of the edition you use |
+      | LV, tolerance up to +10% (UK) | 1.10 | 0.90 (0.95 in the 2001 edition) |
       | MV/HV (>1 kV) | 1.10 | 1.00 |
 
       - $c_{max}$: equipment rating (maximum fault current)
@@ -3192,8 +3200,9 @@ concepts:
       Zones should **overlap at circuit breakers** to avoid blind spots.
       ```
       Zone A              Zone B
-      |<────────────>|<────────────>|
-      CT            CB            CT
+      ────────────────────>|
+                  |<────────────────────
+                CT(B)  CB  CT(A)
       ```
 
-      Fault at CB location seen by both zones - both may trip (acceptable for reliability).
+      Each zone ends at the CT on the far side of the breaker, so a fault at the CB is seen by both zones - both may trip (acceptable for reliability).

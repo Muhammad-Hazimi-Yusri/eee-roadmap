@@ -35,7 +35,7 @@ concepts:
 
       ### Active Frequency Drift (AFD)
 
-      Also called Sandia Frequency Shift (SFS):
+      With positive feedback, as below, it is called Sandia Frequency Shift (SFS):
 
       The inverter deliberately pushes frequency slightly:
 
@@ -73,12 +73,10 @@ concepts:
       |--------|-----|---------------------|------------|
       | AFD/SFS | Very small | Low THD increase | Medium |
       | SMS | Very small | Low | Medium |
-      | Impedance | None | Slight distortion | High |
+      | Impedance | Small, but larger with several inverters | Slight distortion | High |
       | Q variation | Small | Minor flicker | Medium |
 
       Modern inverters combine multiple methods for robust detection across all scenarios.
-
-      ![NREL Islanding Detection](https://docs.nrel.gov/docs/fy21osti/73476.pdf)
   arc-fault-detection:
     name: Arc fault detection
     notes: |
@@ -110,8 +108,8 @@ concepts:
                ⚡ arc
       PV- ─────┘
       ```
-      - High current, easier to detect
-      - Requires low impedance path
+      - Current is limited to about the string's short-circuit current, so fuses and breakers may not see it
+      - Higher only where several strings feed the fault
       - Often causes immediate failure
 
       ### Arc Signatures
@@ -154,8 +152,6 @@ concepts:
       - Use matched MC4 connectors only
       - Protect cables from mechanical damage
       - Regular thermographic inspection
-
-      ![NREL Arc Fault Research](https://docs.nrel.gov/docs/fy21osti/73476.pdf)
   battery-energy-storage:
     name: Battery energy storage
     notes: |
@@ -164,7 +160,7 @@ concepts:
       | Chemistry | Voltage | Energy Density | Cycle Life |
       |-----------|---------|----------------|------------|
       | **Lithium-ion (NMC)** | 3.6-3.7V | 150-250 Wh/kg | 1000-2000 |
-      | **LiFePO4 (LFP)** | 3.2V | 90-120 Wh/kg | 2000-5000 |
+      | **LiFePO4 (LFP)** | 3.2V | 120-190 Wh/kg (cell) | 3000-10000 |
       | **Lead-acid** | 2.0V | 30-50 Wh/kg | 500-1000 |
 
       ![Battery Energy Storage System](https://upload.wikimedia.org/wikipedia/commons/3/3b/BESS_%28battery_energy_storage_system%29.svg)
@@ -203,7 +199,7 @@ concepts:
 
       Typical values: Li-ion 86-88%, Lead-acid 79-85%.
 
-      ![Behind-The-Meter Battery Storage - NREL](https://docs.nrel.gov/docs/fy21osti/79393.pdf)
+      Further reading: [Behind-the-Meter Battery Storage: Frequently Asked Questions (NREL, 2021)](https://www.osti.gov/biblio/1812326)
   ct-clamp-monitoring:
     name: CT clamp monitoring
     notes: |
@@ -368,11 +364,11 @@ concepts:
 
       ### Isolation Requirements
 
-      BS 7671 and EN 62446 require:
+      BS 7671 requires the inverter to be isolated on both its DC and AC sides. Usual devices:
 
       | Location | Isolation Device |
       |----------|-----------------|
-      | Array (roof) | DC isolator at array |
+      | Array (roof) | None required. Never open plug connectors under load |
       | String entry | Fused disconnect (if multiple strings) |
       | Inverter input | DC isolator (often integral) |
       | Inverter output | AC isolator |
@@ -383,7 +379,7 @@ concepts:
 
       | Parameter | Typical Requirement |
       |-----------|---------------------|
-      | Voltage | 1.2 × $V_{OC,max}$ at -10°C |
+      | Voltage | 1.2 × string $V_{OC}$ at STC (the 1.2 allows for cold weather) |
       | Current | 1.25 × $I_{SC}$ |
       | Utilisation category | DC-PV1 or DC-PV2 |
       | IP rating | IP65+ for outdoor |
@@ -393,18 +389,19 @@ concepts:
       ### Firefighter Safety Switch
 
       Rapid shutdown is a US rule (NEC 690.12) for arrays on buildings. The UK does not require it:
-      - Reduces array voltage to < 30V within seconds
+      - Conductors outside the array boundary fall to 30V or less, those inside it to 80V or less
+      - The modules themselves are not made safe
       - Triggered by AC disconnect
       - Module-level or string-level shutdown
 
-      $$V_{safe} < 30V \text{ DC within } 30 \text{ seconds}$$
+      $$V_{outside} \leq 30V, \quad V_{inside} \leq 80V, \quad \text{both within } 30 \text{ s}$$
 
       ### Isolation Sequence
 
       **Safe shutdown procedure**:
       1. Switch off AC isolator (stops current flow)
-      2. Wait 5 minutes (capacitor discharge)
-      3. Switch off DC isolator
+      2. Switch off DC isolator
+      3. Wait at least 5 minutes, or the time in the inverter manual (capacitor discharge). Waiting before step 2 does nothing: the panels keep the capacitors charged
       4. Verify with multimeter before touching
 
       **Never disconnect DC under load!** Open-circuit voltage always present when illuminated.
@@ -413,7 +410,7 @@ concepts:
 
       | Test | Method | Requirement |
       |------|--------|-------------|
-      | Insulation | 500V DC megger | > 1MΩ per string |
+      | Insulation | 500V DC for systems up to 500V (1.25 × $V_{OC}$), 1000V DC above | > 1MΩ |
       | Polarity | Multimeter | Correct at all points |
       | $V_{OC}$ | Multimeter | Within ±5% of expected |
       | $I_{SC}$ | Clamp meter | Within ±10% of expected |
@@ -425,11 +422,11 @@ concepts:
 
       Distribution Network Operators (DNOs) manage the electricity network and must be informed of all generation connections.
 
-      ### UK DNOs
+      ### GB DNOs (Northern Ireland: NIE Networks, with G98/NI and G99/NI)
 
       | Region | DNO |
       |--------|-----|
-      | South/South East | UK Power Networks (UKPN) |
+      | London, South East, East of England | UK Power Networks (UKPN) |
       | North West | SP Electricity North West (Electricity North West until 2025) |
       | Midlands, South West, South Wales | National Grid Electricity Distribution (Western Power Distribution until 2022) |
       | North East/Yorkshire | Northern Powergrid |
@@ -455,7 +452,7 @@ concepts:
       **Stage 1 - Budget Estimate** (optional):
       - Basic site info
       - Approximate capacity
-      - Response: ~2 weeks
+      - Response: 10 working days below 1 MVA, 20 at 1 MVA or more
 
       **Stage 2 - Full Application**:
       - Detailed design
@@ -509,7 +506,7 @@ concepts:
 
       $$P = \begin{cases} 
       P_{max} & V < V_1 \\
-      P_{max} \cdot \frac{V_2 - V}{V_2 - V_1} & V_1 \leq V \leq V_2 \\
+      P_{max} - (P_{max} - P_{min}) \cdot \frac{V - V_1}{V_2 - V_1} & V_1 \leq V \leq V_2 \\
       P_{min} & V > V_2
       \end{cases}$$
 
@@ -541,13 +538,13 @@ concepts:
 
       Lost revenue from curtailment:
 
-      $$\text{Loss} = E_{curtailed} \times (\text{Export tariff} + \text{Avoided import})$$
+      $$\text{Loss} = E_{export} \times \text{Export tariff} + E_{own\,use} \times \text{Import price}$$
+
+      Each curtailed kWh counts once: it would have been either exported or used on site.
 
       Battery storage can capture otherwise-curtailed energy:
 
       $$\text{Recovery} = \min(E_{curtailed}, E_{battery,available}) \times \eta_{battery}$$
-
-      ![NREL Curtailment Analysis](https://docs.nrel.gov/docs/fy21osti/76097.pdf)
   earthing-arrangements:
     name: Earthing arrangements
     notes: |
@@ -589,7 +586,7 @@ concepts:
           │                  │                  │
          ═╧═               Cable             Main earth
         Earth             sheath
-      s```
+      ```
 
       **Characteristics**:
       - True earth reference
@@ -609,7 +606,7 @@ concepts:
       ```
 
       **Characteristics**:
-      - Higher earth impedance (< 200Ω required)
+      - Higher earth impedance (aim for below 200Ω, as higher values may be unstable; the limit with a 30mA RCD is 1,667Ω)
       - RCD protection mandatory
       - Suitable for PV installations
 
@@ -617,8 +614,8 @@ concepts:
 
       | Arrangement | External impedance Ze, usual maximum | RCD Required? | PV Suitability |
       |-------------|------------|---------------|----------------|
-      | TN-C-S (PME) | 0.35Ω | Recommended | Restrictions apply |
-      | TN-S | 0.8Ω | Recommended | Good |
+      | TN-C-S (PME) | 0.35Ω | Yes, for sockets up to 32A and home lighting | Restrictions apply |
+      | TN-S | 0.8Ω | Yes, for sockets up to 32A and home lighting | Good |
       | TT | 20-200Ω | Mandatory | Excellent |
 
       ![TN-C-S earthing](https://commons.wikimedia.org/wiki/Special:FilePath/TN-C-S-earthing.svg)
@@ -654,7 +651,7 @@ concepts:
       ### Implementation Methods
 
       **Fixed export limit**:
-      - Inverter configured with maximum export (e.g., 3.68kW for G98)
+      - Inverter output held to the export limit agreed with the DNO. A larger system held to 3.68kW still needs a G99 application first, because G98 counts installed capacity
       - Simple but may curtail unnecessarily
 
       **Dynamic export limiting**:
@@ -664,15 +661,13 @@ concepts:
 
       ### G98/G99 Context
 
-      | Connection Type | Typical Export Limit |
+      | Connection Type | Limit |
       |-----------------|---------------------|
-      | G98 (single-phase) | 3.68 kW |
-      | G98 (three-phase) | 11.04 kW |
+      | G98 (single-phase) | 3.68 kW installed, not just exported |
+      | G98 (three-phase) | 11.04 kW installed, not just exported |
       | G99 | Per DNO agreement |
 
       Some DNOs offer "flexible connections" with lower limits but faster approval.
-
-      ![NREL Grid Integration](https://docs.nrel.gov/docs/fy10osti/44849.pdf)
   feed-in-tariffs:
     name: Feed-in tariffs
     notes: |
@@ -707,12 +702,12 @@ concepts:
       - Usually lower than retail rate
       - Separate import/export accounting
 
-      ## UK Smart Export Guarantee (SEG)
+      ## Smart Export Guarantee (SEG): Great Britain only
 
       Replaced FIT for new installations from January 2020:
       - Suppliers with 150,000+ customers must offer SEG
       - Rate must be greater than zero
-      - Requires MCS certification and DNO notification
+      - Requires MCS or equivalent certification, DNO notification, and a meter that records half-hourly export
 
       ## Economic Analysis
 
@@ -722,7 +717,7 @@ concepts:
       **Levelized Cost of Energy (LCOE):**
       $$LCOE = \frac{\sum_{t=1}^{n}\frac{I_t + M_t}{(1+r)^t}}{\sum_{t=1}^{n}\frac{E_t}{(1+r)^t}}$$
 
-      ![Feed-in Tariff Policy Design - NREL](https://docs.nrel.gov/docs/fy10osti/44849.pdf)
+      Further reading: [A Policymaker's Guide to Feed-in Tariff Policy Design (NREL, 2010)](https://www.osti.gov/biblio/984987)
   flicker:
     name: Flicker
     notes: |
@@ -755,7 +750,7 @@ concepts:
       |----------|---------------------|---------------|
       | EN 50160 | ±10% max | $P_{lt} < 1.0$ |
       | EREC P28/2 (UK) | 3% settled; brief dips of 10% or 12% for rare events | $P_{st} \leq 1.0$, $P_{lt} \leq 0.8$ at LV |
-      | IEEE 1547 | 5% per event | Per utility |
+      | IEEE 1547-2018 (US) | 3% at MV, 5% at LV | $P_{st}$ 0.35, $P_{lt}$ 0.25 from the generator itself |
 
       ### Flicker from PV Systems
 
@@ -776,8 +771,6 @@ concepts:
       4. **Network stiffness**: Lower impedance reduces ΔV
 
       Modern inverters include configurable ramp rate limits and Volt-VAr response to minimize flicker contribution.
-
-      ![NREL PV Variability](https://docs.nrel.gov/docs/fy21osti/73476.pdf)
   g98-formerly-g83:
     name: G98 (formerly G83)
     notes: |
@@ -820,11 +813,11 @@ concepts:
       ### Notification Process
 
       1. **Install**: Complete installation per BS 7671
-      2. **Notify**: Submit notification to DNO within 28 days
-      3. **Commission**: Inverter self-tests on first power-up
+      2. **Commission**: Inverter self-tests on first power-up
+      3. **Notify**: Submit notification to DNO within 28 days of commissioning
       4. **Confirm**: DNO may inspect (rarely for G98)
 
-      Notification is via DNO portals or the national [MCS](https://mcscertified.com/) database.
+      Notify the DNO through its own portal or the ENA's [Connect Direct](https://connect-direct.energynetworks.org/). Registering the job with [MCS](https://mcscertified.com/) is a separate step.
 
       ### No Approval Required
 
@@ -881,8 +874,8 @@ concepts:
       ### Additional Features (vs G98)
 
       - **Remote disconnection**: DNO can disable generation
-      - **Power quality monitoring**: Continuous logging
-      - **Witness testing**: DNO attends commissioning
+      - **Monitoring**: fault recording and dynamic system monitoring for Type C and D. Power quality monitoring only where the DNO asks for it
+      - **Witness testing**: the DNO may attend commissioning. It normally doesn't for fully type tested units at LV
       - **Interface protection**: Separate relay may be required
 
       ### Export Limits
@@ -891,8 +884,6 @@ concepts:
       - **Firm connection**: Full export capacity guaranteed
       - **Flexible connection**: Export limited during constraints
       - **Timed connection**: Export only at certain times
-
-      ![NREL Interconnection](https://docs.nrel.gov/docs/fy10osti/44849.pdf)
   generation-estimation:
     name: Generation estimation
     notes: |
@@ -948,7 +939,7 @@ concepts:
       | Inverter | 0.96-0.98 | Quality dependent |
       | Wiring AC | 0.99 | Short runs |
 
-      Combined PR: typically 0.75-0.85 for well-designed systems.
+      These factors multiply to about 0.79-0.89. Shading, low light and downtime bring the combined PR to typically 0.75-0.85.
 
       ### Monthly Distribution
 
@@ -975,8 +966,6 @@ concepts:
       - On-site horizon measurement
 
       ![Solar irradiance map](https://upload.wikimedia.org/wikipedia/commons/c/c6/Europe_sunshine_hours_map.png)
-
-      ![NREL PV Performance](https://docs.nrel.gov/docs/legosti/old/1448.pdf)
   grid-following-inverter:
     name: Grid-following inverter
     notes: |
@@ -1008,7 +997,9 @@ concepts:
       Real and reactive power are controlled via current magnitude and phase:
 
       $$P = V_{grid} \cdot I_{inv} \cdot \cos(\phi)$$
-      $$Q = V_{grid} \cdot I_{inv} \cdot \sin(\phi)$$
+      $$Q = -V_{grid} \cdot I_{inv} \cdot \sin(\phi)$$
+
+      Positive Q is exported. $\phi$ is the angle by which the injected current leads the voltage.
 
       ### Limitations
 
@@ -1070,7 +1061,7 @@ concepts:
 
       This provides synthetic inertia to stabilize grid frequency during disturbances.
 
-      ![NREL Grid-Forming Research](https://docs.nrel.gov/docs/fy21osti/73476.pdf)
+      Further reading: [Research Roadmap on Grid-Forming Inverters (NREL, 2020)](https://www.osti.gov/biblio/1721727)
   grid-synchronization:
     name: Grid synchronization
     notes: |
@@ -1111,8 +1102,6 @@ concepts:
       The synchronization time typically ranges from 20ms to 5 seconds depending on grid stability and inverter design.
 
       ![Residential PV system schematic](https://commons.wikimedia.org/wiki/Special:FilePath/PV-system-schematics-residential-Eng.png)
-
-      ![NREL Inverter Testing](https://docs.nrel.gov/docs/fy21osti/73476.pdf)
   grid-tied-vs-off-grid:
     name: Grid-tied vs off-grid
     notes: |
@@ -1159,7 +1148,7 @@ concepts:
 
       Higher self-consumption = better economics when export rates are low.
 
-      ![Grid-Scale Energy Storage - NREL](https://docs.nrel.gov/docs/fy21osti/76097.pdf)
+      Further reading: [Grid-Scale Energy Storage Technologies Primer (NREL, 2021)](https://www.osti.gov/biblio/1808490)
   harmonics-and-thd:
     name: Harmonics & THD
     notes: |
@@ -1213,8 +1202,6 @@ concepts:
 
       Inverters use output filters (L, LC, or LCL) to limit harmonic injection below regulatory limits.
 
-
-      ![NREL Power Quality Study](https://docs.nrel.gov/docs/fy21osti/73476.pdf)
   islanding:
     name: Islanding
     notes: |
@@ -1392,7 +1379,7 @@ concepts:
   lv-definitions:
     name: LV definitions
     notes: |
-      ## IEC 60038 Voltage Classifications
+      ## Voltage Classifications (IEC 61140, BS 7671)
 
       | Classification | AC Voltage (RMS) | DC Voltage |
       |---------------|------------------|------------|
@@ -1495,7 +1482,7 @@ concepts:
       | Enphase | Enphase | Microinverter, per-panel |
       | Fronius Solar.web | Fronius | Good analytics |
       | SMA Sunny Portal | SMA | Comprehensive |
-      | GivEnergy | GivEnergy | Battery focus, open API |
+      | GivEnergy | GivEnergy (maker in administration since April 2026) | Battery focus, open API; check it is still supported |
       | Solis Cloud | Solis | Budget-friendly |
 
       ### Third-Party Aggregators
@@ -1504,8 +1491,6 @@ concepts:
       - **pvoutput.org**: Free, community comparison
       - **Solar Analytics**: Advanced diagnostics
       - **Home Assistant**: DIY integration, local control
-
-      ![NREL Monitoring Systems](https://docs.nrel.gov/docs/fy21osti/73476.pdf)
   mppt:
     name: MPPT
     notes: |
@@ -1556,8 +1541,6 @@ concepts:
       $$\eta_{MPPT} = \frac{\int P_{actual} \, dt}{\int P_{MPP,ideal} \, dt} \times 100\%$$
 
       Typical MPPT efficiency: 98-99.5% for quality inverters.
-
-      ![NREL PV System Testing](https://docs.nrel.gov/docs/legosti/old/1448.pdf)
   passive-detection:
     name: Passive detection
     notes: |
@@ -1585,9 +1568,9 @@ concepts:
 
       | Stage | Threshold | Trip Time |
       |-------|-----------|-----------|
-      | UF2 | < 47.0 Hz | < 0.5s |
-      | UF1 | < 47.5 Hz | < 20s |
-      | OF1 | > 52.0 Hz | < 0.5s |
+      | UF2 | < 47.0 Hz | 0.5s delay |
+      | UF1 | < 47.5 Hz | 20s delay: must not trip sooner |
+      | OF1 | > 52.0 Hz | 0.5s delay |
 
       ### Rate of Change of Frequency (RoCoF)
 
@@ -1617,7 +1600,7 @@ concepts:
       - High-Q resonant loads
       - Multiple inverters on same island
 
-      This is why active methods are also required.
+      This is why inverters often add an active method. G99 accepts passive methods, active ones or a mix.
 
   performance-metrics:
     name: Performance metrics
@@ -1707,14 +1690,12 @@ concepts:
       | Morning start time | Consistent | Shading, orientation |
 
       **Automated alerts**: Set thresholds for email/SMS notification when KPIs fall outside expected ranges.
-
-      ![NREL Performance Analysis](https://docs.nrel.gov/docs/fy21osti/73476.pdf)
   point-of-common-coupling:
     name: Point of common coupling
     notes: |
       ## Definition
 
-      The Point of Common Coupling (PCC) is the interface point where a distributed energy resource connects to the utility distribution network. It's the electrical location where:
+      The Point of Common Coupling (PCC) is the point on the public network, electrically nearest the customer's installation, where other customers are or may be connected. It is often upstream of the site's own connection point. It's the electrical location where:
       - Power quality measurements are taken
       - Interconnection requirements are enforced
       - Protection coordination is established
@@ -1734,14 +1715,14 @@ concepts:
 
       ## Protection Coordination at PCC
 
-      IEEE 1547 (US) voltage trip settings, Category II or III ranges. UK sites use G99 instead:
+      IEEE 1547-2018 (US) default voltage trip settings. UK sites use G99 instead:
 
-      | Condition | Voltage Range | Max Trip Time |
+      | Function | Category II | Category III |
       |-----------|---------------|---------------|
-      | OV2 | V > 1.20 pu | 0.16s |
-      | OV1 | 1.10 < V ≤ 1.20 pu | 1.0-13.0s |
-      | UV1 | 0.70 ≤ V < 0.88 pu | 2.0-21.0s |
-      | UV2 | V < 0.50 pu | 0.16s |
+      | OV2 | V > 1.20 pu, 0.16s | V > 1.20 pu, 0.16s |
+      | OV1 | V > 1.10 pu, 2.0s | V > 1.10 pu, 13.0s |
+      | UV1 | V < 0.70 pu, 10.0s | V < 0.88 pu, 21.0s |
+      | UV2 | V < 0.45 pu, 0.16s | V < 0.50 pu, 2.0s |
 
       ## Fault Current at PCC
 
@@ -1807,7 +1788,7 @@ concepts:
 
       | Condition | G98/G99 Requirement |
       |-----------|---------------------|
-      | Default | Unity PF (1.0) |
+      | Set point | Agreed with the DNO, often unity |
       | Capability at Registered Capacity | 0.95 lagging to 0.95 leading |
       | DNO request | Adjustable setpoint |
 
@@ -1851,7 +1832,7 @@ concepts:
       |------|---------|-------------|
       | AC | Sinusoidal AC only | Basic circuits |
       | A | AC + pulsating DC | Most equipment |
-      | F | AC + high frequency | VFDs, inverters |
+      | F | As type A, plus mixed frequencies | Single-phase variable speed drives (heat pumps, washing machines) |
       | B | AC + smooth DC | PV, EV chargers |
 
       **Where an RCD is needed on a PV supply cable, it must be Type B** unless the inverter gives simple separation or its maker states that it cannot feed DC fault current into the AC side.
@@ -1862,7 +1843,7 @@ concepts:
       |--------|--------------|---------|
       | 30mA | 15-30mA | Personal protection |
       | 100mA | 50-100mA | Fire protection |
-      | 300mA | 150-300mA | Main switch backup |
+      | 300mA | 150-300mA | Fire protection, often time-delayed at the origin |
 
       For shock protection, trip time at 5× $I_{\Delta n}$:
       - 30mA RCD: < 40ms at 150mA
@@ -1877,10 +1858,7 @@ concepts:
 
       ### PV-Specific Requirements
 
-      BS 7671 requires:
-      - RCD on AC circuits supplied by inverter
-      - Type B if inverter doesn't have DC fault detection
-      - Type A acceptable if inverter has internal DC detection
+      BS 7671 doesn't ask for an RCD on every inverter circuit. One is needed, for example, with TT earthing, or for a cable hidden in a wall without other protection. The rule above then says which type.
 
       **Nuisance tripping**: High-frequency leakage from long DC cables can cause unwanted trips. Solutions:
       - A higher-rated or time-delayed RCD where shock protection allows
@@ -2000,8 +1978,6 @@ concepts:
       - System losses
       - Future consumption growth (EV, heat pump)
       - Degradation over lifetime
-
-      ![NREL System Design](https://docs.nrel.gov/docs/fy10osti/44849.pdf)
   smart-meters:
     name: Smart meters
     notes: |
@@ -2015,7 +1991,7 @@ concepts:
 
       | Generation | Communication | Status |
       |------------|---------------|--------|
-      | SMETS1 | Proprietary | Legacy (some issues) |
+      | SMETS1 | Supplier's own at first, most since moved to the DCC | Legacy, but works with any supplier once moved |
       | SMETS2 | Standardised DCC | Current standard |
 
       SMETS2 meters communicate via the Data Communications Company (DCC) network and work with any supplier.
@@ -2065,7 +2041,7 @@ concepts:
       | In-home display (IHD) | Real-time | Instantaneous |
       | Supplier app | Daily | 30-minute |
       | Consumer Access Device | Real-time | 10-second |
-      | DCC Other User | On request | Full history |
+      | DCC Other User | On request, with consent | Up to 13 months of half-hourly data |
 
       Third-party apps (Loop, Hildebrand) can access data via CAD or DCC.
 
@@ -2076,7 +2052,7 @@ concepts:
       - Renewable Energy Guarantees of Origin (REGOs)
       - Some export tariffs
 
-      Must be MCS-certified meter, typically MID-approved.
+      A meter used for payment must be of an approved type (MID or UK national approval).
 
       ![Smart meter display](https://upload.wikimedia.org/wikipedia/commons/8/86/Electrical_meter.jpg)
   solar-pv-systems:
@@ -2092,9 +2068,9 @@ concepts:
 
       | Cell Type | Efficiency | Characteristics |
       |-----------|------------|-----------------|
-      | **Monocrystalline** | 17-22% | Uniform dark appearance, highest efficiency |
+      | **Monocrystalline** | 20-25% (older modules 17-20%) | Uniform dark appearance, highest efficiency |
       | **Polycrystalline** | 15-18% | Blue speckled appearance, good value |
-      | **Thin-film** | 10-13% | Flexible, lower cost per watt |
+      | **Thin-film** | 10-19% | Mostly glass (cadmium telluride); some flexible types at the low end |
 
       ## Series and Parallel Configurations
 
@@ -2125,7 +2101,7 @@ concepts:
 
       Where $G$ = irradiance (W/m²) and $A$ = module area (m²).
 
-      ![Basic Photovoltaic Principles - NREL](https://docs.nrel.gov/docs/legosti/old/1448.pdf)
+      Further reading: [Basic Photovoltaic Principles and Methods (SERI, 1982)](https://www.osti.gov/biblio/5191389)
   storage-sizing:
     name: Storage sizing
     notes: |
@@ -2151,7 +2127,7 @@ concepts:
       **Practical rule**: Battery capacity = 50-100% of daily excess.
 
       **Example**:
-      - 4 kWp system: ~11 kWh/day (summer average)
+      - 4 kWp system: ~11 kWh/day (average over the year; about 16 in June)
       - Daytime consumption: 4 kWh
       - Excess: 7 kWh
       - Suggested battery: 5-7 kWh usable
@@ -2207,7 +2183,7 @@ concepts:
       | 15 kWh | 78% | +8% |
       | 20 kWh | 82% | +4% |
 
-      **Sweet spot**: Usually 1-1.5 × daily excess.
+      **Sweet spot**: Usually 0.5-1 × daily excess, as in the rule above.
 
       ### Backup Considerations
 
@@ -2216,8 +2192,6 @@ concepts:
       $$C_{backup} = P_{critical} \times t_{autonomy} \times \frac{1}{\eta_{inverter}}$$
 
       **Example**: 1 kW critical loads × 4 hours ÷ 0.95 = 4.2 kWh usable, minimum.
-
-      ![NREL Battery Sizing](https://docs.nrel.gov/docs/fy21osti/79393.pdf)
   three-phase-supply:
     name: Three-phase supply
     notes: |
@@ -2237,7 +2211,7 @@ concepts:
 
       For EU systems: $V_L = \sqrt{3} \times 230V = 400V$
 
-      This factor arises from the vector sum of two phase voltages 120° apart.
+      This factor arises because a line voltage is the difference between two phase voltages 120° apart: $V_{AB} = V_A - V_B$.
 
       ## Star (Wye) Connection
 
@@ -2280,7 +2254,7 @@ concepts:
     notes: |
       ## Type Testing & Certification
 
-      Grid-connected equipment must be independently tested and certified before sale in the UK and EU.
+      Type testing shows once that a product design meets the connection rules. In Great Britain the manufacturer is responsible for it and puts the test report on the ENA Type Test Register. Many use an outside test house, but G99 doesn't require one.
 
       ### Type Test Purpose
 
@@ -2325,7 +2299,7 @@ concepts:
       | G98 | UK small-scale connection |
       | G99 | UK larger-scale connection |
       | VDE-AR-N 4105 | German grid code |
-      | UL 1741 | US grid code |
+      | UL 1741 | US product standard for inverters (the connection rules are in IEEE 1547) |
 
       ### Product Documentation
 
@@ -2375,7 +2349,7 @@ concepts:
 
       $$\Delta V \approx \frac{P \cdot R}{V}$$
 
-      **Example**: 4kW export, 0.5Ω line resistance, 230V:
+      **Example**: 4kW single-phase export, 0.5Ω loop resistance (line plus neutral), 230V:
       $$\Delta V = \frac{4000 \times 0.5}{230} = 8.7V \approx 3.8\%$$
 
       ### Voltage Limits

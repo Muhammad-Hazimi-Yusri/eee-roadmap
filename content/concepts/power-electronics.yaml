@@ -164,14 +164,14 @@ concepts:
       | Primary | Secondary | Phase Shift | Typical Use |
       |---------|-----------|-------------|-------------|
       | Δ | Y | 30° either way, by vector group | Generator step-up (YNd seen from the grid side), distribution (Dyn11) |
-      | Y | Δ | 30° either way | Grid supply transformers, e.g. 132/33 kV YNd1 |
+      | Y | Δ | 30° either way | Bulk supply transformers, e.g. 132/33 kV YNd1 |
       | Y | Y | 0° | Star-star units, usually with a delta tertiary |
       | Δ | Δ | 0° | Industrial loads |
 
       **Vector groups** (IEC notation): Dy11 means delta HV, star LV, with the LV at 11 o'clock when the HV is at 12: the LV **leads** by 30°. In Yd1 the LV lags by 30°.
 
       **Grounding considerations:**
-      - Wye: Can ground neutral (limits fault current, allows ground fault detection)
+      - Wye: Neutral can be grounded. Solidly, earth faults draw a high current and are easy to detect; through an impedance, the current is limited
       - Delta: Ungrounded or corner-grounded
       - Zig-zag: Creates neutral for grounding ungrounded delta
 
@@ -226,7 +226,7 @@ concepts:
       **Exciter types:**
       - **DC exciter**: Older, DC generator on same shaft
       - **AC exciter**: AC generator + rotating rectifier (brushless)
-      - **Static exciter**: Thyristor rectifier from station supply
+      - **Static exciter**: Thyristor rectifier, usually fed from the generator terminals through a transformer
 
       **Automatic Voltage Regulator (AVR):**
       - Senses terminal voltage
@@ -333,7 +333,7 @@ concepts:
 
       $$THD = \frac{\sqrt{V_2^2 + V_3^2 + V_4^2 + ...}}{V_1} \times 100\%$$
 
-      IEEE 519 limits: <5% THD at PCC for most systems.
+      IEEE 519-2022 voltage THD limits at the PCC: 8% up to 1 kV, 5% to 69 kV, 2.5% to 161 kV, 1.5% above. Great Britain uses EREC G5/5.
 
       **Mitigation:**
       - Passive filters (tuned L-C for specific harmonics)
@@ -419,7 +419,7 @@ concepts:
 
       **Steam turbines** (coal, nuclear, gas combined cycle):
       - High power (100 MW - 1.5 GW)
-      - High speed (3000/3600 RPM) → 2-pole generators
+      - High speed (3000/3600 RPM) → 2-pole generators. Most large nuclear units run at half that speed with 4 poles
       - Efficiency: 33-45% (higher with combined cycle)
 
       **Gas turbines** (peaking plants):
@@ -437,7 +437,7 @@ concepts:
       - Variable speed → power electronics interface
       - Doubly-fed induction generator (DFIG) common
       - Direct-drive permanent magnet becoming popular
-      - Typical: 2-7 MW onshore, up to about 15 MW offshore
+      - Typical: 2-7 MW onshore, up to about 15 MW offshore in Europe and 20 MW in China
 
       **Efficiency comparison** (not capacity factor, which says how much of the year a plant runs):
       | Type | Typical Efficiency |
@@ -523,7 +523,7 @@ concepts:
 
       | Symbol | Meaning |
       |--------|---------|
-      | ─○─ | Circuit breaker |
+      | ─□─ (ANSI), × on a switch contact (IEC) | Circuit breaker |
       | ─/─ | Disconnect switch |
       | ─┬─ | Bus bar |
       | ⏚ | Ground |
@@ -714,7 +714,9 @@ concepts:
     notes: |
       **Power losses** in transmission lines are primarily $I^2R$ heating in conductors.
 
-      $$P_{loss} = I^2 R = \frac{P^2 R}{V^2 \cos^2\phi}$$
+      $$P_{loss} = 3 I^2 R = \frac{P^2 R}{V^2 \cos^2\phi}$$
+
+      where $R$ is the resistance of one conductor and $V$ is the line voltage.
 
       For fixed power $P$, losses are inversely proportional to voltage squared. **Double the voltage → quarter the losses.**
 
@@ -766,7 +768,7 @@ concepts:
       - Economic optimum depends on power and distance
 
       **DC transmission (HVDC):**
-      - No reactive power, no skin effect
+      - No reactive power or skin effect in the line itself (line-commutated converter stations do absorb reactive power)
       - Fewer conductors (2 vs 3)
       - Expensive converter stations
       - Economic for >500 km overhead or >50 km underwater

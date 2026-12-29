@@ -11,6 +11,18 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.40.7] - 2026-12-29
+
+### Fixed
+
+- **Power tracks: 168 corrections after three independent fact checks.** Three checkers each read all 248 notes in the Power Systems Fundamentals, Advanced Power System Analysis and Distributed Generation tracks, and in the Power Systems part of Advanced. They compared them with the grid codes, public sources for the standards, and their own calculations. The ones that matter most:
+  - **Safety:** arc-flash categories 1 and 2 left out face and head protection. The PV shutdown steps said to wait for the capacitors before opening the DC isolator, while the panels still keep them charged. RCDs for sockets and home lighting are required on TN supplies, not just recommended.
+  - **Faults:** the order of fault currents for solidly earthed systems could not occur. The cable damage formula left out the conductor size. The arcing current formula was not the one in IEEE 1584-2018.
+  - **Protection:** fault current falls with distance from the source; the note said the opposite. Zone-selective interlocking was described the wrong way round.
+  - **G99:** under-frequency protection waits 20 s at 47.5 Hz, it doesn't trip within 20 s. The point of common coupling is not the site's own connection point. The main Engineering Recommendations are mandatory. G100 is separate from active network management.
+  - **Studies:** PSS/E scripts must check `psspy.solved()`, because `ierr == 0` also comes back for a case that did not converge. The Gauss-Seidel formula was the Jacobi one. The load flow example did not balance.
+- 19 links to nrel.gov, which closed in May 2026. Five now lead to the same report at OSTI. Fourteen are gone, because the report was about something else.
+
 ## [0.40.6] - 2026-12-25
 
 ### Fixed
