@@ -32,7 +32,10 @@ const SHEET: Record<Place, Partial<Record<Kind, string>>> = {
   'ni-dist': { battery: 'battery-ni', ppm: 'wind-solar-ni' },
 };
 
-export function classify(p: Plant): Answer {
+export function classify(plant: Plant): Answer {
+  // The offshore limit is only for stations directly connected to an offshore transmission system (GD, Large Power
+  // Station (a)(iv)). On a DNO network the area where the cable lands decides; without one, take England and Wales.
+  const p = plant.place === 'gb-dno' && plant.area === 'offshore' ? { ...plant, area: 'ngte' as const } : plant;
   // An embedded Large station follows the Grid Code, so it needs the Grid Code sheet: G99's leaves duties out.
   const large = p.place === 'gb-dno' && gbSize(p.mw, p.area) === 'Large';
   const sheet = SHEET[large ? 'gb-tx' : p.place][p.kind] ?? null;
@@ -65,9 +68,9 @@ export function classify(p: Plant): Answer {
   const code = ni ? 'soni-grid-code' : 'eirgrid-grid-code';
   if (p.kind === 'battery') {
     add('Status', 'Non-RfG unit by definition, however new it is', `${code}/Glossary.RfG`);
-    if (ni) add('Confirm', 'One SONI clause applies the RfG schedule to storage as well. Ask SONI in writing which curve it wants', 'soni-grid-code/CC.S2.1.12.2');
+    if (ni) add('Confirm', `SONI applies its whole PPM schedule to storage, RfG clauses included${p.place === 'ni-dist' ? ' (on distribution, by CC.S2.2.7.2)' : ''}. Ask SONI in writing which curve it wants`, 'soni-grid-code/CC.S2.1.12.2');
   } else if (p.kind === 'syncon') {
-    add('Status', 'Neither a generator nor demand: synchronous condensers have their own section', ni ? 'soni-grid-code/CC.S4.1.8.1' : 'eirgrid-grid-code/SCU1');
+    add('Status', `Neither a generator nor demand: synchronous condensers have their own section${p.place === 'ni-dist' ? ', written for transmission connections' : ''}`, ni ? 'soni-grid-code/CC.S4.1.8.1' : 'eirgrid-grid-code/SCU1');
   } else {
     add('Status', 'RfG unit if it is new. Plant under the old rules is Non-RfG: check the dates', `${code}/Glossary.RfG`);
   }

@@ -255,10 +255,10 @@ inStudies:
       - "eirgrid-scu-impl-note/Table-A5"
   - title: "The EMT model"
     body: >-
-      EirGrid reads PC.A8 as asking every user for a three-phase EMT model as
-      well as the RMS one, though the clause itself says where specified. For
-      condensers, EirGrid's SCU specification says what it must contain.
-    refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.3" }, "eirgrid-scu-emt-spec"]
+      Plan on one. PC.A8.3 obliges every user to provide a three-phase EMT
+      model as well as the RMS one, although PC.A8.2 says EMT "where specified".
+      For condensers, EirGrid's SCU specification says what it must contain.
+    refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.2, PC.A8.3" }, "eirgrid-scu-emt-spec"]
   - title: "Typical SCU study set"
     body: >-
       FRT against the stepped curve; U–Q capability across the voltage range at

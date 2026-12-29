@@ -216,8 +216,8 @@ examples:
     takeaway: >-
       Forgetting the transformer would claim {dN} MVA. The rise helps the
       minimum case and eats into switchgear headroom in the maximum case, so
-      run both. For the maximum case raise the 1.0 pu voltage used here to
-      your study's highest. A converter of the same rating held to 1.0 pu
+      run both. For the maximum case use your study's highest voltage, not the
+      1.0 pu here, and saturated reactances: they are lower. A converter of the same rating held to 1.0 pu
       current would supply about {Sc} MVA.
     refs:
       - { clause: "eirgrid-grid-code/PC.A10.4" }

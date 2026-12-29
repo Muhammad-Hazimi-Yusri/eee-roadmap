@@ -173,7 +173,7 @@ matrix:
       cells:
         GB:  { text: "PPMs, Types B to D, not in grid forming mode: reactive current that grows as voltage falls, up to 1.0 pu. Positive sequence values", ref: { clause: "grid-code/ECC.6.3.16", pin: "ECC.6.3.16.1.1, .1.2, .1.5" } }
         G99: { text: "PPMs, Types B to D: same idea, within the plant's rating. Designed for transmission faults, not distribution ones", refs: [ { clause: "erec-g99/12.6", pin: "12.6.1, 12.6.2" }, { clause: "erec-g99/13.6", pin: "13.6.1, 13.6.2" } ] }
-        IE:  { text: "PPMs: reactive current at least proportional to the dip, within the plant's rating", ref: { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(c)" } }
+        IE:  { text: "PPMs: active power has priority. Then reactive current at least proportional to the dip, within the plant's rating", ref: { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(c)" } }
         NI:  { text: "RfG PPMs: for symmetrical and asymmetrical faults, within the plant's capability. No sequence split given", ref: "soni-grid-code/CC.S2.1.4.5" }
         RfG: { text: "Type B up: the operator may specify it for three-phase faults, and unbalanced injection too", ref: { clause: "nc-rfg/Art.20", pin: "20(2)(b), (c)" } }
     - param: "Reconnecting by itself"
@@ -188,7 +188,7 @@ matrix:
         GB:  { text: "At 110 kV and above: HV winding in star, with a star point that can be earthed. The grid's Earth Fault Factor stays below 1.4 (1.5 in Scotland)", refs: [ "grid-code/ECC.6.3.11", { clause: "grid-code/ECC.6.2.1.1-b", pin: "132 kV and above" } ] }
         G99: { text: "Agreed with the DNO. Below 132 kV, extra HV earths are not normally accepted while in parallel. At 132 kV, agreed in writing", ref: { clause: "erec-g99/8.2", pin: "8.2.2 to 8.2.4, PDF page 82" } }
         IE:  { text: "110 and 220 kV: neutral brought out and insulated to run unearthed; EirGrid decides. 400 kV: solidly earthed", ref: "eirgrid-grid-code/CC.7.2.5.3" }
-        NI:  { text: "Transmission-connected users: HV winding in star, star point earthed", ref: { clause: "soni-grid-code/CC6.8", pin: "CC6.8.2" } }
+        NI:  { text: "Transmission-connected users: HV winding in star, star point earthed. Generators and PPMs: winding and earthing are agreed with SONI, which decides if you can't agree", ref: { clause: "soni-grid-code/CC6.8", pin: "CC6.8.2; CC.S1.1.8.1 and CC.S2.1.10.1, PDF pages 190 and 213" } }
     - param: "Who signs off settings"
       cells:
         GB:  { text: "Agreed with NESO, written in the Bilateral Agreement, and final before anything is energised", ref: { clause: "grid-code/ECC.6.2.2.3", pin: "and ECC.6.2.2.3.6, PDF pages 369 and 370" } }

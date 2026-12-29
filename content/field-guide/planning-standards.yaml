@@ -22,7 +22,8 @@ bigPicture: |
     loading, voltage and stability.
   - **N-1**: one item trips. **N-1-1**: one is out for work, the operator
     adjusts, then another trips. **N-2**: two go together, usually both
-    circuits of one tower line.
+    circuits of one tower line. Ireland also tests **N-G-1**: one generator is
+    already off, then something trips.
   - **Load flow.** Each busbar has P, Q, voltage and angle. You fix two and
     solve for the rest. A *PV* bus holds voltage, a *PQ* bus takes set MW and
     MVAr, and the *slack* bus covers losses and any mismatch.
@@ -158,7 +159,7 @@ matrix:
       cells:
         GB:  { text: "Generation and demand connections: any circuit, with another circuit or unit out. Main system: at peak, NGET's area only; through the year, the operating criteria must hold with typical outages", refs: [{ clause: "sqss/2.10", pin: "2.10.4, 2.10.6" }, { clause: "sqss/3.10", pin: "3.10.2, 3.10.3" }, { clause: "sqss/4.6", pin: "4.6.6" }, "sqss/4.7"] }
         G99: { text: "Load flow may be needed for n-1 and credible n-2, which here means a second outage, planned or not. The Connection Agreement should state the outages", ref: { clause: "erec-g99/13.1.6", pin: "Type C/D; 12.1.5 for B, 11.1.7 for A" } }
-        IE:  { text: "Outage-season cases only. Re-dispatch allowed between the two; up to 15 MW of load may be shed", refs: [{ clause: "eirgrid-tssps/2.1", pin: "PDF page 5" }, "eirgrid-tssps/2.4"] }
+        IE:  { text: "Outage-season cases only. Re-dispatch allowed between the two; up to 15 MW of load may be shed. Separate test, N-G-1: a generator already off, then a trip, with no load shed", refs: [{ clause: "eirgrid-tssps/2.1", pin: "2.1.1, PDF pages 4 and 5" }, { clause: "eirgrid-tssps/2.2", pin: "Table 1, PDF page 7" }, "eirgrid-tssps/2.4"] }
         NI:  { text: "2015 edition: any circuit, with another circuit or unit out. Economic re-dispatch allowed between the two", refs: [{ clause: "soni-tssps/2.9", pin: "2.9.3, 2.9.5" }, { clause: "soni-tssps/4.6", pin: "4.6.4" }, { clause: "soni-tssps/5", pin: "5.2, 5.3; confirm with SONI" }] }
     - param: "Infeed one event may disconnect"
       cells:

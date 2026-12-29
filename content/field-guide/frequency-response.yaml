@@ -38,15 +38,17 @@ keyIdeas:
     body: >-
       GB: every Type, above 50.4 Hz (50.5 Hz in FSM), at 10% droop or steeper.
       Ireland and NI, RfG units: LFSM-O from 50.2 Hz, 4% by default. Irish
-      Non-RfG PPMs and batteries follow the settings EirGrid gives them. NI goes
-      further: at 50.2 Hz and above, every PPM of 5 MW or more connected since
-      April 2005 must have cut 2–5% of output for each 0.1 Hz away from target
-      frequency, normally 50 Hz.
+      Non-RfG PPMs and batteries follow the settings EirGrid gives them;
+      synchronous units of any age must have responded by 50.2 Hz. NI goes
+      further: at 50.2 Hz and above, every CDGU, and every PPM of 5 MW or more
+      connected since April 2005, must have cut 2–5% of output for each 0.1 Hz
+      away from target frequency, normally 50 Hz.
     refs:
       - { clause: "nc-rfg/Art.13", pin: "13(2)" }
       - "grid-code/ECC.6.3.7.1"
       - "eirgrid-grid-code/PPM1.5.3.11"
       - "eirgrid-grid-code/PPM1.5.3"
+      - { clause: "eirgrid-grid-code/OC.4.3.4", pin: "OC.4.3.4.1.7, PDF page 205" }
       - "soni-grid-code/CC8.8.7"
       - "soni-grid-code/SDC3.6.1"
       - "soni-grid-code/Glossary.Controllable-PPM"
@@ -54,12 +56,14 @@ keyIdeas:
     body: >-
       Below 49.5 Hz in all three codes, within the headroom available. GB,
       Type C/D: 10% droop or steeper. Ireland and NI, RfG units: 4% default.
-      GB storage of any Type must cut import below 49.5 Hz at 0.6–1.2% droop.
-      Under G99 that starts with storage connected from 1 March 2026, and
-      covers exporting too.
+      GB storage of any Type connected from 20 May 2020 and bought from 20 May
+      2019 must cut import below 49.5 Hz at 0.6–1.2% droop, unless NESO agrees
+      that it can't. Under G99 that starts with storage connected from 1 March
+      2026, and covers exporting too.
     refs:
       - { clause: "nc-rfg/Art.15", pin: "15(2)(c)" }
       - { clause: "grid-code/ECC.6.3.7.2", pin: "ECC.6.3.7.2.2, .2.3" }
+      - { clause: "grid-code/GD.EU-Code-User", pin: "EU Code User, item (j)" }
       - "erec-g99/2"
       - "eirgrid-grid-code/PPM1.5.3.12"
       - "soni-grid-code/CC8.8.7"
@@ -147,16 +151,16 @@ matrix:
     - param: "LFSM-O threshold"
       cells:
         GB:  { text: "50.4 Hz (50.5 Hz if in FSM), every Type", ref: "grid-code/ECC.6.3.7.1" }
-        G99: { text: "50.4 Hz, every Type (11.2.4, 12.2.4, 13.2.4)", refs: ["erec-g99/11", "erec-g99/12.2", "erec-g99/13.2"] }
-        IE:  { text: "RfG units: 50.2 Hz", ref: "eirgrid-grid-code/PPM1.5.3.11" }
-        NI:  { text: "RfG units: 50.2 Hz. Non-RfG PPMs of 5 MW or more, batteries included, must also have cut output by 50.2 Hz", refs: ["soni-grid-code/CC8.8.7", "soni-grid-code/SDC3.6.1", "soni-grid-code/Glossary.Controllable-PPM"] }
+        G99: { text: "50.4 Hz (50.5 Hz if contracted for FSM), every Type (11.2.4, 12.2.4, 13.2.4)", refs: ["erec-g99/11", "erec-g99/12.2", "erec-g99/13.2"] }
+        IE:  { text: "RfG units: 50.2 Hz. Synchronous units of any age must have responded by 50.2 Hz", refs: ["eirgrid-grid-code/PPM1.5.3.11", { clause: "eirgrid-grid-code/OC.4.3.4", pin: "OC.4.3.4.1.7, PDF page 205" }] }
+        NI:  { text: "RfG units: 50.2 Hz. CDGUs of any age, and Non-RfG PPMs of 5 MW or more, batteries included, must also have cut output by 50.2 Hz", refs: ["soni-grid-code/CC8.8.7", "soni-grid-code/SDC3.6.1", "soni-grid-code/Glossary.Controllable-PPM"] }
         RfG: { text: "50.2–50.5 Hz, TSO picks. Type A may be allowed to trip and reconnect instead", ref: { clause: "nc-rfg/Art.13", pin: "13(2)" } }
     - param: "LFSM-O droop"
       cells:
         GB:  { text: "10% or steeper, down to 2% (at least 2% of Maximum Capacity in service per 0.1 Hz)", ref: "grid-code/ECC.6.3.7.1" }
         G99: { text: "Every Type: 10% or steeper, down to 2% (at least 2% of Registered Capacity in service per 0.1 Hz). Storage commissioned before 1 September 2022: exempt", refs: [{ clause: "erec-g99/11", pin: "11.2.4.1(a), Figure 11.4" }, { clause: "erec-g99/12.2", pin: "12.2.4.1(a), Figure 12.4" }, { clause: "erec-g99/13.2", pin: "13.2.4.1(a), Figure 13.2" }, { clause: "erec-g99/A.4.2", pin: "A.4.2.1" }] }
         IE:  { text: "2–12%, default 4%", ref: "eirgrid-grid-code/PPM1.5.3.11" }
-        NI:  { text: "RfG units: 2–12%, default 4% (5% per 0.1 Hz). Every PPM of 5 MW or more: 2–5% of output per 0.1 Hz, counted from target frequency", refs: ["soni-grid-code/CC8.8.7", "soni-grid-code/SDC3.6.1"] }
+        NI:  { text: "RfG units: 2–12%, default 4% (5% per 0.1 Hz). Every CDGU, and every PPM of 5 MW or more: 2–5% of output per 0.1 Hz, counted from target frequency", refs: ["soni-grid-code/CC8.8.7", "soni-grid-code/SDC3.6.1"] }
     - param: "LFSM-O speed"
       cells:
         GB:
@@ -167,7 +171,7 @@ matrix:
           refs: [{ clause: "erec-g99/13.2", pin: "13.2.4.1(c), PDF page 163" }, { clause: "erec-g99/11", pin: "11.2.4.1(c), (d)" }, { clause: "erec-g99/12.2", pin: "12.2.4.1" }]
     - param: "LFSM-U"
       cells:
-        GB:  { text: "Type C/D: below 49.5 Hz, 10% or steeper. Importing storage, any Type: 0.6–1.2%", ref: "grid-code/ECC.6.3.7.2" }
+        GB:  { text: "Type C/D: below 49.5 Hz, 10% or steeper. Importing storage of any Type connected from 20 May 2020: 0.6–1.2%", refs: ["grid-code/ECC.6.3.7.2", { clause: "grid-code/GD.EU-Code-User", pin: "EU Code User, item (j)" }] }
         G99: { text: "Type C/D: below 49.5 Hz, 10% or steeper, if there is headroom; storage commissioned before 1 September 2022 exempt. Storage of any Type first connected from 1 March 2026: 0.6–1.2%. Other Type A and B plant: none", refs: [{ clause: "erec-g99/13.2", pin: "13.2.5.1, 13.2.5.2, PDF pages 164 to 167" }, { clause: "erec-g99/11", pin: "11.2.3.3" }, { clause: "erec-g99/12.2", pin: "12.2.3.3" }, "erec-g99/2", { clause: "erec-g99/A.4.2", pin: "A.4.2.1" }] }
         IE:  { text: "RfG units: below 49.5 Hz, default 4%", ref: "eirgrid-grid-code/PPM1.5.3.12" }
         NI:  { text: "RfG units: below 49.5 Hz, default 4%", ref: "soni-grid-code/CC8.8.7" }
@@ -201,7 +205,7 @@ matrix:
         RfG: { text: "Starts within 2 s with inertia, TSO's choice without; full within 30 s", ref: { clause: "nc-rfg/Art.15", pin: "Table 5" } }
     - param: "Battery charging, frequency at 48.8 Hz"
       cells:
-        GB:  { text: "Import run back from 49.5 Hz, by 17 to 33% of full import per 0.1 Hz, and on into export. If it cannot reach export within 20 s of 49.2 Hz: import to zero at once. Still importing at 48.9 Hz: tripped, and off until NESO says it may reconnect", refs: [{ clause: "grid-code/ECC.6.3.7.2", pin: "ECC.6.3.7.2.3.1" }, { clause: "grid-code/ECC.6.3.7.2", pin: "ECC.6.3.7.2.3.1(f) and Figure ECC.6.3.7.2.3(a), PDF page 393" }] }
+        GB:  { text: "Storage connected from 20 May 2020: import run back from 49.5 Hz, by 17 to 33% of full import per 0.1 Hz, and on into export. If it cannot reach export within 20 s of 49.2 Hz: import to zero at once. Still importing at 48.9 Hz: tripped, and off until NESO says it may reconnect", refs: [{ clause: "grid-code/ECC.6.3.7.2", pin: "ECC.6.3.7.2.3.1" }, { clause: "grid-code/ECC.6.3.7.2", pin: "ECC.6.3.7.2.3.1(f) and Figure ECC.6.3.7.2.3(a), PDF page 393" }] }
         G99: { text: "Storage first connected from 1 March 2026: import run back from 49.5 Hz, by 17 to 33% of full import per 0.1 Hz, and on into export. If it cannot reach export within 20 s of 49.2 Hz: import to zero at once. Still importing at 48.9 Hz: tripped", refs: ["erec-g99/2", { clause: "erec-g99/13.2", pin: "13.2.5.2" }] }
         IE:  { text: "Can reverse: its mode sets the MW change, starting at 49.5–50 Hz; 60% in 5 s, 100% in 15 s. Cannot reverse: must have automatic disconnection, for more than 1 min below 49.5 Hz while importing; EirGrid directs when it is put in use", refs: ["eirgrid-grid-code/PPM1.5.3-storage", "eirgrid-grid-code/OC.5.5.8"] }
         NI:  { text: "5 MW or more. Can reverse: governor acting, droop set in 2–20%, reserve full by 5 s. Cannot reverse: must have automatic disconnection, for more than 1 min below 49.5 Hz while importing; SONI directs when it is put in use", refs: ["soni-grid-code/CC.S2.1.7.2", "soni-grid-code/CC.S2.2.5.2", "soni-grid-code/CC.S2.1.11.4", "soni-grid-code/CC.S2.2.5.4", { clause: "soni-grid-code/Glossary.Operating-Reserve", pin: "PDF page 54" }] }
@@ -238,14 +242,14 @@ matrix:
         GB:  { text: "90 min, each time frequency is above 51 Hz", refs: [{ clause: "grid-code/ECC.6.1.2", pin: "ECC.6.1.2.1.2" }] }
         G99: { text: "90 min each time, every Type", refs: [{ clause: "erec-g99/11", pin: "11.2.1" }, { clause: "erec-g99/12.2", pin: "12.2.1" }, { clause: "erec-g99/13.2", pin: "13.2.1" }] }
         IE:  { text: "RfG: 90 min. Non-RfG, incl. batteries: 60 min, one allowance shared by every frequency from 47.5 to 52 Hz outside 49.5–50.5 Hz", refs: [{ clause: "eirgrid-grid-code/PPM1.5", pin: "PPM1.5.1(b), Table PPM1.5.1(e), PDF pages 387 and 389" }, { clause: "eirgrid-grid-code/CC.7.3.1.1-freq", pin: "(b), PDF page 101" }] }
-        NI:  { text: "RfG CDGUs, and RfG PPMs from 5 MW: 90 min. Non-RfG PPMs, incl. batteries (distribution: 5 MW or more): 60 min for 50.5–52 Hz as a whole. Other Non-RfG distribution plant from 100 kW, not centrally dispatched: continuous, set through the NI Distribution Code", refs: ["soni-grid-code/CC8.8.6", { clause: "soni-grid-code/CC.S2.1.11.2", pin: "PDF page 214" }, { clause: "soni-grid-code/CC.S2.2.6.2", pin: "PDF page 226" }, { clause: "soni-grid-code/CC8.8.4.1", pin: "PDF page 143" }] }
+        NI:  { text: "RfG CDGUs, and RfG PPMs from 5 MW: 90 min. Non-RfG PPMs, incl. batteries (distribution: 5 MW or more): 60 min for 50.5–52 Hz as a whole, with a high-frequency trip that can be set from 51 to 52 Hz. Other Non-RfG distribution plant from 100 kW, not centrally dispatched: continuous, set through the NI Distribution Code", refs: ["soni-grid-code/CC8.8.6", { clause: "soni-grid-code/CC.S2.1.7.2", pin: "item (a), PDF page 211" }, { clause: "soni-grid-code/CC.S2.2.5.2", pin: "item (a), PDF page 225" }, { clause: "soni-grid-code/CC.S2.1.11.2", pin: "PDF page 214" }, { clause: "soni-grid-code/CC.S2.2.6.2", pin: "PDF page 226" }, { clause: "soni-grid-code/CC8.8.4.1", pin: "PDF page 143" }] }
         RfG: { text: "GB, Ireland and NI: 90 min", ref: { clause: "nc-rfg/Art.13", pin: "Table 2" } }
     - param: "Stay on at 51.5–52 Hz"
       cells:
         GB:  { text: "15 min, each time frequency is above 51.5 Hz", refs: [{ clause: "grid-code/ECC.6.1.2", pin: "ECC.6.1.2.1.2" }] }
         G99: { text: "15 min each time, every Type", refs: [{ clause: "erec-g99/11", pin: "11.2.1" }, { clause: "erec-g99/12.2", pin: "12.2.1" }, { clause: "erec-g99/13.2", pin: "13.2.1" }] }
         IE:  { text: "RfG: 60 min. Non-RfG, incl. batteries: 60 min, one allowance shared by every frequency from 47.5 to 52 Hz outside 49.5–50.5 Hz", refs: [{ clause: "eirgrid-grid-code/PPM1.5", pin: "PPM1.5.1(b), Table PPM1.5.1(e), PDF pages 387 and 389" }, { clause: "eirgrid-grid-code/CC.7.3.1.1-freq", pin: "(b), PDF page 101" }] }
-        NI:  { text: "RfG CDGUs, and RfG PPMs from 5 MW: 60 min. Non-RfG PPMs, incl. batteries (distribution: 5 MW or more): 60 min for 50.5–52 Hz as a whole. Other Non-RfG distribution plant from 100 kW, not centrally dispatched: continuous, set through the NI Distribution Code", refs: ["soni-grid-code/CC8.8.6", { clause: "soni-grid-code/CC.S2.1.11.2", pin: "PDF page 214" }, { clause: "soni-grid-code/CC.S2.2.6.2", pin: "PDF page 226" }, { clause: "soni-grid-code/CC8.8.4.1", pin: "PDF page 143" }] }
+        NI:  { text: "RfG CDGUs, and RfG PPMs from 5 MW: 60 min. Non-RfG PPMs, incl. batteries (distribution: 5 MW or more): 60 min for 50.5–52 Hz as a whole, with a high-frequency trip that can be set from 51 to 52 Hz. Other Non-RfG distribution plant from 100 kW, not centrally dispatched: continuous, set through the NI Distribution Code", refs: ["soni-grid-code/CC8.8.6", { clause: "soni-grid-code/CC.S2.1.7.2", pin: "item (a), PDF page 211" }, { clause: "soni-grid-code/CC.S2.2.5.2", pin: "item (a), PDF page 225" }, { clause: "soni-grid-code/CC.S2.1.11.2", pin: "PDF page 214" }, { clause: "soni-grid-code/CC.S2.2.6.2", pin: "PDF page 226" }, { clause: "soni-grid-code/CC8.8.4.1", pin: "PDF page 143" }] }
         RfG: { text: "GB: 15 min. Ireland and NI: no figure, set nationally", ref: { clause: "nc-rfg/Art.13", pin: "Table 2" } }
     - param: "Stay on: small Non-RfG plant on NI distribution"
       cells:
@@ -364,8 +368,8 @@ pitfalls:
     refs: ["soni-grid-code/CC8.8.7", "grid-code/ECC.6.3.7.2"]
   - title: "Storage has its own rules"
     body: >-
-      GB: an importing battery (under G99, one connected from 1 March 2026) must
-      run back import below 49.5 Hz at 0.6–1.2% droop, and trip if still
+      GB: an importing battery (connected from 20 May 2020; under G99, from
+      1 March 2026) must run back import below 49.5 Hz at 0.6–1.2% droop, and trip if still
       importing at 48.9 Hz. Ireland and NI: storage that cannot switch to
       generating must be able to disconnect while charging, within 150 ms, once
       frequency has been below 49.5 Hz for over a minute, if the TSO directs.

@@ -11,6 +11,23 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.41.4] - 2026-12-29
+
+### Fixed
+
+- **A fresh engineering check of the whole field guide, with the sources open.** Every worked example, every formula and all 13 ride-through curves were right. These statements were wrong or left out something that matters:
+  - **Synchronous condensers, Ireland:** EirGrid's PC.A8.3 obliges every user to supply an EMT model. The page said only where specified.
+  - **Northern Ireland, models:** due with the connection application. Six months before energisation is only the latest date.
+  - **GB storage below 49.5 Hz:** the rule covers storage connected from 20 May 2020 and bought from 20 May 2019, not every battery.
+  - **High frequency:** the NI duty to cut 2–5% per 0.1 Hz covers conventional units as well as wind, solar and batteries. In Ireland, synchronous units of any age must have responded by 50.2 Hz. G99 plant contracted for FSM starts at 50.5 Hz.
+  - **Fast fault current:** the 1.0 pu at half voltage is for balanced faults. Unbalanced faults have their own rule.
+  - **GB ride-through study:** repeated for outages and, from 100 MW, with half the units on.
+  - Smaller gaps: the 2022 exemption for batteries doesn't cover an inverter shared with generation, the maximum fault level needs saturated reactances, and NI models must serve harmonic studies.
+  - **Ireland, planning tests:** the page left out N-G-1, a trip while one generator is already off. It is a standard test, with no load shedding allowed.
+  - **GB transmission batteries, high frequency:** the output cut carries on past zero into charging.
+  - **Protection:** in Ireland active power has priority over reactive current in a fault. In NI, generator earthing is agreed with SONI.
+  - **Plant picker:** a wind farm at sea that lands on a DNO network was called Large from 10 MW. That limit only covers direct connections to an offshore transmission system.
+
 ## [0.41.3] - 2026-12-29
 
 ### Fixed

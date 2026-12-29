@@ -181,7 +181,7 @@ matrix:
         GB:  { text: "Converter-connected plant, directly connected or Large embedded. Synchronous: within 6 months of a request, unless the agreement needs it for ION (guidance)", refs: [{ clause: "grid-code/PC.A.9.2", pin: "PC.A.9.2.2" }, { clause: "gn-modelling/3", pin: "note 1" }] }
         G99: { text: "Not mentioned. Type C/D models go in the software the DNO or NESO uses; a black-box one must be assured for load flow, fault level and transient analysis. Embedded Large stations follow the Grid Code", refs: [{ clause: "erec-g99/6.3.8", pin: "6.3.8.4" }, { clause: "erec-g99/6.1.6", pin: "6.1.6.5" }] }
         IE:  { text: "Every User connected or applying to connect to transmission: plan on one, beside the RMS model. PC.A8.3 asks for both. PC.A8.2 says EMT \"where specified\", but EirGrid (July 2025) reads PC.A8 as all Users. A harmonic model: only where specified", refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.2, PC.A8.3, PDF pages 74 and 75" }, "eirgrid-scu-emt-spec/1.1"] }
-        NI:  { text: "All Users in PC.D2.1", ref: "soni-grid-code/PC.D3" }
+        NI:  { text: "All Users in PC.D2.1. The models must serve harmonic studies too", ref: "soni-grid-code/PC.D3" }
         RfG: { text: "The request can be for steady-state and 50 Hz dynamic, or EMT", ref: { clause: "nc-rfg/Art.15", pin: "15(6)(c)(i)" } }
     - param: "Software"
       cells:
@@ -207,7 +207,7 @@ matrix:
         GB:  { text: "3 months before the requested ION date; 1 month before a LON; the Bilateral Agreement can change both", ref: { clause: "grid-code/PC.A.9.6", pin: "PC.A.9.6.1.4, .2.5" } }
         G99: { text: "Type C: in the module document, 28 days before first synchronising", ref: { clause: "erec-g99/18.2", pin: "18.2.2-18.2.3" } }
         IE:  { text: "By the earlier of 18 months before the scheduled Operational Date and 6 months after signing the Connection Agreement. Condenser EMT: preliminary 12 months, final 3 months before first energisation", refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.5" }, "eirgrid-grid-code/PC.6.6.1", "eirgrid-scu-emt-spec/8.2"] }
-        NI:  { text: "At least 6 months before energisation", ref: "soni-grid-code/PC.D6" }
+        NI:  { text: "With the connection application, as Standard Planning Data (PPMs: from 10 MW). At the latest 6 months before energisation", refs: [{ clause: "soni-grid-code/PC.D6", pin: "PC.D6, with PC7.1(b) and PC.A2.1.4" }] }
     - param: "Compliance studies"
       cells:
         GB:  { text: "ECP.A.3 for EU Code plant with a Bilateral Agreement, by type and technology: reactive capability, voltage control, FRT, LFSM-O and LFSM-U, controller models. Older plant: CP.A.3", refs: ["grid-code/ECP.3", "grid-code/ECP.A.3.1", "grid-code/ECP.A.3.3", "grid-code/ECP.A.3.5", "grid-code/ECP.A.3.7", "grid-code/CP.A.3.5"] }
