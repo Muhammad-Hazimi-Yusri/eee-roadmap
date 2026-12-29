@@ -11,6 +11,22 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.28.4] - 2026-12-29
+
+### Fixed
+
+- **Safety notes that could have led somebody into danger.** Each was checked against official guidance, and the notes now say which country's rules they describe.
+  - **Solar:** the shutdown order said to wait for the capacitors before opening the DC isolator, while the panels still keep them charged. The note now also says that the cables from the panels stay live in daylight.
+  - **Arc flash:** face and head protection was missing from PPE categories 1 and 2. The method for choosing PPE, the arcing current formula and the advice above 15 kV were wrong.
+  - **Shock:** RCDs for sockets and home lighting are required on every UK supply type, not just recommended.
+  - **Mains on a circuit board:** a formula gave spacings far too small for mains. The oscilloscope note now warns about the earth clip.
+  - **Cable damage:** the formula left out the size of the conductor.
+- **103 pictures that never showed.** 88 had a wrong address. 15 don't exist: ten are replaced, five removed. Pictures that showed something other than their description are replaced too.
+
+### Added
+
+- **Credits page**, linked from the footer: the author and licence of every Wikimedia picture, the software and the hosted EU documents.
+
 ## [0.28.3] - 2026-12-28
 
 ### Fixed

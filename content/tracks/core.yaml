@@ -146,13 +146,13 @@ sections:
                 **n-Bit Comparator:**
                 Compare bit-by-bit from MSB to LSB. First unequal bit determines result.
 
-                ![Magnitude comparator](https://upload.wikimedia.org/wikipedia/commons/c/c8/Parallel_Magnitude_Comparator.svg)
+                ![Magnitude comparator](https://upload.wikimedia.org/wikipedia/commons/2/2b/Parallel_Magnitude_Comparator.svg)
 
                 **Cascading Comparators:**
                 For wider comparisons, chain comparator ICs (like 74HC85).
                 Each stage has A>B, A=B, A<B inputs from the previous stage.
 
-                ![4-bit comparator extension](https://upload.wikimedia.org/wikipedia/commons/7/79/4_bit_magnitude_comparator_extension.svg)
+                ![4-bit comparator extension](https://upload.wikimedia.org/wikipedia/commons/6/66/4_bit_magnitude_comparator_extension.svg)
 
                 **Equality Comparator (Simpler):**
                 Just check if A XOR B = 0 for each bit position, then AND all results.
@@ -193,7 +193,7 @@ sections:
                 **Shift Register:**
                 Data shifts one position per clock cycle.
 
-                ![Shift register](https://upload.wikimedia.org/wikipedia/commons/6/60/3_bit_universal_shift_register.svg)
+                ![Shift register](https://upload.wikimedia.org/wikipedia/commons/d/d6/3_bit_universal_shift_register.svg)
 
                 **Shift Register Types:**
                 - **SISO:** Serial In, Serial Out — delay line
@@ -201,7 +201,7 @@ sections:
                 - **PISO:** Parallel In, Serial Out — parallel to serial converter
                 - **PIPO:** Parallel In, Parallel Out — standard register
 
-                ![Bidirectional shift register](https://upload.wikimedia.org/wikipedia/commons/6/69/3_bit_bi-directional_shift_register_circuit.svg)
+                ![Bidirectional shift register](https://upload.wikimedia.org/wikipedia/commons/a/a0/3_bit_bi-directional_shift_register_circuit.svg)
 
                 **Universal Shift Register:**
                 Can shift left, shift right, parallel load, or hold.
@@ -314,7 +314,7 @@ sections:
 
                 $$H(s) = K\frac{(s-z_1)(s-z_2)...(s-z_m)}{(s-p_1)(s-p_2)...(s-p_n)}$$
 
-                ![Feedback system](https://upload.wikimedia.org/wikipedia/commons/e/ed/Feedback_loop_with_descriptions.svg)
+                ![Feedback system](https://upload.wikimedia.org/wikipedia/commons/2/24/Feedback_loop_with_descriptions.svg)
           - ref: poles-and-zeros
           - ref: roc
           - ref: stability

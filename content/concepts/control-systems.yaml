@@ -55,7 +55,7 @@ concepts:
     notes: |
       Bode plots show system frequency response as two graphs: magnitude (in dB) and phase (in degrees) versus frequency (log scale).
 
-      ![Bode plot example](https://upload.wikimedia.org/wikipedia/commons/6/60/Bode_plot_template.svg)
+      ![Bode plot of a first-order low-pass filter](https://upload.wikimedia.org/wikipedia/commons/a/a8/Bode-PT1.svg)
 
       ## Construction
 
@@ -179,7 +179,7 @@ concepts:
     notes: |
       The Nyquist plot maps the open-loop frequency response on the complex plane. The Nyquist stability criterion determines closed-loop stability from this plot.
 
-      ![Nyquist plot](https://upload.wikimedia.org/wikipedia/commons/d/d1/Nyquist_plot.svg)
+      ![Nyquist plot](https://upload.wikimedia.org/wikipedia/commons/0/06/Nyquist_plot.svg)
 
       ## Constructing the Nyquist Plot
 
@@ -321,7 +321,7 @@ concepts:
     notes: |
       Root locus shows how closed-loop poles move in the s-plane as a parameter (usually gain $K$) varies from 0 to $\infty$.
 
-      ![Root locus diagram](https://upload.wikimedia.org/wikipedia/commons/f/f8/Root_Locus_diagram_.svg)
+      ![Root locus diagram](https://upload.wikimedia.org/wikipedia/commons/d/d5/Root_Locus_diagram_.svg)
 
       ## Basic Rules
 

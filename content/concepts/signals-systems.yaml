@@ -14,7 +14,7 @@ concepts:
       **3dB Bandwidth:**
       Range where $|X(\omega)| \geq |X(\omega_{max})|/\sqrt{2}$
 
-      ![Bandwidth definition](https://upload.wikimedia.org/wikipedia/commons/0/01/Bandwidth_2.svg)
+      ![Bandwidth definition](https://upload.wikimedia.org/wikipedia/commons/6/6b/Bandwidth_2.svg)
 
       **Null-to-Null Bandwidth:**
       Distance between first zeros of the spectrum.
@@ -57,7 +57,7 @@ concepts:
 
       Examples: sampled audio, digital sensor readings
 
-      ![Discrete signal representation](https://upload.wikimedia.org/wikipedia/commons/6/67/Digital.signal.discret.svg)
+      ![Discrete signal representation](https://upload.wikimedia.org/wikipedia/commons/0/04/Digital.signal.discret.svg)
 
       **Sampling Relationship:**
 
@@ -65,7 +65,7 @@ concepts:
 
       where $T_s$ is the sampling period and $f_s = 1/T_s$ is the sampling frequency.
 
-      ![Sampling process](https://upload.wikimedia.org/wikipedia/commons/c/c3/Signal_Sampling.png)
+      ![Sampling process](https://upload.wikimedia.org/wikipedia/commons/5/50/Signal_Sampling.png)
 
       **Nyquist Theorem:**
       To perfectly reconstruct a signal, sample at least twice the highest frequency:
@@ -106,7 +106,7 @@ concepts:
       4. Integrate (sum) the product
       5. Repeat for all values of $t$
 
-      ![Convolution diagram](https://upload.wikimedia.org/wikipedia/commons/9/97/Convolution3.svg)
+      ![Convolution diagram](https://upload.wikimedia.org/wikipedia/commons/7/79/Convolution3.svg)
 
       **Key Properties:**
 
@@ -154,7 +154,7 @@ concepts:
 
       $$c_n = \frac{1}{T}\int_0^T x(t)e^{-jn\omega_0 t} \, dt$$
 
-      ![Square wave Fourier series](https://upload.wikimedia.org/wikipedia/commons/1/1a/Fourier_series_square_wave_circles_animation.svg)
+      ![Square wave Fourier series](https://upload.wikimedia.org/wikipedia/commons/b/bd/Fourier_series_square_wave_circles_animation.svg)
 
       **Example: Square Wave**
 
@@ -163,7 +163,7 @@ concepts:
       Only odd harmonics! Even functions have only cosine terms,
       odd functions have only sine terms.
 
-      ![Fourier series visualization](https://upload.wikimedia.org/wikipedia/commons/b/bc/Fourier_Series.svg)
+      ![Fourier series visualization](https://upload.wikimedia.org/wikipedia/commons/2/2c/Fourier_Series.svg)
 
       **Gibbs Phenomenon:**
       At discontinuities, the Fourier series overshoots by ~9%, no matter
@@ -186,7 +186,7 @@ concepts:
 
       $$x(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} X(j\omega)e^{j\omega t} \, d\omega$$
 
-      ![Time and frequency domain relationship](https://upload.wikimedia.org/wikipedia/commons/7/72/Fourier_transform_time_and_frequency_domains.gif)
+      ![Time and frequency domain relationship](https://upload.wikimedia.org/wikipedia/commons/5/50/Fourier_transform_time_and_frequency_domains.gif)
 
       **Common Transform Pairs:**
 
@@ -210,7 +210,7 @@ concepts:
       | Multiplication | $x(t)y(t)$ | $\frac{1}{2\pi}X(\omega)*Y(\omega)$ |
       | Differentiation | $\frac{dx}{dt}$ | $j\omega X(\omega)$ |
 
-      ![Transform relationships](https://upload.wikimedia.org/wikipedia/commons/a/a6/Fourier_transform%2C_Fourier_series%2C_DTFT%2C_DFT.svg)
+      ![Transform relationships](https://upload.wikimedia.org/wikipedia/commons/5/5a/Fourier_transform,_Fourier_series,_DTFT,_DFT.svg)
 
       **Duality:**
       Time and frequency are interchangeable — properties in one domain
@@ -311,7 +311,7 @@ concepts:
       **Pole-Zero Plot:**
       Plot poles (×) and zeros (○) in the complex s-plane.
 
-      ![Pole-zero plot](https://upload.wikimedia.org/wikipedia/commons/a/a8/Smoothing_Filter_Pole_Zero_Plot.svg)
+      ![Pole-zero plot](https://upload.wikimedia.org/wikipedia/commons/c/c3/Smoothing_Filter_Pole_Zero_Plot.svg)
 
       **Pole Locations and Time Response:**
 
@@ -362,7 +362,7 @@ concepts:
 
       $$\angle X(j\omega) = \arctan\left(\frac{\text{Im}(X)}{\text{Re}(X)}\right)$$
 
-      ![Sine wave spectrum](https://upload.wikimedia.org/wikipedia/commons/4/4a/Spectrum_sinewave.svg)
+      ![Sine wave spectrum](https://upload.wikimedia.org/wikipedia/commons/e/ed/Spectrum_sinewave.svg)
 
       **Single Frequency (Sinusoid):**
       A pure tone appears as two impulses at $\pm f_0$.
@@ -370,7 +370,7 @@ concepts:
       **Square Wave Spectrum:**
       Impulses at odd harmonics with decreasing amplitude ($1/n$).
 
-      ![Square wave spectrum](https://upload.wikimedia.org/wikipedia/commons/8/81/Spectrum_square.svg)
+      ![Square wave spectrum](https://upload.wikimedia.org/wikipedia/commons/f/ff/Spectrum_square.svg)
 
       **Power Spectral Density (PSD):**
       For power signals, the PSD shows power per unit frequency:

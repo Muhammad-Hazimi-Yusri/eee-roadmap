@@ -60,7 +60,7 @@ concepts:
   applicability-limits:
     name: Applicability Limits
     notes: |
-      IEEE 1584-2018 is valid for:
+      IEEE 1584-2018 covers three-phase AC at 50 or 60 Hz, not DC or single-phase, within these limits:
 
       | Parameter | Low Voltage | Medium Voltage |
       |-----------|------------|----------------|
@@ -69,7 +69,7 @@ concepts:
       | Gap between conductors | 6.35 – 76.2 mm | 19.05 – 254 mm |
       | Working distance | ≥ 305 mm | ≥ 305 mm |
 
-      Outside these limits, alternative methods (e.g., Lee method for >15 kV) must be used.
+      Outside these limits, use a method validated for that voltage and gap. Above 15 kV don't use the Lee method: its results there are unrealistically high. OSHA (USA) lists methods it considers reasonable in 29 CFR 1910.269, Appendix E. If no validated method fits, don't work on the equipment live.
   applications:
     name: Applications
     notes: |
@@ -81,14 +81,15 @@ concepts:
   arc-energy-reduction-nec-240-87:
     name: Arc Energy Reduction (NEC 240.87)
     notes: |
-      NEC 240.87 mandates arc energy reduction for circuit breakers **≥1200 A**. Approved methods:
+      NEC 240.87 (USA) mandates arc energy reduction for circuit breakers rated, or adjustable up to, **1200 A or more**. Approved methods:
 
-      1. **Zone-selective interlocking (ZSI):** Upstream device reduces delay when downstream device detects fault
+      1. **Zone-selective interlocking (ZSI):** Upstream device trips without its delay, unless a downstream device signals that it sees the fault too
       2. **Differential relaying:** Compares current in/out of protected zone
-      3. **Energy-reducing maintenance switch:** Temporarily reduces trip delay for maintenance
-      4. **Arc flash relays:** Detect arc light + overcurrent, initiate rapid trip (<50 ms)
+      3. **Energy-reducing maintenance switch:** Temporarily reduces trip delay for maintenance. It must be switched on before the work, and it does not protect the line side of its own breaker
+      4. **Arc flash relays:** Detect arc light + overcurrent and signal the breaker to trip within a few milliseconds
+      5. **Instantaneous trip** setting or override that operates below the available arcing current
 
-      Arc flash relays are increasingly popular — they detect visible light from the arc and can reduce clearing time to **<35 ms**, dramatically cutting incident energy.
+      Arc flash relays are increasingly popular: they detect visible light from the arc within a few milliseconds. The breaker still has to open, often 35-80 ms more, so use the total clearing time of the real breaker in the study.
   arc-flash-boundary-afb:
     name: Arc Flash Boundary (AFB)
     notes: |
@@ -107,21 +108,23 @@ concepts:
   arc-flash-safety:
     name: Arc Flash Safety
     notes: |
-      Arc flash energy proportional to fault current and duration:
+      Arc flash energy rises with the arcing current and is proportional to how long the arc lasts:
 
-      $$E = I^{1.081} \times t \times k$$
+      $$E \propto t_{arc}$$
 
-      Higher fault level → higher incident energy → more PPE required.
+      A higher fault level means more energy per second, but a **lower** one can be worse if the protection then trips more slowly. Check both the maximum and the minimum fault level.
 
-      **IEEE 1584** standard requires fault study for arc flash assessment.
+      **IEEE 1584-2018** gives the full equations. They use the arcing current, which is lower than the bolted fault current, so a fault study comes first.
+
+      This note explains the idea. It is not enough to choose PPE or to approve live work: plan to work dead, and use the arc flash study for that piece of equipment.
   arcing-current-calculation:
     name: Arcing Current Calculation
     notes: |
       Arcing current is derived from bolted fault current using empirically fitted polynomials:
 
-      $$\lg(I_{arc}) = k_1 + k_2 \lg(I_{bf}) + k_3 [\lg(I_{bf})]^2 + \cdots$$
+      $$I_{arc} = 10^{\,k_1 + k_2 \lg I_{bf} + k_3 \lg G}\,\left(k_4 I_{bf}^6 + k_5 I_{bf}^5 + \cdots + k_9 I_{bf} + k_{10}\right)$$
 
-      Where coefficients vary by electrode configuration and voltage level.
+      Currents are in kA and $G$ is the gap between the conductors in mm. The coefficients depend on the electrode configuration and the voltage level. The result is the current at 600, 2700 or 14 300 V: the standard then corrects it to the actual voltage, so don't use it directly.
 
       A critical improvement: the **variable arc current variation factor** replaces the fixed 15% reduction from the 2002 edition. Lower arcing currents at reduced voltage can cause:
 
@@ -581,14 +584,14 @@ concepts:
       Equipment withstand limits plotted on same TCC:
 
       **Cable damage curve:**
-      $$I^2 t = k$$
-      Where k depends on conductor material and insulation
+      $$I^2 t = k^2 S^2$$
+      Where S is the conductor area (mm²) and k depends on conductor material and insulation (IEC and BS 7671 values for copper: 115 for PVC up to 300 mm², 143 for XLPE). It holds for faults of up to 5 s. Below 0.1 s, compare $k^2 S^2$ with the let-through energy given by the device maker
 
       **Transformer:** Inrush point and thermal damage
 
       **Motor:** Starting current and locked rotor time
 
-      **Rule:** Protective device curve must be **left of** damage curve (faster operation).
+      **Rule:** Protective device curve must be **left of and below** the damage curve (faster operation), but **right of and above** the transformer inrush point and the motor starting curve.
   dc-power-flow-screening:
     name: DC Power Flow Screening
     notes: |
@@ -851,16 +854,16 @@ concepts:
       | Config | Description | Relative Energy |
       |--------|-------------|-----------------|
       | VCB | Vertical conductors in box | Baseline |
-      | VCBB | Vertical with insulating barrier | Lower |
-      | HCB | Horizontal in box | **2–3× higher** |
+      | VCBB | Vertical with insulating barrier | Often higher than VCB at low voltage |
+      | HCB | Horizontal in box | Usually highest |
       | VOA | Vertical open air | Lower |
-      | HOA | Horizontal open air | Moderate |
+      | HOA | Horizontal open air | About the same as VCB at low voltage |
 
-      **HCB is worst-case** — arc plasma is directed toward the worker.
+      **HCB is usually the worst case** because the arc plasma is directed toward the worker. It is not guaranteed: calculate every configuration the equipment can present, and use the highest result.
 
       ![Electric arc welding diagram](https://commons.wikimedia.org/wiki/Special:FilePath/Welding-electric-arc.svg)
 
-      *Image: Electric arc diagram — Wikimedia Commons, CC BY-SA 3.0*
+      *Image: Electric arc diagram — Alu.cz, Wikimedia Commons, Public Domain*
   engineering-recommendations-overview:
     name: Engineering Recommendations Overview
     notes: |
@@ -1675,21 +1678,26 @@ concepts:
   nfpa-70e-ppe-categories:
     name: NFPA 70E PPE Categories
     notes: |
-      NFPA 70E translates IEEE 1584 incident energy into PPE categories:
+      NFPA 70E (USA) defines PPE categories by minimum arc rating. The table method and an IEEE 1584 incident energy study are **alternatives**: never use a calculated energy to choose a category. The table method applies only within the fault current, clearing time and working distance limits printed in the tables. Outside them, a study is required.
 
-      | Category | Max Incident Energy | Typical PPE |
+      | Category | Minimum arc rating | Typical PPE |
       |----------|-------------------|-------------|
-      | 1 | 4 cal/cm² | Arc-rated shirt + pants, safety glasses |
-      | 2 | 8 cal/cm² | Arc-rated coveralls, face shield |
+      | 1 | 4 cal/cm² | Arc-rated shirt + pants or coverall, arc-rated face shield or hood |
+      | 2 | 8 cal/cm² | Arc-rated shirt + pants or coverall, arc-rated hood, or face shield with balaclava |
       | 3 | 25 cal/cm² | Arc flash suit, hood |
       | 4 | 40 cal/cm² | Multi-layer arc flash suit |
-      | **>40 cal/cm²** | — | **No standard PPE rated** |
+      
+      Every category also needs a hard hat, safety glasses, hearing protection, and leather or arc-rated gloves. **This kit is for arc flash only:** shock protection, such as insulating gloves, is chosen separately.
 
-      Above 40 cal/cm², engineering controls are mandatory: de-energisation, remote operation, or arc energy reduction.
+      Above 40 cal/cm² there is no PPE category, so de-energise, operate remotely or cut the arc energy. The number says nothing about blast, which can injure at lower energies too. De-energising comes first at any level.
+
+      **This is US practice**, and the edition in force decides. In Great Britain, regulation 14 of the Electricity at Work Regulations 1989 allows work on or near live parts only when all three tests are met: it is unreasonable to make them dead, it is reasonable to work on them live, and suitable precautions are taken. PPE is the last line of defence.
+
+      If the equipment label, the study and this table disagree, don't open or work on the equipment: ask the competent person in charge of the site.
 
       ![Electrical substation equipment](https://commons.wikimedia.org/wiki/Special:FilePath/Electrical_Substation.JPG)
 
-      *Image: Electrical substation — Wikimedia Commons, CC BY 2.0*
+      *Image: Electrical substation — Wtshymanski at English Wikipedia, Wikimedia Commons, Public Domain*
   node-bus:
     name: Node (Bus)
     notes: |

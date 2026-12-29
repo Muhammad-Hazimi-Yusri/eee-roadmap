@@ -10,7 +10,7 @@ concepts:
     notes: |
       The boost converter steps voltage UP. Essential for battery-powered devices that need higher voltages than a single cell provides (e.g., 3.7V Li-ion to 5V USB).
 
-      ![Boost converter topology](https://upload.wikimedia.org/wikipedia/commons/0/09/Boost_converter.svg)
+      ![Boost converter topology](https://upload.wikimedia.org/wikipedia/commons/e/e9/Boost_converter.svg)
 
       ## Operating Principle
 
@@ -40,7 +40,7 @@ concepts:
     notes: |
       Bridge rectifiers convert AC to DC using four diodes arranged so current always flows the same direction through the load, regardless of AC polarity.
 
-      ![Full-wave bridge rectifier](https://upload.wikimedia.org/wikipedia/commons/c/c9/Full-wave-bridge-rectifier.svg)
+      ![Full-wave bridge rectifier](https://upload.wikimedia.org/wikipedia/commons/d/d4/Full-wave-bridge-rectifier.svg)
 
       ## Half-Wave vs Full-Wave
 
@@ -80,7 +80,7 @@ concepts:
     notes: |
       The buck converter steps voltage DOWN. It's the most common DC-DC topology, found in everything from phone chargers to CPU voltage regulators.
 
-      ![Buck converter topology](https://upload.wikimedia.org/wikipedia/commons/0/09/Buck_converter.svg)
+      ![Buck converter topology](https://upload.wikimedia.org/wikipedia/commons/f/f1/Buck_converter.svg)
 
       ## Operating Principle
 
@@ -175,7 +175,7 @@ concepts:
       - Delta: Ungrounded or corner-grounded
       - Zig-zag: Creates neutral for grounding ungrounded delta
 
-      ![Delta-Wye transformer](https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Transformer_wye-delta.svg/300px-Transformer_wye-delta.svg.png)
+      ![Delta-wye transformer](https://commons.wikimedia.org/wiki/Special:FilePath/Delta-Wye_Transformer.png)
   duty-cycle:
     name: Duty cycle
     notes: |
@@ -345,7 +345,7 @@ concepts:
     notes: |
       The Insulated Gate Bipolar Transistor combines MOSFET gate drive simplicity with BJT-like low conduction losses at high voltage. Dominant in high-power applications.
 
-      ![IGBT cross section](https://upload.wikimedia.org/wikipedia/commons/1/1c/IGBT_cross_section.svg)
+      ![IGBT cross section](https://upload.wikimedia.org/wikipedia/commons/8/8b/IGBT_cross_section.svg)
 
       ## Structure
 
@@ -382,7 +382,7 @@ concepts:
     notes: |
       Power MOSFETs are voltage-controlled switches optimized for high-current, fast-switching applications. Dominant in low-to-medium voltage (< 600V) power electronics.
 
-      ![MOSFET structure](https://upload.wikimedia.org/wikipedia/commons/a/a5/MOSFET_Structure.svg)
+      ![MOSFET structure](https://upload.wikimedia.org/wikipedia/commons/1/1c/MOSFET_Structure.svg)
 
       ## Key Parameters
 
@@ -622,7 +622,7 @@ concepts:
 
       Where $\delta$ is power angle (load angle) between $E_a$ and $V_t$.
 
-      ![Synchronous generator diagram](https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Synchronous_machine_rotor.svg/300px-Synchronous_machine_rotor.svg.png)
+      ![Cross-section of a round-rotor synchronous machine](https://commons.wikimedia.org/wiki/Special:FilePath/Vollpolmaschine.svg)
   thd:
     name: THD
     notes: |

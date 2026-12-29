@@ -53,7 +53,7 @@ sections:
               notes_replace: |
                 Pulse Width Modulation creates an average voltage by rapidly switching between two levels. The duty cycle determines the average.
 
-                ![PWM principle](https://upload.wikimedia.org/wikipedia/commons/8/8e/Pwm.svg)
+                ![PWM principle](https://upload.wikimedia.org/wikipedia/commons/7/72/Pwm.svg)
 
                 ## Sinusoidal PWM (SPWM)
 

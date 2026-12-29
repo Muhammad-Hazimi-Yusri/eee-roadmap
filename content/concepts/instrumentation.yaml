@@ -454,6 +454,8 @@ concepts:
       - Creates ringing on fast edges
       - For high-speed signals, use probe tip adapter with ground ring
 
+      **Safety:** the ground clip is joined to mains earth through the scope. Clip it only to a point at earth potential, or use a differential probe. Never disconnect the scope's own earth to get round this: its metal parts can then become live.
+
       **Active Probes**
 
       - Built-in amplifier at probe tip

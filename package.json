@@ -1,7 +1,7 @@
 {
   "name": "eee-roadmap",
   "type": "module",
-  "version": "0.28.3",
+  "version": "0.28.4",
   "description": "Interactive roadmap for Electrical & Electronic Engineering education",
   "scripts": {
     "download:pdfs": "node scripts/download-pdfs.mjs && node scripts/fetch-eu-codes.mjs",
@@ -11,7 +11,8 @@
     "build:standards": "node scripts/build-standards.mjs",
     "fetch:eu-codes": "node scripts/fetch-eu-codes.mjs",
     "build:data": "node scripts/build-concept-index.mjs && node scripts/build-data.mjs && node scripts/build-glossary.mjs && node scripts/build-search-index.mjs && node scripts/build-graph-data.mjs && node scripts/build-standards.mjs",
-    "validate": "node scripts/validate.mjs",
+    "validate": "node scripts/validate.mjs && node scripts/image-credits.mjs",
+    "fetch:image-credits": "node scripts/image-credits.mjs --fetch",
     "dev": "npm run build:data && npm run download:pdfs && astro dev",
     "dev:check": "npm run build:data && npm run validate && npm run test:run && npm run build && npm run check-links",
     "build": "npm run build:data && npm run validate && npm run download:pdfs && astro build",
