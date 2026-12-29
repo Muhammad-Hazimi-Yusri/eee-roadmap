@@ -88,13 +88,16 @@ function renderOutcomes(outcomes?: string[]): string {
   `;
 }
 
+/** A name with a quote in it must not end the attribute early: two such concepts would share one note */
+const attribute = (text: string): string => String(text).replace(/&(?!#?\w+;)/g, '&amp;').replace(/"/g, '&quot;');
+
 function renderConcepts(topicId: string, concepts?: { name: string }[]): string {
   if (!concepts?.length) return '';
   
   return `
     <ul class="node-concepts">
       ${concepts.map(c => `
-        <li data-topic-id="${topicId}" data-concept="${c.name}" class="pill concept-pill">${c.name}</li>
+        <li data-topic-id="${topicId}" data-concept="${attribute(c.name)}" class="pill concept-pill">${c.name}</li>
       `).join('')}
     </ul>
   `;

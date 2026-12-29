@@ -4,7 +4,7 @@
  * Run via: npm run validate
  */
 
-import { readFileSync, readdirSync, existsSync } from 'fs';
+import { readFileSync, readdirSync, existsSync, writeFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import Ajv from 'ajv';
@@ -385,6 +385,51 @@ function validateTrackRefs() {
 
 // ─── Validate standards catalogue, clauses, xrefs ────────────────────────────
 
+/**
+ * Ticks and notes are stored under "topic id:concept name". If a published one is renamed or removed, everybody's
+ * tick and note on it would vanish from view. So a published name may only go if content/renamed-concepts.json says
+ * what it is called now. `node scripts/validate.mjs --record` adds the names of new concepts to the list.
+ */
+function validatePublishedConcepts() {
+  const listFile = join(CONTENT_DIR, 'published-concepts.json');
+  const now = new Set();
+  for (const file of readdirSync(TRACKS_DIR).filter(f => f.endsWith('.yaml'))) {
+    const built = join(ROOT, 'src', 'data', file.replace('.yaml', '.json'));
+    if (!existsSync(built)) continue;
+    for (const section of JSON.parse(readFileSync(built, 'utf-8')).sections ?? []) {
+      for (const item of section.items ?? []) {
+        for (const concept of item?.concepts ?? []) now.add(`${item.id}:${concept.name}`);
+      }
+    }
+  }
+  if (now.size === 0) {
+    console.warn('⚠️  Published concepts not checked: run build:data first');
+    return true;
+  }
+  const published = existsSync(listFile) ? JSON.parse(readFileSync(listFile, 'utf-8')) : [];
+  const renamed = JSON.parse(readFileSync(join(CONTENT_DIR, 'renamed-concepts.json'), 'utf-8'));
+  const problems = [
+    ...published.filter(key => !now.has(key) && !renamed[key])
+      .map(key => `"${key}" was published and is gone. Add what it is called now to renamed-concepts.json`),
+    ...Object.entries(renamed).filter(([, to]) => !now.has(to)).map(([from, to]) => `"${from}" points to "${to}", which does not exist`),
+  ];
+  if (problems.length > 0) {
+    console.error('❌ Published concepts: ticks and notes would vanish');
+    problems.forEach(problem => console.error(`   • ${problem}`));
+    return false;
+  }
+  const added = [...now].filter(key => !published.includes(key));
+  if (added.length > 0 && process.argv.includes('--record')) {
+    writeFileSync(listFile, `${JSON.stringify([...published.filter(key => now.has(key)), ...added], null, 2)}\n`);
+    console.log(`✅ Published concepts: ${added.length} new names recorded`);
+  } else if (added.length > 0) {
+    console.warn(`⚠️  Published concepts: ${added.length} new names. Record them with: node scripts/validate.mjs --record`);
+  } else {
+    console.log(`✅ Published concepts: all ${published.length} still there`);
+  }
+  return true;
+}
+
 function validateStandards() {
   if (!existsSync(STANDARDS_DIR)) return true;
 
@@ -493,12 +538,12 @@ function validateStandards() {
 // ─── Main ─────────────────────────────────────────────────────────────────────
 
 validate();
-
+const publishedOk = validatePublishedConcepts();
 const conceptsOk  = validateConceptLibrary();
 const refsOk      = validateTrackRefs();
 const standardsOk = validateStandards();
 
-if (!conceptsOk || !refsOk || !standardsOk) {
+if (!publishedOk || !conceptsOk || !refsOk || !standardsOk) {
   process.exit(1);
 }
 

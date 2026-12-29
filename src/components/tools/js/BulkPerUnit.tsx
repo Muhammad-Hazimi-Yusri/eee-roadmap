@@ -1,6 +1,7 @@
 // BulkPerUnit.tsx — convert a CSV / pasted list of values between physical and per-unit.
 
 import { useCallback, useState } from 'react';
+import { useKept } from '../../../utils/useKept';
 import Papa from 'papaparse';
 import {
   bulkConvert, physicalUnit,
@@ -58,13 +59,17 @@ const EXAMPLES: BulkPerUnitExample[] = [
   },
 ];
 
+const FIRST_LIST = '132\n130.5\n128.0\n125.7';
+
 export default function BulkPerUnit() {
   const [direction, setDirection] = useState<PuDirection>('to-pu');
   const [quantity,  setQuantity]  = useState<PuQuantity>('voltage');
   const [phase,     setPhase]     = useState<PuPhase>('3ph');
   const [baseMVA,   setBaseMVA]   = useState<number>(100);
   const [baseKV,    setBaseKV]    = useState<number>(132);
-  const [pasted,    setPasted]    = useState<string>('132\n130.5\n128.0\n125.7');
+  const [pasted,    setPasted]    = useKept<string>('per-unit-list', FIRST_LIST);
+  /** The user's own lists that an example has replaced, latest first */
+  const [ownLists,  setOwnLists]  = useKept<string[]>('per-unit-lists-before-example', []);
   const [outputs,   setOutputs]   = useState<ToolOutput[]>([]);
 
   const parseInput = useCallback((): number[] => {
@@ -77,7 +82,17 @@ export default function BulkPerUnit() {
       .filter(n => Number.isFinite(n));
   }, [pasted]);
 
+  const isOwn = !!pasted.trim() && pasted !== FIRST_LIST && !EXAMPLES.some(e => e.pasted === pasted);
+  const [lastOwn, ...olderOwn] = ownLists.filter(list => list !== pasted);
+
+  /** Put the latest list back. The one on the page goes behind the others, so pressing again reaches each of them. */
+  const bringBack = () => {
+    setPasted(lastOwn!);
+    setOwnLists(isOwn ? [...olderOwn, pasted] : olderOwn);
+  };
+
   const loadExample = useCallback((ex: BulkPerUnitExample) => {
+    if (isOwn) setOwnLists([pasted, ...ownLists.filter(list => list !== pasted)].slice(0, 10));
     setDirection(ex.direction);
     setQuantity(ex.quantity);
     setPhase(ex.phase);
@@ -85,7 +100,7 @@ export default function BulkPerUnit() {
     setBaseKV(ex.baseKV);
     setPasted(ex.pasted);
     setOutputs([]);
-  }, []);
+  }, [pasted, isOwn, ownLists, setPasted, setOwnLists]);
 
   const run = useCallback(() => {
     const values = parseInput();
@@ -186,6 +201,11 @@ export default function BulkPerUnit() {
       />
 
       <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
+        {lastOwn && (
+          <button onClick={bringBack} style={btnPrimary(true)}>
+            ↩ Bring back my list
+          </button>
+        )}
         <button onClick={run} disabled={previewRows.length === 0} style={btnPrimary(previewRows.length > 0)}>
           ⚡ Convert and download CSV
         </button>

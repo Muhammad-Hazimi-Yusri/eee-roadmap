@@ -74,7 +74,9 @@ import { RefreshCw } from '@lucide/astro';
 
 <script>
   import { supabase, isSupabaseConfigured } from '../lib/supabase';
-  import { syncOnLogin, syncOnPageLoad, pullAndMerge } from '../lib/sync';
+  import { adoptLocalProgress, finishBeforeSignOut, forgetSignIn, syncOnLogin, syncOnPageLoad, pullAndMerge } from '../lib/sync';
+  import { RENAMED } from '../utils/progressKeys';
+  import { showToast } from '../utils/toast';
 
   const wrapper = document.getElementById('auth-wrapper');
   const loginBtn = document.getElementById('auth-login');
@@ -126,12 +128,29 @@ import { RefreshCw } from '@lucide/astro';
     if (hash.includes('access_token') || params.has('code')) {
       showState('loading');
       await syncOnLogin();
-      const cleanUrl = window.location.pathname;
-      window.location.replace(cleanUrl);
+      // Back to the same page. The rest of the address stays: it says which track or draft was open.
+      ['code', 'state', 'error', 'error_code', 'error_description'].forEach(name => params.delete(name));
+      const query = params.toString();
+      window.location.replace(window.location.pathname + (query ? `?${query}` : ''));
     }
   }
 
+  // After signing out the ticks are gone from this browser: say where they are
+  const SIGNED_OUT_KEY = 'eee-signed-out';
+  function showSignedOut() {
+    try {
+      const outcome = sessionStorage.getItem(SIGNED_OUT_KEY);
+      if (!outcome) return;
+      sessionStorage.removeItem(SIGNED_OUT_KEY);
+      showToast(outcome === 'sent' ? 'Signed out. Your progress is safe in your account.'
+        : 'Signed out. Your latest changes may not be in your account yet. They are kept in this browser until you sign in here again.',
+      'info', 8000);
+    } catch { /* no session storage */ }
+  }
+
   // Initialize
+  adoptLocalProgress(() => Object.entries(RENAMED));
+  showSignedOut();
   handleOAuthCallback();
   updateUI();
 
@@ -196,10 +215,11 @@ import { RefreshCw } from '@lucide/astro';
   signoutBtn?.addEventListener('click', async () => {
     if (!supabase) return;
     showState('loading');
-    const { error } = await supabase.auth.signOut();
-    if (error) {
-      console.error('Sign out error:', error);
-    }
+    const allSent = await finishBeforeSignOut();
+    await forgetSignIn();
+    try {
+      sessionStorage.setItem(SIGNED_OUT_KEY, allSent ? 'sent' : 'kept');
+    } catch { /* no session storage: no message */ }
     window.location.reload();
   });
 </script>

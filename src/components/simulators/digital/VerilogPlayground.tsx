@@ -7,6 +7,7 @@
 // Hydration: client:visible
 
 import { useState, useRef, useEffect } from 'react';
+import { useKept } from '../../../utils/useKept';
 
 const EXAMPLE_VERILOG = `// 4-bit ripple-carry adder
 module adder4(
@@ -22,7 +23,7 @@ endmodule`;
 type Status = 'idle' | 'loading' | 'synthesising' | 'running' | 'error';
 
 export default function VerilogPlayground() {
-  const [code, setCode] = useState(EXAMPLE_VERILOG);
+  const [code, setCode] = useKept('verilog', EXAMPLE_VERILOG);
   const [status, setStatus] = useState<Status>('idle');
   const [errorMsg, setErrorMsg] = useState('');
   const containerRef = useRef<HTMLDivElement>(null);

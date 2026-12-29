@@ -43,6 +43,7 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
           <button class="btn btn--outline" id="preview-toggle-btn">👁 Preview</button>
           <button class="btn btn--primary" id="save-track-btn">💾 Save</button>
           <button class="btn btn--outline" id="cancel-edit-btn">✕ Cancel</button>
+          <span class="draft-status" aria-live="polite"></span>
         </div>
         <div id="editor-form" class="editor-form">
           <!-- Form fields will be injected here -->
@@ -55,6 +56,7 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
           <button class="btn btn--outline" id="edit-toggle-btn">✎ Edit</button>
           <button class="btn btn--primary" id="save-track-btn-preview">💾 Save</button>
           <button class="btn btn--outline" id="cancel-edit-btn-preview">✕ Cancel</button>
+          <span class="draft-status" aria-live="polite"></span>
         </div>
         <div id="preview-roadmap" class="roadmap"></div>
       </div>
@@ -77,7 +79,15 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
 </script>
 
 <script>
-  import { loadCustomContent, saveCustomContent } from '../../../lib/sync';
+  import { adoptLocalProgress, getCurrentUserId, isContentLoaded, loadCustomContent, updateCustomContent } from '../../../lib/sync';
+  import {
+    fingerprint, hasLockedDrafts, keepReplaced, listDrafts, renameDraftTargets, restoreDrafts, startDraft, type Draft,
+  } from '../../../utils/drafts';
+  import { askBeforeLosing, askWhichVersion, draftBar, draftTime, NO_ROOM_TO_REPLACE, showDraftStatus } from '../../../utils/draftUi';
+  import {
+    freeId, notesInside, renameNotes, saveTypedNotes, tickMoves, tidyContent, tidyTrack, topicsOf, withNotes, withoutNotes,
+  } from '../../../utils/trackNotes';
+  import { trackMoves } from '../../../utils/progressKeys';
   import { renderRoadmapHtml } from '../../../utils/renderRoadmap';
   import { initRoadmapInteractions } from '../../../utils/roadmapInteractions';
   import { parseNotesClient } from '../../../utils/parseNotesClient';
@@ -90,6 +100,48 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
   // Track Sortable instances for cleanup
   let sectionsSortable: Sortable | null = null;
   let topicsSortables: Sortable[] = [];
+
+  /** What a track draft holds */
+  interface TrackDraft {
+    track: any;
+    /** Notes that came with an imported file */
+    importedNotes?: Record<string, string>;
+    /** Ids that notes, progress and prerequisites already refer to: these never change with a title */
+    keepIds?: string[];
+    /** Half-typed concept names and resources */
+    pending?: PendingInput[];
+    /** The notes as they were when the editor opened, by "topic id/concept name" */
+    openedNotes?: Record<string, string>;
+    /** Until the first save: the name that notes and ticks made in Preview are filed under */
+    previewSlug?: string;
+    /** What was taken out with a cross, latest last, so that it can be put back */
+    removed?: RemovedPart[];
+  }
+  type PartList = 'sections' | 'items' | 'concepts' | 'resources' | 'prerequisites';
+  interface RemovedPart { list: PartList; index: number; sectionId?: string; topicId?: string; part: any }
+  interface PendingInput { section: number; topic: number; concept?: string; label?: string; url?: string }
+
+  /** Topics and sections whose id must stay, and text typed in a topic's one-line fields */
+  const keptIds = new WeakSet<object>();
+  const pendingInputs = new WeakMap<object, Omit<PendingInput, 'section' | 'topic'>>();
+  /** True while the sections are drawn again */
+  let drawing = false;
+  /** Called after every change in the editor */
+  let onTrackChange: () => void = () => {};
+
+  /** Earlier versions filed the preview notes of every new track under this one name */
+  const SHARED_PREVIEW_SLUG = 'new-track-preview';
+  let previewSlug = SHARED_PREVIEW_SLUG;
+
+  const MAX_REMOVED = 20;
+  let removedParts: RemovedPart[] = [];
+
+  /** Addresses of the site's own tracks: a custom track may not have the same one, or they would share notes */
+  const officialSlugs = (): string[] => ((window as any).officialTracksData || []).map((t: any) => t.slug);
+
+  function esc(text: unknown): string {
+    return String(text ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
 
   // Concept library cache (loaded once on demand)
   let _conceptLibrary: any[] | null = null;
@@ -518,11 +570,15 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
     const container = document.getElementById('custom-roadmap-container');
     const errorEl = document.getElementById('track-error');
 
+    const owner = await getCurrentUserId();
+    await restoreDrafts();
+    const draftId = params.get('draft');
+    const newDrafts = () => listDrafts<TrackDraft>('track', owner, target => target === 'new');
+
     // Import track from file
     const isImportMode = params.get('import') === 'true';
     if (isImportMode) {
       const importData = sessionStorage.getItem('eee-import-track');
-      sessionStorage.removeItem('eee-import-track'); // Clear after reading
       
       if (!importData) {
         showToast('No import data found. Please try importing again.', 'error');
@@ -531,26 +587,30 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
       }
       
       try {
-        const track = JSON.parse(importData);
-        
-        // Store conceptNotes if present (will be saved with track)
-        if (track.conceptNotes) {
-          (window as any).importedConceptNotes = track.conceptNotes;
-          delete track.conceptNotes; // Remove from track data
-        }
-        
-        initEditor(track, null, true); // true = isImport
+        // conceptNotes, if present, are saved with the track. Those of its concepts go into the editor.
+        const { conceptNotes = {}, ...file } = JSON.parse(importData);
+        const oldSlug = Object.keys(conceptNotes)[0]?.split('/')[0] ?? 'imported';
+        tidyTrack(file, oldSlug, conceptNotes);
+        const track = withNotes(file, oldSlug, conceptNotes);
+        for (const key of Object.keys(notesInside(track))) delete conceptNotes[`${oldSlug}/${key}`];
+        const kept = initEditor({ track, importedNotes: conceptNotes }, { owner, isImport: true });
+        // The import is a draft now; without one, a reload needs the original again
+        if (kept) sessionStorage.removeItem('eee-import-track');
       } catch (err) {
         console.error('Failed to parse import data:', err);
+        sessionStorage.removeItem('eee-import-track');
         showToast('Failed to load import data.', 'error');
         window.location.href = '/roadmaps/';
       }
       return;
     }
 
-    // Create new track
+    // Create new track, or continue one that was never saved
     if (isNewMode) {
-      initEditor(null); // null = new track
+      const drafts = newDrafts();
+      const draft = drafts.find(d => d.id === draftId) ?? null;
+      if (!draft && hasLockedDrafts('track', owner)) showToast('You have an unsaved track here. Sign in to see it.', 'info', 7000);
+      initEditor(draft?.value ?? { track: null }, { owner, draft, drafts });
       return;
     }
 
@@ -562,24 +622,38 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
 
     try {
       const content = await loadCustomContent();
+      const split = tidyContent(content, slug);
       const track = content.tracks?.[slug];
+      if (track) adoptLocalProgress(() => tickMoves(track, slug, split));
+      const conceptNotes = content.conceptNotes ?? {};
+      if (isContentLoaded(content)) (window as any).conceptNotes = conceptNotes;
+      // Versions of a track are compared without the notes: those are saved one by one
+      const base = fingerprint(track);
+      const saved = track && withNotes(track, slug, conceptNotes);
+      const drafts = listDrafts<TrackDraft>('track', owner, target => target === slug)
+        .filter(d => fingerprint(d.value.track) !== fingerprint(saved) || d.value.pending?.length);
+
+      if (isEditMode) {
+        // Continue the draft asked for, or else the newest one that started from the version saved now.
+        // A draft from an older version is offered, never put over the newer one by itself.
+        const draft = drafts.find(d => d.id === draftId)
+          ?? drafts.find(d => !d.replaced && (d.base === base || !isContentLoaded(content)))
+          ?? null;
+        if (track || draft) {
+          const start = saved ? { track: saved, openedNotes: notesInside(saved) } : { track };
+          initEditor(draft?.value ?? start, { owner, slug, base, draft, drafts });
+          return;
+        }
+      }
 
       if (!track) {
+        showDraftsOf(slug, drafts);
         showError();
         return;
       }
 
       // Clean up any null items in sections
-      track.sections = (track.sections || []).map((section: any) => ({
-        ...section,
-        items: (section.items || []).filter((item: any) => item !== null)
-      }));
-
-      if (isEditMode) {
-        initEditor(track, slug);
-        return;
-      }
-
+      track.sections = withoutNullItems(track.sections);
 
       // Set trackSlug for progress tracking
       (window as any).trackSlug = slug;
@@ -603,6 +677,7 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
           </div>
           <p class="text-muted">${track.meta.description}</p>
         `;
+        showDraftsOf(slug, drafts);
 
         document.getElementById('edit-track-btn')?.addEventListener('click', () => {
           window.location.search = `?track=${slug}&edit=true`;
@@ -630,10 +705,8 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
         container.innerHTML = renderRoadmapHtml(track.sections);
       }
 
-      // Build conceptData for ConceptWindows (merge conceptNotes from Supabase)
-      const conceptNotes = content.conceptNotes || {};
-      (window as any).conceptNotes = conceptNotes;
-      await buildConceptData(track.sections, slug, conceptNotes);
+      // Build conceptData for ConceptWindows, which adds the user's own notes
+      await buildConceptData(track.sections);
 
       // Initialize interactions for the rendered roadmap
       initRoadmapInteractions();
@@ -646,6 +719,15 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
       showError();
     }
 
+    function showDraftsOf(track: string, drafts: Draft<TrackDraft>[]) {
+      const draft = drafts.find(d => !d.replaced);
+      if (!draft) return;
+      header?.after(draftBar([{
+        text: `Unsaved changes from ${draftTime(draft.saved)}`,
+        actions: [{ label: 'Continue editing', run: () => { window.location.search = editorQuery(track, draft.id); } }],
+      }]));
+    }
+
     function showError() {
       if (header) header.style.display = 'none';
       if (container) container.style.display = 'none';
@@ -653,7 +735,7 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
     }
   }
 
-  async function buildConceptData(sections: any[], slug: string, conceptNotes: Record<string, string>) {
+  async function buildConceptData(sections: any[]) {
     const conceptData: Record<string, Record<string, { notesHtml?: string; isCustom?: boolean; isOfficial?: boolean }>> = {};
 
     // Only load the library if this track has official concept refs
@@ -687,14 +769,11 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
               if (!base) continue; // Skip unknown refs gracefully
               displayName = base.name;
               isOfficial = true;
-              // User override notes take priority, then fall back to library notes
-              const noteKey = `${slug}/${item.id}/${base.name}`;
-              rawNotes = conceptNotes[noteKey] || concept.notes || base.notes || '';
+              rawNotes = base.notes || '';
             } else {
-              // Legacy inline format ({ name, notes?, notesHtml? }) or { type: 'custom', name, notes? }
+              // Legacy inline format ({ name, notesHtml? }) or { type: 'custom', name }
               displayName = concept.name;
-              const noteKey = `${slug}/${item.id}/${concept.name}`;
-              rawNotes = conceptNotes[noteKey] || concept.notesHtml || concept.notes || '';
+              rawNotes = concept.notesHtml || '';
             }
 
             conceptData[item.id][displayName] = {
@@ -712,7 +791,35 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
 
   initCustomTrack();
 
-function initEditor(track: any, slug?: string | null, isImport: boolean = false) {
+  function withoutNullItems(sections: any[] = []): any[] {
+    return sections.map((section: any) => ({
+      ...section,
+      items: (section.items || []).filter((item: any) => item !== null),
+    }));
+  }
+
+  function editorQuery(slug: string | null, draftId?: string | null): string {
+    const page = slug ? `?track=${encodeURIComponent(slug)}&edit=true` : '?new=true';
+    return draftId ? `${page}&draft=${draftId}` : page;
+  }
+
+  interface EditorOptions {
+    owner: string | null;
+    /** The saved track being edited; none for a new one */
+    slug?: string | null;
+    /** Fingerprint of the saved version */
+    base?: string;
+    /** The draft being continued, and all drafts of this track */
+    draft?: Draft<TrackDraft> | null;
+    drafts?: Draft<TrackDraft>[];
+    isImport?: boolean;
+  }
+
+  // Open the editor. Returns true if the starting content is already kept as a draft.
+  function initEditor(start: TrackDraft, options: EditorOptions): boolean {
+    const { owner, draft = null, drafts = [], isImport = false } = options;
+    const slug = options.slug ?? null;
+    const track = start.track;
     const header = document.getElementById('track-header');
     const viewContainer = document.getElementById('custom-roadmap-container');
     const editorContainer = document.getElementById('editor-container');
@@ -723,11 +830,11 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
     
     // Update header
     if (header) {
-      const mode = isImport ? 'Import' : (track ? 'Edit' : 'Create');
+      const mode = isImport ? 'Import' : (slug ? 'Edit' : 'Create');
       const title = track?.meta?.title || 'New Track';
       header.innerHTML = `
         <p class="font-mono text-xs uppercase tracking-widest text-muted mb-2">// ${mode.toLowerCase()} custom track</p>
-        <h1 class="text-3xl font-bold mb-2">${title}</h1>
+        <h1 class="text-3xl font-bold mb-2">${esc(title)}</h1>
       `;
     }
 
@@ -736,12 +843,79 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
 
     // Initialize form with track data or empty template
     const editorState = track ? structuredClone(track) : getEmptyTrack();
+    editorState.sections = withoutNullItems(editorState.sections);
+    const allItems = () => editorState.sections.flatMap((s: any) => [s, ...s.items]);
+    previewSlug = start.previewSlug ?? `${SHARED_PREVIEW_SLUG}-${Math.random().toString(36).slice(2, 10)}`;
+    removedParts = start.removed ?? [];
+
+    // Notes, progress and prerequisites point at these ids, so a new title must not change them
+    const keepIds = start.keepIds ?? (track ? allItems().map((item: any) => item.id) : []);
+    const keepListedIds = () => {
+      const removed = removedParts.flatMap(({ part }) => (typeof part === 'object' ? [part, ...(part.items ?? [])] : []));
+      [...allItems(), ...removed].forEach((item: any) => { if (keepIds.includes(item.id)) keptIds.add(item); });
+    };
+    keepListedIds();
+    for (const { section, topic, ...typed } of start.pending ?? []) {
+      const item = editorState.sections[section]?.items[topic];
+      if (item) pendingInputs.set(item, typed);
+    }
+
+    // Keep every change on this device until the track is saved
+    const base = draft?.base ?? options.base ?? fingerprint(undefined);
+    const session = startDraft<TrackDraft>({ kind: 'track', target: slug ?? 'new', label: '', base, owner }, draft);
+    const snapshot = (): TrackDraft => ({
+      track: editorState,
+      importedNotes: start.importedNotes,
+      openedNotes: start.openedNotes,
+      ...(!slug && { previewSlug }),
+      ...(removedParts.length && { removed: removedParts }),
+      keepIds,
+      pending: editorState.sections.flatMap((s: any, section: number) => s.items.flatMap((item: any, topic: number) => {
+        const typed = pendingInputs.get(item);
+        return typed && Object.values(typed).some(Boolean) ? [{ section, topic, ...typed }] : [];
+      })),
+    });
+    let kept = isImport ? '' : JSON.stringify(snapshot());
+    onTrackChange = () => {
+      const value = snapshot();
+      const text = JSON.stringify(value);
+      if (text === kept) return;
+      if (session.save(value, editorState.meta.title.trim() || 'Untitled track')) {
+        kept = text;
+        // A reload, or reopening the closed tab, comes back to this draft
+        history.replaceState(null, '', editorQuery(slug, session.id));
+      }
+      document.querySelectorAll('.editor-toolbar .draft-status').forEach(el => showDraftStatus(el, session));
+    };
+    askBeforeLosing(() => session.failed);
+
     renderEditorForm(editorState);
+    onTrackChange();
+
+    const rows: Parameters<typeof draftBar>[0] = drafts.filter(d => d !== draft).map(d => ({
+      text: d.replaced ? `Version of "${d.label}" you replaced at ${draftTime(d.saved)}`
+        : `Unsaved draft of "${d.label}" from ${draftTime(d.saved)}${!slug || d.base === options.base ? '' : ', started from an older version'}`,
+      actions: [{ label: 'Open', run: () => { window.location.search = editorQuery(slug, d.id); } }],
+    }));
+    if (draft) {
+      rows.unshift({
+        text: `Continuing your draft from ${draftTime(draft.saved)}`,
+        actions: [{ label: 'Discard draft', confirm: 'Click again to discard', run: () => {
+          session.finish();
+          window.location.search = editorQuery(slug);
+        } }],
+      });
+    }
+    if (rows.length) document.getElementById('editor-form')?.before(draftBar(rows));
 
     // Toggle preview
     document.getElementById('preview-toggle-btn')?.addEventListener('click', () => {
       if (editorContainer) editorContainer.hidden = true;
       if (previewContainer) previewContainer.hidden = false;
+      // Notes and ticks made in Preview belong to these topics from now on, whatever their titles become
+      for (const item of allItems()) if (item.id && !keepIds.includes(item.id)) keepIds.push(item.id);
+      keepListedIds();
+      onTrackChange();
       renderPreview(editorState);
     });
 
@@ -763,6 +937,11 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
     document.getElementById('cancel-edit-btn-preview')?.addEventListener('click', handleCancel);
 
     // Save buttons
+    const setSaving = (saving: boolean) => {
+      // No typing while saving: it would be in neither the saved track nor the draft
+      [editorContainer, previewContainer].forEach(el => el?.toggleAttribute('inert', saving));
+    };
+
     const handleSave = async () => {
       // Validate required fields
       if (!editorState.meta.title.trim()) {
@@ -773,73 +952,122 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
         showToast('Description is required', 'error');
         return;
       }
-
-      // Generate slug from title
-      const newSlug = generateSlug(editorState.meta.title);
-
-      // Validate slug
-      if (!newSlug) {
+      if (!generateSlug(editorState.meta.title)) {
         showToast('Could not generate a valid slug from title', 'error');
         return;
       }
+      if (!addPendingInputs(editorState)) return;
 
+      setSaving(true);
       try {
-        // Load existing custom content
-        const content = await loadCustomContent();
-        
-        // Check for duplicate (different track with same slug)
-        const existingTrack = content.tracks[newSlug];
-        if (existingTrack && newSlug !== slug) {
-          showToast(`A track with this title already exists: "${existingTrack.meta.title}"`, 'error');
-          return;
-        }
-        
-        // If renaming (slug changed), remove old entry
-        if (slug && slug !== newSlug) {
-          delete content.tracks[slug];
-        }
-        
-        // Add/update track
-        content.tracks[newSlug] = editorState;
-        
-        // If importing, also save the conceptNotes
-        const importedNotes = (window as any).importedConceptNotes;
-        if (importedNotes) {
-          if (!content.conceptNotes) {
-            content.conceptNotes = {};
-          }
-          
-          // Remap conceptNotes keys to use new slug (in case title changed)
-          Object.entries(importedNotes).forEach(([key, value]) => {
-            // Key format: "old-slug/topic-id/concept-name"
-            const parts = key.split('/');
-            if (parts.length >= 3) {
-              const [, ...rest] = parts; // Remove old slug
-              const newKey = `${newSlug}/${rest.join('/')}`;
-              content.conceptNotes![newKey] = value as string;
-            }
-          });
-          
-          // Clean up
-          delete (window as any).importedConceptNotes;
-        }
-        
-        // Save to Supabase
-        const success = await saveCustomContent(content);
-        
-        if (success) {
+        const savedSlug = await saveTrack();
+        if (savedSlug) {
+          session.finish();
           // Redirect to view mode
-          window.location.href = `/roadmaps/custom/?track=${newSlug}`;
-        } else {
-          showToast('Failed to save. Are you signed in?', 'error');
+          window.location.href = `/roadmaps/custom/?track=${savedSlug}`;
+          return;
         }
       } catch (err) {
         console.error('Save error:', err);
-        showToast('Error saving track. Please try again.', 'error');
+        showToast('Error saving track. Your changes are kept as a draft on this device.', 'error', 6000);
       }
+      setSaving(false);
     };
+
+    // Save to the account. Returns the track's slug, or null if nothing was saved.
+    async function saveTrack(): Promise<string | null> {
+      const track = withoutNotes(editorState);
+      const typed = notesInside(editorState);
+      let seen = base;
+      let asCopy = false;
+
+      for (;;) {
+        let target = '';
+        let theirs: any = null;
+        const result = await updateCustomContent(content => {
+          if (slug) tidyContent(content, slug);
+          const notes = (content.conceptNotes ??= {});
+          const tracks = (content.tracks ??= {}) as Record<string, any>;
+          const titled = (title: string) =>
+            Object.keys(tracks).find(key => tracks[key]?.meta?.title?.trim().toLowerCase() === title.trim().toLowerCase());
+          theirs = null;
+
+          if (slug && !asCopy) {
+            // The slug stays, whatever the title: notes and links are stored under it
+            target = slug;
+            const current = tracks[slug];
+            if (current && ![seen, fingerprint(track)].includes(fingerprint(current))) {
+              theirs = withNotes(current, slug, notes);
+              return false;
+            }
+          } else {
+            if (asCopy) {
+              let copy = `${editorState.meta.title.trim()} (my copy)`;
+              for (let n = 2; titled(copy); n++) copy = `${editorState.meta.title.trim()} (my copy ${n})`;
+              track.meta.title = copy;
+            }
+            const existing = titled(track.meta.title);
+            if (existing) tidyContent(content, existing);
+            // The very same track: an earlier Save arrived, but its answer was lost
+            if (existing && fingerprint(tracks[existing]) !== fingerprint(track)) return false;
+            target = existing ?? freeId(generateSlug(track.meta.title), id => !!tracks[id] || officialSlugs().includes(id));
+          }
+          tracks[target] = track;
+
+          // Notes that belong to this track but are stored under another name
+          const own = new Set(topicsOf(track).flatMap(t => (t.concepts ?? []).map(c => `${t.id}/${c.name}`)));
+          if (asCopy && slug) renameNotes(notes, slug, target, true, rest => own.has(rest));
+          if (!slug) {
+            renameNotes(notes, previewSlug, target);
+            renameNotes(notes, SHARED_PREVIEW_SLUG, target, false, rest => own.has(rest));
+          }
+          for (const [key, value] of Object.entries(start.importedNotes ?? {})) {
+            // Key format: "old-slug/topic-id/concept-name"
+            const rest = key.split('/').slice(1);
+            if (rest.length >= 2) notes[[target, ...rest].join('/')] = value;
+          }
+          saveTypedNotes(track, target, notes, typed, start.openedNotes ?? {});
+        });
+
+        if (result === 'saved') {
+          // A note still being typed in Preview is offered again on the saved track
+          const inPreview = `${previewSlug}/`;
+          if (!slug) renameDraftTargets('note', name => (name.startsWith(inPreview) ? `${target}/${name.slice(inPreview.length)}` : name));
+          const oldAddress = slug ?? previewSlug;
+          if (oldAddress !== target) adoptLocalProgress(state => trackMoves(state, oldAddress, target));
+          return target;
+        }
+        if (result === 'failed') {
+          showToast(owner ? 'Could not reach your account. Your changes are kept here; try Save again.'
+            : 'Sign in to save. Your changes are kept as a draft on this device.', 'error', 6000);
+          return null;
+        }
+        if (!theirs) {
+          showToast(`A track with this title already exists: "${track.meta.title}"`, 'error');
+          return null;
+        }
+
+        const choice = await askWhichVersion('This track', 'saves yours as a second track');
+        if (choice === 'cancel') return null;
+        if (choice === 'both') {
+          asCopy = true;
+        } else {
+          const kept = keepReplaced({
+            kind: 'track', target: slug!, label: theirs.meta?.title ?? slug, owner,
+            value: { track: theirs } satisfies TrackDraft, base: fingerprint(track),
+          });
+          if (!kept) {
+            showToast(NO_ROOM_TO_REPLACE, 'error', 8000);
+            return null;
+          }
+          seen = fingerprint(withoutNotes(theirs));
+        }
+      }
+    }
     document.getElementById('save-track-btn')?.addEventListener('click', handleSave);
     document.getElementById('save-track-btn-preview')?.addEventListener('click', handleSave);
+
+    return session.id !== null;
   }
 
   function getEmptyTrack() {
@@ -870,7 +1098,7 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
             type="text" 
             id="track-title" 
             class="editor-input" 
-            value="${state.meta.title}" 
+            value="${esc(state.meta.title)}" 
             placeholder="e.g. Power Electronics"
             required
           />
@@ -883,7 +1111,7 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
             class="editor-input editor-textarea" 
             placeholder="Brief description of what this track covers..."
             required
-          >${state.meta.description}</textarea>
+          >${esc(state.meta.description)}</textarea>
         </div>
 
         <div class="editor-field-row editor-field-row--3">
@@ -893,7 +1121,7 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
             type="text" 
             id="track-icon" 
             class="editor-input" 
-            value="${state.meta.icon || 'book'}" 
+            value="${esc(state.meta.icon || 'book')}" 
             placeholder="lucide icon name"
           />
           <span class="editor-hint">See <a href="https://lucide.dev/icons/" target="_blank">lucide.dev/icons</a></span>
@@ -933,6 +1161,20 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
     // Bind meta field changes to state
     bindMetaFields(state);
 
+    // Every field's own listener has updated the state by the time the event gets here
+    const typed = (e: Event) => {
+      if (drawing) return; // a field that is being replaced says "change" once more, with text that was already handled
+      const input = e.target as HTMLInputElement;
+      const field = input.matches('.editor-concept-input') ? 'concept'
+        : input.matches('.editor-resource-label') ? 'label'
+          : input.matches('.editor-resource-url') ? 'url' : null;
+      const item = field && state.sections[Number(input.dataset.section)]?.items[Number(input.dataset.topic)];
+      if (field && item) pendingInputs.set(item, { ...pendingInputs.get(item), [field]: input.value });
+      onTrackChange();
+    };
+    form.addEventListener('input', typed);
+    form.addEventListener('change', typed);
+
     // Add section button (bind once here, not in bindSectionEvents)
     document.getElementById('add-section-btn')?.addEventListener('click', () => {
       state.sections.push({
@@ -964,12 +1206,26 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
     document.getElementById('track-category')?.addEventListener('change', (e) => {
       state.meta.category = (e.target as HTMLSelectElement).value;
     });
+    document.getElementById('track-order')?.addEventListener('input', (e) => {
+      const order = parseInt((e.target as HTMLInputElement).value, 10);
+      state.meta.order = Number.isNaN(order) ? 999 : order;
+    });
   }
 
   function renderSections(state: any) {
     const container = document.getElementById('sections-container');
     if (!container) return;
+    showRemovedParts(state);
+    drawing = true;
+    try {
+      drawSections(state, container);
+    } finally {
+      drawing = false;
+    }
+    onTrackChange();
+  }
 
+  function drawSections(state: any, container: HTMLElement) {
     if (state.sections.length === 0) {
       container.innerHTML = '<p class="text-muted">No sections yet. Add one below.</p>';
       // Don't return early - still need to bind Add Section button
@@ -987,7 +1243,7 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
           <input 
             type="text" 
             class="editor-input editor-section-title" 
-            value="${section.title}" 
+            value="${esc(section.title)}" 
             placeholder="Section title"
             data-field="section-title"
             data-section="${sectionIndex}"
@@ -1008,6 +1264,19 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
     // Bind section events
     bindSectionEvents(state);
 
+    // Put back what was half-typed in the one-line fields
+    state.sections.forEach((section: any, sectionIndex: number) => section.items.forEach((item: any, topicIndex: number) => {
+      const typed = pendingInputs.get(item);
+      if (!typed) return;
+      const at = `[data-section="${sectionIndex}"][data-topic="${topicIndex}"]`;
+      for (const [selector, value] of [
+        ['.editor-concept-input', typed.concept], ['.editor-resource-label', typed.label], ['.editor-resource-url', typed.url],
+      ]) {
+        const input = container.querySelector<HTMLInputElement>(`${selector}${at}`);
+        if (input && value) input.value = value;
+      }
+    }));
+
     // Initialize drag-and-drop for sections
     const sectionsContainer = document.getElementById('sections-container');
     if (sectionsContainer) {
@@ -1026,11 +1295,14 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
         bubbleScroll: true,
         scrollSensitivity: 100,
         scrollSpeed: 15,
-        onEnd: (evt) => {
-          if (evt.oldIndex !== undefined && evt.newIndex !== undefined) {
-            const [moved] = state.sections.splice(evt.oldIndex, 1);
-            state.sections.splice(evt.newIndex, 0, moved);
-          }
+        onEnd: ({ oldIndex, newIndex }) => {
+          if (oldIndex === undefined || newIndex === undefined) return;
+          // The fields carry their position. Move and draw in one step, or text typed in between goes to the wrong section.
+          setTimeout(() => {
+            const [moved] = state.sections.splice(oldIndex, 1);
+            state.sections.splice(newIndex, 0, moved);
+            renderSections(state);
+          });
         }
       });
     }
@@ -1054,11 +1326,14 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
           bubbleScroll: true,
           scrollSensitivity: 100,
           scrollSpeed: 15,
-          onEnd: (evt) => {
-            if (evt.oldIndex !== undefined && evt.newIndex !== undefined) {
-              const [moved] = state.sections[sectionIndex].items.splice(evt.oldIndex, 1);
-              state.sections[sectionIndex].items.splice(evt.newIndex, 0, moved);
-            }
+          onEnd: ({ oldIndex, newIndex }) => {
+            if (oldIndex === undefined || newIndex === undefined) return;
+            setTimeout(() => {
+              const { items } = state.sections[sectionIndex];
+              const [moved] = items.splice(oldIndex, 1);
+              items.splice(newIndex, 0, moved);
+              renderSections(state);
+            });
           }
         });
         topicsSortables.push(sortable);
@@ -1077,7 +1352,7 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
           <input
             type="text" 
             class="editor-input editor-topic-title" 
-            value="${item.title}" 
+            value="${esc(item.title)}" 
             placeholder="Topic title"
             data-field="topic-title"
             data-section="${sectionIndex}"
@@ -1093,7 +1368,7 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
             data-field="topic-description"
             data-section="${sectionIndex}"
             data-topic="${topicIndex}"
-          >${item.description || ''}</textarea>
+          >${esc(item.description)}</textarea>
           
           <div class="editor-concepts">
             <span class="editor-label">Concepts:</span>
@@ -1102,7 +1377,7 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
               ${(item.concepts || []).map((c: any, conceptIndex: number) => `
                 <span class="editor-concept-pill ${c.notes ? 'has-notes' : ''} ${c.type === 'official' ? 'official-concept' : ''}" data-section="${sectionIndex}" data-topic="${topicIndex}" data-concept="${conceptIndex}" title="${c.type === 'official' ? 'Official library concept — click to add override notes' : 'Click to edit notes'}">
                   ${c.type === 'official' ? '<span class="concept-lib-badge" title="From library">L</span>' : ''}
-                  ${c.name}
+                  ${esc(c.name)}
                   ${c.notes ? '<span class="concept-notes-indicator">\u00b7</span>' : ''}
                   <button type="button" class="remove-concept-btn" data-section="${sectionIndex}" data-topic="${topicIndex}" data-concept="${conceptIndex}">×</button>
                 </span>
@@ -1124,7 +1399,7 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
           <div class="editor-prereqs-list" id="prereqs-${sectionIndex}-${topicIndex}">
             ${(item.prerequisites || []).map((prereq: string, prereqIndex: number) => `
               <span class="editor-prereq-pill" data-section="${sectionIndex}" data-topic="${topicIndex}" data-prereq="${prereqIndex}">
-                ${prereq}
+                ${esc(prereq)}
                 <button type="button" class="remove-prereq-btn" data-section="${sectionIndex}" data-topic="${topicIndex}" data-prereq="${prereqIndex}">×</button>
               </span>
             `).join('')}
@@ -1142,7 +1417,7 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
             <div class="editor-resources-list" id="resources-${sectionIndex}-${topicIndex}">
               ${(item.resources || []).map((r: any, resourceIndex: number) => `
                 <div class="editor-resource-item" data-section="${sectionIndex}" data-topic="${topicIndex}" data-resource="${resourceIndex}">
-                  <a href="${r.url}" target="_blank" class="editor-resource-link">${r.label}</a>
+                  <a href="${esc(r.url)}" target="_blank" class="editor-resource-link">${esc(r.label)}</a>
                   <button type="button" class="remove-resource-btn" data-section="${sectionIndex}" data-topic="${topicIndex}" data-resource="${resourceIndex}">×</button>
                 </div>
               `).join('')}
@@ -1177,8 +1452,12 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
         const target = e.target as HTMLInputElement;
         const sectionIndex = parseInt(target.dataset.section!);
         state.sections[sectionIndex].title = target.value;
-        // Update ID based on title
-        state.sections[sectionIndex].id = generateSlug(target.value) || `section-${Date.now()}`;
+        // Update ID based on title, unless notes and links already use it
+        const section = state.sections[sectionIndex];
+        if (!keptIds.has(section)) {
+          section.id = freeId(generateSlug(target.value) || `section-${Date.now()}`,
+            id => state.sections.some((s: any) => s !== section && s.id === id));
+        }
       });
     });
 
@@ -1189,8 +1468,12 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
         const sectionIndex = parseInt(target.dataset.section!);
         const topicIndex = parseInt(target.dataset.topic!);
         state.sections[sectionIndex].items[topicIndex].title = target.value;
-        // Update ID based on title
-        state.sections[sectionIndex].items[topicIndex].id = generateSlug(target.value) || `topic-${Date.now()}`;
+        // Update ID based on title, unless notes and links already use it
+        const topic = state.sections[sectionIndex].items[topicIndex];
+        if (!keptIds.has(topic)) {
+          topic.id = freeId(generateSlug(target.value) || `topic-${Date.now()}`,
+            id => topicsOf(state).some(t => t !== topic && t.id === id));
+        }
       });
     });
 
@@ -1208,9 +1491,7 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
     document.querySelectorAll('.remove-section-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
         const target = e.target as HTMLButtonElement;
-        const sectionIndex = parseInt(target.dataset.section!);
-        state.sections.splice(sectionIndex, 1);
-        renderSections(state);
+        removePart(state, 'sections', parseInt(target.dataset.section!));
       });
     });
 
@@ -1304,8 +1585,7 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
         const target = e.target as HTMLButtonElement;
         const sectionIndex = parseInt(target.dataset.section!);
         const topicIndex = parseInt(target.dataset.topic!);
-        state.sections[sectionIndex].items.splice(topicIndex, 1);
-        renderSections(state);
+        removePart(state, 'items', topicIndex, sectionIndex);
       });
     });
 
@@ -1326,6 +1606,7 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
             state.sections[sectionIndex].items[topicIndex].concepts = [];
           }
           state.sections[sectionIndex].items[topicIndex].concepts.push({ name: value });
+          delete pendingInputs.get(state.sections[sectionIndex].items[topicIndex])?.concept;
           renderSections(state);
         }
       });
@@ -1338,8 +1619,7 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
         const sectionIndex = parseInt(target.dataset.section!);
         const topicIndex = parseInt(target.dataset.topic!);
         const conceptIndex = parseInt(target.dataset.concept!);
-        state.sections[sectionIndex].items[topicIndex].concepts.splice(conceptIndex, 1);
-        renderSections(state);
+        removePart(state, 'concepts', conceptIndex, sectionIndex, topicIndex);
       });
     });
 
@@ -1386,6 +1666,7 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
       ta.value = newVal;
       ta.focus();
       ta.setSelectionRange(newS, newE);
+      ta.dispatchEvent(new Event('input', { bubbles: true }));
     }
 
     // Edit concept notes (click pill to toggle inline editor)
@@ -1415,7 +1696,7 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
         area.innerHTML = `
           <div class="concept-notes-editor" data-notes-for="${ci}">
             <div class="concept-notes-header">
-              <label class="concept-notes-label">${concept.name} — notes (markdown)</label>
+              <label class="concept-notes-label">${esc(concept.name)} — notes (markdown)</label>
               <div class="concept-notes-mode-toggle">
                 <button type="button" class="concept-mode-btn active" data-mode="edit">Edit</button>
                 <button type="button" class="concept-mode-btn" data-mode="preview">Preview</button>
@@ -1437,7 +1718,7 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
                 <button type="button" class="cnote-tb-btn" data-action="code-inline" title="Inline code">\`c\`</button>
                 <button type="button" class="cnote-tb-btn" data-action="code-block" title="Code block">\`\`\`</button>
               </div>
-              <textarea class="editor-input concept-notes-textarea" placeholder="Enter markdown notes for this concept...">${concept.notes || ''}</textarea>
+              <textarea class="editor-input concept-notes-textarea" placeholder="Enter markdown notes for this concept..."></textarea>
             </div>
             <div class="concept-notes-preview-panel notes-render" style="display:none;"></div>
             <div class="concept-notes-actions">
@@ -1448,7 +1729,11 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
         `;
 
         const textarea = area.querySelector('.concept-notes-textarea') as HTMLTextAreaElement;
-        textarea?.focus();
+        const notesBefore = concept.notes;
+        textarea.value = concept.notes || '';
+        textarea.focus();
+        // Goes into the track as it is typed, so closing this box or adding a topic does not lose it
+        textarea.addEventListener('input', () => { concept.notes = textarea.value || undefined; });
 
         area.querySelectorAll<HTMLButtonElement>('.cnote-tb-btn').forEach(btn => {
           btn.addEventListener('mousedown', ev => {
@@ -1478,12 +1763,21 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
 
         area.querySelector('.concept-notes-save')?.addEventListener('click', () => {
           const notes = (area.querySelector('.concept-notes-textarea') as HTMLTextAreaElement).value.trim();
-          state.sections[si].items[ti].concepts[ci].notes = notes || undefined;
+          concept.notes = notes || undefined;
           renderSections(state);
         });
 
-        area.querySelector('.concept-notes-cancel')?.addEventListener('click', () => {
+        const cancelBtn = area.querySelector('.concept-notes-cancel') as HTMLButtonElement;
+        let asked = false;
+        cancelBtn.addEventListener('click', () => {
+          if (!asked && (concept.notes ?? '') !== (notesBefore ?? '')) {
+            asked = true;
+            cancelBtn.textContent = 'Click again to drop your changes';
+            return;
+          }
+          concept.notes = notesBefore;
           area.innerHTML = '';
+          onTrackChange();
         });
       });
     });
@@ -1514,6 +1808,9 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
           state.sections[sectionIndex].items[topicIndex].resources = [];
         }
         state.sections[sectionIndex].items[topicIndex].resources.push({ label, url });
+        const typed = pendingInputs.get(state.sections[sectionIndex].items[topicIndex]);
+        delete typed?.label;
+        delete typed?.url;
         renderSections(state);
       });
     });
@@ -1525,8 +1822,7 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
         const sectionIndex = parseInt(target.dataset.section!);
         const topicIndex = parseInt(target.dataset.topic!);
         const resourceIndex = parseInt(target.dataset.resource!);
-        state.sections[sectionIndex].items[topicIndex].resources.splice(resourceIndex, 1);
-        renderSections(state);
+        removePart(state, 'resources', resourceIndex, sectionIndex, topicIndex);
       });
     });
 
@@ -1564,10 +1860,75 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
         const sectionIndex = parseInt(target.dataset.section!);
         const topicIndex = parseInt(target.dataset.topic!);
         const prereqIndex = parseInt(target.dataset.prereq!);
-        state.sections[sectionIndex].items[topicIndex].prerequisites.splice(prereqIndex, 1);
-        renderSections(state);
+        removePart(state, 'prerequisites', prereqIndex, sectionIndex, topicIndex);
       });
     });
+  }
+
+  /** Take a part out of the track. It can be put back until the track is saved. */
+  function removePart(state: any, list: PartList, index: number, sectionIndex?: number, topicIndex?: number) {
+    const section = state.sections[sectionIndex ?? -1];
+    const topic = section?.items[topicIndex ?? -1];
+    const [part] = (list === 'sections' ? state.sections : list === 'items' ? section.items : topic[list]).splice(index, 1);
+    removedParts = [...removedParts, { list, index, sectionId: section?.id, topicId: topic?.id, part }].slice(-MAX_REMOVED);
+    renderSections(state);
+    showToast(`Removed ${partName(removedParts.at(-1)!)}.`, 'info', 8000, { label: 'Undo', run: () => putBackPart(state) });
+  }
+
+  /** Put back what was removed last */
+  function putBackPart(state: any) {
+    const last = removedParts.at(-1);
+    if (!last) return;
+    const section = state.sections.find((s: any) => s.id === last.sectionId) ?? state.sections[0];
+    const topic = topicsOf(state).find(t => t.id === last.topicId) ?? section?.items[0];
+    const list = last.list === 'sections' ? state.sections : last.list === 'items' ? section?.items : topic && (topic[last.list] ??= []);
+    if (!list) return;
+    list.splice(last.index, 0, last.part);
+    removedParts = removedParts.slice(0, -1);
+    renderSections(state);
+  }
+
+  function partName({ list, part }: RemovedPart): string {
+    if (list === 'prerequisites') return 'a prerequisite';
+    const kind = { sections: 'section', items: 'topic', concepts: 'concept', resources: 'link' }[list];
+    const name = part?.title || part?.name || part?.label;
+    return name ? `${kind} "${name}"` : `a ${kind}`;
+  }
+
+  function showRemovedParts(state: any) {
+    document.getElementById('removed-parts')?.remove();
+    const last = removedParts.at(-1);
+    if (!last) return;
+    const more = removedParts.length > 1 ? ` (and ${removedParts.length - 1} more before it)` : '';
+    const bar = draftBar([{
+      text: `Removed ${partName(last)}${more}. It can be put back until you save.`,
+      actions: [{ label: 'Put back', run: () => putBackPart(state) }],
+    }]);
+    bar.id = 'removed-parts';
+    document.getElementById('editor-form')?.before(bar);
+  }
+
+  /** Save also takes what was typed but not added yet. Returns false if a link is only half there. */
+  function addPendingInputs(state: any): boolean {
+    for (const topic of topicsOf(state) as any[]) {
+      const typed = pendingInputs.get(topic);
+      const label = typed?.label?.trim();
+      const url = typed?.url?.trim();
+      if (!label !== !url) {
+        showToast(`The link in "${topic.title || 'Untitled topic'}" needs both a label and an address. Finish it, or clear the box.`, 'error', 6000);
+        return false;
+      }
+    }
+    for (const topic of topicsOf(state) as any[]) {
+      const typed = pendingInputs.get(topic);
+      if (!typed) continue;
+      const name = typed.concept?.trim();
+      if (name && !topic.concepts?.some((c: any) => c.name === name)) (topic.concepts ??= []).push({ name });
+      if (typed.label?.trim()) (topic.resources ??= []).push({ label: typed.label.trim(), url: typed.url!.trim() });
+      pendingInputs.delete(topic);
+    }
+    renderSections(state);
+    return true;
   }
 
   function renderPreview(state: any) {
@@ -1576,7 +1937,7 @@ function initEditor(track: any, slug?: string | null, isImport: boolean = false)
 
     // Set trackSlug for progress tracking (use temp slug for new tracks)
     const params = new URLSearchParams(window.location.search);
-    const slug = params.get('track') || 'new-track-preview';
+    const slug = params.get('track') || previewSlug;
     (window as any).trackSlug = slug;
     (window as any).isCustomTrack = true;
 

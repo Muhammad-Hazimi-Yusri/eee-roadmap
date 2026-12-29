@@ -11,6 +11,16 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.41.0] - 2026-12-29
+
+### Added
+
+- **The field guide for GB, Ireland and Northern Ireland grid connection goes live.** Everything listed under 0.29.0 to 0.40.13 was built apart from the live site and is published with this version.
+
+### Changed
+
+- It is joined with the live site's fixes 0.28.1 to 0.28.4: kept notes and drafts, separate progress for each person, the safety notes and the picture credits. Where both had changed a note, the guide's more exact wording stays, with the same warnings.
+
 ## [0.40.13] - 2026-12-29
 
 ### Fixed
@@ -500,6 +510,87 @@ Three separate reviewers compared every statement, clause entry and curve with t
 - `gn-grid-forming` version updated to Issue 4 to match NESO's listing.
 
 ---
+
+## [0.28.4] - 2026-12-29
+
+### Fixed
+
+- **13 safety notes that could have led somebody into danger.** Each was checked again without knowing which text was new, against official guidance and makers' manuals. The notes now name the country whose rules they describe, and take the cautious choice where there is doubt.
+  - **Solar:** the shutdown order said to wait for the capacitors before opening the DC isolator, while the panels still keep them charged. A battery does the same, so it is isolated before the wait too. The cables from the panels stay live in daylight.
+  - **Arc flash:** face, head and hand protection was missing or incomplete, and the note chose PPE in a way NFPA 70E doesn't allow. The arcing current formula and the advice above 15 kV were wrong.
+  - **Shock:** RCDs for sockets and home lighting are required on every UK supply type, not just recommended. The earthing note now warns about a broken neutral-earth conductor.
+  - **Mains on a circuit board:** a formula gave spacings far too small for mains. The oscilloscope note now warns about the earth clip and probe ratings.
+  - **Cable damage:** the formula left out the size of the conductor.
+- **30 notes for the bench now have the warning they lacked**, from measuring and soldering to converters and circuit boards. They were found and checked in the same way.
+  - **Multimeter:** move the red lead back after measuring current, never break into a mains circuit, and don't take a zero reading as proof that a wire is dead.
+  - **Capacitors:** discharge them through a resistor and measure before touching. A rectifier on 230 V mains holds about 325 V DC. Only X and Y types belong on mains.
+  - **Soldering:** flux fume, flammable cleaner, lead on the hands and a hot iron left alone.
+  - **Other:** wire colours are not the same on mains, breadboards are for low voltage only, a heatsink can be live, and mains on a circuit board needs millimetres of spacing.
+- **39 notes on power systems, solar and batteries now have the warning they lacked**, or a wrong sentence put right.
+  - **At home:** never plug a generator or battery inverter into a socket, a battery can't be switched off, solar strings are live in daylight, and treat the neutral as live.
+  - **At work:** never open a current transformer's secondary under load, a stopped motor drive is not isolated, capacitors stay charged, and mismatched transformers must never be connected in parallel.
+  - **Put right:** the order of the fault currents close to a solidly earthed transformer, the phase shift of a Dy11 transformer, and the voltage factor for supplies that may be 10% high.
+- **103 pictures that never showed.** 88 had a wrong address. 15 don't exist: ten are replaced, five removed. Pictures that showed something other than their description are replaced too.
+
+### Added
+
+- **Credits page**, linked from the footer: the author and licence of every Wikimedia picture, the software and the hosted EU documents.
+
+## [0.28.3] - 2026-12-28
+
+### Fixed
+
+- **Deleting your own track could delete your notes on the site's track of the same name.** A custom track called "Fundamentals", "Core" or "Advanced" got the same address as the official one. New tracks get an address of their own. Deleting an older track at an official address leaves all notes there.
+- **Two people using one browser got each other's ticks.** Progress now belongs to the person who signed in. Signing out first sends the last changes, then puts that person's ticks away; they come back at the next sign-in. If the changes can't be sent, the site says so and keeps them. Signing out also works when the server can't be reached.
+- **Two topics with the same title in a custom track shared one note.** Each topic now has its own. A note that was shared is kept in both.
+- **A note on your own track had two homes.** One written in the track editor was missing from the concept window's edit box, and vanished from view when you added to it there. There is one place now. Where the two differed, both texts are kept.
+- Notes made in the Preview of a new track:
+  - They could move to another new track that was saved first.
+  - One still being typed was left behind by Save.
+  - Renaming the topic afterwards hid them.
+- The ✕ on a section, topic, concept, link or prerequisite can be undone until the track is saved, also after a reload. Cancel in the editor's note box asks before it drops a change.
+- Save now also takes a concept name or link that was typed but not added.
+- Coming back to one draft many times no longer pushes out other drafts.
+- Drafts survive the whole browser being killed or the battery dying: they are also kept in IndexedDB, which is written to the disk at once.
+- Two custom tracks with a topic and concept of the same name no longer share ticks.
+- Ticks and notes on concepts that were renamed on the site are shown again. `npm run validate` now fails if a published concept disappears without an entry in `content/renamed-concepts.json`.
+- When progress arrives from another device or tab, the page shows it at once. It no longer reloads itself while you are using it.
+- Track editor: text typed right after dragging a section or topic could land in another one, if the page was busy.
+- Signing in brings you back to the track or draft you were on.
+- The Verilog playground and the per-unit list keep what you typed. Lists that an example replaced can be brought back.
+- Grid Code viewer: removing an uploaded PDF asks first, and a damaged list of pins is set aside instead of replaced.
+
+## [0.28.2] - 2026-12-28
+
+### Fixed
+
+- **Text you were typing could be lost.** Notes and custom tracks were only stored when Save was pressed. Closing the tab, reloading, Cancel, or closing the window threw the rest away.
+  - Every change is now kept on the device as you type, and offered again when you come back. The editor says when it was last kept.
+  - Each tab keeps its own draft. Up to 30 are kept, or about 2 million characters; beyond that the oldest goes first.
+  - A draft goes away once it has reached your account, or when you discard it (two clicks).
+  - If the browser's storage is full, the editor says so and the page asks before closing.
+- **An older copy could overwrite a newer one.** If a note or track was changed in another tab or on another device since you started, the site now asks: keep both, use yours, or go back.
+- Two devices saving different notes or tracks at the same moment now both keep their changes.
+- An imported track survives a reload before it is saved.
+- Track editor:
+  - After dragging a section or topic, typing changed the wrong one.
+  - Adding a topic no longer clears a half-written note, concept name or resource.
+  - Renaming a track or topic no longer hides its notes: the track's address and the topic ids stay the same.
+  - The "Order" number is saved, and quotes in a title are kept.
+- Notes on concepts with a colon in their name are shown again after saving.
+
+## [0.28.1] - 2026-12-27
+
+### Fixed
+
+- **Progress could be lost when signed in.** The site compared this device's copy with the cloud copy and let one replace the other. Now every tick and untick carries its own time, and copies are merged item by item.
+  - Closing the tab within a second of a tick, or a failed upload, lost that tick on the next page load.
+  - Signing in while the download failed replaced the cloud copy with whatever was on that device.
+  - A second device with an older copy wiped newer ticks, and brought back items that had been unticked.
+  - A save that could not be read was replaced by an empty one. It is now set aside first.
+  - Importing with "replace" now holds after a sync.
+- **Custom tracks and notes could be wiped.** If they failed to load, the next save replaced them all. That save is now refused.
+- Older saves keep working, and fields this version does not know are kept.
 
 ## [0.28.0] - 2026-05-31
 
