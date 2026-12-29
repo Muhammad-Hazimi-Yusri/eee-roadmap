@@ -61,4 +61,23 @@ test.describe('Grid Code & Standards Viewer', () => {
     await page.keyboard.press('Escape');
     await expect(page.locator('.sp-paper')).toBeHidden();
   });
+
+  // The bar above the PDF once made this page twice as wide as a phone screen.
+  for (const width of [320, 393]) {
+    test(`catalogue and viewer fit a ${width} px screen`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 727 });
+      for (const [url, ready] of [
+        ['/tools/grid-code-viewer/', '.cat-group'],
+        ['/tools/grid-code-viewer/?doc=grid-code&view=viewer', '.vsp-bar'],
+      ]) {
+        await page.goto(url);
+        await expect(page.locator(ready).first()).toBeVisible();
+        const { content, screen } = await page.evaluate(() => ({
+          content: document.documentElement.scrollWidth,
+          screen: document.documentElement.clientWidth,
+        }));
+        expect(content, url).toBeLessThanOrEqual(screen + 1);
+      }
+    });
+  }
 });

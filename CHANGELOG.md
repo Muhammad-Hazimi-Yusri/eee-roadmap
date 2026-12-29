@@ -11,6 +11,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.40.12] - 2026-12-29
+
+### Fixed
+
+- **The Grid Code viewer fits a phone screen.** The row of buttons above the PDF didn't wrap, which made the page about twice as wide as the phone, and taps under the PDF were hard to aim. The buttons wrap now, and the list under the PDF (related clauses, outline, forms, notes) has room of its own instead of one cut-off line. A new browser test checks both views at two phone widths.
+
 ## [0.40.11] - 2026-12-29
 
 ### Fixed
