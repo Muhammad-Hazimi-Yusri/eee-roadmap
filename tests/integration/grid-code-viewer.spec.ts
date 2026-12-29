@@ -54,6 +54,8 @@ test.describe('Grid Code & Standards Viewer', () => {
     await page.waitForSelector('.cat-group');
     await page.keyboard.press('Control+k');
     await expect(page.locator('.sp-paper')).toBeVisible();
+    // Only the viewer's own search opens, not the header's site search as well
+    await expect(page.locator('#search-modal')).toBeHidden();
     await page.locator('.sp-input').fill('fault ride through');
     // At least one result should appear
     await expect(page.locator('.sp-item').first()).toBeVisible({ timeout: 5000 });

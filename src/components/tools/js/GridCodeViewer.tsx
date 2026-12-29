@@ -53,16 +53,20 @@ export default function GridCodeViewer() {
     return () => window.removeEventListener('popstate', onPop);
   }, []);
 
-  // ⌘K / Ctrl+K to open the search palette
+  // ⌘K / Ctrl+K to open the search palette. Caught before the header's site
+  // search sees it, or both would open. Escape closes it wherever the focus is.
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
+        e.stopPropagation();
         setPaletteOpen(o => !o);
+      } else if (e.key === 'Escape') {
+        setPaletteOpen(false);
       }
     }
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
   }, []);
 
   const setFacets = useCallback((facets: FacetState | undefined) => {

@@ -11,6 +11,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.40.13] - 2026-12-29
+
+### Fixed
+
+- **Ctrl+K in the Grid Code viewer opens one search, not two.** The site's own search opened on top of the viewer's and took the cursor, so Escape closed only one of them. On that page the shortcut now belongs to the viewer, and Escape always closes its search.
+
 ## [0.40.12] - 2026-12-29
 
 ### Fixed
