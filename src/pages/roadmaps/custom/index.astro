@@ -79,9 +79,15 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
 </script>
 
 <script>
-  import { getCurrentUserId, isContentLoaded, loadCustomContent, updateCustomContent } from '../../../lib/sync';
-  import { fingerprint, keepReplaced, listDrafts, startDraft, type Draft } from '../../../utils/drafts';
-  import { askBeforeLosing, askWhichVersion, draftBar, draftTime, showDraftStatus } from '../../../utils/draftUi';
+  import { adoptLocalProgress, getCurrentUserId, isContentLoaded, loadCustomContent, updateCustomContent } from '../../../lib/sync';
+  import {
+    fingerprint, hasLockedDrafts, keepReplaced, listDrafts, renameDraftTargets, restoreDrafts, startDraft, type Draft,
+  } from '../../../utils/drafts';
+  import { askBeforeLosing, askWhichVersion, draftBar, draftTime, NO_ROOM_TO_REPLACE, showDraftStatus } from '../../../utils/draftUi';
+  import {
+    freeId, notesInside, renameNotes, saveTypedNotes, tickMoves, tidyContent, tidyTrack, topicsOf, withNotes, withoutNotes,
+  } from '../../../utils/trackNotes';
+  import { trackMoves } from '../../../utils/progressKeys';
   import { renderRoadmapHtml } from '../../../utils/renderRoadmap';
   import { initRoadmapInteractions } from '../../../utils/roadmapInteractions';
   import { parseNotesClient } from '../../../utils/parseNotesClient';
@@ -104,16 +110,34 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
     keepIds?: string[];
     /** Half-typed concept names and resources */
     pending?: PendingInput[];
+    /** The notes as they were when the editor opened, by "topic id/concept name" */
+    openedNotes?: Record<string, string>;
+    /** Until the first save: the name that notes and ticks made in Preview are filed under */
+    previewSlug?: string;
+    /** What was taken out with a cross, latest last, so that it can be put back */
+    removed?: RemovedPart[];
   }
+  type PartList = 'sections' | 'items' | 'concepts' | 'resources' | 'prerequisites';
+  interface RemovedPart { list: PartList; index: number; sectionId?: string; topicId?: string; part: any }
   interface PendingInput { section: number; topic: number; concept?: string; label?: string; url?: string }
 
   /** Topics and sections whose id must stay, and text typed in a topic's one-line fields */
   const keptIds = new WeakSet<object>();
   const pendingInputs = new WeakMap<object, Omit<PendingInput, 'section' | 'topic'>>();
+  /** True while the sections are drawn again */
+  let drawing = false;
   /** Called after every change in the editor */
   let onTrackChange: () => void = () => {};
 
-  const PREVIEW_SLUG = 'new-track-preview';
+  /** Earlier versions filed the preview notes of every new track under this one name */
+  const SHARED_PREVIEW_SLUG = 'new-track-preview';
+  let previewSlug = SHARED_PREVIEW_SLUG;
+
+  const MAX_REMOVED = 20;
+  let removedParts: RemovedPart[] = [];
+
+  /** Addresses of the site's own tracks: a custom track may not have the same one, or they would share notes */
+  const officialSlugs = (): string[] => ((window as any).officialTracksData || []).map((t: any) => t.slug);
 
   function esc(text: unknown): string {
     return String(text ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -547,6 +571,7 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
     const errorEl = document.getElementById('track-error');
 
     const owner = await getCurrentUserId();
+    await restoreDrafts();
     const draftId = params.get('draft');
     const newDrafts = () => listDrafts<TrackDraft>('track', owner, target => target === 'new');
 
@@ -562,8 +587,12 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
       }
       
       try {
-        // conceptNotes, if present, are saved with the track
-        const { conceptNotes, ...track } = JSON.parse(importData);
+        // conceptNotes, if present, are saved with the track. Those of its concepts go into the editor.
+        const { conceptNotes = {}, ...file } = JSON.parse(importData);
+        const oldSlug = Object.keys(conceptNotes)[0]?.split('/')[0] ?? 'imported';
+        tidyTrack(file, oldSlug, conceptNotes);
+        const track = withNotes(file, oldSlug, conceptNotes);
+        for (const key of Object.keys(notesInside(track))) delete conceptNotes[`${oldSlug}/${key}`];
         const kept = initEditor({ track, importedNotes: conceptNotes }, { owner, isImport: true });
         // The import is a draft now; without one, a reload needs the original again
         if (kept) sessionStorage.removeItem('eee-import-track');
@@ -580,6 +609,7 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
     if (isNewMode) {
       const drafts = newDrafts();
       const draft = drafts.find(d => d.id === draftId) ?? null;
+      if (!draft && hasLockedDrafts('track', owner)) showToast('You have an unsaved track here. Sign in to see it.', 'info', 7000);
       initEditor(draft?.value ?? { track: null }, { owner, draft, drafts });
       return;
     }
@@ -592,10 +622,16 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
 
     try {
       const content = await loadCustomContent();
+      const split = tidyContent(content, slug);
       const track = content.tracks?.[slug];
+      if (track) adoptLocalProgress(() => tickMoves(track, slug, split));
+      const conceptNotes = content.conceptNotes ?? {};
+      if (isContentLoaded(content)) (window as any).conceptNotes = conceptNotes;
+      // Versions of a track are compared without the notes: those are saved one by one
       const base = fingerprint(track);
+      const saved = track && withNotes(track, slug, conceptNotes);
       const drafts = listDrafts<TrackDraft>('track', owner, target => target === slug)
-        .filter(d => fingerprint(d.value.track) !== base || d.value.pending?.length);
+        .filter(d => fingerprint(d.value.track) !== fingerprint(saved) || d.value.pending?.length);
 
       if (isEditMode) {
         // Continue the draft asked for, or else the newest one that started from the version saved now.
@@ -604,7 +640,8 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
           ?? drafts.find(d => !d.replaced && (d.base === base || !isContentLoaded(content)))
           ?? null;
         if (track || draft) {
-          initEditor(draft?.value ?? { track }, { owner, slug, base, draft, drafts });
+          const start = saved ? { track: saved, openedNotes: notesInside(saved) } : { track };
+          initEditor(draft?.value ?? start, { owner, slug, base, draft, drafts });
           return;
         }
       }
@@ -668,10 +705,8 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
         container.innerHTML = renderRoadmapHtml(track.sections);
       }
 
-      // Build conceptData for ConceptWindows (merge conceptNotes from Supabase)
-      const conceptNotes = content.conceptNotes || {};
-      (window as any).conceptNotes = conceptNotes;
-      await buildConceptData(track.sections, slug, conceptNotes);
+      // Build conceptData for ConceptWindows, which adds the user's own notes
+      await buildConceptData(track.sections);
 
       // Initialize interactions for the rendered roadmap
       initRoadmapInteractions();
@@ -700,7 +735,7 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
     }
   }
 
-  async function buildConceptData(sections: any[], slug: string, conceptNotes: Record<string, string>) {
+  async function buildConceptData(sections: any[]) {
     const conceptData: Record<string, Record<string, { notesHtml?: string; isCustom?: boolean; isOfficial?: boolean }>> = {};
 
     // Only load the library if this track has official concept refs
@@ -734,14 +769,11 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
               if (!base) continue; // Skip unknown refs gracefully
               displayName = base.name;
               isOfficial = true;
-              // User override notes take priority, then fall back to library notes
-              const noteKey = `${slug}/${item.id}/${base.name}`;
-              rawNotes = conceptNotes[noteKey] || concept.notes || base.notes || '';
+              rawNotes = base.notes || '';
             } else {
-              // Legacy inline format ({ name, notes?, notesHtml? }) or { type: 'custom', name, notes? }
+              // Legacy inline format ({ name, notesHtml? }) or { type: 'custom', name }
               displayName = concept.name;
-              const noteKey = `${slug}/${item.id}/${concept.name}`;
-              rawNotes = conceptNotes[noteKey] || concept.notesHtml || concept.notes || '';
+              rawNotes = concept.notesHtml || '';
             }
 
             conceptData[item.id][displayName] = {
@@ -813,10 +845,16 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
     const editorState = track ? structuredClone(track) : getEmptyTrack();
     editorState.sections = withoutNullItems(editorState.sections);
     const allItems = () => editorState.sections.flatMap((s: any) => [s, ...s.items]);
+    previewSlug = start.previewSlug ?? `${SHARED_PREVIEW_SLUG}-${Math.random().toString(36).slice(2, 10)}`;
+    removedParts = start.removed ?? [];
 
     // Notes, progress and prerequisites point at these ids, so a new title must not change them
     const keepIds = start.keepIds ?? (track ? allItems().map((item: any) => item.id) : []);
-    allItems().forEach((item: any) => { if (keepIds.includes(item.id)) keptIds.add(item); });
+    const keepListedIds = () => {
+      const removed = removedParts.flatMap(({ part }) => (typeof part === 'object' ? [part, ...(part.items ?? [])] : []));
+      [...allItems(), ...removed].forEach((item: any) => { if (keepIds.includes(item.id)) keptIds.add(item); });
+    };
+    keepListedIds();
     for (const { section, topic, ...typed } of start.pending ?? []) {
       const item = editorState.sections[section]?.items[topic];
       if (item) pendingInputs.set(item, typed);
@@ -828,6 +866,9 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
     const snapshot = (): TrackDraft => ({
       track: editorState,
       importedNotes: start.importedNotes,
+      openedNotes: start.openedNotes,
+      ...(!slug && { previewSlug }),
+      ...(removedParts.length && { removed: removedParts }),
       keepIds,
       pending: editorState.sections.flatMap((s: any, section: number) => s.items.flatMap((item: any, topic: number) => {
         const typed = pendingInputs.get(item);
@@ -871,6 +912,10 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
     document.getElementById('preview-toggle-btn')?.addEventListener('click', () => {
       if (editorContainer) editorContainer.hidden = true;
       if (previewContainer) previewContainer.hidden = false;
+      // Notes and ticks made in Preview belong to these topics from now on, whatever their titles become
+      for (const item of allItems()) if (item.id && !keepIds.includes(item.id)) keepIds.push(item.id);
+      keepListedIds();
+      onTrackChange();
       renderPreview(editorState);
     });
 
@@ -911,6 +956,7 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
         showToast('Could not generate a valid slug from title', 'error');
         return;
       }
+      if (!addPendingInputs(editorState)) return;
 
       setSaving(true);
       try {
@@ -930,7 +976,8 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
 
     // Save to the account. Returns the track's slug, or null if nothing was saved.
     async function saveTrack(): Promise<string | null> {
-      const track = structuredClone(editorState);
+      const track = withoutNotes(editorState);
+      const typed = notesInside(editorState);
       let seen = base;
       let asCopy = false;
 
@@ -938,9 +985,11 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
         let target = '';
         let theirs: any = null;
         const result = await updateCustomContent(content => {
+          if (slug) tidyContent(content, slug);
+          const notes = (content.conceptNotes ??= {});
           const tracks = (content.tracks ??= {}) as Record<string, any>;
-          const titleTaken = (title: string) =>
-            Object.values(tracks).some(t => t?.meta?.title?.trim().toLowerCase() === title.trim().toLowerCase());
+          const titled = (title: string) =>
+            Object.keys(tracks).find(key => tracks[key]?.meta?.title?.trim().toLowerCase() === title.trim().toLowerCase());
           theirs = null;
 
           if (slug && !asCopy) {
@@ -948,41 +997,46 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
             target = slug;
             const current = tracks[slug];
             if (current && ![seen, fingerprint(track)].includes(fingerprint(current))) {
-              theirs = current;
+              theirs = withNotes(current, slug, notes);
               return false;
             }
           } else {
             if (asCopy) {
               let copy = `${editorState.meta.title.trim()} (my copy)`;
-              for (let n = 2; titleTaken(copy); n++) copy = `${editorState.meta.title.trim()} (my copy ${n})`;
+              for (let n = 2; titled(copy); n++) copy = `${editorState.meta.title.trim()} (my copy ${n})`;
               track.meta.title = copy;
-            } else if (titleTaken(track.meta.title)) {
-              return false;
             }
-            target = generateSlug(track.meta.title);
-            for (let n = 2; tracks[target]; n++) target = `${generateSlug(track.meta.title)}-${n}`;
+            const existing = titled(track.meta.title);
+            if (existing) tidyContent(content, existing);
+            // The very same track: an earlier Save arrived, but its answer was lost
+            if (existing && fingerprint(tracks[existing]) !== fingerprint(track)) return false;
+            target = existing ?? freeId(generateSlug(track.meta.title), id => !!tracks[id] || officialSlugs().includes(id));
           }
           tracks[target] = track;
 
           // Notes that belong to this track but are stored under another name
-          const notes = (content.conceptNotes ??= {});
-          const moveNotes = (from: string, keep: boolean) => {
-            for (const [key, value] of Object.entries(notes)) {
-              if (!key.startsWith(`${from}/`)) continue;
-              notes[target + key.slice(from.length)] = value;
-              if (!keep) delete notes[key];
-            }
-          };
-          if (asCopy && slug) moveNotes(slug, true);
-          if (!slug) moveNotes(PREVIEW_SLUG, false);
+          const own = new Set(topicsOf(track).flatMap(t => (t.concepts ?? []).map(c => `${t.id}/${c.name}`)));
+          if (asCopy && slug) renameNotes(notes, slug, target, true, rest => own.has(rest));
+          if (!slug) {
+            renameNotes(notes, previewSlug, target);
+            renameNotes(notes, SHARED_PREVIEW_SLUG, target, false, rest => own.has(rest));
+          }
           for (const [key, value] of Object.entries(start.importedNotes ?? {})) {
             // Key format: "old-slug/topic-id/concept-name"
             const rest = key.split('/').slice(1);
             if (rest.length >= 2) notes[[target, ...rest].join('/')] = value;
           }
+          saveTypedNotes(track, target, notes, typed, start.openedNotes ?? {});
         });
 
-        if (result === 'saved') return target;
+        if (result === 'saved') {
+          // A note still being typed in Preview is offered again on the saved track
+          const inPreview = `${previewSlug}/`;
+          if (!slug) renameDraftTargets('note', name => (name.startsWith(inPreview) ? `${target}/${name.slice(inPreview.length)}` : name));
+          const oldAddress = slug ?? previewSlug;
+          if (oldAddress !== target) adoptLocalProgress(state => trackMoves(state, oldAddress, target));
+          return target;
+        }
         if (result === 'failed') {
           showToast(owner ? 'Could not reach your account. Your changes are kept here; try Save again.'
             : 'Sign in to save. Your changes are kept as a draft on this device.', 'error', 6000);
@@ -998,11 +1052,15 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
         if (choice === 'both') {
           asCopy = true;
         } else {
-          keepReplaced({
+          const kept = keepReplaced({
             kind: 'track', target: slug!, label: theirs.meta?.title ?? slug, owner,
             value: { track: theirs } satisfies TrackDraft, base: fingerprint(track),
           });
-          seen = fingerprint(theirs);
+          if (!kept) {
+            showToast(NO_ROOM_TO_REPLACE, 'error', 8000);
+            return null;
+          }
+          seen = fingerprint(withoutNotes(theirs));
         }
       }
     }
@@ -1105,6 +1163,7 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
 
     // Every field's own listener has updated the state by the time the event gets here
     const typed = (e: Event) => {
+      if (drawing) return; // a field that is being replaced says "change" once more, with text that was already handled
       const input = e.target as HTMLInputElement;
       const field = input.matches('.editor-concept-input') ? 'concept'
         : input.matches('.editor-resource-label') ? 'label'
@@ -1156,12 +1215,21 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
   function renderSections(state: any) {
     const container = document.getElementById('sections-container');
     if (!container) return;
+    showRemovedParts(state);
+    drawing = true;
+    try {
+      drawSections(state, container);
+    } finally {
+      drawing = false;
+    }
+    onTrackChange();
+  }
 
+  function drawSections(state: any, container: HTMLElement) {
     if (state.sections.length === 0) {
       container.innerHTML = '<p class="text-muted">No sections yet. Add one below.</p>';
       // Don't return early - still need to bind Add Section button
       bindSectionEvents(state);
-      onTrackChange();
       return;
     }
 
@@ -1208,7 +1276,6 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
         if (input && value) input.value = value;
       }
     }));
-    onTrackChange();
 
     // Initialize drag-and-drop for sections
     const sectionsContainer = document.getElementById('sections-container');
@@ -1228,13 +1295,14 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
         bubbleScroll: true,
         scrollSensitivity: 100,
         scrollSpeed: 15,
-        onEnd: (evt) => {
-          if (evt.oldIndex !== undefined && evt.newIndex !== undefined) {
-            const [moved] = state.sections.splice(evt.oldIndex, 1);
-            state.sections.splice(evt.newIndex, 0, moved);
-            // The fields carry their position, so draw them again
-            setTimeout(() => renderSections(state));
-          }
+        onEnd: ({ oldIndex, newIndex }) => {
+          if (oldIndex === undefined || newIndex === undefined) return;
+          // The fields carry their position. Move and draw in one step, or text typed in between goes to the wrong section.
+          setTimeout(() => {
+            const [moved] = state.sections.splice(oldIndex, 1);
+            state.sections.splice(newIndex, 0, moved);
+            renderSections(state);
+          });
         }
       });
     }
@@ -1258,12 +1326,14 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
           bubbleScroll: true,
           scrollSensitivity: 100,
           scrollSpeed: 15,
-          onEnd: (evt) => {
-            if (evt.oldIndex !== undefined && evt.newIndex !== undefined) {
-              const [moved] = state.sections[sectionIndex].items.splice(evt.oldIndex, 1);
-              state.sections[sectionIndex].items.splice(evt.newIndex, 0, moved);
-              setTimeout(() => renderSections(state));
-            }
+          onEnd: ({ oldIndex, newIndex }) => {
+            if (oldIndex === undefined || newIndex === undefined) return;
+            setTimeout(() => {
+              const { items } = state.sections[sectionIndex];
+              const [moved] = items.splice(oldIndex, 1);
+              items.splice(newIndex, 0, moved);
+              renderSections(state);
+            });
           }
         });
         topicsSortables.push(sortable);
@@ -1384,7 +1454,10 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
         state.sections[sectionIndex].title = target.value;
         // Update ID based on title, unless notes and links already use it
         const section = state.sections[sectionIndex];
-        if (!keptIds.has(section)) section.id = generateSlug(target.value) || `section-${Date.now()}`;
+        if (!keptIds.has(section)) {
+          section.id = freeId(generateSlug(target.value) || `section-${Date.now()}`,
+            id => state.sections.some((s: any) => s !== section && s.id === id));
+        }
       });
     });
 
@@ -1397,7 +1470,10 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
         state.sections[sectionIndex].items[topicIndex].title = target.value;
         // Update ID based on title, unless notes and links already use it
         const topic = state.sections[sectionIndex].items[topicIndex];
-        if (!keptIds.has(topic)) topic.id = generateSlug(target.value) || `topic-${Date.now()}`;
+        if (!keptIds.has(topic)) {
+          topic.id = freeId(generateSlug(target.value) || `topic-${Date.now()}`,
+            id => topicsOf(state).some(t => t !== topic && t.id === id));
+        }
       });
     });
 
@@ -1415,9 +1491,7 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
     document.querySelectorAll('.remove-section-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
         const target = e.target as HTMLButtonElement;
-        const sectionIndex = parseInt(target.dataset.section!);
-        state.sections.splice(sectionIndex, 1);
-        renderSections(state);
+        removePart(state, 'sections', parseInt(target.dataset.section!));
       });
     });
 
@@ -1511,8 +1585,7 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
         const target = e.target as HTMLButtonElement;
         const sectionIndex = parseInt(target.dataset.section!);
         const topicIndex = parseInt(target.dataset.topic!);
-        state.sections[sectionIndex].items.splice(topicIndex, 1);
-        renderSections(state);
+        removePart(state, 'items', topicIndex, sectionIndex);
       });
     });
 
@@ -1546,8 +1619,7 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
         const sectionIndex = parseInt(target.dataset.section!);
         const topicIndex = parseInt(target.dataset.topic!);
         const conceptIndex = parseInt(target.dataset.concept!);
-        state.sections[sectionIndex].items[topicIndex].concepts.splice(conceptIndex, 1);
-        renderSections(state);
+        removePart(state, 'concepts', conceptIndex, sectionIndex, topicIndex);
       });
     });
 
@@ -1695,7 +1767,14 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
           renderSections(state);
         });
 
-        area.querySelector('.concept-notes-cancel')?.addEventListener('click', () => {
+        const cancelBtn = area.querySelector('.concept-notes-cancel') as HTMLButtonElement;
+        let asked = false;
+        cancelBtn.addEventListener('click', () => {
+          if (!asked && (concept.notes ?? '') !== (notesBefore ?? '')) {
+            asked = true;
+            cancelBtn.textContent = 'Click again to drop your changes';
+            return;
+          }
           concept.notes = notesBefore;
           area.innerHTML = '';
           onTrackChange();
@@ -1743,8 +1822,7 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
         const sectionIndex = parseInt(target.dataset.section!);
         const topicIndex = parseInt(target.dataset.topic!);
         const resourceIndex = parseInt(target.dataset.resource!);
-        state.sections[sectionIndex].items[topicIndex].resources.splice(resourceIndex, 1);
-        renderSections(state);
+        removePart(state, 'resources', resourceIndex, sectionIndex, topicIndex);
       });
     });
 
@@ -1782,10 +1860,75 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
         const sectionIndex = parseInt(target.dataset.section!);
         const topicIndex = parseInt(target.dataset.topic!);
         const prereqIndex = parseInt(target.dataset.prereq!);
-        state.sections[sectionIndex].items[topicIndex].prerequisites.splice(prereqIndex, 1);
-        renderSections(state);
+        removePart(state, 'prerequisites', prereqIndex, sectionIndex, topicIndex);
       });
     });
+  }
+
+  /** Take a part out of the track. It can be put back until the track is saved. */
+  function removePart(state: any, list: PartList, index: number, sectionIndex?: number, topicIndex?: number) {
+    const section = state.sections[sectionIndex ?? -1];
+    const topic = section?.items[topicIndex ?? -1];
+    const [part] = (list === 'sections' ? state.sections : list === 'items' ? section.items : topic[list]).splice(index, 1);
+    removedParts = [...removedParts, { list, index, sectionId: section?.id, topicId: topic?.id, part }].slice(-MAX_REMOVED);
+    renderSections(state);
+    showToast(`Removed ${partName(removedParts.at(-1)!)}.`, 'info', 8000, { label: 'Undo', run: () => putBackPart(state) });
+  }
+
+  /** Put back what was removed last */
+  function putBackPart(state: any) {
+    const last = removedParts.at(-1);
+    if (!last) return;
+    const section = state.sections.find((s: any) => s.id === last.sectionId) ?? state.sections[0];
+    const topic = topicsOf(state).find(t => t.id === last.topicId) ?? section?.items[0];
+    const list = last.list === 'sections' ? state.sections : last.list === 'items' ? section?.items : topic && (topic[last.list] ??= []);
+    if (!list) return;
+    list.splice(last.index, 0, last.part);
+    removedParts = removedParts.slice(0, -1);
+    renderSections(state);
+  }
+
+  function partName({ list, part }: RemovedPart): string {
+    if (list === 'prerequisites') return 'a prerequisite';
+    const kind = { sections: 'section', items: 'topic', concepts: 'concept', resources: 'link' }[list];
+    const name = part?.title || part?.name || part?.label;
+    return name ? `${kind} "${name}"` : `a ${kind}`;
+  }
+
+  function showRemovedParts(state: any) {
+    document.getElementById('removed-parts')?.remove();
+    const last = removedParts.at(-1);
+    if (!last) return;
+    const more = removedParts.length > 1 ? ` (and ${removedParts.length - 1} more before it)` : '';
+    const bar = draftBar([{
+      text: `Removed ${partName(last)}${more}. It can be put back until you save.`,
+      actions: [{ label: 'Put back', run: () => putBackPart(state) }],
+    }]);
+    bar.id = 'removed-parts';
+    document.getElementById('editor-form')?.before(bar);
+  }
+
+  /** Save also takes what was typed but not added yet. Returns false if a link is only half there. */
+  function addPendingInputs(state: any): boolean {
+    for (const topic of topicsOf(state) as any[]) {
+      const typed = pendingInputs.get(topic);
+      const label = typed?.label?.trim();
+      const url = typed?.url?.trim();
+      if (!label !== !url) {
+        showToast(`The link in "${topic.title || 'Untitled topic'}" needs both a label and an address. Finish it, or clear the box.`, 'error', 6000);
+        return false;
+      }
+    }
+    for (const topic of topicsOf(state) as any[]) {
+      const typed = pendingInputs.get(topic);
+      if (!typed) continue;
+      const name = typed.concept?.trim();
+      if (name && !topic.concepts?.some((c: any) => c.name === name)) (topic.concepts ??= []).push({ name });
+      if (typed.label?.trim()) (topic.resources ??= []).push({ label: typed.label.trim(), url: typed.url!.trim() });
+      pendingInputs.delete(topic);
+    }
+    renderSections(state);
+    return true;
   }
 
   function renderPreview(state: any) {
@@ -1794,7 +1937,7 @@ const officialTracksData = getAllTracks().map(({ slug, meta }) => ({
 
     // Set trackSlug for progress tracking (use temp slug for new tracks)
     const params = new URLSearchParams(window.location.search);
-    const slug = params.get('track') || PREVIEW_SLUG;
+    const slug = params.get('track') || previewSlug;
     (window as any).trackSlug = slug;
     (window as any).isCustomTrack = true;
 

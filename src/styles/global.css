@@ -868,6 +868,23 @@
     max-width: min(420px, calc(100vw - 3rem));
   }
 
+  /* Clear of the Preferences button, which sits in the same corner */
+  .app-toast:has(.app-toast__action) {
+    bottom: 5rem;
+    z-index: 10001;
+  }
+
+  .app-toast__action {
+    margin-left: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    background: none;
+    border: 1px solid currentcolor;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+
   .app-toast--visible {
     opacity: 1;
     transform: translateY(0);

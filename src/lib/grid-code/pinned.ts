@@ -12,14 +12,18 @@ export interface Pin {
 
 function safeRead(): Pin[] {
   if (typeof window === 'undefined') return [];
+  let raw: string | null = null;
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
+    if (Array.isArray(parsed)) return parsed;
+  } catch { /* handled below */ }
+  // Unreadable: set it aside, so that the next pin does not replace the whole list for good
+  try {
+    if (raw) window.localStorage.setItem(`${STORAGE_KEY}-damaged`, raw);
+  } catch { /* storage full or blocked */ }
+  return [];
 }
 
 function safeWrite(pins: Pin[]): void {

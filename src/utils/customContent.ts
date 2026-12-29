@@ -3,6 +3,7 @@
 import type { CustomConcept } from '../types/custom-content';
 import { isContentLoaded, loadCustomContent } from '../lib/sync';
 import { showToast } from './toast';
+import { removeTrack, tidyContent } from './trackNotes';
 
 /**
  * Injects custom concepts into existing topics on the current roadmap page.
@@ -205,8 +206,9 @@ export async function injectCustomTracks(): Promise<void> {
   const userId = await getCurrentUserId();
   
   // Tracks that were being written but never saved, on this device
-  const { hasLockedDrafts, listDrafts } = await import('./drafts');
+  const { hasLockedDrafts, listDrafts, restoreDrafts } = await import('./drafts');
   const { draftTime } = await import('./draftUi');
+  await restoreDrafts();
   const drafts = listDrafts<{ track: unknown }>('track', userId).filter(d => !d.replaced);
 
   if (hasLockedDrafts('track', userId)) showToast('You have an unsaved track here. Sign in to see it.', 'info', 7000);
@@ -337,28 +339,31 @@ function openImportDialog(): void {
 }
 
 /**
- * Loads user concept notes into window.conceptNotes.
- * Call this after page load and auth state is resolved.
+ * Loads user concept notes into window.conceptNotes, once. If that fails they stay unset, so the next call tries again.
+ * Notes that an earlier version kept inside a custom track are among them.
  */
 export async function loadConceptNotes(): Promise<void> {
+  const page = window as unknown as { conceptNotes?: Record<string, string>; isCustomTrack?: boolean; trackSlug?: string };
+  if (page.conceptNotes) return;
   const content = await loadCustomContent();
-  if (isContentLoaded(content)) (window as any).conceptNotes = content.conceptNotes || {};
+  if (!isContentLoaded(content)) return;
+  if (page.isCustomTrack && page.trackSlug) tidyContent(content, page.trackSlug);
+  page.conceptNotes ??= content.conceptNotes ?? {};
+}
+
+/** Is this address one of the site's own tracks? If the page doesn't know, assume so: then no notes are deleted. */
+function isSiteTrack(slug: string): boolean {
+  type SiteTracks = { slug: string }[] | undefined;
+  const page = window as unknown as { officialTracksData: SiteTracks; tracksData: SiteTracks };
+  return (page.officialTracksData ?? page.tracksData)?.some(track => track.slug === slug) ?? true;
 }
 
 /**
- * Deletes a custom track and all associated data (concepts, conceptNotes).
+ * Deletes a custom track with the notes on its own topics.
  */
 export async function deleteCustomTrack(slug: string): Promise<boolean> {
   const { updateCustomContent } = await import('../lib/sync');
-  const prefix = `${slug}/`;
-  const withoutTrack = <V>(map: Record<string, V> = {}): Record<string, V> =>
-    Object.fromEntries(Object.entries(map).filter(([key]) => !key.startsWith(prefix)));
-
-  const result = await updateCustomContent(content => {
-    if (content.tracks) delete content.tracks[slug];
-    content.concepts = withoutTrack(content.concepts);
-    content.conceptNotes = withoutTrack(content.conceptNotes);
-  });
+  const result = await updateCustomContent(content => removeTrack(content, slug, isSiteTrack(slug)));
   return result === 'saved';
 }
 

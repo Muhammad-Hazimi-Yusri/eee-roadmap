@@ -93,6 +93,24 @@ export function setItems(
   return withItems(state, items);
 }
 
+/**
+ * Items that got another key. The new key takes over the state of the old one, unless it already has a state of its
+ * own. The old key stays as it was. Returns the same object if there was nothing to do.
+ */
+export function adoptItems(state: ProgressState, moves: Iterable<readonly [from: string, to: string]>): ProgressState {
+  const items = resolveAll(state);
+  let changed = false;
+  for (const [from, to] of moves) {
+    for (const field of FIELDS) {
+      const mark = items[field].get(from);
+      if (!mark || items[field].has(to)) continue;
+      items[field].set(to, mark);
+      changed = true;
+    }
+  }
+  return changed ? withItems(state, items) : state;
+}
+
 /** Add everything in an imported file. */
 export function addProgress(current: ProgressState, imported: ProgressState): ProgressState {
   return FIELDS.reduce((state, field) => setItems(state, field, strings(imported[field]), true), current);
