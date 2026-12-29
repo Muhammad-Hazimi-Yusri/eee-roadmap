@@ -165,12 +165,12 @@ concepts:
 
       | Primary | Secondary | Phase Shift | Typical Use |
       |---------|-----------|-------------|-------------|
-      | Δ | Y | 30° lag | Step-up at generators |
-      | Y | Δ | 30° lead | Step-down distribution |
+      | Δ | Y | 30° lead or lag (see vector group) | Step-up at generators |
+      | Y | Δ | 30° lead or lag (see vector group) | Step-down distribution |
       | Y | Y | 0° | Autotransformers |
       | Δ | Δ | 0° | Industrial loads |
 
-      **Vector groups** (IEC notation): Dy11 means Delta primary, wye secondary, 30° lag (11 o'clock position).
+      **Vector groups** (IEC notation): Dy11 means delta high-voltage side, wye low-voltage side, with the low-voltage side 30° ahead (11 o'clock position).
 
       **Grounding considerations:**
       - Wye: Can ground neutral (limits fault current, allows ground fault detection)
@@ -246,7 +246,7 @@ concepts:
       **Grounding (earthing)** provides safety and defines system behavior during faults.
 
       **Two distinct concepts:**
-      - **Equipment grounding**: Metal enclosures bonded to earth (safety)
+      - **Equipment grounding**: Metal enclosures bonded to earth (safety). An earth rod alone is not enough: it usually passes too little current to trip a fuse or breaker, so an RCD is needed too (UK and Ireland: TT systems)
       - **System grounding**: Neutral connection to earth (fault behavior)
 
       **System grounding types:**
@@ -276,7 +276,7 @@ concepts:
       - Step: Voltage between feet during ground fault
       - Grounding grid design limits these during faults
 
-      **Ground resistance testing**: Fall-of-potential method measures electrode resistance. Target: <5Ω for most systems, <1Ω for substations.
+      **Ground resistance testing**: Fall-of-potential method measures electrode resistance. Before you disconnect an earth to test it, switch off and isolate every supply to the installation (solar, battery and generator too), and reconnect the earth before switching on again. Never disconnect the earth of a live substation. Target: <5Ω for most systems, <1Ω for substations.
   h-bridge:
     name: H-bridge
     notes: |

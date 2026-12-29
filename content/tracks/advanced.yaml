@@ -86,7 +86,7 @@ sections:
 
                 ## Dead-Time Effects
 
-                Dead-time causes output voltage distortion, especially at low currents where the distortion is a larger percentage of the fundamental. Compensation techniques exist in most modern motor drive ICs.
+                Dead-time causes output voltage distortion, especially at low currents where the distortion is a larger percentage of the fundamental. But never remove it or go below the datasheet minimum: without it both switches of a leg can conduct, short the DC supply and burst. Compensation techniques exist in most modern motor drive ICs.
           - ref: thd
         resources:
           - label: MIT OCW 6.334
@@ -330,7 +330,7 @@ sections:
           - ref: grid-synchronization
             override:
               notes_replace: |
-                **Synchronization** - connecting a generator to the grid requires matching voltage, frequency, phase, and sequence.
+                **Synchronization** - connecting a generator to the grid requires matching voltage, frequency, phase, and sequence. **Never try this with a home or portable generator.** It is work for trained staff with approved protection, agreed with the network operator.
 
                 **Four conditions for paralleling:**
                 1. **Voltage magnitude**: Generator ≈ grid (within 5%)
@@ -343,7 +343,8 @@ sections:
                 **Manual (synchroscope):**
                 - Pointer rotates: fast = frequency difference
                 - Position = phase angle
-                - Close breaker when pointer at 12 o'clock, moving slowly clockwise
+                - Close breaker just before the pointer reaches 12 o'clock (the breaker takes time to close), moving slowly clockwise
+                - The synchroscope does not show phase sequence or a wiring mistake. Before the first closing, and after any wiring work, trained staff must prove both by test
 
                 **Automatic synchronizer:**
                 - Measures all parameters

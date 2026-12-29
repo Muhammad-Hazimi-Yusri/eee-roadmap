@@ -102,6 +102,8 @@ concepts:
       - Medium voltage switchgear: 3–10+ m
       - Depends heavily on clearing time and fault current
 
+      **Never use these typical distances on site:** the boundary must be calculated for that equipment. It covers skin burns only, not blast or molten metal.
+
       ![Arc flash hazard warning sign](https://commons.wikimedia.org/wiki/Special:FilePath/Warnzeichen_St%C3%B6rlichtbogen_-_Fehlerlichtbogen.svg)
 
       *Image: Arc flash hazard warning sign — Wikimedia Commons, Public Domain*
@@ -278,7 +280,7 @@ concepts:
       6. Outer sheath (PE or PVC)
 
       **Insulation temperature limits:**
-      - XLPE: 90°C continuous, 250°C short-circuit
+      - XLPE: 90°C continuous, 250°C short-circuit. In UK buildings, use the 70°C rating unless the maker of the switchgear or accessory allows more, or the terminals can overheat
       - PVC: 70°C continuous
   cable-impedance:
     name: Cable Impedance
@@ -573,7 +575,7 @@ concepts:
       Maximum continuous current limited by:
       - Conductor temperature
       - Insulation thermal limits
-      - Heat dissipation (installation method)
+      - Heat dissipation (installation method): a cable surrounded by thermal insulation carries at most half its rating (UK: BS 7671), or it can overheat and start a fire
 
       **Base rating** from manufacturer tables, then apply derating:
 
@@ -669,6 +671,8 @@ concepts:
       | $K_2$ | Grouping (multiple cables) | 0.6 - 1.0 |
       | $K_3$ | Soil thermal resistivity | 0.8 - 1.0 |
       | $K_4$ | Depth of burial | 0.95 - 1.0 |
+
+      **Thermal insulation is missing here:** in the UK (BS 7671), a cable surrounded by insulation for 0.5 m or more carries at most half its clipped-direct rating, and shorter lengths need reducing too. Otherwise it can overheat and start a fire. Use the tables in the wiring rules.
 
       **Example:** 400A base × 0.9 × 0.7 × 0.95 × 0.98 = 235A
   device-curves:
@@ -968,15 +972,16 @@ concepts:
   fault-severity-ranking:
     name: Fault Severity Ranking
     notes: |
-      For **solidly grounded** systems (typical UK distribution):
+      For **solidly grounded** systems it depends on the zero-sequence impedance at the fault:
 
-      $$I_{3\phi} > I_{SLG} > I_{LLG} > I_{LL}$$
+      - $Z_0 > Z_1$: $I_{3\phi} > I_{LLG} > I_{SLG}$
+      - $Z_0 < Z_1$ (close to a solidly earthed transformer): $I_{SLG}$ and $I_{LLG}$ are both higher than $I_{3\phi}$
 
       For **impedance grounded** systems:
 
       $$I_{3\phi} > I_{LLG} > I_{LL} > I_{SLG}$$
 
-      Three-phase fault is usually used for **equipment rating** as it's the worst case.
+      Three-phase fault is usually used for **equipment rating**, but it is not always the worst case: close to a solidly earthed transformer an earth fault can be higher. Calculate the earth faults too and use the highest, because under-rated switchgear can explode.
   frequency-control:
     name: Frequency Control
     notes: |
@@ -1427,6 +1432,7 @@ concepts:
     notes: |
       **Safety:**
       - Network assumed dead may be live
+      - A generator plugged into a house socket in a power cut does the same: the street transformer turns its output into thousands of volts and can kill line workers. **Never do this.** Have an electrician fit a changeover switch
       - Risk to personnel working on "isolated" network
       - Public contact with downed conductors
 
@@ -1435,7 +1441,7 @@ concepts:
       - Out-of-phase reclosing (severe damage)
       - Fault clearance failure (no grid fault current)
 
-      **Requirement:** Disconnect within **2 seconds** of island forming.
+      **Requirement:** Disconnect within **2 seconds** of the island forming (IEEE 1547, USA). In Great Britain, G98/G99 loss-of-mains protection uses 0.5 seconds.
   key-technical-requirements:
     name: Key Technical Requirements
     notes: |
@@ -1684,7 +1690,7 @@ concepts:
       |----------|-------------------|-------------|
       | 1 | 4 cal/cm² | Arc-rated shirt + pants or coverall, arc-rated face shield or hood |
       | 2 | 8 cal/cm² | Arc-rated shirt + pants or coverall, and an arc-rated hood, or an arc-rated face shield with an arc-rated balaclava |
-      | 3 | 25 cal/cm² | Arc flash suit, hood |
+      | 3 | 25 cal/cm² | Arc flash suit, arc-rated hood |
       | 4 | 40 cal/cm² | Multi-layer arc flash suit, arc-rated hood |
       
       Every category also needs a hard hat, safety glasses, hearing protection, leather footwear, and nothing underneath that can melt, such as polyester or nylon. Gloves: heavy-duty leather or arc-rated for categories 1 and 2, arc-rated for 3 and 4, where plain leather is not enough. **This kit is for arc flash only:** shock protection, such as insulating gloves, is chosen separately.
@@ -1794,11 +1800,11 @@ concepts:
     notes: |
       Transformers in parallel must have:
 
-      1. **Same vector group** (or compatible: Dy1 with Dy1)
-      2. **Same voltage ratio** (within tap range)
+      1. **Same vector group** (Dy1 with Dy1)
+      2. **Same voltage ratio** (both on the same tap voltage)
       3. **Similar impedance** (within 10% for load sharing)
 
-      Mismatched vector groups → circulating currents → overheating
+      Mismatched vector groups (Dy1 with Dy11, for example) → currents close to a short circuit → damage, fire or explosion. **Never connect them in parallel.** The phase sequence must match too. Before the first closing, trained staff must prove by a phasing test that both sides are live and that there is no voltage across each pole of the open switch.
   passive-detection-methods:
     name: Passive Detection Methods
     notes: |
@@ -1877,6 +1883,8 @@ concepts:
       - $\phi_2$ = target PF angle
 
       **Target:** PF > 0.95 to avoid utility penalties
+
+      **Warning:** capacitors stay charged after switch-off. Wait at least 5 minutes (10 above 1 kV), or longer if the label says so, and test before touching. Above 1 kV this is work for trained staff: after testing, they must also short and earth every capacitor before anyone touches it. A capacitor that is too big for the motor it is wired to can make the motor generate a dangerous voltage after switch-off, so keep to the maker's limit.
   power-factor-definition:
     name: Power Factor Definition
     notes: |
@@ -2017,7 +2025,7 @@ concepts:
 
       *Image: Wtshymanski, Wikimedia Commons, CC BY-SA 3.0*
 
-      **CT (Current Transformer):** Measures current, isolates relay from HV
+      **CT (Current Transformer):** Measures current, isolates relay from HV. **Never open the secondary circuit while current flows in the primary:** thousands of volts can appear at the open ends. Switch off the primary first. If that isn't possible, trained staff must short the secondary before opening it.
 
       **VT (Voltage Transformer):** Measures voltage, provides isolation
 
@@ -2376,6 +2384,8 @@ concepts:
       - Most sophisticated and expensive solution
       - Additional benefits: energy savings at partial load, precise speed control
 
+      **Warning:** stopped is not off. While the supply is connected, the motor terminals can be live and the motor can start without warning. A VFD also stays charged after switch-off: isolate it, wait the time on its label (5 minutes to 40 on large drives), then test before touching.
+
       **Comparative summary:**
 
       | Method | Line Current | Torque | Cost | Best For |
@@ -2402,6 +2412,8 @@ concepts:
       **Connection chain:**
 
       PV Panels (DC) → Inverter (DC/AC) → Transformer → Grid
+
+      **Warning:** panels make a dangerous DC voltage whenever light falls on them, even with the inverter and the mains switched off. Never pull DC connectors apart under load: the arc can burn you and start a fire.
 
       **Inverter functions:**
       - DC to AC conversion
@@ -2464,6 +2476,8 @@ concepts:
       - Suitable only for unloaded or light-load starts
       - Transition causes a current transient (momentary disconnection)
       - Motor must have both ends of all three phase windings accessible (6 terminals)
+      - The windings must be rated for the full supply voltage in delta: on 400 V (Great Britain, Ireland) a motor marked 400/690 V. **A 230/400 V motor will burn out**
+      - The star and delta contactors must be interlocked: if both close, they short-circuit the supply
 
       **Autotransformer starting:**
       Common taps at 50%, 65%, 80% of line voltage.
@@ -2554,7 +2568,7 @@ concepts:
       - Automatic voltage regulation (AVR) control
 
       **Off-circuit tap changer:**
-      - Must de-energize to change
+      - Must de-energize to change, on both sides: if the low-voltage side is still live, the high-voltage winding is live too
       - Used for fixed adjustment only
   tcc-basics:
     name: TCC Basics
@@ -2769,7 +2783,7 @@ concepts:
 
       *Image: Wikimedia Commons, CC BY-SA 3.0*
 
-      - **Severity:** Most severe (highest current)
+      - **Severity:** Usually the highest current, but an earth fault can be higher close to a solidly earthed transformer. Rate equipment for the highest of them
       - **Frequency:** Rarest (~5% of faults)
       - **Analysis:** Simplest - system remains balanced, only positive sequence needed
   time-grading:
@@ -2955,6 +2969,8 @@ concepts:
       | Medium Voltage (MV) | 1 - 35 kV | Distribution, industrial |
       | High Voltage (HV) | 35 - 230 kV | Sub-transmission |
       | Extra High (EHV) | 230 - 765 kV | Bulk transmission |
+
+      **Low voltage does not mean safe:** 230 V mains can kill. In Great Britain and Ireland, safety law draws the high-voltage line at 1 kV AC, so 11 kV is high voltage there.
   voltage-dip-calculation:
     name: Voltage Dip Calculation
     notes: |
@@ -3005,6 +3021,8 @@ concepts:
       - Lighting: 3%
       - Other: 5%
       - Total from origin: 5%
+
+      **Voltage drop is only one check.** A short, thin cable can pass it and still overheat and start a fire: check its current rating and its fuse or breaker too.
   voltage-factors-c-factors:
     name: Voltage Factors (c factors)
     notes: |
@@ -3012,7 +3030,7 @@ concepts:
 
       | Voltage Level | $c_{max}$ | $c_{min}$ |
       |---------------|-----------|-----------|
-      | LV (≤1 kV) | 1.05 | 0.95 |
+      | LV (≤1 kV) | 1.05 (1.10 where the supply may be 10% high, as in Great Britain and Ireland) | 0.95 (0.90 where 1.10 applies; BS 7671 uses 0.95) |
       | MV/HV (>1 kV) | 1.10 | 1.00 |
 
       - $c_{max}$: equipment rating (maximum fault current)

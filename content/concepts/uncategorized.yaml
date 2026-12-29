@@ -184,7 +184,8 @@ concepts:
       Configure rules in your EDA tool before layout:
       ```
       Minimum trace width:     0.2mm (8 mil)
-      Minimum clearance:       0.2mm (8 mil), logic-level circuits only: give mains and any other high voltage its own net class
+      Minimum clearance:       0.2mm (8 mil), logic-level circuits only:
+                               give mains and anything above about 30 V its own net class
       Minimum via drill:       0.3mm (12 mil)
       Minimum annular ring:    0.15mm (6 mil)
       Board edge clearance:    0.5mm (20 mil)

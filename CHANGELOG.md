@@ -26,6 +26,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - **Capacitors:** discharge them through a resistor and measure before touching. A rectifier on 230 V mains holds about 325 V DC. Only X and Y types belong on mains.
   - **Soldering:** flux fume, flammable cleaner, lead on the hands and a hot iron left alone.
   - **Other:** wire colours are not the same on mains, breadboards are for low voltage only, a heatsink can be live, and mains on a circuit board needs millimetres of spacing.
+- **39 notes on power systems, solar and batteries now have the warning they lacked**, or a wrong sentence put right.
+  - **At home:** never plug a generator or battery inverter into a socket, a battery can't be switched off, solar strings are live in daylight, and treat the neutral as live.
+  - **At work:** never open a current transformer's secondary under load, a stopped motor drive is not isolated, capacitors stay charged, and mismatched transformers must never be connected in parallel.
+  - **Put right:** the order of the fault currents close to a solidly earthed transformer, the phase shift of a Dy11 transformer, and the voltage factor for supplies that may be 10% high.
 - **103 pictures that never showed.** 88 had a wrong address. 15 don't exist: ten are replaced, five removed. Pictures that showed something other than their description are replaced too.
 
 ### Added

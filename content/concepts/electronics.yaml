@@ -184,7 +184,7 @@ concepts:
       - **Polarized** — observe polarity or explosion risk!
       - High ESR (equivalent series resistance)
       - Limited life (~2000–10000 hours at rated temp)
-      - Use for: Bulk power supply filtering. In mains equipment they can hold a deadly charge after unplugging: discharge through a resistor and check with a voltmeter before touching
+      - Use for: Bulk power supply filtering. In mains equipment they can hold a deadly charge after unplugging: discharge through a resistor with insulated leads (100 to 500 Ω for each volt printed on the capacitor, 5 W, rated for that voltage) and check with a voltmeter before touching
 
       **Tantalum**
 

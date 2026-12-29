@@ -71,7 +71,7 @@ concepts:
 
       *Oxidized contacts:*
       - Old breadboards develop resistance
-      - Solution: Clean holes with contact cleaner (many catch fire easily: power off, window open, let it dry), or replace board
+      - Solution: Clean holes with contact cleaner (many catch fire easily: power off, soldering iron cold, window open, let it dry), or replace board
 
       **Component Issues**
 
@@ -155,7 +155,7 @@ concepts:
   desoldering:
     name: Desoldering
     notes: |
-      Mistakes happen — knowing how to remove solder cleanly is essential. First unplug the equipment, remove batteries, discharge large capacitors through a resistor, not a screwdriver, and check with a voltmeter that they read near 0 V. Wear eye protection, because solder can spit.
+      Mistakes happen — knowing how to remove solder cleanly is essential. First unplug the equipment, remove batteries, discharge large capacitors through a resistor with insulated leads (100 to 500 Ω for each volt printed on the capacitor, 5 W, rated for that voltage), not a screwdriver, and check with a voltmeter that they read near 0 V. Wear eye protection, because solder can spit.
 
       **Solder Wick (Desoldering Braid)**
 
@@ -219,7 +219,7 @@ concepts:
   diode-and-continuity:
     name: Diode and continuity
     notes: |
-      Special modes for testing semiconductors and checking connections. **First turn off the power, discharge the capacitors through a resistor and check with the voltmeter that no voltage is left.**
+      Special modes for testing semiconductors and checking connections. **First unplug it or turn off the power, discharge the capacitors through a resistor with insulated leads (100 to 500 Ω for each volt printed on the capacitor, 5 W, rated for that voltage) and check with the voltmeter that no voltage is left.**
 
       **Diode Test Mode**
 
@@ -770,7 +770,7 @@ concepts:
         - Red: Positive supply
         - Black: Ground
         - Other colors: Signals
-      - These colors are for low-voltage DC only. In UK, Irish and US mains wiring a black wire can be live, and so can brown, red, grey or blue: never go by color
+      - These colors are for low-voltage DC only. In UK, Irish and US mains wiring a black wire can be live, and so can a wire of any other color: never go by color
 
       **Wiring Best Practices**
 

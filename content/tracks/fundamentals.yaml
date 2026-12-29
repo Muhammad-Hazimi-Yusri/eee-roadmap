@@ -166,6 +166,8 @@ sections:
                 $$C = \frac{Q_{correction}}{\omega V^2}$$
 
                 Target: $PF \geq 0.95$ for most industrial applications.
+
+                **Warning:** a capacitor can hold a deadly charge after the supply is off. Use only capacitors made for mains, with a discharge resistor. Switch off, wait at least 5 minutes, and test before you touch.
         resources:
           - label: MIT OCW 6.002
             url: https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/
