@@ -1,3 +1,4 @@
+import katex from 'katex';
 import { describe, it, expect, vi } from 'vitest';
 
 // Mock glossary data before importing the module under test
@@ -8,6 +9,9 @@ vi.mock('../data/_glossary.json', () => ({
       { id: 'kvl', term: "Kirchhoff's Voltage Law", acronyms: ['KVL'] },
       { id: 'resistor', term: 'Resistor', acronyms: [] },
       { id: 'capacitor', term: 'Capacitor', acronyms: [] },
+      { id: 'led', term: 'Light Emitting Diode', acronyms: ['LED'] },
+      { id: 'pid', term: 'PID Controller', acronyms: ['PI'] },
+      { id: 'dc', term: 'Direct Current', acronyms: ['DC'] },
     ],
     lookup: {
       "ohm's law": 'ohms-law',
@@ -15,6 +19,9 @@ vi.mock('../data/_glossary.json', () => ({
       'kvl': 'kvl',
       'resistor': 'resistor',
       'capacitor': 'capacitor',
+      'led': 'led',
+      'pi': 'pid',
+      'dc': 'dc',
     },
   },
 }));
@@ -143,6 +150,26 @@ describe('wrapGlossaryTerms', () => {
     });
   });
 
+  describe('formulas', () => {
+    // A mark inside a formula breaks its markup, and the rest of it shows as code
+    it.each(['V_{LED}', '\\frac{4\\pi d}{c}', 'V_{1,rms} = \\frac{m \\cdot V_{dc}}{\\sqrt{2}}', '\\text{LED current}'])(
+      'leaves %s exactly as KaTeX wrote it',
+      tex => {
+        for (const displayMode of [true, false]) {
+          const formula = katex.renderToString(tex, { displayMode });
+          expect(wrapTermsInHtml(`<p>${formula}</p>`)).toBe(`<p>${formula}</p>`);
+        }
+      },
+    );
+
+    it('still marks the first mention in the text around a formula', () => {
+      const formula = katex.renderToString('V_{LED}');
+      const result = wrapTermsInHtml(`<p>${formula} is the LED voltage. LED again.</p>`);
+      expect(result.startsWith(`<p>${formula} is the <span class="glossary-link"`)).toBe(true);
+      expect(result.match(/glossary-link/g)).toHaveLength(1);
+    });
+  });
+
   describe('getTermById', () => {
     it('returns term object for valid ID', () => {
       const term = getTermById('resistor');
@@ -159,7 +186,7 @@ describe('wrapGlossaryTerms', () => {
   describe('getAllTerms', () => {
     it('returns all terms', () => {
       const terms = getAllTerms();
-      expect(terms).toHaveLength(4);
+      expect(terms).toHaveLength(7);
     });
 
     it('returns term objects with expected shape', () => {

@@ -11,6 +11,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.41.8] - 2026-12-31
+
+### Fixed
+
+- **Formulas that showed as code.** The glossary marked words inside formulas too: `\pi` became "PI controller", and LED, PV or rms in a subscript became links. That broke 50 formulas in the notes, and again on the print pages. Formulas are now left alone, and words in the text around them are still marked.
+
 ## [0.41.7] - 2026-12-31
 
 ### Fixed
