@@ -11,6 +11,12 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.41.6] - 2026-12-31
+
+### Fixed
+
+- **Two pages were too wide on narrow phones.** At 320 px, the home page was 29 px too wide and the roadmaps page 4 px, so they moved sideways. Both fit now, and a test checks five pages at that width.
+
 ## [0.41.5] - 2026-12-29
 
 ### Fixed
