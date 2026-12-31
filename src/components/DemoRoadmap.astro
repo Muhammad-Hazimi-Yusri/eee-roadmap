@@ -423,6 +423,7 @@ const demoData = {
 
   .demo-prereq-settings {
     display: inline-flex;
+    max-width: 100%;
     align-items: center;
     gap: 0.5rem;
     padding: 0.5rem 0.75rem;
@@ -431,6 +432,8 @@ const demoData = {
   }
 
   .demo-prereq-settings select {
+    /* A flex item doesn't shrink below its longest option without this */
+    min-width: 0;
     font-family: var(--font-mono);
     font-size: 0.75rem;
     padding: 0.25rem 0.5rem;
