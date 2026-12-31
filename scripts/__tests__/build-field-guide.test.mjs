@@ -56,6 +56,12 @@ describe('build-field-guide on the real content', () => {
     }
   });
 
+  it('lists every document that a statement refers to once, with a link for the credits page', () => {
+    const used = new Set(guide.claims.flatMap(c => c.refs).filter(r => r.kind !== 'source').map(r => r.doc.id));
+    expect(guide.documents.map(d => d.id).sort()).toEqual([...used].sort());
+    for (const d of guide.documents) expect(d.href, d.id).toMatch(/^https:\/\//);
+  });
+
   it('pinned PDF pages become #page deep links', () => {
     const scu = guide.cited.find(c => c.ref === 'eirgrid-grid-code/SCU1');
     expect(scu.href).toMatch(/GridCodeVersion18\.pdf#page=431$/);

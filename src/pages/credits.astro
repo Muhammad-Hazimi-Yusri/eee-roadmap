@@ -17,11 +17,10 @@ const FULL_NAME: Record<string, string> = {
   NESO: 'National Energy System Operator (NESO)',
 };
 const publishers = new Map<string, Map<string, string>>();
-for (const c of guide.claims) for (const r of c.refs) {
-  if (r.kind === 'source') continue;
-  const by = FULL_NAME[r.doc.publisher] ?? r.doc.publisher;
+for (const doc of guide.documents) {
+  const by = FULL_NAME[doc.publisher] ?? doc.publisher;
   const docs = publishers.get(by) ?? new Map<string, string>();
-  docs.set(r.doc.title, r.doc.landingUrl);
+  docs.set(doc.title, doc.href);
   publishers.set(by, docs);
 }
 const byPublisher = [...publishers].sort(([a], [b]) => a.localeCompare(b))

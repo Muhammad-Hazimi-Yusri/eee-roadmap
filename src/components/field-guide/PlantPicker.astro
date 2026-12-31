@@ -67,13 +67,20 @@ const sheets = Object.fromEntries(guide.plants.map(p => [p.id, p.title]));
       const f = new FormData(form);
       const place = f.get('place') as Place;
       if (area) area.hidden = !place.startsWith('gb');
+      // On a DNO network the area where the cable lands counts, so "Offshore" is no choice there
+      const areas = area?.querySelector('select');
+      const offshore = areas?.querySelector<HTMLOptionElement>('[value="offshore"]');
+      if (areas && offshore) {
+        offshore.disabled = place === 'gb-dno';
+        if (offshore.disabled && areas.value === 'offshore') areas.value = 'ngte';
+      }
       const mw = Number(f.get('mw')), kv = Number(f.get('kv'));
       if (!(mw > 0) || !(kv > 0)) {
         list.replaceChildren();
         link.hidden = true;
         return;
       }
-      const { lines, sheet } = classify({ place, area: f.get('area') as Area, kind: f.get('kind') as Kind, mw, kv });
+      const { lines, sheet } = classify({ place, area: (areas?.value ?? 'ngte') as Area, kind: f.get('kind') as Kind, mw, kv });
       list.replaceChildren(...lines.flatMap(l => {
         const dt = document.createElement('dt');
         dt.textContent = l.label;

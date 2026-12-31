@@ -217,7 +217,7 @@ matrix:
       cells:
         GB:  { text: "PC.A.9: control system models", ref: "grid-code/PC.A.9" }
         G99: { text: "Type C/D: simulation models (6.3.8), verified and validated under Annex C.7.8. Type B: modelling information", refs: ["erec-g99/6.3.8", "erec-g99/C.7"] }
-        IE:  { text: "PC.A8, every User connected or applying to connect to transmission: an RMS model, and plan on an EMT model too. PC.A8.2 says EMT \"where specified\", but EirGrid reads PC.A8 as all Users. A harmonic model: only where specified", refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.2, PC.A8.3, PDF pages 74 and 75" }, "eirgrid-scu-emt-spec/1.1"] }
+        IE:  { text: "PC.A8, every User connected or applying to connect to transmission: an RMS and an EMT model. PC.A8.3 obliges Users to provide both, though PC.A8.2 says EMT \"where specified\". A harmonic model: only where specified", refs: [{ clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.2, PC.A8.3, PDF pages 74 and 75" }, "eirgrid-scu-emt-spec/1.1"] }
         NI:  { text: "PC Appendix D (PC.D2)", ref: "soni-grid-code/PC.D2" }
     - param: "Plant that stays under the old rules"
       cells:

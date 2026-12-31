@@ -126,10 +126,10 @@ matrix:
   rows:
     - param: "Deepest dip to ride through"
       cells:
-        GB:  { text: "0.10 pu for 140 ms below 110 kV; 0 pu for 140 ms for Type D at 110 kV or above", ref: { clause: "grid-code/ECC.6.3.15", pin: "Tables ECC.6.3.15.5, .6" } }
-        G99: { text: "Types B–D: 0.10 pu for 140 ms below 110 kV; Type D at 110 kV or above, 0 pu for 140 ms. Type A: none unless agreed with the DNO. Batteries commissioned before 1 September 2022: exempt", refs: ["erec-g99/12.3", "erec-g99/13.3", "erec-g99/11", { clause: "erec-g99/A.4.2", pin: "A.4.2.1" }] }
+        GB:  { text: "PPMs, Types B–D: 0.10 pu for 140 ms below 110 kV; 0 pu for 140 ms for Type D at 110 kV or above", ref: { clause: "grid-code/ECC.6.3.15", pin: "Tables ECC.6.3.15.5, .6" } }
+        G99: { text: "PPMs, Types B–D: 0.10 pu for 140 ms below 110 kV; Type D at 110 kV or above, 0 pu for 140 ms. Type A: none unless agreed with the DNO. Batteries commissioned before 1 September 2022: exempt, but not an inverter shared with generation (DC-coupled)", refs: ["erec-g99/12.3", "erec-g99/13.3", "erec-g99/11", { clause: "erec-g99/A.4.2", pin: "A.4.2.1, A.4.2.2" }] }
         IE:  { text: "RfG: 0 pu for 150 ms. Non-RfG, incl. batteries: 0.15 pu for 625 ms", refs: ["eirgrid-grid-code/PPM1.4.2-f", "eirgrid-grid-code/PPM1.4.1"] }
-        NI:  { text: "PPMs. RfG, transmission: 0 pu for 150 ms. RfG, distribution (5 MW or more): 0.15 pu for 250 ms. Non-RfG, both (distribution: 5 MW or more): 0.15 pu for 625 ms. Batteries are Non-RfG, but CC.S2.1.12.2 applies every transmission PPM rule to storage: ask SONI", refs: ["soni-grid-code/CC.S2.1.4", "soni-grid-code/CC.S2.2.3.4", "soni-grid-code/CC.S2.1.3.9", { clause: "soni-grid-code/CC.S2.2.3.3", pin: "PDF page 219" }, "soni-grid-code/CC.S2.1.12.2"] }
+        NI:  { text: "PPMs. RfG, transmission: 0 pu for 150 ms. RfG, distribution (5 MW or more): 0.15 pu for 250 ms. Non-RfG, both, connected since April 2005 (distribution: 5 MW or more): 0.15 pu for 625 ms. Batteries are Non-RfG, but CC.S2.1.12.2 applies every transmission PPM rule to storage: ask SONI", refs: ["soni-grid-code/CC.S2.1.4", "soni-grid-code/CC.S2.2.3.4", "soni-grid-code/CC.S2.1.3.9", { clause: "soni-grid-code/CC.S2.2.3.3", pin: "PDF page 219" }, "soni-grid-code/CC.S2.1.12.2"] }
         RfG: { text: "Below 110 kV: Uret 0.05–0.15 pu. Type D at 110 kV or above: 0 pu. tclear 0.14–0.15 s, up to 0.25 s if protection needs it", refs: [{ clause: "nc-rfg/Art.14", pin: "Table 3.2" }, { clause: "nc-rfg/Art.16", pin: "Table 7.2" }] }
     - param: "Recovery point"
       cells:
@@ -153,7 +153,7 @@ matrix:
         RfG: { text: "Connection point", ref: { clause: "nc-rfg/Art.14", pin: "Figure 3" } }
     - param: "Synchronous generators"
       cells:
-        GB:  { text: "Type D at 110 kV or above: 0 pu to 140 ms, step to 0.25 pu, 0.5 pu by 0.25 s, hold to 0.45 s, 0.9 pu by 1.5 s", ref: { clause: "grid-code/ECC.6.3.15", pin: "Table ECC.6.3.15.4" } }
+        GB:  { text: "Type D at 110 kV or above: 0 pu to 140 ms, step to 0.25 pu, 0.5 pu by 0.25 s, hold to 0.45 s, 0.9 pu by 1.5 s. C and D below 110 kV: 0.1 pu to 140 ms; B: 0.3 pu. Both then 0.7 pu to 0.45 s, 0.9 pu by 1.5 s", ref: { clause: "grid-code/ECC.6.3.15", pin: "Tables ECC.6.3.15.2 to .4" } }
         G99: { text: "Type D at 110 kV or above: as GB. C and D below 110 kV: 0.1 pu to 140 ms; B: 0.3 pu. Both then 0.7 pu to 0.45 s, 0.9 pu by 1.5 s", refs: [{ clause: "erec-g99/13.3", pin: "Tables 13.3 and 13.4, PDF pages 172 and 173" }, { clause: "erec-g99/12.3", pin: "Table 12.1, PDF page 152" }] }
         IE:  { text: "RfG: 0 pu to 150 ms, 0.5 pu to 450 ms, 0.9 pu after. Non-RfG, two separate dips at the generator transformer's HV terminals: 5% retained for 150 ms, and 50% for 450 ms", refs: ["eirgrid-grid-code/CC.7.3.1.1", { clause: "eirgrid-grid-code/CC.7.3.1.1", pin: "item (h), PDF pages 102 and 103" }] }
         NI:  { text: "RfG units, 5 MW or more. Transmission: 0 pu to 150 ms, 0.5 pu to 450 ms, then 0.9 pu. Distribution CDGUs: 0.05, 0.7, 0.9 pu, same times. Non-RfG: no curve found, ask SONI", refs: [{ clause: "soni-grid-code/CC.S1.1.9", pin: "CC.S1.1.9.1, PDF pages 190 and 191" }, { clause: "soni-grid-code/CC.S1.2.5", pin: "CC.S1.2.5.1, PDF pages 195 and 196" }] }
@@ -179,8 +179,8 @@ matrix:
         NI:  { text: "Rise within 100 ms, settle within 300 ms (RfG PPMs only)", ref: "soni-grid-code/CC.S2.1.4.5" }
     - param: "Fast fault current: how much"
       cells:
-        GB:  { text: "PPMs, up to 1.0 pu, due once voltage is down to 0.5 pu. The base is the module's current at full MW and 0.95 pf, so 1.05 × MW in MVA; a unit's base is lower if other plant supplies some MVAr. A maker's 1.1 pu may be on another base", refs: [{ clause: "grid-code/ECC.6.3.16", pin: "ECC.6.3.16.1.7, PDF page 417" }] }
-        G99: { text: "PPMs, Types B to D: up to 1.0 pu, due once voltage is down to 0.5 pu. The base is the current at full MW and 0.95 pf, at 1.0 pu voltage, so 1.05 × MW in MVA: 10.53 MVA for 10 MW", refs: [{ clause: "erec-g99/13.6", pin: "13.6.2(d), PDF page 185" }] }
+        GB:  { text: "PPMs, balanced faults: up to 1.0 pu, due once voltage is down to 0.5 pu. Unbalanced faults: at least rising with the dip, within the transient rating. The base is the module's current at full MW and 0.95 pf, so 1.05 × MW in MVA; a unit's base is lower if other plant supplies some MVAr. A maker's 1.1 pu may be on another base", refs: [{ clause: "grid-code/ECC.6.3.16", pin: "ECC.6.3.16.1.2, .1.7 and .1.13" }] }
+        G99: { text: "PPMs, Types B to D, balanced faults: up to 1.0 pu, due once voltage is down to 0.5 pu. Unbalanced faults: the most the transient rating allows. The base is the current at full MW and 0.95 pf, at 1.0 pu voltage, so 1.05 × MW in MVA: 10.53 MVA for 10 MW", refs: [{ clause: "erec-g99/12.6", pin: "12.6.2, PDF pages 156 to 158" }, { clause: "erec-g99/13.6", pin: "13.6.2, PDF pages 182 to 186" }] }
         IE:  { text: "At least in proportion to the voltage dip, within the plant's rating", ref: { clause: "eirgrid-grid-code/PPM1.4.2", pin: "PPM1.4.2(c)" } }
         NI:  { text: "RfG PPMs: within the plant's capability", ref: "soni-grid-code/CC.S2.1.4.5" }
     - param: "Very low output"
@@ -356,10 +356,11 @@ inStudies:
       GB Grid Code: 140 ms balanced and unbalanced faults at full MW and maximum
       leading MVAr with minimum fault level, then balanced long dips at full MW
       and zero MVAr (PPMs: 30% for 0.384 s, 50% for 0.71 s, 80% for 2.5 s, 85%
-      for 180 s). G99 needs only the 140 ms set. In each run check the plant
-      stays stable, supplies the current and restores power in time.
+      for 180 s). PPMs repeat the set for foreseeable outages and, from 100 MW,
+      with half the units on. G99 needs only the 140 ms set. In each run check
+      the plant stays stable, supplies the current and restores power in time.
     refs:
-      - { clause: "grid-code/ECP.A.3.5", pin: "ECP.A.3.5.1" }
+      - { clause: "grid-code/ECP.A.3.5", pin: "ECP.A.3.5.1, .3 and .4" }
       - { clause: "erec-g99/C.7", pin: "C.7.5" }
       - { clause: "eirgrid-grid-code/PC.A8", pin: "PC.A8.6 (validation)" }
   - title: "The FRT test"

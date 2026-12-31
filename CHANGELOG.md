@@ -11,6 +11,39 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.41.5] - 2026-12-29
+
+### Fixed
+
+- **Tightenings from a second reading of the corrected statements.**
+  - The row for the deepest dip is for wind, solar and batteries (PPMs). The row for synchronous machines now gives the GB values below 110 kV too: 0.30 pu for Type B, 0.10 pu for C and D.
+  - Northern Ireland: the frequency times of CC8.8.6 are for transmission connections. The high-frequency duty covers wind, solar and batteries of 5 MW or more connected since April 2005.
+  - Northern Ireland, distribution: the rules for frequency, voltage and ride-through that start at 5 MW cover plant connected since April 2005.
+  - Northern Ireland, 275 and 400 kV: the ride-on table ends at 1.09 and 1.05 pu, but CC5.4.1 asks every user to run within ±10%. The guide now says so, and advises 1.10 pu at 275 kV and a question to SONI at 400 kV.
+
+## [0.41.4] - 2026-12-29
+
+### Fixed
+
+- **A fresh engineering check of the whole field guide, with the sources open.** Every worked example, every formula and all 13 ride-through curves were right. These statements were wrong or left out something that matters:
+  - **Synchronous condensers, Ireland:** EirGrid's PC.A8.3 obliges every user to supply an EMT model. The page said only where specified.
+  - **Northern Ireland, models:** due with the connection application. Six months before energisation is only the latest date.
+  - **GB storage below 49.5 Hz:** the rule covers storage connected from 20 May 2020 and bought from 20 May 2019, not every battery.
+  - **High frequency:** the NI duty to cut 2–5% per 0.1 Hz covers conventional units as well as wind, solar and batteries. In Ireland, synchronous units of any age must have responded by 50.2 Hz. G99 plant contracted for FSM starts at 50.5 Hz.
+  - **Fast fault current:** the 1.0 pu at half voltage is for balanced faults. Unbalanced faults have their own rule.
+  - **GB ride-through study:** repeated for outages and, from 100 MW, with half the units on.
+  - Smaller gaps: the 2022 exemption for batteries doesn't cover an inverter shared with generation, the maximum fault level needs saturated reactances, and NI models must serve harmonic studies.
+  - **Ireland, planning tests:** the page left out N-G-1, a trip while one generator is already off. It is a standard test, with no load shedding allowed.
+  - **GB transmission batteries, high frequency:** the output cut carries on past zero into charging.
+  - **Protection:** in Ireland active power has priority over reactive current in a fault. In NI, generator earthing is agreed with SONI.
+  - **Plant picker:** a wind farm at sea that lands on a DNO network was called Large from 10 MW. That limit only covers direct connections to an offshore transmission system.
+
+## [0.41.3] - 2026-12-29
+
+### Fixed
+
+- **The documents on the credits page are links again.** 32 names had lost their address, so they couldn't be clicked. A test now checks that each has one.
+
 ## [0.41.2] - 2026-12-29
 
 ### Fixed

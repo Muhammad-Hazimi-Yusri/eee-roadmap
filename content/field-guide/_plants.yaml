@@ -122,11 +122,13 @@ plants:
             pin: PDF page 404
         see: frequency-response/Stay on at 47.5–49 Hz
       - label: Frequency high
-        text: "Every Type: above 50.4 Hz (FSM 50.5), cut ≥2% of Maximum Capacity per 0.1 Hz. Types C and D: as much as
-          possible within 10 s, the rest within 3 min"
+        text: "Every Type: above 50.4 Hz (FSM 50.5), cut ≥2% of Maximum Capacity per 0.1 Hz, on past zero into
+          charging. Types C and D: as much as possible within 10 s, the rest within 3 min"
         refs:
           - clause: grid-code/ECC.6.3.7.1
             pin: PDF pages 389 and 390
+          - clause: grid-code/ECP.A.3.6
+            pin: ECP.A.3.6.7
         see: frequency-response/LFSM-O droop
       - label: Frequency low while charging
         text: "Every Type: from 49.5 Hz, cut import, then export: 17–33% of full power per 0.1 Hz (droop 1.2–0.6%), as
@@ -617,7 +619,8 @@ plants:
     applies: A new converter battery on a DNO's network in Great Britain, Types A to D under EREC G99, in a
       station below the Large limit.
     not_for: "Embedded Large batteries: use the GB transmission and embedded Large sheet. Batteries up to 16 A per
-      phase (G98). Batteries commissioned before 1 September 2022, which are exempt from several rows.
+      phase (G98). Batteries commissioned before 1 September 2022, which are
+      exempt from several rows unless they share an inverter with generation (DC-coupled).
       Shetland."
     counts_as:
       - label: Type A to D
@@ -1009,7 +1012,7 @@ plants:
         see: fault-ride-through/Deepest dip to ride through
       - label: When ride-through is not required
         text: "G99 drops it below 5% of Registered Capacity, and has no curve for faults over 140 ms. Medium stations:
-          the Grid Code adds one, for dips up to 3 min"
+          the Grid Code adds one, for dips up to 3 min, and its own 5% relief covers only those longer dips"
         refs:
           - clause: erec-g99/12.3
             pin: 12.3.4(a), PDF page 154
@@ -1017,6 +1020,8 @@ plants:
             pin: 13.3.4(a), PDF page 177
           - clause: grid-code/ECC.3.3
             pin: ECC.3.3.2
+          - clause: grid-code/ECC.6.3.15.10
+            pin: item (i)
         see: fault-ride-through/Dips longer than 140 ms
       - label: Power back after a fault
         text: "Types B to D: 90% of pre-fault MW within 0.5 s of voltage reaching 0.9 pu, after faults up to 140 ms"
@@ -2498,11 +2503,12 @@ plants:
         refs:
           - soni-grid-code/PC7.2.3
       - label: RMS and EMT models
-        when: At least 6 months before energisation
+        when: "From 10 MW: with the connection application (PC7.1(b)). All: at the latest 6 months before energisation"
         text: Both, on transmission and distribution. Full documents, every level of control, a sample case, and type
           tests where appropriate
         refs:
           - soni-grid-code/PC.D6
+          - soni-grid-code/PC.D7
           - clause: soni-grid-code/PC.D2
             pin: PC.D2.1, PDF page 119
           - soni-grid-code/PC.D3
@@ -2707,9 +2713,11 @@ plants:
         see: reactive-voltage/Q at low output (PPM)
       - label: Voltage range to stay on
         text: "Transmission, no time limit: 110 kV 0.9 to 1.1 pu, 275 kV 0.9 to 1.09 pu (1.1 pu for 15 min), 400 kV
-          0.9 to 1.05 pu"
+          0.9 to 1.05 pu. CC5.4.1 says ±10%: plan on 1.1 pu at 275 kV, and ask SONI at 400 kV"
         where: Connection point
         refs:
+          - clause: soni-grid-code/CC5.4.1
+            pin: with CC5.2, PDF pages 128 and 129
           - soni-grid-code/CC.S2.1.3.5
         see: reactive-voltage/Voltage range the plant must stay connected for
       - label: Frequency range to stay on
@@ -2800,7 +2808,7 @@ plants:
         refs:
           - soni-grid-code/PC7.2.3
       - label: RMS and EMT models
-        when: At least 6 months before energisation
+        when: "From 10 MW: with the connection application (PC7.1(b)). All: at the latest 6 months before energisation"
         text: Both, on transmission and distribution. Include protection, converters and your minimum and maximum
           short-circuit MVA, with full documents and a sample case
         refs:
@@ -2984,11 +2992,13 @@ plants:
             pin: item (a), figures, PDF pages 243 and 244
         see: inertia-syncons/Voltage range for full MVAr
       - label: Voltage range to stay on
-        text: "No time limit: 110 kV 0.9 to 1.1 pu, 275 kV 0.9 to 1.09 pu (1.1 pu for 15 min), 400 kV 0.9 to 1.05 pu"
+        text: "No time limit: 110 kV 0.9 to 1.1 pu, 275 kV 0.9 to 1.09 pu (1.1 pu for 15 min), 400 kV 0.9 to 1.05 pu.
+          The same clause also names CC5's ±10%: plan on 1.1 pu at 275 kV, and ask SONI at 400 kV"
         where: Connection point
         refs:
           - clause: soni-grid-code/CC.S4.1.3.2
-            pin: item (f), PDF page 245
+            pin: items (e)(ii) and (f), PDF page 245
+          - soni-grid-code/CC5.4.1
         see: inertia-syncons/Continuous voltage range
       - label: Frequency range to stay on
         text: "Normally 49.5 to 50.5 Hz, exceptionally 47 to 52 Hz: stay connected inside those limits. No figure in
@@ -3076,7 +3086,7 @@ plants:
           - soni-grid-code/PC7.2.3
           - soni-grid-code/PC.A3.5
       - label: RMS and EMT models
-        when: At least 6 months before energisation
+        when: With the connection application (PC7.1(b)), and at the latest 6 months before energisation
         text: Both. Include speed and voltage control, protection, and minimum and maximum short-circuit contribution,
           with full documents and a sample case
         refs:

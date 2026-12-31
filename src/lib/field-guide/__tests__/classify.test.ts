@@ -26,6 +26,16 @@ describe('classify', () => {
     expect(text(p)).toMatch(/Type C.*Small.*G99/);
     expect(classify(p).sheet).toBe('wind-solar-gb-dno');
   });
+  it('uses the 10 MW offshore limit only for a direct connection, not for a farm that lands on a DNO network', () => {
+    const p = { area: 'offshore', kind: 'ppm', mw: 20, kv: 33 } as const;
+    expect(text({ ...p, place: 'gb-dno' })).toMatch(/Small.*G99/);
+    expect(classify({ ...p, place: 'gb-dno' }).sheet).toBe('wind-solar-gb-dno');
+    expect(text({ ...p, place: 'gb-tx' })).toMatch(/Large/);
+  });
+  it('says which clause applies the PPM schedule to a battery on NI distribution', () => {
+    expect(text({ place: 'ni-dist', area: 'ngte', kind: 'battery', mw: 20, kv: 33 })).toMatch(/CC\.S2\.2\.7\.2/);
+    expect(text({ place: 'ni-tx', area: 'ngte', kind: 'battery', mw: 20, kv: 110 })).not.toMatch(/CC\.S2\.2\.7\.2/);
+  });
   it('says that several engines are typed one by one', () => {
     expect(text({ place: 'gb-dno', area: 'ngte', kind: 'synchronous', mw: 20, kv: 11 })).toMatch(/Type C, if it is one machine.*each has its own Type/);
     expect(text({ place: 'gb-dno', area: 'ngte', kind: 'ppm', mw: 20, kv: 11 })).not.toMatch(/engine/);
