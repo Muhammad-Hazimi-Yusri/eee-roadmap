@@ -197,14 +197,17 @@ concepts:
     tags: [pcb, manufacturing, vias, hdi]
     prerequisites: [via-blind]
     notes: |
-      A microvia is a laser-drilled blind via with a maximum diameter of **0.15 mm**,
-      connecting only adjacent layers (typically L1–L2).
+      A microvia is a very small blind via, usually laser-drilled, that connects
+      adjacent layers (typically L1–L2). IPC defines it by shape: **no deeper than it is
+      wide** (1:1) and **at most 0.25 mm deep**. The older rule was a hole of 0.15 mm or
+      less, and most microvias are still about that size.
 
       **Characteristics:**
       - Drilled by laser (CO₂ or UV) — no mechanical drill
       - Can be stacked (directly above each other across multiple layers) or staggered
       - Enables sub-0.4 mm BGA pitches impossible with through-hole vias
-      - Aspect ratio limited to ≤ 1:1 (depth:diameter) for reliable plating
+      - Aspect ratio stays at or below 1:1 (depth:diameter) because plating fluid barely
+        reaches the bottom of a deep, narrow hole
       - IPC-2226 governs HDI via design
 
       **Stacking Types:**

@@ -13,6 +13,10 @@ const { terms, lookup } = glossaryData as {
 // Elements to skip (don't wrap terms inside these)
 const SKIP_TAGS = /^(code|pre|a|script|style|kbd|samp)$/i;
 
+// The outer span of a formula. Its source text sits inside, where \pi, V_{LED} or V_{dc} look like terms,
+// and a mark there breaks the formula: the rest of it shows as code.
+const FORMULA = /^span\b[^>]*\bclass="katex[\s"-]/i;
+
 /**
  * Escapes special regex characters
  */
@@ -57,7 +61,7 @@ export function wrapTermsInText(text: string): string {
 }
 
 /**
- * Wraps glossary terms in HTML content (only in text nodes, skips code/pre/a)
+ * Wraps glossary terms in HTML content (only in text nodes, skips code/pre/a and formulas)
  * Uses simple regex-based approach suitable for build time.
  */
 export function wrapTermsInHtml(html: string): string {
@@ -67,6 +71,8 @@ export function wrapTermsInHtml(html: string): string {
   
   // Track tag depth to skip content inside code/pre/a
   let skipDepth = 0;
+  // Spans open since a formula began; 0 = not in one
+  let formulaDepth = 0;
   let result = '';
   let i = 0;
   
@@ -83,7 +89,11 @@ export function wrapTermsInHtml(html: string): string {
       const isClosing = tagContent.startsWith('/');
       const tagName = (isClosing ? tagContent.slice(1) : tagContent).split(/[\s/]/)[0];
       
-      if (SKIP_TAGS.test(tagName)) {
+      if (formulaDepth > 0) {
+        if (/^span$/i.test(tagName)) formulaDepth += isClosing ? -1 : 1;
+      } else if (FORMULA.test(tagContent)) {
+        formulaDepth = 1;
+      } else if (SKIP_TAGS.test(tagName)) {
         if (isClosing) {
           skipDepth = Math.max(0, skipDepth - 1);
         } else if (!tagContent.endsWith('/')) {
@@ -102,8 +112,8 @@ export function wrapTermsInHtml(html: string): string {
     const textEnd = nextTag === -1 ? html.length : nextTag;
     const text = html.slice(i, textEnd);
     
-    if (skipDepth > 0 || !text.trim()) {
-      // Inside skip tag or whitespace only
+    if (skipDepth > 0 || formulaDepth > 0 || !text.trim()) {
+      // Inside skip tag, inside a formula, or whitespace only
       result += text;
     } else {
       // Wrap terms in this text segment

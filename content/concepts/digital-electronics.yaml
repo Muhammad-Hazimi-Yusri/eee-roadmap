@@ -864,7 +864,7 @@ concepts:
       | Board | PWM Pins | Frequency |
       |-------|----------|-----------|
       | Uno | 3,5,6,9,10,11 | 490 Hz (5,6: 980 Hz) |
-      | Mega | 2-13, 44-46 | 490 Hz |
+      | Mega | 2-13, 44-46 | 490 Hz (4,13: 980 Hz) |
 
       ### Timer-Based PWM
 

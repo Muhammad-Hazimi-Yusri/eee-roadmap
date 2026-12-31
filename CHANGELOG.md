@@ -11,6 +11,23 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.41.8] - 2026-12-31
+
+### Fixed
+
+- **Formulas that showed as code.** The glossary marked words inside formulas too: `\pi` became "PI controller", and LED, PV or rms in a subscript became links. That broke 50 formulas in the notes, and again on the print pages. Formulas are now left alone, and words in the text around them are still marked.
+
+## [0.41.7] - 2026-12-31
+
+### Fixed
+
+- **G98 protection settings** now come from EREC G98 Issue 2 itself. G98 gives no delay for loss of mains; the 0.5 s shown before is from G99. Two other notes repeated it.
+- **Changing G98 settings:** after commissioning this needs the DNO's written agreement. The note said the installer can't change them at all.
+- **Telling the DNO:** G98 asks for the installer's accreditation or qualification, not for MCS. Connect Direct also needs a photo of the cut-out.
+- **UK mains voltage:** the regional table said ±10% for the UK. The law says +10%/−6%, and the note now links to it and to the 2026 proposal to change it.
+- **PWM frequency:** IGBT motor drives switch at about 2-16 kHz, not 10-100 kHz. Pins 4 and 13 of the Arduino Mega run at 980 Hz.
+- **Microvia:** now defined by shape, as IPC does, instead of by the older 0.15 mm rule. The via lesson says the same.
+
 ## [0.41.6] - 2026-12-31
 
 ### Fixed

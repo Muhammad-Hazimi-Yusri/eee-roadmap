@@ -25,7 +25,7 @@
         "hint": "Buried vias are used in high-density interconnect (HDI) designs like smartphones and implantable medical devices."
       },
       {
-        "instruction": "Microvias are laser-drilled (≤0.15 mm diameter) blind vias connecting only one adjacent layer pair. They enable sub-0.4 mm BGA pitch routing. Stacked microvias span multiple layers when directly above each other.",
+        "instruction": "Microvias are tiny laser-drilled blind vias, often about 0.1 mm wide and never deeper than they are wide. Each connects one adjacent layer pair. They enable sub-0.4 mm BGA pitch routing. Stacked microvias span multiple layers when directly above each other.",
         "hint": "Laser microvias are defined in IPC-2226 HDI standard. They require a filled and capped process for reliable stacking."
       }
     ]

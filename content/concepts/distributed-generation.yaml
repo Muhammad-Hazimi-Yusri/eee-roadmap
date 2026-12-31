@@ -450,7 +450,7 @@ concepts:
 
       **Information required**:
       - Site address and MPAN
-      - Installer details (MCS certified)
+      - Installer's name, contact and accreditation or qualification. G98 does not ask for MCS, but export payments usually do
       - Equipment make/model
       - Installed capacity (kW)
       - Single/three-phase
@@ -810,9 +810,9 @@ concepts:
       **Equipment**:
       - Type-tested inverter to G98
       - Protection settings factory-configured
-      - Installer cannot modify protection
+      - After commissioning, protection settings change only with the DNO's written agreement (10.1.12)
 
-      **Protection settings** (LV values published in EREC G99 Issue 2, Table 10.1; confirm against the current EREC G98 table):
+      **Protection settings** (EREC G98 Issue 2, 2025, Table 2; voltages are phase to neutral):
 
       | Function | Setting | Delay |
       |----------|---------|------|
@@ -822,7 +822,9 @@ concepts:
       | Under-frequency stage 1 | 47.5 Hz | 20 s |
       | Under-frequency stage 2 | 47.0 Hz | 0.5 s |
       | Over-frequency | 52.0 Hz | 0.5 s |
-      | Loss of mains (RoCoF) | 1 Hz/s | 0.5 s |
+      | Loss of mains (RoCoF) | 1 Hz/s | none given |
+
+      The unit may take up to 0.5 s longer than the voltage and frequency delays to disconnect (10.1.4). For loss of mains the table gives no delay, but the unit must stay on at up to 1 Hz/s measured over 0.5 s (9.2.1). G99 does give one: 0.5 s.
 
       These are wide on purpose. Tight settings would make thousands of small units trip together in a grid disturbance and make it worse.
 
@@ -833,7 +835,7 @@ concepts:
       3. **Notify**: Submit notification to DNO within 28 days of commissioning
       4. **Confirm**: DNO may inspect (rarely for G98)
 
-      Notify the DNO through its own portal or the ENA's [Connect Direct](https://connect-direct.energynetworks.org/). Registering the job with [MCS](https://mcscertified.com/) is a separate step.
+      Notify the DNO through its own portal or the ENA's [Connect Direct](https://connect-direct.energynetworks.org/), which also needs a clear photo of the cut-out (the DNO's main fuse). Registering the job with [MCS](https://mcscertified.com/) is a separate step and does not notify the DNO.
 
       ### No Approval Required
 
@@ -1023,7 +1025,7 @@ concepts:
       - **Stability concerns**: High penetration can cause voltage/frequency issues
       - **No black start capability**: Cannot energize a dead grid
 
-      Grid-following inverters need anti-islanding protection. IEEE 1547 allows 2 seconds to stop energising an island; G98 and G99 specify RoCoF protection of 1 Hz/s with a 0.5 second delay.
+      Grid-following inverters need anti-islanding protection. IEEE 1547 allows 2 seconds to stop energising an island; G98 and G99 set RoCoF protection at 1 Hz/s, and G99 adds a 0.5 second delay.
 
   grid-forming-inverter:
     name: Grid-forming inverter
@@ -1264,7 +1266,7 @@ concepts:
       | Standard | Disconnection Time |
       |----------|-------------------|
       | IEEE 1547 | < 2 seconds |
-      | G98/G99 | RoCoF protection, 1 Hz/s with a 0.5 second delay |
+      | G98/G99 | RoCoF protection at 1 Hz/s (G99: 0.5 second delay) |
       | VDE-AR-N 4105 | < 5 seconds to detect an island |
 
       All grid-tied inverters must include anti-islanding protection as a fundamental safety feature. It does not replace isolation. Before any work, switch off and lock off every source (grid, solar, battery, generator) and prove the circuit dead. The cables from the panels stay live in daylight even then.
@@ -1419,16 +1421,21 @@ concepts:
 
       | Region | Single-Phase | Three-Phase | Frequency |
       |--------|--------------|-------------|-----------|
-      | **UK/EU** | 230V (±10%) | 400V | 50 Hz |
+      | **UK** | 230V (+10%/−6%) | 400V | 50 Hz |
+      | **Ireland, EU** | 230V (±10%) | 400V | 50 Hz |
       | **USA** | 120V | 208V/480V | 60 Hz |
       | **Japan** | 100V/200V | 200V | 50/60 Hz |
 
       ## Supply Voltage Tolerance
 
-      Per EN 50160 and BS EN 50160:
-      $$V_{supply} = V_{nominal} \pm 10\%$$
+      | Rule | Range | 230V supply |
+      |------|-------|-------------|
+      | **UK law** ([Great Britain](https://www.legislation.gov.uk/uksi/2002/2665/regulation/27), [Northern Ireland](https://www.legislation.gov.uk/nisr/2012/381/regulation/28)) | +10%/−6% | 216.2V to 253V |
+      | **EN 50160** (BS EN 50160 in the UK) | ±10% | 207V to 253V |
 
-      For 230V nominal: $207V \leq V_{supply} \leq 253V$. UK law is tighter on the low side: +10%/-6%, 216.2V to 253V.
+      The two work differently. The law sets limits for the supply. EN 50160 describes what to expect: in its 2010 edition, 95% of a week's 10-minute averages stay within ±10%, and all of them within +10%/−15%.
+
+      In January 2026 the network companies [proposed](https://www.eca.co.uk/news/2026/jan/ena-consultation-on-change-to-lower-statutory-voltage-limit) lowering the UK limit to −10%. It was not law in December 2026, so check the regulation before you use 216.2V.
 
       ## Why LV Matters for Distributed Generation
 
