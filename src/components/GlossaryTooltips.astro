@@ -14,6 +14,7 @@ const { terms } = glossaryData;
   import 'tippy.js/dist/tippy.css';
   import katex from 'katex';
   import 'katex/dist/katex.min.css';
+  import { shortenDefinition } from '../utils/shortenDefinition';
 
   interface GlossaryTerm {
     id: string;
@@ -52,35 +53,6 @@ const { terms } = glossaryData;
     return result;
   }
 
-  /**
-   * Truncate text while preserving HTML tags
-   */
-  function truncateHtml(html: string, maxLength: number): string {
-    // Simple approach: truncate and add ellipsis if needed
-    const textContent = html.replace(/<[^>]*>/g, '');
-    if (textContent.length <= maxLength) return html;
-    
-    // Find a good cut point
-    let count = 0;
-    let cutIndex = 0;
-    let inTag = false;
-    
-    for (let i = 0; i < html.length; i++) {
-      if (html[i] === '<') inTag = true;
-      else if (html[i] === '>') inTag = false;
-      else if (!inTag) {
-        count++;
-        if (count >= maxLength) {
-          cutIndex = i;
-          break;
-        }
-      }
-    }
-    
-    if (cutIndex === 0) cutIndex = html.length;
-    return html.slice(0, cutIndex) + '...';
-  }
-
   function initTooltips() {
     document.querySelectorAll('.glossary-link').forEach(link => {
       const termId = (link as HTMLElement).dataset.termId;
@@ -97,9 +69,7 @@ const { terms } = glossaryData;
         ? `<span class="glossary-tip-acronyms">(${term.acronyms.join(', ')})</span>` 
         : '';
       
-      // Render LaTeX in definition
-      const defRendered = renderLatex(term.definition || '');
-      const defText = truncateHtml(defRendered, 200);
+      const defText = renderLatex(shortenDefinition(term.definition || '', 200));
       
       const content = `
         <div class="glossary-tip">

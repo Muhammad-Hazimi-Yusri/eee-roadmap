@@ -249,6 +249,11 @@ describe('LaTeX rendering', () => {
     expect(result).toContain('katex');
   });
 
+  it('marks glossary terms only when it is told where the note stands', () => {
+    expect(parseNotes('Impedance')).not.toContain('glossary-link');
+    expect(parseNotes('Impedance', 'fundamentals/ac-circuits/Impedance')).toContain('data-term-id="impedance"');
+  });
+
   it('should not crash on invalid LaTeX', () => {
     const result = parseNotes('$\\\\invalidcommand$');
     expect(result).toBeDefined();

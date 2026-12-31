@@ -2200,7 +2200,7 @@ Supports: **bold**, *italic*, LaTeX: $E = mc^2$`;
     bodyEl.querySelector('.concept-notes-cancel')?.addEventListener('click', () => {
       delete win.dataset.beforeEdit;
       bodyEl.innerHTML = originalHtml;
-      mountConceptWidgets(bodyEl);
+      afterNotesShown(bodyEl);
       void showDraftNotice(win, windowId);
     });
 
@@ -2338,11 +2338,13 @@ Supports: **bold**, *italic*, LaTeX: $E = mc^2$`;
         </div>
       `;
     }
-    mountConceptWidgets(bodyEl);
+    afterNotesShown(bodyEl);
   }
 
-  // Lazy-import widget mounter so it only loads when concept notes are rendered.
-  async function mountConceptWidgets(bodyEl: Element) {
+  // Run after every redraw of the notes: new text has no tooltips and no widgets yet.
+  async function afterNotesShown(bodyEl: Element) {
+    document.dispatchEvent(new CustomEvent('concept-window-opened'));
+    // Lazy-import widget mounter so it only loads when a note has one.
     if (!bodyEl.querySelector('[data-widget]')) return;
     try {
       const { mountWidgetsIn } = await import('../scripts/interactiveWidgets');
@@ -2378,7 +2380,7 @@ Supports: **bold**, *italic*, LaTeX: $E = mc^2$`;
       await renderWindowBodyWithUserNotes(bodyEl, originalHtml, userMarkdown);
     } else if (originalHtml) {
       bodyEl.innerHTML = `<div class="concept-window-notes">${originalHtml}</div>`;
-      mountConceptWidgets(bodyEl);
+      afterNotesShown(bodyEl);
     } else {
       const isCustomTrack = (window as any).isCustomTrack || false;
       const conceptData = (window as any).conceptData || {};
@@ -2418,12 +2420,12 @@ Supports: **bold**, *italic*, LaTeX: $E = mc^2$`;
       } else {
         bodyEl.innerHTML = `<div class="concept-window-notes"><div class="concept-notes-user">${userHtml}</div></div>`;
       }
-      mountConceptWidgets(bodyEl);
+      afterNotesShown(bodyEl);
     } catch (err) {
       console.error('Failed to parse user notes:', err);
       if (originalHtml) {
         bodyEl.innerHTML = `<div class="concept-window-notes">${originalHtml}</div>`;
-        mountConceptWidgets(bodyEl);
+        afterNotesShown(bodyEl);
       }
     }
   }

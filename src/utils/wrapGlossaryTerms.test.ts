@@ -13,16 +13,18 @@ vi.mock('../data/_glossary.json', () => ({
       { id: 'pid', term: 'PID Controller', acronyms: ['PI'] },
       { id: 'dc', term: 'Direct Current', acronyms: ['DC'] },
     ],
-    lookup: {
-      "ohm's law": 'ohms-law',
-      "kirchhoff's voltage law": 'kvl',
-      'kvl': 'kvl',
-      'resistor': 'resistor',
-      'capacitor': 'capacitor',
-      'led': 'led',
-      'pi': 'pid',
-      'dc': 'dc',
-    },
+    matches: [
+      { text: "Ohm's Law", id: 'ohms-law', anyCase: true },
+      { text: "Kirchhoff's Voltage Law", id: 'kvl', anyCase: true },
+      { text: 'KVL', id: 'kvl', anyCase: false },
+      { text: 'Resistor', id: 'resistor', anyCase: true },
+      { text: 'Capacitor', id: 'capacitor', anyCase: true },
+      { text: 'LED', id: 'led', anyCase: false },
+      { text: 'PI', id: 'pid', anyCase: false, only_in: ['control'] },
+      { text: 'DC', id: 'dc', anyCase: false },
+      { text: 'dc', id: 'dc', anyCase: false },
+      { text: 'pi', id: 'pid', anyCase: false },
+    ],
   },
 }));
 
@@ -147,6 +149,14 @@ describe('wrapGlossaryTerms', () => {
     it('wraps terms after skip tags close', () => {
       const result = wrapTermsInHtml('<code>code</code> A Resistor');
       expect(result).toContain('data-term-id="resistor"');
+    });
+  });
+
+  describe('places', () => {
+    it('marks a short form only where it has that meaning', () => {
+      expect(wrapTermsInHtml('<p>A PI loop</p>', 'control/pid/Tuning')).toContain('data-term-id="pid"');
+      expect(wrapTermsInHtml('<p>Rank by PI</p>', 'grid/n1')).not.toContain('glossary-link');
+      expect(wrapTermsInText('A PI loop', 'control')).toContain('data-term-id="pid"');
     });
   });
 
