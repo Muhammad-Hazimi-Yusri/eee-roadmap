@@ -22,7 +22,7 @@ for (const section of sections) {
       conceptData[item.id] = {};
       for (const concept of item.concepts) {
         conceptData[item.id][concept.name] = {
-          notesHtml: concept.notes ? parseNotes(concept.notes) : undefined,
+          notesHtml: concept.notes ? parseNotes(concept.notes, `${trackSlug}/${item.id}/${concept.name}`) : undefined,
         };
       }
     }
@@ -55,7 +55,7 @@ for (const section of sections) {
             </button>
             
             <div class="node-content" hidden>
-              <p class="node-description" set:html={wrapTermsInText(item.description)} />
+              <p class="node-description" set:html={wrapTermsInText(item.description, `${trackSlug}/${item.id}`)} />
 
               {item.prerequisites && item.prerequisites.length > 0 && (
                 <div class="node-prereqs">
@@ -95,7 +95,7 @@ for (const section of sections) {
                   <span class="outcomes-label">You'll learn to:</span>
                   <ul class="outcomes-list">
                     {item.outcomes.map((outcome) => (
-                      <li set:html={wrapTermsInText(outcome)} />
+                      <li set:html={wrapTermsInText(outcome, `${trackSlug}/${item.id}`)} />
                     ))}
                   </ul>
                 </div>

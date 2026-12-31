@@ -61,12 +61,15 @@ import { wrapTermsInHtml } from './wrapGlossaryTerms';
  * Parses markdown notes with custom handling:
  * - ![alt](file.pdf) → full PDF.js viewer (with manifest resolution)
  * - ![alt](image.jpg) → lazy-loaded <img>
+ *
+ * With a place ("track/topic/concept") glossary terms are marked. Give one only
+ * on a page with GlossaryTooltips: without it a mark is a button that does nothing.
  */
-export function parseNotes(markdown: string): string {
+export function parseNotes(markdown: string, place?: string): string {
   // Pre-render LaTeX math to HTML before marked touches it. This avoids the
   // strict delimiter-boundary rules of marked-katex-extension which break
   // patterns like `($\phi$)` and `$$x=1$$ (note)` on a single line.
   const withMath = preprocessMath(markdown);
   const html = marked.parse(withMath, { async: false }) as string;
-  return wrapTermsInHtml(html);
+  return place ? wrapTermsInHtml(html, place) : html;
 }

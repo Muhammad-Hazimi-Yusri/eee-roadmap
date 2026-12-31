@@ -11,6 +11,20 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [0.41.9] - 2026-12-31
+
+### Fixed
+
+- **Glossary tooltips with the wrong meaning.** The glossary ignored capitals and context, so about 50 notes explained a word wrongly: "ask" as amplitude-shift keying, pF as power factor, FSM as a finite-state machine in the grid-code note, reactive power Q as quality factor. Short forms now match by their exact capitals, and one short form can mean different things in different notes. The build stops if two meanings overlap.
+- **No tooltips in the notes.** Signed out, every note is redrawn a moment after it opens and lost its tooltips; signed in, the first one on each page did, and any note after saving or cancelling an edit. They are attached again after every redraw.
+- Explanations in a tooltip are shortened between words, never in the middle of a formula.
+- **Marks that opened nothing.** Words were underlined and could be tabbed to in the field guide, on the print pages and in the home page demo, where no tooltip exists. They are plain text now.
+- "Appears in" on the glossary page follows the same rules, and five "See also" links lead to the right term.
+
+### Added
+
+- Glossary entries: reactive power, frequency sensitive mode, PV bus, performance index, DC power flow, DC gain.
+
 ## [0.41.8] - 2026-12-31
 
 ### Fixed

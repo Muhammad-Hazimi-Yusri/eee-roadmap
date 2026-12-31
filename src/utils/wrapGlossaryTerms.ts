@@ -4,11 +4,16 @@
  */
 
 import glossaryData from '../data/_glossary.json';
+import { createMatcher } from '../../scripts/glossary-match.mjs';
 
-const { terms, lookup } = glossaryData as {
+interface Match { text: string; id: string; anyCase: boolean; only_in?: string[] }
+
+const { terms, matches } = glossaryData as {
   terms: Array<{ id: string; term: string; acronyms: string[] }>;
-  lookup: Record<string, string>;
+  matches: Match[];
 };
+
+const matcher = createMatcher(matches);
 
 // Elements to skip (don't wrap terms inside these)
 const SKIP_TAGS = /^(code|pre|a|script|style|kbd|samp)$/i;
@@ -16,13 +21,6 @@ const SKIP_TAGS = /^(code|pre|a|script|style|kbd|samp)$/i;
 // The outer span of a formula. Its source text sits inside, where \pi, V_{LED} or V_{dc} look like terms,
 // and a mark there breaks the formula: the rest of it shows as code.
 const FORMULA = /^span\b[^>]*\bclass="katex[\s"-]/i;
-
-/**
- * Escapes special regex characters
- */
-function escapeRegex(str: string): string {
-  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
 
 /**
  * Escapes HTML entities
@@ -35,37 +33,33 @@ function escapeHtml(str: string): string {
     .replace(/"/g, '&quot;');
 }
 
-// Build regex pattern from all lookup keys, sorted by length (longest first)
-const sortedKeys = Object.keys(lookup).sort((a, b) => b.length - a.length);
-const termPattern = sortedKeys.length > 0
-  ? new RegExp(`\\b(${sortedKeys.map(escapeRegex).join('|')})\\b`, 'gi')
-  : null;
-
-/**
- * Wraps glossary terms in plain text (escapes HTML first)
- */
-export function wrapTermsInText(text: string): string {
-  if (!text || !termPattern) return escapeHtml(text);
-  
-  const escaped = escapeHtml(text);
-  const wrappedIds = new Set<string>();
-  
-  return escaped.replace(termPattern, (match) => {
-    const termId = lookup[match.toLowerCase()];
-    if (!termId || wrappedIds.has(termId)) {
-      return match; // Already wrapped or not found
-    }
-    wrappedIds.add(termId);
+/** Marks the first mention of each term. `seen` carries what is already marked. */
+function markTerms(text: string, place: string, seen: Set<string>): string {
+  const { pattern, idOf } = matcher(place);
+  if (!pattern) return text;
+  return text.replace(pattern, (match: string) => {
+    const termId = idOf(match);
+    if (!termId || seen.has(termId)) return match;
+    seen.add(termId);
     return `<span class="glossary-link" data-term-id="${termId}" role="button" tabindex="0">${match}</span>`;
   });
 }
 
 /**
+ * Wraps glossary terms in plain text (escapes HTML first)
+ * @param place where the text stands, "track/topic/concept": decides what "Q" or "FSM" means
+ */
+export function wrapTermsInText(text: string, place = ''): string {
+  return markTerms(escapeHtml(text), place, new Set());
+}
+
+/**
  * Wraps glossary terms in HTML content (only in text nodes, skips code/pre/a and formulas)
  * Uses simple regex-based approach suitable for build time.
+ * @param place see wrapTermsInText
  */
-export function wrapTermsInHtml(html: string): string {
-  if (!html || !termPattern) return html;
+export function wrapTermsInHtml(html: string, place = ''): string {
+  if (!html) return html;
   
   const wrappedIds = new Set<string>();
   
@@ -117,14 +111,7 @@ export function wrapTermsInHtml(html: string): string {
       result += text;
     } else {
       // Wrap terms in this text segment
-      result += text.replace(termPattern, (match) => {
-        const termId = lookup[match.toLowerCase()];
-        if (!termId || wrappedIds.has(termId)) {
-          return match;
-        }
-        wrappedIds.add(termId);
-        return `<span class="glossary-link" data-term-id="${termId}" role="button" tabindex="0">${match}</span>`;
-      });
+      result += markTerms(text, place, wrappedIds);
     }
     
     i = textEnd;

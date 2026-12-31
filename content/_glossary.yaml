@@ -2,7 +2,12 @@
 # 
 # Fields:
 #   term: Full term name (required)
-#   acronyms: Short forms that trigger this entry (optional, array)
+#   acronyms: Short forms that trigger this entry (optional, array). Matched by their exact
+#             capitals ("ask" is not ASK), unless they look like a word ("op-amp").
+#             A short form with several meanings says where this one counts:
+#               - { text: Q, only_in: [distributed-generation, fundamentals/inductors] }
+#   only_in: Places where the whole entry counts (optional, array): "track", "track/topic"
+#            or "track/topic/Concept name". Two meanings in one place stop the build.
 #   categories: Track slugs where term is relevant (optional, array, defaults to ["general"])
 #   definition: Explanation with markdown/LaTeX support (required)
 #   see_also: Related term names (optional, must match other term/acronym exactly)
@@ -20,7 +25,7 @@ terms:
       Fundamental relationship: $V = IR$ where voltage equals current times 
       resistance. Applies to resistive elements in DC circuits.
     see_also:
-      - Kirchhoff's Laws
+      - Kirchhoff's Voltage Law
 
   - term: Kirchhoff's Voltage Law
     acronyms:
@@ -61,6 +66,57 @@ terms:
       power supplies provide DC. Steady-state analysis uses simple algebra.
     see_also:
       - AC
+
+  - term: DC Gain
+    acronyms:
+      - DC open-loop gain
+    categories:
+      - core
+      - advanced
+    definition: |
+      Gain for an input that does not change, so at zero frequency. The signal
+      can be a voltage, a speed or anything else, not only a current.
+    see_also:
+      - Transfer Function
+      - Bode Plot
+
+  - term: DC Power Flow
+    acronyms:
+      - DC load flow
+      - DC screening
+    categories:
+      - advanced-power-system-analysis
+    definition: |
+      A fast, approximate load flow for an AC network. It ignores losses and
+      reactive power and takes every voltage as 1 pu. Only its equations look
+      like a DC circuit's.
+    see_also:
+      - PV Bus
+
+  - term: Performance Index
+    acronyms:
+      - { text: PI, only_in: [advanced-power-system-analysis/n1-security-criteria] }
+    categories:
+      - advanced-power-system-analysis
+    definition: |
+      One number that ranks how badly an outage loads the network: each line's
+      flow over its limit, raised to a power, then added up. Higher is worse.
+    see_also:
+      - DC Power Flow
+
+  - term: PV Bus
+    acronyms:
+      - { text: PV, only_in: [power-system-fundamentals/load-flow-fundamentals, power-system-fundamentals/interpreting-load-flow, power-system-fundamentals/generators] }
+      - PV mode
+      - PV node
+    categories:
+      - power-system-fundamentals
+    definition: |
+      A load-flow bus with fixed active power (P) and voltage (V), usually a
+      generator. The solver finds its reactive power and angle. Here PV does
+      not mean photovoltaic.
+    see_also:
+      - Reactive Power
 
   - term: Alternating Current
     acronyms:
@@ -145,7 +201,7 @@ terms:
       voltage depends on color (red ~1.8V, blue ~3.3V). Requires current-
       limiting resistor.
     see_also:
-      - PN junction
+      - PN Junction
 
   - term: PN Junction
     categories:
@@ -180,7 +236,7 @@ terms:
   - term: Gain-Bandwidth Product
     acronyms:
       - GBW
-      - GBP
+      - { text: GBP, only_in: [core/op-amps] }
     categories:
       - core
     definition: |
@@ -258,8 +314,9 @@ terms:
 
   - term: Quality Factor
     acronyms:
-      - Q
+      - { text: Q, only_in: [advanced/transmission-lines, advanced/smith-chart, advanced/antennas, advanced-power-system-analysis/resonance-and-mitigation, fundamentals/ac-circuits/Resonance, fundamentals/inductors] }
       - Q-factor
+      - High-Q
     categories:
       - fundamentals
       - core
@@ -281,9 +338,24 @@ terms:
     see_also:
       - Q-factor
 
+  - term: Reactive Power
+    acronyms:
+      - { text: Q, only_in: [power-system-fundamentals, distributed-generation, advanced-power-system-analysis/n1-security-criteria, advanced-power-system-analysis/limits-and-corrective-actions, fundamentals/ac-circuits/Power factor] }
+    categories:
+      - fundamentals
+      - power-system-fundamentals
+      - distributed-generation
+    definition: |
+      Power that swings between source and load without doing work, in VAr.
+      Inductors absorb it, capacitors supply it. On the grid it mainly moves
+      the voltage. For sine waves, $Q = VI\sin\phi$.
+    see_also:
+      - Power Factor
+
   - term: Power Factor
     acronyms:
       - PF
+      - pf
     categories:
       - fundamentals
       - advanced
@@ -307,9 +379,24 @@ terms:
   # ═══════════════════════════════════════════════════════════════
   # DIGITAL ELECTRONICS
   # ═══════════════════════════════════════════════════════════════
+  - term: Frequency Sensitive Mode
+    acronyms:
+      - FSM
+    only_in:
+      - power-system-fundamentals
+      - distributed-generation
+    categories:
+      - power-system-fundamentals
+    definition: |
+      Grid code mode: the plant keeps adjusting its power, up and down, as the
+      frequency moves away from 50 Hz, along a droop. The limited modes (LFSM-O,
+      LFSM-U) act only beyond a set frequency.
+
   - term: Finite State Machine
     acronyms:
       - FSM
+    only_in:
+      - core
     categories:
       - core
     definition: |
@@ -327,10 +414,13 @@ terms:
       D (data), JK (universal), and T (toggle). Edge-triggered for 
       synchronous operation.
     see_also:
-      - FSM
+      - Finite State Machine
       - Register
 
   - term: Register
+    only_in:
+      - core
+      - advanced/channel-coding
     categories:
       - core
     definition: |
@@ -576,7 +666,7 @@ terms:
   # ═══════════════════════════════════════════════════════════════
   - term: Photovoltaic
     acronyms:
-      - PV
+      - { text: PV, only_in: [distributed-generation, power-system-fundamentals/dg-grid-connection] }
     categories:
       - distributed-generation
     definition: |
@@ -597,7 +687,7 @@ terms:
       from PV array as conditions change. Common methods: Perturb & Observe
       (P&O), Incremental Conductance.
     see_also:
-      - PV
+      - Photovoltaic
       - P&O
 
   - term: Perturb and Observe
@@ -620,7 +710,7 @@ terms:
       $I_{sc}$ (short-circuit current), $V_{oc}$ (open-circuit voltage),
       MPP (maximum power point).
     see_also:
-      - PV
+      - Photovoltaic
       - MPPT
 
   # ═══════════════════════════════════════════════════════════════
@@ -654,7 +744,7 @@ terms:
 
   - term: Design Rules Check
     acronyms:
-      - DRC
+      - { text: DRC, only_in: [core] }
     categories:
       - core
     definition: |
@@ -802,8 +892,8 @@ terms:
   - term: Proportional-Integral-Derivative Controller
     acronyms:
       - PID
-      - PI
-      - PD
+      - { text: PI, only_in: [advanced, distributed-generation] }
+      - { text: PD, only_in: [advanced] }
     categories:
       - advanced
     definition: |
@@ -841,7 +931,9 @@ terms:
 
   - term: Nyquist Criterion
     acronyms:
-      - Nyquist
+      - { text: Nyquist, only_in: [advanced/feedback-control, advanced/stability-analysis] }
+      - Nyquist plot
+      - Nyquist stability criterion
     categories:
       - advanced
     definition: |
@@ -965,6 +1057,11 @@ terms:
       - Transfer Function
 
   - term: Spectrum
+    only_in:
+      - core
+      - advanced
+      - advanced-power-system-analysis
+      - distributed-generation
     categories:
       - core
     definition: |
@@ -1237,6 +1334,10 @@ terms:
       - Thevenin Equivalent
 
   - term: Superposition
+    only_in:
+      - fundamentals/dc-circuits
+      - core
+      - advanced
     categories:
       - fundamentals
     definition: |

@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import YAML from 'yaml';
+import { buildMatches, createMatcher, plainText } from './glossary-match.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -28,59 +29,11 @@ function slugify(text) {
 }
 
 /**
- * Build a lookup map from all terms and acronyms (lowercase) to term ID
+ * Scan all roadmap content and build reverse index. Also returns every place,
+ * so that a mistyped only_in is noticed.
  */
-function buildLookupMap(terms) {
-  const lookup = {};
-  
-  for (const entry of terms) {
-    const id = entry.id;
-    
-    // Add main term (lowercase)
-    lookup[entry.term.toLowerCase()] = id;
-    
-    // Add all acronyms (lowercase)
-    for (const acronym of entry.acronyms || []) {
-      lookup[acronym.toLowerCase()] = id;
-    }
-  }
-  
-  return lookup;
-}
-
-/**
- * Scan text for glossary term matches
- * Returns array of matched term IDs
- */
-function findTermsInText(text, lookup) {
-  if (!text) return [];
-  
-  const found = new Set();
-  const lowerText = text.toLowerCase();
-  
-  for (const [key, id] of Object.entries(lookup)) {
-    // Word boundary check to avoid partial matches
-    // e.g., "AM" shouldn't match "program"
-    const regex = new RegExp(`\\b${escapeRegex(key)}\\b`, 'i');
-    if (regex.test(lowerText)) {
-      found.add(id);
-    }
-  }
-  
-  return Array.from(found);
-}
-
-/**
- * Escape special regex characters
- */
-function escapeRegex(str) {
-  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-/**
- * Scan all roadmap content and build reverse index
- */
-function buildReverseIndex(terms, lookup) {
+function buildReverseIndex(terms, matcher) {
+  const places = new Set();
   // Initialize appears_in for each term
   const appearsIn = {};
   for (const entry of terms) {
@@ -99,16 +52,14 @@ function buildReverseIndex(terms, lookup) {
     
     for (const section of data.sections || []) {
       for (const topic of section.items || []) {
-        // Collect all text to scan for this topic
-        const textsToScan = [
-          topic.description,
-          ...(topic.outcomes || []),
-          ...(topic.concepts || []).map(c => c.name),
-          ...(topic.concepts || []).map(c => c.notes || '')
-        ];
-        
-        const allText = textsToScan.join(' ');
-        const foundTermIds = findTermsInText(allText, lookup);
+        // Every text is read with the meanings of the place it stands in
+        const topicPlace = `${trackSlug}/${topic.id}`;
+        const texts = [[topicPlace, [topic.description, ...(topic.outcomes || [])].join(' ')]];
+        for (const c of topic.concepts || []) texts.push([`${topicPlace}/${c.name}`, `${c.name} ${plainText(c.notes)}`]);
+        places.add(trackSlug);
+        for (const [place] of texts) places.add(place);
+
+        const foundTermIds = new Set(texts.flatMap(([place, text]) => matcher(place).find(text).map(m => m.id)));
         
         // Add to reverse index
         for (const termId of foundTermIds) {
@@ -129,7 +80,7 @@ function buildReverseIndex(terms, lookup) {
     }
   }
   
-  return appearsIn;
+  return { appearsIn, places };
 }
 
 function buildGlossary() {
@@ -151,10 +102,12 @@ function buildGlossary() {
   }
   
   // Process terms
-  const terms = data.terms.map(entry => ({
-    id: slugify(entry.term),
+  const entries = data.terms.map(entry => ({ ...entry, id: slugify(entry.term) }));
+  const matches = buildMatches(entries);
+  const terms = entries.map(entry => ({
+    id: entry.id,
     term: entry.term,
-    acronyms: entry.acronyms || [],
+    acronyms: (entry.acronyms || []).map(a => (typeof a === 'string' ? a : a.text)),
     categories: entry.categories || ['general'],
     definition: entry.definition || '',
     see_also: entry.see_also || []
@@ -162,13 +115,25 @@ function buildGlossary() {
   
   console.log(`  📝 Loaded ${terms.length} terms`);
   
-  // Build lookup map
-  const lookup = buildLookupMap(terms);
-  console.log(`  🔑 Generated ${Object.keys(lookup).length} lookup keys`);
+  console.log(`  🔑 ${matches.length} words to match`);
   
   // Build reverse index (scan roadmap content)
-  const appearsIn = buildReverseIndex(terms, lookup);
+  const { appearsIn, places } = buildReverseIndex(terms, createMatcher(matches));
+  const unknown = matches.flatMap(m => (m.only_in || []).filter(p => !places.has(p)).map(p => `${m.text}: ${p}`));
+  if (unknown.length) {
+    console.log(`  ❌ only_in names places that don't exist:\n     ${unknown.join('\n     ')}`);
+    process.exit(1);
+  }
   
+  // "See also" names one term: a short form with two meanings would lead to either
+  const wrongLinks = terms.flatMap(t => t.see_also
+    .filter(ref => terms.filter(o => o.term === ref || o.acronyms.includes(ref)).length !== 1)
+    .map(ref => `${t.term}: ${ref}`));
+  if (wrongLinks.length) {
+    console.log(`  ❌ see_also must name exactly one term:\n     ${wrongLinks.join('\n     ')}`);
+    process.exit(1);
+  }
+
   // Attach appears_in to each term
   for (const entry of terms) {
     entry.appears_in = appearsIn[entry.id] || [];
@@ -181,7 +146,7 @@ function buildGlossary() {
   // Output structure
   const output = {
     terms,
-    lookup
+    matches
   };
   
   writeFileSync(OUTPUT_PATH, JSON.stringify(output, null, 2));
