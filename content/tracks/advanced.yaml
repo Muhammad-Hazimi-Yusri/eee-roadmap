@@ -78,7 +78,13 @@ sections:
                 - More EMI
                 - Gate driver limitations
 
-                Typical ranges: 10-100 kHz for motor drives, 100+ kHz for audio.
+                | Use | Typical $f_{sw}$ | Why |
+                |-----|------------------|-----|
+                | IGBT motor drives | 2-16 kHz | The motor's own inductance smooths the current, so extra switching mostly adds heat |
+                | GaN drives for small, fast motors | 40-100 kHz | Low motor inductance needs faster switching, and GaN loses little per switch |
+                | Class-D audio | 300 kHz-2 MHz | Must be far above the 20 kHz audio band to filter it out |
+
+                Motor drives whine because 2-16 kHz can be heard. Raising $f_{sw}$ quietens them, but the drive runs hotter and may have to be derated.
 
                 ## Three-Phase PWM
 
